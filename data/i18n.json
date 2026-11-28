@@ -3160,6 +3160,46 @@
       "Descargar cotización en PDF",
       "Download quote as PDF",
       "Télécharger le devis en PDF"
+    ],
+    "track.pagar.t": [
+      "Cómo pagar",
+      "How to pay",
+      "Comment payer"
+    ],
+    "track.pagar.rd": [
+      "Desde República Dominicana: transferencia o depósito a cualquiera de estas cuentas.",
+      "From the Dominican Republic: bank transfer or deposit to any of these accounts.",
+      "Depuis la République dominicaine : virement ou dépôt sur l'un de ces comptes."
+    ],
+    "track.pagar.tit": [
+      "Titular",
+      "Account holder",
+      "Titulaire"
+    ],
+    "track.pagar.ahorro": [
+      "Cuenta de ahorro",
+      "Savings account",
+      "Compte d'épargne"
+    ],
+    "track.pagar.copiar": [
+      "Copiar",
+      "Copy",
+      "Copier"
+    ],
+    "track.pagar.copiado": [
+      "¡Copiado!",
+      "Copied!",
+      "Copié !"
+    ],
+    "track.pagar.ext": [
+      "Desde el exterior: transferencia internacional o remesa con depósito a una de estas cuentas, a nombre del titular. Si prefieres PayPal, pídenos el enlace por WhatsApp.",
+      "From abroad: international transfer or remittance deposited to one of these accounts, in the holder's name. If you prefer PayPal, ask us for the link on WhatsApp.",
+      "Depuis l'étranger : virement international ou transfert d'argent déposé sur l'un de ces comptes, au nom du titulaire. Si vous préférez PayPal, demandez-nous le lien sur WhatsApp."
+    ],
+    "track.pagar.fin": [
+      "Cuando pagues, sube el recibo aquí abajo para que confirmemos tu pago.",
+      "Once you pay, upload your receipt below so we can confirm your payment.",
+      "Une fois le paiement effectué, téléversez votre reçu ci-dessous pour que nous le confirmions."
     ]
   },
   "contenido": {

@@ -1275,3 +1275,17 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .otras-centro { justify-content: center; margin-top: .2rem; }
 
 .pago-pasos .pago-monto { display: inline-block; margin-top: .4rem; padding: .15rem .6rem; border-radius: 999px; background: #eef3fa; color: #0b2a5b; font-size: .8rem; font-weight: 800; }
+
+.track-pagar { margin-top: 1rem; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 1rem; padding: .75rem 1rem; text-align: left; }
+.track-pagar summary { cursor: pointer; font-weight: 800; font-size: .9rem; color: #0B2A5B; }
+.track-pagar .tpg-d { margin: .6rem 0 0; font-size: .78rem; line-height: 1.5; color: #475569; }
+.track-pagar .tpg-tit { margin: .6rem 0 0; font-size: .85rem; color: #0F172A; }
+.track-pagar .tpg-cuentas { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.track-pagar .tpg-cuentas li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .6rem; background: #fff; border: 1px solid #E2E8F0; border-radius: .8rem; padding: .55rem .75rem; }
+.track-pagar .tpg-cuentas li > div { min-width: 0; }
+.track-pagar .tpg-cuentas code { grid-column: 1; }
+.track-pagar .tpg-cuentas .tpg-copiar { grid-column: 2; grid-row: 1 / span 2; }
+.track-pagar .tpg-cuentas b { display: block; font-size: .85rem; color: #0F172A; }
+.track-pagar .tpg-cuentas small { color: #64748B; font-size: .7rem; }
+.track-pagar .tpg-cuentas code { font-weight: 800; font-size: .9rem; color: #0B2A5B; letter-spacing: .03em; }
+.track-pagar .tpg-copiar { font-size: .72rem; font-weight: 700; color: #0B2A5B; background: #E0ECFF; border-radius: .6rem; padding: .3rem .6rem; }

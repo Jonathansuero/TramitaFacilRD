@@ -249,6 +249,11 @@
             const b = e.target.closest('[data-demo-code]');
             if (b) { $('trackInput').value = b.dataset.demoCode; consultar(); }
         });
+        document.addEventListener('click', e => {   // copiar número de cuenta
+            const b = e.target.closest('[data-copiar]'); if (!b) return;
+            const ok = () => { b.textContent = t('track.pagar.copiado'); setTimeout(() => { b.textContent = t('track.pagar.copiar'); }, 1500); };
+            try { navigator.clipboard.writeText(b.dataset.copiar).then(ok, () => {}); } catch (_) { /* sin portapapeles */ }
+        });
         const inicial = new URLSearchParams(location.search).get('c');
         if (inicial) { $('trackInput').value = inicial.toUpperCase(); consultar(); }
         actualizarWa();

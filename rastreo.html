@@ -91,7 +91,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                                     </div>
                                                 </div>
                                                 <div id="trackComp" class="hidden track-comp">
-                                                    <button type="button" id="trackCompAbrir" class="tc-abrir" aria-expanded="false" aria-controls="trackCompForm">
+                                                    <details id="trackPagar" class="track-pagar">
+                                                    <summary><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span data-i18n="track.pagar.t">Cómo pagar</span></summary>
+                                                    <p class="tpg-d" data-i18n="track.pagar.rd">Desde República Dominicana: transferencia o depósito a cualquiera de estas cuentas.</p>
+                                                    <p class="tpg-tit"><span data-i18n="track.pagar.tit">Titular</span>: <strong>Jonathan Suero Nova</strong></p>
+                                                    <ul class="tpg-cuentas">
+                                                        <li><div><b>Banreservas</b><small data-i18n="track.pagar.ahorro">Cuenta de ahorro</small></div><code>9601051995</code><button type="button" class="tpg-copiar" data-copiar="9601051995" data-i18n="track.pagar.copiar">Copiar</button></li>
+                                                        <li><div><b>Banco Popular</b><small data-i18n="track.pagar.ahorro">Cuenta de ahorro</small></div><code>820022739</code><button type="button" class="tpg-copiar" data-copiar="820022739" data-i18n="track.pagar.copiar">Copiar</button></li>
+                                                        <li><div><b>Banco BHD</b><small data-i18n="track.pagar.ahorro">Cuenta de ahorro</small></div><code>31260500020</code><button type="button" class="tpg-copiar" data-copiar="31260500020" data-i18n="track.pagar.copiar">Copiar</button></li>
+                                                    </ul>
+                                                    <p class="tpg-d" data-i18n="track.pagar.ext">Desde el exterior: transferencia internacional o remesa con depósito a una de estas cuentas, a nombre del titular. Si prefieres PayPal, pídenos el enlace por WhatsApp.</p>
+                                                    <p class="tpg-d" data-i18n="track.pagar.fin">Cuando pagues, sube el recibo aquí abajo para que confirmemos tu pago.</p>
+                                                </details>
+                                                                                                    <button type="button" id="trackCompAbrir" class="tc-abrir" aria-expanded="false" aria-controls="trackCompForm">
                                                         <span class="tc-ico"><i class="fa-solid fa-receipt"></i></span>
                                                         <span class="tc-txt"><strong data-i18n="track.comp.t">Subir recibo de pago</strong><small data-i18n="track.comp.sub">Sube la foto o el PDF de tu recibo. Nuestro equipo lo verifica y confirma tu pago.</small></span>
                                                         <i class="fa-solid fa-chevron-down tc-flecha"></i>
