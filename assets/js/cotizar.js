@@ -41,7 +41,7 @@
     }
     function datosConfirmar() {
         const wa = ct.whatsapp($('cPrefijo').value, $('cTel').value), email = $('cEmail').value.trim();
-        return { nombre: $('cNombre').value.trim(), whatsapp: wa, email, contacto: [wa, email].filter(Boolean).join(' · '),
+        return { nombre: $('cNombre').value.trim(), whatsapp: wa, email, sin_whatsapp: !wa, sin_correo: !email, contacto: [wa, email].filter(Boolean).join(' · '),
             pais: $('cPais').value, servicio: id, mensaje: $('cMensaje').value.trim(), acepta: $('cAcepta').checked, web: $('cWeb').value,
             express: !SERV[id].digital && $('pExp').checked, envio: !SERV[id].digital && $('pEnv').checked, moneda: state.moneda, idioma: state.lang, pais_detalle: state.detalle || '' };
     }

@@ -44,8 +44,22 @@ def correo_de(texto: str | None) -> str:
     return m.group(0).lower() if m else ""
 
 
+PREFIJO_PROVISIONAL = "sincorreo."   # correo de relleno «sincorreo.rd-ab12cd@gmail.com» cuando el cliente no tiene: nunca recibe envíos
+
+
+def correo_provisional(codigo: str) -> str:
+    return f"{PREFIJO_PROVISIONAL}{str(codigo).lower()}@gmail.com"
+
+
+def provisional(correo: str) -> bool:
+    c = str(correo or "").strip().lower()
+    return c.startswith(PREFIJO_PROVISIONAL) and c.endswith("@gmail.com")
+
+
 def valido(correo: str) -> bool:
-    return bool(RE_CORREO.fullmatch(str(correo or "").strip()))
+    """Correo real al que se puede escribir (el provisional de «no tiene correo» no cuenta)."""
+    c = str(correo or "").strip()
+    return bool(RE_CORREO.fullmatch(c)) and not provisional(c)
 
 
 # ---------------------------------------------------------------- plantilla formal

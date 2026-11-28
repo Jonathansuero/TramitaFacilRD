@@ -1094,6 +1094,9 @@ def api_comprobante(codigo: str):
     return jsonify({"ok": True}), 201
 
 
+SIN_WHATSAPP = "SIN-WHATSAPP"   # marca provisional: el cliente no tiene; el equipo lo completa en el panel
+
+
 @app.post("/api/solicitud")
 def api_solicitud():
     if limitar("solicitud", 5, 600):
@@ -1111,8 +1114,16 @@ def api_solicitud():
         partes = [x.strip() for x in str(d.get("contacto", "")).split("·")]
         wa_cliente = " ".join(x for x in partes if "@" not in x)[:40]
         correo_cliente = avisos.correo_de(d.get("contacto"))
+    # El cliente puede no tener WhatsApp o correo: se guarda un dato provisional para que el equipo lo complete en el panel
+    faltan = []
+    if d.get("sin_whatsapp") and not wa_cliente:
+        wa_cliente = SIN_WHATSAPP; faltan.append("SIN WHATSAPP")
+    if d.get("sin_correo") and not correo_cliente:
+        correo_cliente = avisos.correo_provisional("pendiente"); faltan.append("SIN CORREO")   # se completa con el código más abajo
     contacto = f"{wa_cliente} · {correo_cliente}"[:120]
     mensaje = str(d.get("mensaje", "")).strip()[:1000]
+    if faltan:
+        mensaje = (f"[{' / '.join(faltan)}: pedirlo por WhatsApp y completarlo en el panel] " + mensaje)[:1100]
     pais = str(d.get("pais", "")).strip()
     servicio = str(d.get("servicio", "")).strip()
     # uno o varios trámites bajo un solo código (la página manda «servicios»; los formularios viejos mandan «servicio»)
@@ -1130,9 +1141,9 @@ def api_solicitud():
 
     if len(nombre) < 2:
         return error("Escribe tu nombre.")
-    if not 8 <= len(re.sub(r"\D", "", wa_cliente)) <= 15:
+    if wa_cliente != SIN_WHATSAPP and not 8 <= len(re.sub(r"\D", "", wa_cliente)) <= 15:
         return error("Escribe tu número de WhatsApp con el código de país.")
-    if not avisos.valido(correo_cliente):
+    if not avisos.provisional(correo_cliente) and not avisos.valido(correo_cliente):
         return error("Escribe un correo electrónico válido.")
     if pais not in calculos.PAISES_VALIDOS:
         return error("Selecciona desde dónde nos escribes.")
@@ -1150,6 +1161,8 @@ def api_solicitud():
     db = get_db()
     existe = lambda c: db.execute("SELECT 1 FROM solicitudes WHERE codigo=?", (c,)).fetchone() is not None
     codigo = calculos.generar_codigo(existe)
+    if avisos.provisional(correo_cliente):   # el correo de relleno lleva el código de la solicitud
+        contacto = contacto.replace(correo_cliente, avisos.correo_provisional(codigo))
     mon = moneda if moneda in calculos.MONEDAS else "DOP"
     # Express y courier se cobran UNA sola vez por solicitud: van en el primer trámite que no sea 100 % digital
     cargo = next((i for i, x in enumerate(ids) if not cat["servicios"][x].get("digital")), 0)
