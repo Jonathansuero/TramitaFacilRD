@@ -1459,7 +1459,7 @@ def test_solicitud_sin_whatsapp_ni_correo_queda_provisional(client):
     con = _sq.connect(_app.DB_PATH); con.row_factory = _sq.Row
     fila = con.execute("SELECT contacto, mensaje FROM solicitudes WHERE codigo=?", (r.get_json()["codigo"],)).fetchone()
     con.close()
-    assert "SIN-WHATSAPP" in fila["contacto"] and "@pendiente.invalid" in fila["contacto"]
+    assert "SIN-WHATSAPP" in fila["contacto"] and f"sincorreo.{r.get_json()['codigo'].lower()}@gmail.com" in fila["contacto"]
     assert "SIN WHATSAPP" in fila["mensaje"] and "SIN CORREO" in fila["mensaje"]
     assert not _av.valido(_av.correo_de(fila["contacto"]))   # nunca se le envían correos al provisional
     # solo sin correo, con WhatsApp real

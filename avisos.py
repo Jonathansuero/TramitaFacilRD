@@ -44,11 +44,16 @@ def correo_de(texto: str | None) -> str:
     return m.group(0).lower() if m else ""
 
 
-DOMINIO_PROVISIONAL = "pendiente.invalid"   # correo de relleno cuando el cliente no tiene: nunca recibe envíos
+PREFIJO_PROVISIONAL = "sincorreo."   # correo de relleno «sincorreo.rd-ab12cd@gmail.com» cuando el cliente no tiene: nunca recibe envíos
+
+
+def correo_provisional(codigo: str) -> str:
+    return f"{PREFIJO_PROVISIONAL}{str(codigo).lower()}@gmail.com"
 
 
 def provisional(correo: str) -> bool:
-    return str(correo or "").strip().lower().endswith("@" + DOMINIO_PROVISIONAL)
+    c = str(correo or "").strip().lower()
+    return c.startswith(PREFIJO_PROVISIONAL) and c.endswith("@gmail.com")
 
 
 def valido(correo: str) -> bool:

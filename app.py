@@ -1119,7 +1119,7 @@ def api_solicitud():
     if d.get("sin_whatsapp") and not wa_cliente:
         wa_cliente = SIN_WHATSAPP; faltan.append("SIN WHATSAPP")
     if d.get("sin_correo") and not correo_cliente:
-        correo_cliente = f"sin-correo-{secrets.token_hex(3)}@{avisos.DOMINIO_PROVISIONAL}"; faltan.append("SIN CORREO")
+        correo_cliente = avisos.correo_provisional("pendiente"); faltan.append("SIN CORREO")   # se completa con el código más abajo
     contacto = f"{wa_cliente} · {correo_cliente}"[:120]
     mensaje = str(d.get("mensaje", "")).strip()[:1000]
     if faltan:
@@ -1161,6 +1161,8 @@ def api_solicitud():
     db = get_db()
     existe = lambda c: db.execute("SELECT 1 FROM solicitudes WHERE codigo=?", (c,)).fetchone() is not None
     codigo = calculos.generar_codigo(existe)
+    if avisos.provisional(correo_cliente):   # el correo de relleno lleva el código de la solicitud
+        contacto = contacto.replace(correo_cliente, avisos.correo_provisional(codigo))
     mon = moneda if moneda in calculos.MONEDAS else "DOP"
     # Express y courier se cobran UNA sola vez por solicitud: van en el primer trámite que no sea 100 % digital
     cargo = next((i for i, x in enumerate(ids) if not cat["servicios"][x].get("digital")), 0)
