@@ -1273,3 +1273,5 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .otras-divisas i { font-style: normal; opacity: .6; }
 .otras-inline { display: inline-flex; margin: 0 0 0 .5rem; }
 .otras-centro { justify-content: center; margin-top: .2rem; }
+
+.pago-pasos .pago-monto { display: inline-block; margin-top: .4rem; padding: .15rem .6rem; border-radius: 999px; background: #eef3fa; color: #0b2a5b; font-size: .8rem; font-weight: 800; }

@@ -311,7 +311,7 @@
       "incluye": [
         "Pago de la tasa de USCIS",
         "Revisión de quién pide a quién y qué evidencia hace falta",
-        "Actas y documentos dominicanos legalizados y apostillados",
+        "Guía de qué actas y documentos dominicanos hay que legalizar y apostillar (se cotizan aparte)",
         "Formulario I-130 lleno y evidencias subidas al sistema",
         "Seguimiento con tu número de recibo"
       ],
@@ -754,7 +754,7 @@
       "incluye": [
         "Pago de la tasa oficial de la DGM",
         "Revisión de cómo demostrar tu renta o pensión",
-        "Expediente completo, con documentos apostillados y traducidos",
+        "Expediente completo, con la guía de qué documentos apostillar y traducir (se cotizan aparte)",
         "Depósito en la DGM",
         "Seguimiento hasta el carné de residencia"
       ],
@@ -810,7 +810,7 @@
       "incluye": [
         "Pago de la tasa oficial de la DGM",
         "Revisión de tu inversión y cómo documentarla",
-        "Expediente completo, con documentos apostillados y traducidos",
+        "Expediente completo, con la guía de qué documentos apostillar y traducir (se cotizan aparte)",
         "Depósito en la DGM",
         "Seguimiento hasta el carné de residencia"
       ],
@@ -1370,7 +1370,7 @@
         "Pago de la tasa de la JCE",
         "Solicitud y retiro en la JCE (el mismo día si se pide temprano)",
         "Certificación escaneada en PDF",
-        "Apostilla en el MIREX si la vas a usar fuera"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
       ],
       "inst": [
         "jce"
@@ -1425,7 +1425,7 @@
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
         "Acta escaneada en PDF",
-        "Apostilla en el MIREX si la vas a usar fuera"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
       ],
       "inst": [
         "jce"
@@ -1648,7 +1648,7 @@
         "Pago de los gastos notariales",
         "Redacción del acto con los datos de la pareja y los testigos",
         "Firma ante notario coordinada",
-        "Documento en PDF y original, apostillado si es para el exterior"
+        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)"
       ],
       "inst": [
         "notarios"
@@ -1703,7 +1703,7 @@
         "Pago de los gastos notariales",
         "Redacción con el texto que espera la institución que te la pide",
         "Firma ante notario coordinada",
-        "Documento en PDF y original, apostillado si es para el exterior"
+        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)"
       ],
       "inst": [
         "notarios"
@@ -2198,7 +2198,7 @@
         "Pago de la tasa de la DGII",
         "Solicitud en la DGII",
         "Certificación en PDF y original por courier",
-        "Apostilla si es para el exterior"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
       ],
       "inst": [
         "dgii"
@@ -2521,7 +2521,7 @@
         "Pago de la tasa del MESCYT",
         "Depósito para firma y legalización",
         "Título legalizado en PDF y original por courier",
-        "Apostilla en el MIREX si lo vas a usar fuera"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
       ],
       "inst": [
         "mescyt"
@@ -2576,7 +2576,7 @@
         "Pago de la tasa de la institución",
         "Depósito en el MINERD o el MESCYT para legalizar",
         "Récord en PDF y original por courier",
-        "Apostilla si es para el exterior"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
       ],
       "inst": [
         "minerd",
@@ -2632,7 +2632,7 @@
         "Pago de la tasa de la institución",
         "Solicitud y retiro en el MINERD o en tu universidad",
         "Certificación en PDF y original por courier",
-        "Lista para legalizar o apostillar"
+        "Lista para legalizar o apostillar (la apostilla se cotiza aparte)"
       ],
       "inst": [
         "minerd",
@@ -2853,7 +2853,7 @@
         "Pago de la tasa de la institución (JCE, MESCYT, MINERD o PGR)",
         "Depósito en la institución que corresponde",
         "Documento legalizado en PDF y original por courier",
-        "Apostilla si es para el exterior"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
       ],
       "inst": [
         "jce",
