@@ -45,6 +45,7 @@
     /** El botón Cotizar lleva a la página con el precio detallado y el formulario. */
     function cotizar() {
         const total = money(TF.precio(SERV[id], false, false).total);
+        $('sDesde').textContent = $('sDesde2').textContent = total;
         $('sCotizar').href = '/cotizar/' + SERV[id].slug;
         $('sWa').href = waLink(saludo(t('wa.servicio', { s: tc('servicios', id).title, total })));
     }
