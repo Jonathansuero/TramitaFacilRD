@@ -1136,7 +1136,7 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 @media (max-width: 360px) { #mundoInput::placeholder { font-size: .78rem; } }
 
 /* Quiénes somos: tarjeta de presentación */
-.nosa-sec { margin-top: -3rem; padding-bottom: 3rem; position: relative; z-index: 10; }
+.nosa-sec { margin-top: 0; padding: 2.5rem 0 3rem; position: relative; z-index: 10; }
 .nosa-wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
 @media (min-width: 640px) { .nosa-wrap { padding: 0 1.5rem; } }
 .nosa-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.75rem; box-shadow: 0 14px 34px rgba(15,23,42,.12); overflow: hidden; display: grid; }
@@ -1231,3 +1231,8 @@ html.is-app .tfc-btn { bottom: 5.4rem; }
 body:has(#tfChat.is-open) .lang-hint { display: none; }
 #tfChat ~ .lang-hint, .lang-hint { bottom: 5rem; }
 @media (max-width: 767px) { #tfChat { display: none !important; } }
+
+/* Página de información del trámite: cierre con el botón Cotizar */
+.serv-cta { background: linear-gradient(150deg, #002D62 0%, #0b2347 60%, #0f172a 100%); color: #fff; border-radius: 1.75rem; padding: 2.5rem 1.5rem; text-align: center; box-shadow: 0 24px 50px -28px rgba(0,45,98,.6); }
+.serv-cta-btn { display: inline-block; margin-top: 1.5rem; background: #CE1126; color: #fff; font-weight: 800; font-size: 1.05rem; padding: .95rem 2.2rem; border-radius: .9rem; box-shadow: 0 10px 24px -10px rgba(206,17,38,.8); transition: background .2s, transform .2s; }
+.serv-cta-btn:hover { background: #b10e20; transform: translateY(-1px); }

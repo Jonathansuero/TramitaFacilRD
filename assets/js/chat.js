@@ -225,7 +225,6 @@
     }
     function fichaHtml(k) {
         const s = SERV[k], tr = tc('servicios', k), p = TF.precio(s), tm = TF.tiempo(k);
-        const docs = D.checklists[k] ? tc('checklists', k) : null;
         const inc = (s.incluye || []).slice(0, 5);
         const ante = (s.inst || []).filter(i => D.instituciones[i]).map(i => D.instituciones[i].sigla).join(', ');
         return `<div class="tfc-card">
@@ -238,7 +237,6 @@
               ${ante ? `<div><dt>${T_('ante')}</dt><dd>${esc(ante)}</dd></div>` : ''}
             </dl>
             ${inc.length ? `<h5>${T_('incluye')}</h5><ul>${inc.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-            ${docs && docs.items.length ? `<h5>${T_('docs')}</h5><ul>${docs.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
         </div>`;
     }
     async function ficha(k) {

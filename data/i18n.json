@@ -3105,6 +3105,46 @@
       "Datos del solicitante",
       "Applicant details",
       "Coordonnées du demandeur"
+    ],
+    "cotizar.titulo": [
+      "Cotizar",
+      "Quote",
+      "Devis"
+    ],
+    "cotizar.bc": [
+      "Cotizar",
+      "Quote",
+      "Devis"
+    ],
+    "cotizar.eyebrow": [
+      "Cotización",
+      "Quote",
+      "Devis"
+    ],
+    "cotizar.volver": [
+      "← Ver la información del trámite",
+      "← See the procedure details",
+      "← Voir les détails de la démarche"
+    ],
+    "cot.datos": [
+      "Poner mis datos ↓",
+      "Enter my details ↓",
+      "Saisir mes coordonnées ↓"
+    ],
+    "serv.cta.t": [
+      "¿Listo para empezar?",
+      "Ready to start?",
+      "Prêt à commencer ?"
+    ],
+    "serv.cta.d": [
+      "Ve el precio detallado y deja tus datos en un solo paso. Sin compromiso hasta que confirmes.",
+      "See the detailed price and leave your details in one step. No commitment until you confirm.",
+      "Consultez le prix détaillé et laissez vos coordonnées en une étape. Sans engagement avant votre confirmation."
+    ],
+    "serv.cotizar": [
+      "Cotizar este trámite",
+      "Get a quote for this procedure",
+      "Obtenir un devis pour cette démarche"
     ]
   },
   "contenido": {

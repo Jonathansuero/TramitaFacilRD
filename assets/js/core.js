@@ -252,7 +252,7 @@
         const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
         const h = a.getAttribute('href') || '';
         if (/api\.whatsapp\.com|wa\.me/.test(h)) evento('clic_whatsapp', { destino: a.id || (a.closest('[id]') || {}).id || 'enlace' });
-        else if (/#cotizar=|#confirmar$/.test(h)) { const m = h.match(/#cotizar=([^&]+)/); evento('clic_cotizar', { servicio: m ? decodeURIComponent(m[1]).slice(0, 60) : (new URLSearchParams(location.search).get('id') || '') }); }
+        else if (/#cotizar=|#datos$/.test(h)) { const m = h.match(/#cotizar=([^&]+)/); evento('clic_cotizar', { servicio: m ? decodeURIComponent(m[1]).slice(0, 60) : (new URLSearchParams(location.search).get('id') || '') }); }
     });
     // Promesa que se cumple cuando ya se sabe si hay servidor (las páginas que consultan al cargar la esperan)
     let apiDetectada;
@@ -545,7 +545,7 @@ ${ES_APP ? renderTabbar() : ''}`;
     function renderTabbar() {
         const tabs = [
             ['/', 'fa-house', 'tab.inicio', PAGE === 'home'],
-            ['/servicios', 'fa-layer-group', 'tab.servicios', PAGE === 'servicios' || PAGE === 'servicio'],
+            ['/servicios', 'fa-layer-group', 'tab.servicios', PAGE === 'servicios' || PAGE === 'servicio' || PAGE === 'cotizar'],
             ['/calculadora', 'fa-calculator', 'tab.calc', PAGE === 'calculadora'],
             ['/rastreo', 'fa-location-crosshairs', 'tab.rastrear', PAGE === 'rastreo']
         ];
@@ -648,7 +648,7 @@ ${ES_APP ? renderTabbar() : ''}`;
         q.set('moneda', state.moneda); q.set('pais', state.pais);
         if (state.detalle) q.set('det', state.detalle);
         q.set('src', 'cotizacion');
-        return `${location.origin}${servUrl(k)}?${q}#confirmar`;   // abre directo en el formulario: solo faltan los datos personales
+        return `${location.origin}/cotizar/${SERV[k].slug}?${q}#datos`;   // abre en la cotización: solo faltan los datos personales
     };
     /** Aplica ?express=&envio=&moneda=&pais= de un enlace; devuelve lo leído (o null si no trae nada). */
     const leerEnlace = () => {
