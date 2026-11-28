@@ -1445,3 +1445,23 @@ def test_varias_personas_en_el_mismo_tramite_un_solo_codigo(client):
     assert total == 3 * 3540 + 3 * 2974 + 1750 + 600
     muchas = ["certificacion_solteria"] * 6 + ["apostilla_documentos"] * 6 + ["cert_cedula_vip"]
     assert _pedir(client, muchas).status_code == 400                                              # más de 12 en total
+
+
+def test_solicitud_sin_whatsapp_ni_correo_queda_provisional(client):
+    """Si el cliente no tiene WhatsApp o correo, se guarda un dato provisional para completarlo luego en el panel."""
+    base = {"nombre": "Juan García", "pais": "us", "servicio": "apostilla_documentos", "acepta": True}
+    # sin las marcas, sigue siendo obligatorio
+    assert client.post("/api/solicitud", json={**base, "whatsapp": "", "email": ""}).status_code == 400
+    r = client.post("/api/solicitud", json={**base, "whatsapp": "", "email": "", "sin_whatsapp": True, "sin_correo": True})
+    assert r.status_code == 201 and r.get_json()["codigo"]
+    import app as _app, avisos as _av
+    import sqlite3 as _sq
+    con = _sq.connect(_app.DB_PATH); con.row_factory = _sq.Row
+    fila = con.execute("SELECT contacto, mensaje FROM solicitudes WHERE codigo=?", (r.get_json()["codigo"],)).fetchone()
+    con.close()
+    assert "SIN-WHATSAPP" in fila["contacto"] and "@pendiente.invalid" in fila["contacto"]
+    assert "SIN WHATSAPP" in fila["mensaje"] and "SIN CORREO" in fila["mensaje"]
+    assert not _av.valido(_av.correo_de(fila["contacto"]))   # nunca se le envían correos al provisional
+    # solo sin correo, con WhatsApp real
+    r2 = client.post("/api/solicitud", json={**base, "whatsapp": "+18492530053", "email": "", "sin_correo": True})
+    assert r2.status_code == 201

@@ -34,6 +34,7 @@
             listoSin: 'No pude enviarla desde aquí, pero puedes mandarla por WhatsApp con tus datos ya escritos:',
             c_abrirwa: 'Abrir WhatsApp con mi resumen', c_seguir: 'Seguir mi trámite',
             e_nombre: 'Escribe tu nombre y apellido, por favor.', e_wa: 'Ese número no parece válido. Escríbelo con el código de país, por ejemplo +1 305 555 1234.', e_mail: 'Ese correo no parece válido. Revísalo e inténtalo otra vez.',
+            sinDato: 'No tiene', sinNota: 'Como falta un dato de contacto, toca el botón de WhatsApp y escríbenos por WhatsApp: así tomamos tus datos bien y los completamos en tu expediente.', sinOk: 'Sin problema, lo dejamos pendiente.',
             codigoPide: 'Escribe tu **código de seguimiento** (se ve así: RD-1234).',
             noCodigo: 'No encontré ese código. Revisa que esté bien escrito (por ejemplo RD-1234) o escríbenos por WhatsApp.',
             estado: 'Estado', verTodo: 'Ver el detalle completo', otroCodigo: 'Probar otro código',
@@ -68,6 +69,7 @@
             listoSin: 'I could not send it from here, but you can send it by WhatsApp with your details already written:',
             c_abrirwa: 'Open WhatsApp with my summary', c_seguir: 'Track my procedure',
             e_nombre: 'Please type your first and last name.', e_wa: 'That number does not look valid. Type it with the country code, for example +1 305 555 1234.', e_mail: 'That email does not look valid. Please check it and try again.',
+            sinDato: 'None', sinNota: 'Since a contact detail is missing, tap the WhatsApp button and message us on WhatsApp so we can take your details properly and add them to your file.', sinOk: 'No problem, we will leave it pending.',
             codigoPide: 'Type your **tracking code** (it looks like RD-1234).',
             noCodigo: 'I could not find that code. Check that it is correct (for example RD-1234) or write to us on WhatsApp.',
             estado: 'Status', verTodo: 'See full details', otroCodigo: 'Try another code',
@@ -102,6 +104,7 @@
             listoSin: 'Je n’ai pas pu l’envoyer d’ici, mais vous pouvez l’envoyer par WhatsApp avec vos informations déjà écrites :',
             c_abrirwa: 'Ouvrir WhatsApp avec mon résumé', c_seguir: 'Suivre ma démarche',
             e_nombre: 'Écrivez votre prénom et nom, s’il vous plaît.', e_wa: 'Ce numéro ne semble pas valide. Écrivez-le avec l’indicatif du pays, par exemple +33 6 12 34 56 78.', e_mail: 'Cet e-mail ne semble pas valide. Vérifiez-le et réessayez.',
+            sinDato: 'Aucun', sinNota: 'Comme une coordonnée manque, touchez le bouton WhatsApp et écrivez-nous sur WhatsApp : nous noterons vos informations correctement dans votre dossier.', sinOk: 'Pas de problème, nous le laissons en attente.',
             codigoPide: 'Écrivez votre **code de suivi** (il ressemble à RD-1234).',
             noCodigo: 'Je n’ai pas trouvé ce code. Vérifiez-le (par exemple RD-1234) ou écrivez-nous sur WhatsApp.',
             estado: 'Statut', verTodo: 'Voir le détail complet', otroCodigo: 'Essayer un autre code',
@@ -254,14 +257,16 @@
 
     const waOk = w => { const n = w.replace(/\D/g, '').length; return n >= 8 && n <= 15; };
     const mailOk = e => TF.contacto.correoValido(e);
+    const nada = x => /^\s*(no|ninguno|ninguna|nada|sin|n\/?a|none|nope|aucun|aucune|non|pas)\b|no\s+(tengo|cuento|uso|poseo|dispongo)|don.?t\s+have|do\s+not\s+have|pas\s+de/i.test(x);
+    const dato = x => x || T_('sinDato');
     function resumenTexto(codigo) {
         const t = tc('servicios', clave).title;
-        return [T('wahola', { t: '*' + t + '*' }), '', codigo ? `${codigo}` : null, `${T('r_nom')}: ${datos.nombre}`, `${T('r_wa')}: ${datos.wa}`, `${T('r_mail')}: ${datos.email}`, `${TF.lugar()}`].filter(x => x !== null).join('\n');
+        return [T('wahola', { t: '*' + t + '*' }), '', codigo ? `${codigo}` : null, `${T('r_nom')}: ${datos.nombre}`, `${T('r_wa')}: ${dato(datos.wa)}`, `${T('r_mail')}: ${dato(datos.email)}`, `${TF.lugar()}`].filter(x => x !== null).join('\n');
     }
     async function repaso() {
         modo = 'libre';
         await decir(T('repaso'));
-        burbuja(`<ul class="tfc-res"><li><b>${T_('r_serv')}:</b> ${esc(tc('servicios', clave).title)}</li><li><b>${T_('r_nom')}:</b> ${esc(datos.nombre)}</li><li><b>${T_('r_wa')}:</b> ${esc(datos.wa)}</li><li><b>${T_('r_mail')}:</b> ${esc(datos.email)}</li></ul>`, 'bot');
+        burbuja(`<ul class="tfc-res"><li><b>${T_('r_serv')}:</b> ${esc(tc('servicios', clave).title)}</li><li><b>${T_('r_nom')}:</b> ${esc(datos.nombre)}</li><li><b>${T_('r_wa')}:</b> ${esc(dato(datos.wa))}</li><li><b>${T_('r_mail')}:</b> ${esc(dato(datos.email))}</li></ul>`, 'bot');
         await decir(T('acepta'));
         opciones([
             { t: `<i class="fa-solid fa-check"></i> ${T_('c_enviar')}`, a: 'enviar', cls: 'tfc-chip-p' },
@@ -273,7 +278,7 @@
         quitarOpciones(); ocupado = true;
         const trabajo = document.createElement('div'); trabajo.className = 'tfc-row bot tfc-typing';
         trabajo.innerHTML = `<span class="tfc-av tfc-av-s" aria-hidden="true">TF</span><div class="tfc-b">${T_('enviando')}</div>`; msgs.appendChild(trabajo); bajar();
-        const d = { nombre: datos.nombre, whatsapp: datos.wa, email: datos.email, contacto: [datos.wa, datos.email].join(' · '), pais: state.pais, servicio: clave,
+        const d = { nombre: datos.nombre, whatsapp: datos.wa, email: datos.email, sin_whatsapp: !datos.wa, sin_correo: !datos.email, contacto: [datos.wa, datos.email].filter(Boolean).join(' · '), pais: state.pais, servicio: clave,
             mensaje: 'Solicitud enviada desde el chat con ' + NOMBRE, acepta: true, web: '', moneda: state.moneda, idioma: state.lang, pais_detalle: state.detalle || '', express: false, envio: false };
         let codigo = null, fallo = false;
         try {
@@ -288,6 +293,7 @@
             return;
         }
         await decir(T('listo', { n: datos.nombre.split(' ')[0], c: codigo }), T('listo2'));
+        if (!datos.wa || !datos.email) await decir(T('sinNota'));
         opciones([
             { t: `<i class="fa-brands fa-whatsapp"></i> ${T_('c_abrirwa')}`, href: TF.waLink(resumenTexto(codigo)), cls: 'tfc-chip-p' },
             { t: `<i class="fa-solid fa-location-crosshairs"></i> ${T_('c_seguir')}`, href: '/rastreo?c=' + encodeURIComponent(codigo) },
@@ -383,11 +389,13 @@
             await decir(T('wa', { n: datos.nombre.split(' ')[0] })); entrada.focus(); return;
         }
         if (modo === 'wa') {
+            if (nada(txt)) { datos.wa = ''; modo = 'email'; await decir(T('sinOk'), T('email')); entrada.focus(); return; }
             const w = TF.contacto.whatsapp(TF.contacto.prefijoInicial(), txt);
             if (!waOk(w)) { await decir(T('e_wa')); return; }
             datos.wa = w; modo = 'email'; await decir(T('email')); entrada.focus(); return;
         }
         if (modo === 'email') {
+            if (nada(txt)) { datos.email = ''; return repaso(); }
             if (!mailOk(txt)) { await decir(T('e_mail')); return; }
             datos.email = txt.slice(0, 120); return repaso();
         }

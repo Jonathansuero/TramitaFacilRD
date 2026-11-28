@@ -44,8 +44,17 @@ def correo_de(texto: str | None) -> str:
     return m.group(0).lower() if m else ""
 
 
+DOMINIO_PROVISIONAL = "pendiente.invalid"   # correo de relleno cuando el cliente no tiene: nunca recibe envíos
+
+
+def provisional(correo: str) -> bool:
+    return str(correo or "").strip().lower().endswith("@" + DOMINIO_PROVISIONAL)
+
+
 def valido(correo: str) -> bool:
-    return bool(RE_CORREO.fullmatch(str(correo or "").strip()))
+    """Correo real al que se puede escribir (el provisional de «no tiene correo» no cuenta)."""
+    c = str(correo or "").strip()
+    return bool(RE_CORREO.fullmatch(c)) and not provisional(c)
 
 
 # ---------------------------------------------------------------- plantilla formal
