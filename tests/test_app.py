@@ -1465,3 +1465,17 @@ def test_solicitud_sin_whatsapp_ni_correo_queda_provisional(client):
     # solo sin correo, con WhatsApp real
     r2 = client.post("/api/solicitud", json={**base, "whatsapp": "+18492530053", "email": "", "sin_correo": True})
     assert r2.status_code == 201
+
+
+def test_cotizacion_en_pdf(client):
+    """La cotización formal sale en PDF, con los trámites, lo que incluyen y el total; rechaza lo inválido."""
+    r = client.get("/cotizacion.pdf?servicios=acta_nacimiento,apostilla_documentos,apostilla_documentos&express=1&moneda=USD&nombre=Juan%20Garc%C3%ADa")   # el nombre ya no se usa: no debe salir
+    assert r.status_code == 200 and r.mimetype == "application/pdf" and r.data.startswith(b"%PDF-1.4") and b"%%EOF" in r.data[-20:]
+    PdfReader = pytest.importorskip("pypdf").PdfReader
+    import io as _io
+    texto = " ".join(p.extract_text() for p in PdfReader(_io.BytesIO(r.data)).pages)
+    assert "COTIZACIÓN" in texto and "Juan" not in texto and "QUÉ INCLUYE" in texto
+    assert "Hora de emisión" in texto and "Válida hasta" in texto and "SERVICIOS COTIZADOS" in texto
+    assert "Apostilla de Documentos" in texto and "TOTAL ESTIMADO" in texto and "Servicio Express" in texto
+    assert client.get("/cotizacion.pdf?servicios=no_existe").status_code == 400
+    assert client.get("/cotizacion.pdf").status_code == 400

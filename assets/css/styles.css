@@ -1254,10 +1254,11 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .cot-pers b { min-width: 1rem; text-align: center; color: #fff; }
 .cot-quitar { justify-self: start; font-size: .7rem; font-weight: 700; color: #fca5a5; text-decoration: underline; }
 .cot-ayuda { font-size: .7rem; color: #94a3b8; font-style: italic; }
-.cot-agregar { margin-bottom: 1rem; }
-.cot-agregar-btn { width: 100%; border: 1px dashed rgba(255,255,255,.4); border-radius: .8rem; padding: .6rem; font-size: .8rem; font-weight: 700; color: #bae6fd; background: transparent; }
-.cot-agregar-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
-.cot-picker { margin-top: .5rem; background: #fff; border-radius: .9rem; padding: .6rem; color: #0f172a; }
+.cot-agregar { text-align: center; }
+.cot-agregar-link { font-size: .75rem; font-weight: 700; color: #bae6fd; text-decoration: underline; padding: .25rem 0; background: transparent; }
+.cot-agregar-link:hover { color: #fff; }
+.cot-lista { margin-top: .25rem; }
+.cot-picker { text-align: left; margin-top: .5rem; background: #fff; border-radius: .9rem; padding: .6rem; color: #0f172a; }
 .cot-buscar { width: 100%; border: 1px solid #cbd5e1; border-radius: .6rem; padding: .55rem .7rem; font-size: .85rem; }
 .cot-opciones { list-style: none; margin: .4rem 0 0; padding: 0; max-height: 14rem; overflow-y: auto; }
 .cot-opciones button { width: 100%; display: flex; justify-content: space-between; gap: .6rem; text-align: left; padding: .5rem .6rem; border-radius: .5rem; font-size: .8rem; color: #0f172a; }

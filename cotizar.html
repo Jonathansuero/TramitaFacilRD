@@ -61,15 +61,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <h2 class="font-bold" data-i18n="calc.resumen">Resumen</h2>
                         <div class="flex rounded-lg bg-white/10 p-1 text-[11px] font-bold" id="monedaToggle"><button data-moneda="DOP">RD$</button><button data-moneda="USD">US$</button><button data-moneda="EUR">€</button></div>
                     </div>
+                    <p id="pTitulo" class="text-sm font-semibold text-sky-200 mb-3"></p>
                     <div id="sLista" class="cot-lista" aria-live="polite"></div>
-                    <div class="cot-agregar">
-                        <button type="button" id="sAgregar" class="cot-agregar-btn" aria-expanded="false" aria-controls="sPicker"><span data-i18n="cart.add">+ Agregar otro trámite</span></button>
-                        <div id="sPicker" class="cot-picker" hidden>
-                            <input type="search" id="sBuscar" class="cot-buscar" data-i18n-ph="cat.ph" data-i18n-aria="cat.ph" autocomplete="off">
-                            <ul id="sOpciones" class="cot-opciones"></ul>
-                        </div>
-                        <p id="sAviso" class="cot-aviso hidden" role="alert"></p>
-                    </div>
                     <div class="space-y-2 text-sm">
                         <div id="pTaxRow" class="flex justify-between gap-3 text-slate-300"><span data-i18n="calc.tasas">Tasas oficiales</span><strong id="pTax" class="text-white whitespace-nowrap"></strong></div>
                         <div id="pFeeRow" class="flex justify-between gap-3 text-slate-300"><span data-i18n="calc.hon">Honorarios</span><strong id="pFee" class="text-white whitespace-nowrap"></strong></div>
@@ -92,7 +85,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div class="grid gap-2 mt-5">
                         <a id="sSolicitar" href="#confirmar" class="bg-domRed hover:bg-red-700 text-center font-bold py-3 rounded-xl text-sm lg:hidden" data-i18n="cot.datos">Poner mis datos ↓</a>
                         <a id="sWa" href="#" target="_blank" rel="noopener" class="bg-emerald-500 hover:bg-emerald-600 text-center font-bold py-3 rounded-xl text-sm"><i class="fa-brands fa-whatsapp mr-1"></i> <span data-i18n="serv.wa">Consultar por WhatsApp</span></a>
+                        <a id="sPdf" href="/cotizacion.pdf" target="_blank" rel="noopener" class="bg-white text-domBlue hover:bg-slate-100 text-center font-bold py-2.5 rounded-xl text-sm"><i class="fa-solid fa-file-pdf mr-1" aria-hidden="true"></i> <span data-i18n="cot.pdf">Descargar cotización en PDF</span></a>
                         <button id="sShare" class="bg-white/10 hover:bg-white/20 border border-white/20 font-bold py-2.5 rounded-xl text-xs"><i class="fa-solid fa-share-nodes mr-1"></i> <span data-i18n="serv.compartir">Compartir este trámite</span></button>
+                        <div class="cot-agregar">
+                        <button type="button" id="sAgregar" class="cot-agregar-link" aria-expanded="false" aria-controls="sPicker"><span data-i18n="cart.add">+ Agregar otro trámite</span></button>
+                        <div id="sPicker" class="cot-picker" hidden>
+                            <input type="search" id="sBuscar" class="cot-buscar" data-i18n-ph="cat.ph" data-i18n-aria="cat.ph" autocomplete="off">
+                            <ul id="sOpciones" class="cot-opciones"></ul>
+                        </div>
+                        <p id="sAviso" class="cot-aviso hidden" role="alert"></p>
+                    </div>
                     </div>
                 </div>
                 

@@ -38,14 +38,17 @@
 
     // ---------------- Lista de trámites (varios bajo un solo código)
     function pintarLista() {
-        const g = grupos(), box = $('sLista');
+        const g = grupos(), box = $('sLista'), varios = lista.length > 1;
+        $('pTitulo').textContent = tc('servicios', id).title;
+        $('pTitulo').classList.toggle('hidden', varios);   // un solo trámite: el diseño de siempre; varios: una tarjeta por trámite
+        if (!varios) { box.innerHTML = ''; return; }
         box.innerHTML = g.map(([k, n]) => `<div class="cot-item"><div class="cot-item-t"><b>${esc(tc('servicios', k).title)}</b>
             <div class="cot-pers"><span>${esc(t('cart.personas'))}</span>
                 <button type="button" data-menos="${k}" aria-label="${esc(t('cart.menos'))}"${n < 2 ? ' disabled' : ''}>−</button><b>${n}</b>
                 <button type="button" data-mas="${k}" aria-label="${esc(t('cart.mas'))}">+</button></div>
             ${g.length > 1 ? `<button type="button" class="cot-quitar" data-quitar="${k}">${esc(t('cart.quitar'))}</button>` : ''}</div>
             <span class="cot-item-p">${esc(money(TF.precio(SERV[k], false, false).total * n))}</span></div>`).join('');
-        if (lista.length > 1 || g.some(([, n]) => n > 1)) box.insertAdjacentHTML('beforeend', `<p class="cot-ayuda">${esc(t('cart.pagoNota'))}</p>`);
+        box.insertAdjacentHTML('beforeend', `<p class="cot-ayuda">${esc(t('cart.pagoNota'))}</p>`);
     }
     function sincronizarUrl() {
         const u = new URL(location.href);
@@ -66,12 +69,13 @@
         if (!lista.length) lista = [k];
         aviso(''); id = lista[0]; sincronizarUrl(); render();
     }
+    function cerrarPicker() { $('sPicker').hidden = true; $('sAgregar').setAttribute('aria-expanded', 'false'); $('sBuscar').value = ''; }
     function opcionesPicker() {
         const q = TF.normal ? TF.normal($('sBuscar').value) : $('sBuscar').value.toLowerCase();
         const n = x => (TF.normal ? TF.normal(x) : x.toLowerCase());
-        const res = Object.keys(SERV).filter(k => !lista.includes(k) && (!q || n(tc('servicios', k).title).includes(q)))
+        const res = Object.keys(SERV).filter(k => !q || n(tc('servicios', k).title).includes(q))
             .sort((a, b) => SERV[b].paises.includes(state.pais) - SERV[a].paises.includes(state.pais)).slice(0, 8);
-        $('sOpciones').innerHTML = res.map(k => `<li><button type="button" data-add="${k}"><span>${esc(tc('servicios', k).title)}</span><em>${esc(money(TF.precio(SERV[k], false, false).total))}</em></button></li>`).join('')
+        $('sOpciones').innerHTML = res.map(k => `<li><button type="button" data-add="${k}"><span>${esc(tc('servicios', k).title)}${lista.includes(k) ? ` <small>(${esc(t('cart.mas'))})</small>` : ''}</span><em>${esc(money(TF.precio(SERV[k], false, false).total))}</em></button></li>`).join('')
             || `<li class="cot-sinres">${esc(t('calc.sinres'))}</li>`;
     }
 
@@ -182,6 +186,15 @@
         restart($('pTotal'), 'bump');
         $('sWa').href = waLink(saludo(t('wa.servicio', { s: tituloLista(), total: $('pTotal').textContent })));
         pintarLista();
+        enlacePdf();
+    }
+
+    /** Enlace a la cotización formal en PDF con lo que hay en pantalla (trámites, personas, Express, envío, moneda). */
+    function enlacePdf() {
+        const q = new URLSearchParams({ servicios: lista.join(','), moneda: state.moneda });
+        if (!todosDigitales() && $('pExp').checked) q.set('express', '1');
+        if (!todosDigitales() && $('pEnv').checked) q.set('envio', '1');
+        $('sPdf').href = '/cotizacion.pdf?' + q;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -199,7 +212,10 @@
         });
         $('sAgregar').addEventListener('click', () => { const p = $('sPicker'), abrir = p.hidden; p.hidden = !abrir; $('sAgregar').setAttribute('aria-expanded', String(abrir)); if (abrir) { opcionesPicker(); $('sBuscar').focus(); } });
         $('sBuscar').addEventListener('input', opcionesPicker);
-        $('sOpciones').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; agregar(b.dataset.add); $('sBuscar').value = ''; opcionesPicker(); });
+        $('sOpciones').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; agregar(b.dataset.add); cerrarPicker(); });
+        // el buscador se esconde al tocar en cualquier otro lugar (o con Escape)
+        document.addEventListener('click', e => { if (!$('sPicker').hidden && !e.target.closest('.cot-agregar')) cerrarPicker(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarPicker(); });
         $('sLista').addEventListener('click', e => {
             const b = e.target.closest('button'); if (!b || b.disabled) return;
             if (b.dataset.mas) agregar(b.dataset.mas); else if (b.dataset.menos) quitar(b.dataset.menos, false); else if (b.dataset.quitar) quitar(b.dataset.quitar, true);

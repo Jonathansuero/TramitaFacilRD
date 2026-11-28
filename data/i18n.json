@@ -3155,6 +3155,11 @@
       "Precio total estimado, con tasa oficial, honorarios e ITBIS. Lo confirmas en la cotización.",
       "Estimated total price, including government fee, our fees and ITBIS. You confirm it in the quote.",
       "Prix total estimé, taxe officielle, honoraires et ITBIS compris. Vous le confirmez dans le devis."
+    ],
+    "cot.pdf": [
+      "Descargar cotización en PDF",
+      "Download quote as PDF",
+      "Télécharger le devis en PDF"
     ]
   },
   "contenido": {
