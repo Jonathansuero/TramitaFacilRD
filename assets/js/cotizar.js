@@ -176,6 +176,7 @@
         $('pTax').textContent = money(c.tax); $('pFee').textContent = money(c.fee); $('pItbis').textContent = money(c.itbis);
         $('pExpV').textContent = '+ ' + money(unico.express); $('pEnvV').textContent = '+ ' + money(C.delivery_fee);
         $('pTotal').textContent = money(c.total);
+        $('pOtras').innerHTML = TF.otrasDivisas(c.total);
         // pago en dos partes: la mitad (o la tasa oficial, si es más) al iniciar y el resto al entregar, igual que en el panel
         $('pHoy').textContent = money(c.hoy); $('pFin').textContent = money(c.fin);
         restart($('pTotal'), 'bump');
