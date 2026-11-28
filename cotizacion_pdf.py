@@ -327,53 +327,10 @@ def generar(datos: dict) -> bytes:
             yy += tam * 0.25
         y += alto + 10
 
-    # ---- cómo avanza
-    if datos.get("pasos"):
-        alto_p = 20 + sum(len(ajustar(d, "F1", 9, ancho_util - 54)) * 11.5 + 20 for _, d in datos["pasos"]) + 6
-        y = asegurar(alto_p + 16, y + 6)
-        pg.texto(MARGEN, y + 4, "CÓMO PAGAS Y QUÉ PASA DESPUÉS", "F2", 9, AZUL)
-        y += 18
-        for i, (t, d) in enumerate(datos["pasos"], 1):
-            lineas = ajustar(d, "F1", 9, ancho_util - 54)
-            pg.rect(MARGEN, y, 20, 20, relleno=(ROJO if i == len(datos["pasos"]) else AZUL), radio=10)
-            pg.texto(MARGEN + 10, y + 14, str(i), "F2", 10, BLANCO, "c")
-            pg.texto(MARGEN + 32, y + 9, t, "F2", 10, TINTA)
-            for j, l in enumerate(lineas):
-                pg.texto(MARGEN + 32, y + 22 + j * 11.5, l, "F1", 9, GRIS)
-            y += len(lineas) * 11.5 + 20
-        y += 6
-
-    # ---- condiciones generales y aceptación
-    notas = ["Montos estimados, sujetos a confirmación. Las tasas oficiales las fijan las instituciones y pueden cambiar.",
-             "Esta cotización es válida hasta " + fecha_larga(datos["vence"]) + ", " + hora_texto(datos["vence"]) + " (48 horas desde su emisión). Los precios en otras monedas son una referencia con la tasa del día.",
-             "TramitaFácil RD es una empresa privada de gestoría. No somos una oficina del gobierno ni tenemos vínculo con ninguna institución pública; hacemos el trámite por ti, con tu autorización."]
-    lin_notas = [ajustar(n, "F1", 8.5, ancho_util - 28) for n in notas]
-    alto_n = 18 + sum(len(l) * 10.5 + 5 for l in lin_notas) + 48
-    y = asegurar(alto_n + 10, y)
-    pg.rect(MARGEN, y, ancho_util, alto_n, relleno=BLANCO, borde=BORDE, radio=10)
-    yy = y + 18
-    pg.texto(MARGEN + 14, yy, "CONDICIONES", "F2", 8, AZUL)
-    yy += 5
-    for ls in lin_notas:
-        for l in ls:
-            yy += 10.5
-            pg.texto(MARGEN + 14, yy, l, "F1", 8.5, GRIS)
-        yy += 5
-    yy += 13
-    pg.texto(MARGEN + 14, yy, "Para continuar:", "F2", 9.5, TINTA)
-    pg.texto(MARGEN + 14 + ancho("Para continuar:  ", "F2", 9.5), yy, f"WhatsApp {c['whatsapp']}  ·  {c['email']}", "F1", 9.5, TINTA)
-    if datos.get("url"):
-        pg.texto(W - MARGEN - 14, yy + 13, datos["url"].replace("https://", ""), "F2", 8.5, ROJO, "d", enlace=datos["url"])
-    y += alto_n + 14
-
-    # aceptación del cliente
-    y = asegurar(92, y)
-    pg.texto(MARGEN, y + 4, "ACEPTACIÓN DEL CLIENTE", "F2", 9, AZUL)
-    y += 44
-    for k, (rot, ancho_l) in enumerate((("Nombre", 210), ("Firma", 170), ("Fecha", 100))):
-        x0 = MARGEN + sum(a + 17 for a in (210, 170, 100)[:k])
-        pg.linea(x0, y, x0 + ancho_l, y, GRIS, 0.7)
-        pg.texto(x0, y + 11, rot, "F1", 8, GRIS)
+    # nota breve bajo el último bloque
+    y = asegurar(30, y + 4)
+    for j, l in enumerate(ajustar("Montos estimados, sujetos a confirmación. Las tasas oficiales las fijan las instituciones y pueden cambiar. Válida hasta " + fecha_larga(datos["vence"]) + ", " + hora_texto(datos["vence"]), "F3", 8, ancho_util)):
+        pg.texto(MARGEN, y + 8 + j * 10, l, "F3", 8, GRIS)
 
     # ---- pie en todas las páginas
     total = len(paginas)

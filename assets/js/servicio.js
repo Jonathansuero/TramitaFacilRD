@@ -47,6 +47,9 @@
         const total = money(TF.precio(SERV[id], false, false).total);
         $('sDesde').textContent = $('sDesde2').textContent = total;
         $('sDesdeOtras').innerHTML = $('sDesdeOtras2').innerHTML = TF.otrasDivisas(TF.precio(SERV[id], false, false).total);
+        const pr = TF.precio(SERV[id], false, false);
+        $('sPagoHoy').textContent = `${t('pago.hoy')}: ${money(pr.hoy)}`;
+        $('sPagoFin').textContent = `${t('pago.fin')}: ${money(pr.fin)}`;
         $('sPdf').href = `/cotizacion.pdf?servicios=${encodeURIComponent(id)}&moneda=${state.moneda}`;
         $('sCotizar').href = '/cotizar/' + SERV[id].slug;
         $('sWa').href = waLink(saludo(t('wa.servicio', { s: tc('servicios', id).title, total })));
