@@ -10,22 +10,69 @@
     const idDeUrl = () => porSlug(decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || ''));
     let id = idDeUrl();
     if (!SERV[id]) { location.replace('/servicios'); return; }   // trámite inexistente u oculto
+    // Varios trámites bajo un solo código: la lista parte del trámite de la página (+ ?cesta=a,b de un enlace). Repetido = otra persona.
+    let lista = [id];
+    const deEnlace = (new URLSearchParams(location.search).get('cesta') || '').split(',').filter(k => SERV[k]);
+    if (deEnlace.length) { lista = deEnlace.slice(0, TF.MAX_CESTA); id = lista[0]; }
+    const grupos = () => { const m = new Map(); lista.forEach(k => m.set(k, (m.get(k) || 0) + 1)); return [...m]; };
+    const todosDigitales = () => lista.every(k => SERV[k].digital);
+    const tituloLista = () => grupos().map(([k, n]) => tc('servicios', k).title + (n > 1 ? ` ×${n}` : '')).join(' + ');
+    const aviso = msg => { const e = $('sAviso'); e.textContent = msg; e.classList.toggle('hidden', !msg); };
 
     function render() {
-        const s = SERV[id], tr = tc('servicios', id), cat = tc('categorias', s.category);
-        document.title = `${t('cotizar.titulo')}: ${tr.title} | TramitaFácil RD`;
+        const s = SERV[id], tr = tc('servicios', id), cat = tc('categorias', s.category), varios = lista.length > 1;
+        document.title = `${t('cotizar.titulo')}: ${varios ? t('cart.titulos', { n: lista.length }) : tr.title} | TramitaFácil RD`;
         // Trámite 100 % digital: sin Express, courier ni poder
-        const dig = !!s.digital;
+        const dig = todosDigitales();
         ['pExpRow', 'pEnvRow', 'sExterior'].forEach(x => $(x).classList.toggle('hidden', dig));
-        $('pTax').parentElement.classList.toggle('hidden', dig && !s.tax);
+        $('pTax').parentElement.classList.toggle('hidden', dig && !lista.some(k => SERV[k].tax));
         if (dig) { $('pExp').checked = false; $('pEnv').checked = false; }
-        $('sTiempo').innerHTML = TF.tiempoHtml(id, 'tiempo-oscuro');
+        $('sTiempo').innerHTML = varios ? '' : TF.tiempoHtml(id, 'tiempo-oscuro');
         $('bcCat').textContent = cat.label;
         $('bcServ').textContent = tr.title; $('bcServ').href = TF.servUrl(id);
         $('sVolver').href = TF.servUrl(id);
-        $('sTitle').textContent = tr.title;
-        $('pTitulo').textContent = tr.title;
+        $('sTitle').textContent = varios ? t('cart.titulos', { n: lista.length }) : tr.title;
+        pintarLista();
         precio();
+    }
+
+    // ---------------- Lista de trámites (varios bajo un solo código)
+    function pintarLista() {
+        const g = grupos(), box = $('sLista');
+        box.innerHTML = g.map(([k, n]) => `<div class="cot-item"><div class="cot-item-t"><b>${esc(tc('servicios', k).title)}</b>
+            <div class="cot-pers"><span>${esc(t('cart.personas'))}</span>
+                <button type="button" data-menos="${k}" aria-label="${esc(t('cart.menos'))}"${n < 2 ? ' disabled' : ''}>−</button><b>${n}</b>
+                <button type="button" data-mas="${k}" aria-label="${esc(t('cart.mas'))}">+</button></div>
+            ${g.length > 1 ? `<button type="button" class="cot-quitar" data-quitar="${k}">${esc(t('cart.quitar'))}</button>` : ''}</div>
+            <span class="cot-item-p">${esc(money(TF.precio(SERV[k], false, false).total * n))}</span></div>`).join('');
+        if (lista.length > 1 || g.some(([, n]) => n > 1)) box.insertAdjacentHTML('beforeend', `<p class="cot-ayuda">${esc(t('cart.pagoNota'))}</p>`);
+    }
+    function sincronizarUrl() {
+        const u = new URL(location.href);
+        if (lista.length > 1 || lista[0] !== idDeUrl()) u.searchParams.set('cesta', lista.join(',')); else u.searchParams.delete('cesta');
+        history.replaceState(null, '', u);
+    }
+    function agregar(k) {
+        if (!SERV[k]) return;
+        if (!lista.includes(k) && grupos().length >= TF.MAX_TIPOS) return aviso(t('cart.max', { n: TF.MAX_TIPOS }));
+        if (lista.length >= TF.MAX_CESTA) return aviso(t('cart.maxtotal', { n: TF.MAX_CESTA }));
+        if (lista.filter(x => x === k).length >= TF.MAX_PERSONAS) return aviso(t('cart.maxp', { n: TF.MAX_PERSONAS }));
+        aviso(''); lista.push(k);
+        lista = grupos().flatMap(([x, n]) => Array(n).fill(x));   // los iguales juntos
+        id = lista[0]; sincronizarUrl(); render();
+    }
+    function quitar(k, todos) {
+        if (todos) lista = lista.filter(x => x !== k); else lista.splice(lista.lastIndexOf(k), 1);
+        if (!lista.length) lista = [k];
+        aviso(''); id = lista[0]; sincronizarUrl(); render();
+    }
+    function opcionesPicker() {
+        const q = TF.normal ? TF.normal($('sBuscar').value) : $('sBuscar').value.toLowerCase();
+        const n = x => (TF.normal ? TF.normal(x) : x.toLowerCase());
+        const res = Object.keys(SERV).filter(k => !lista.includes(k) && (!q || n(tc('servicios', k).title).includes(q)))
+            .sort((a, b) => SERV[b].paises.includes(state.pais) - SERV[a].paises.includes(state.pais)).slice(0, 8);
+        $('sOpciones').innerHTML = res.map(k => `<li><button type="button" data-add="${k}"><span>${esc(tc('servicios', k).title)}</span><em>${esc(money(TF.precio(SERV[k], false, false).total))}</em></button></li>`).join('')
+            || `<li class="cot-sinres">${esc(t('calc.sinres'))}</li>`;
     }
 
     // ---------------- Confirmar la solicitud sin salir de la ficha
@@ -42,8 +89,8 @@
     function datosConfirmar() {
         const wa = ct.whatsapp($('cPrefijo').value, $('cTel').value), email = $('cEmail').value.trim();
         return { nombre: $('cNombre').value.trim(), whatsapp: wa, email, sin_whatsapp: !wa, sin_correo: !email, contacto: [wa, email].filter(Boolean).join(' · '),
-            pais: $('cPais').value, servicio: id, mensaje: $('cMensaje').value.trim(), acepta: $('cAcepta').checked, web: $('cWeb').value,
-            express: !SERV[id].digital && $('pExp').checked, envio: !SERV[id].digital && $('pEnv').checked, moneda: state.moneda, idioma: state.lang, pais_detalle: state.detalle || '' };
+            pais: $('cPais').value, servicio: lista[0], ...(lista.length > 1 ? { servicios: lista } : {}), mensaje: $('cMensaje').value.trim(), acepta: $('cAcepta').checked, web: $('cWeb').value,
+            express: !todosDigitales() && $('pExp').checked, envio: !todosDigitales() && $('pEnv').checked, moneda: state.moneda, idioma: state.lang, pais_detalle: state.detalle || '' };
     }
     function validarConfirmar(d) {
         const err = [];
@@ -60,7 +107,7 @@
     function mensajeConfirmar(d, codigo) {
         return [t('wa.cot.hola'), '',
             codigo ? `${t('wa.sol.codigo')}: *${codigo}*` : null,
-            `${t('wa.cot.servicio')}: *${tc('servicios', d.servicio).title}*`,
+            `${t('wa.cot.servicio')}: *${tituloLista()}*`,
             `${t('calc.total')}: ${$('pTotal').textContent}${(d.express || d.envio) ? ` (${[d.express && t('calc.exp'), d.envio && t('calc.envio')].filter(Boolean).join(' + ')})` : ''}`,
             `${t('wa.sol.nombre')}: ${d.nombre}`,
             `${t('wa.sol.reside')}: ${TF.lugar()}`,
@@ -117,25 +164,24 @@
     /** Lo que incluye el precio (catálogo o panel), debajo del total. */
     function incluye() {
         const box = $('sIncluye'); if (!box) return;
-        const html = TF.incluyeHtml(id);
+        const html = lista.length > 1 ? '' : TF.incluyeHtml(id);
         box.hidden = !html; box.innerHTML = html ? html.replace(/^<div class="serv-incluye">|<\/div>$/g, '') : '';
     }
 
     function precio() {
         incluye();
-        const s = SERV[id], exp = !s.digital && $('pExp').checked, env = !s.digital && $('pEnv').checked;
+        const dig = todosDigitales(), exp = !dig && $('pExp').checked, env = !dig && $('pEnv').checked;
         $$('#monedaToggle button').forEach(b => b.classList.toggle('is-active', b.dataset.moneda === state.moneda));
-        const pr = TF.precio(s, exp, env), total = pr.total;
-        $('pTax').textContent = money(s.tax); $('pFee').textContent = money(s.fee); $('pItbis').textContent = money(pr.itbis);
-        $('pExpV').textContent = '+ ' + money(TF.precio(s, true, false).express); $('pEnvV').textContent = '+ ' + money(C.delivery_fee);
-        $('pTotal').textContent = money(total);
+        const c = TF.cesta(lista, exp, env), unico = TF.precio(SERV[lista.find(k => !SERV[k].digital) || lista[0]], true, false);
+        $('pTax').textContent = money(c.tax); $('pFee').textContent = money(c.fee); $('pItbis').textContent = money(c.itbis);
+        $('pExpV').textContent = '+ ' + money(unico.express); $('pEnvV').textContent = '+ ' + money(C.delivery_fee);
+        $('pTotal').textContent = money(c.total);
         // pago en dos partes: la mitad (o la tasa oficial, si es más) al iniciar y el resto al entregar, igual que en el panel
-        $('pHoy').textContent = money(pr.hoy); $('pFin').textContent = money(pr.fin);
+        $('pHoy').textContent = money(c.hoy); $('pFin').textContent = money(c.fin);
         restart($('pTotal'), 'bump');
-        $('sAgregar').href = `/?cesta=${encodeURIComponent(id)}#cotizador`;   // sigue en la calculadora con este trámite ya cargado
-        $('sWa').href = waLink(saludo(t('wa.servicio', { s: tc('servicios', id).title, total: $('pTotal').textContent })));
+        $('sWa').href = waLink(saludo(t('wa.servicio', { s: tituloLista(), total: $('pTotal').textContent })));
+        pintarLista();
     }
-
 
     document.addEventListener('DOMContentLoaded', () => {
         const dePedido = TF.leerEnlace();      // enlace del gestor: opciones ya elegidas
@@ -146,10 +192,18 @@
         ['pExp', 'pEnv'].forEach(i => $(i).addEventListener('change', precio));
         $('monedaToggle').addEventListener('click', e => { const b = e.target.closest('[data-moneda]'); if (b) TF.setMoneda(b.dataset.moneda); });
         $('sShare').addEventListener('click', () => {
-            const url = (location.protocol.startsWith('http') && TF.enlaceCliente(id, { express: $('pExp').checked, envio: $('pEnv').checked })) || location.href;
-            TF.compartirTramite(tc('servicios', id).title, url);
+            const op = { express: $('pExp').checked, envio: $('pEnv').checked };
+            const url = (location.protocol.startsWith('http') && (lista.length > 1 ? TF.enlaceCesta(lista, op) : TF.enlaceCliente(id, op))) || location.href;
+            TF.compartirTramite(tituloLista(), url);
         });
-        TF.on('lang', () => { render(); renderConfirmar(); }); TF.on('pais', () => { render(); renderConfirmar(); }); TF.on('moneda', precio);
+        $('sAgregar').addEventListener('click', () => { const p = $('sPicker'), abrir = p.hidden; p.hidden = !abrir; $('sAgregar').setAttribute('aria-expanded', String(abrir)); if (abrir) { opcionesPicker(); $('sBuscar').focus(); } });
+        $('sBuscar').addEventListener('input', opcionesPicker);
+        $('sOpciones').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; agregar(b.dataset.add); $('sBuscar').value = ''; opcionesPicker(); });
+        $('sLista').addEventListener('click', e => {
+            const b = e.target.closest('button'); if (!b || b.disabled) return;
+            if (b.dataset.mas) agregar(b.dataset.mas); else if (b.dataset.menos) quitar(b.dataset.menos, false); else if (b.dataset.quitar) quitar(b.dataset.quitar, true);
+        });
+        TF.on('lang', () => { render(); renderConfirmar(); opcionesPicker(); }); TF.on('pais', () => { render(); renderConfirmar(); }); TF.on('moneda', precio);
         if (location.hash === '#datos') setTimeout(() => irAConfirmar(false), 50);
     });
 })();
