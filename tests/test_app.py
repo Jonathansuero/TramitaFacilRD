@@ -1022,9 +1022,17 @@ def test_servicio_trae_su_contenido_escrito_en_el_html(client):
     assert {"Service", "BreadcrumbList", "FAQPage"} <= tipos
     servicio = next(t for b in bloques for t in b.get("@graph", []) if t["@type"] == "Service")
     assert servicio["offers"]["priceCurrency"] == "DOP" and int(servicio["offers"]["price"]) > 0
-    # los requisitos de la checklist también se escriben (el JavaScript los vuelve a pintar interactivos)
+    # los requisitos son internos: no se publican en la página del trámite
     poder = client.get("/servicios/poder-notarial-especial").get_data(as_text=True)
-    assert "Datos completos del apoderado en RD" in poder.split("<body", 1)[1]
+    assert "Datos completos del apoderado en RD" not in poder.split("<body", 1)[1]
+    assert "Requisitos por trámite" not in poder
+    # la información va separada del precio y del formulario: cierra con el botón Cotizar
+    assert 'id="sCotizar"' in poder and 'id="cForm"' not in poder and 'id="sPrecioBox"' not in poder
+    # la cotización vive en su propia página (no se indexa) y un trámite inexistente vuelve al catálogo
+    c = client.get("/cotizar/poder-notarial-especial")
+    assert c.status_code == 200 and 'id="cForm"' in c.get_data(as_text=True) and 'id="sPrecioBox"' in c.get_data(as_text=True)
+    assert "noindex" in c.headers["X-Robots-Tag"]
+    assert client.get("/cotizar/no-existe").status_code == 302
     # todos los trámites tienen su contenido propio, sin textos repetidos entre ellos
     import app as _app
     servicios = _app.catalogo()["servicios"]
@@ -1054,9 +1062,8 @@ def test_direcciones_con_palabras_y_enlaces_internos(client):
     assert v.status_code == 301 and v.headers["Location"] == "/servicios/apostilla-de-documentos"
     assert client.get("/servicio").status_code == 301
     assert client.get("/servicios/no-existe").status_code == 301      # slug inventado → al catálogo
-    # enlaces internos de verdad hacia los trámites afines (Google los sigue)
-    assert "Trámites que suelen ir con este" in cuerpo
-    assert '<li><a href="/servicios/legalizacion-de-documentos">' in cuerpo
+    # el bloque «Trámites que suelen ir con este» ya no se muestra
+    assert "Trámites que suelen ir con este" not in cuerpo
     # todos los trámites tienen dirección propia y tres afines válidos
     import app as _app
     srv = _app.catalogo()["servicios"]

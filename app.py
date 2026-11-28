@@ -3122,38 +3122,30 @@ def _rellenar(html: str, elemento_id: str, dentro: str) -> str:
     return patron.sub(lambda m: m.group(1) + dentro + m.group(3), html, count=1)
 
 
-def _bloque_servicio(serv: dict, sid: str, cat_: dict) -> str:
-    """Lo propio del trámite —cómo funciona, qué recibes, preguntas— escrito en el HTML, no por el navegador."""
+def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") -> str:
+    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen, qué es, cómo lo hacemos,
+    qué recibes; parte="faq": preguntas frecuentes (van al final de la página)."""
     partes = []
     slug = serv.get("slug", "")
-    if slug and (BASE_DIR / "assets" / "img" / "servicios" / f"{slug}.jpg").exists():
+    if parte == "arriba" and slug and (BASE_DIR / "assets" / "img" / "servicios" / f"{slug}.jpg").exists():
         titulo_img = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()
         partes.append(f'<img class="serv-img" src="/assets/img/servicios/{slug}.jpg" width="1200" height="630"'
                       f' loading="lazy" decoding="async"'
                       f' alt="{_atr(titulo_img)} — lo gestionamos en RD sin que viajes · TramitaFácil RD">')
-    if serv.get("intro"):
+    if parte == "arriba" and serv.get("intro"):
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       '<h2 class="text-lg font-extrabold text-slate-900">¿Qué es y cuándo te lo piden?</h2>'
                       f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{_atr(serv["intro"])}</p></div>')
-    if serv.get("como"):
+    if parte == "arriba" and serv.get("como"):
         pasos = "".join(f"<li>{_atr(x)}</li>" for x in serv["como"])
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       f'<h2 class="text-lg font-extrabold text-slate-900">Cómo lo hacemos, estés donde estés</h2>'
                       f'<ol class="serv-como mt-4">{pasos}</ol></div>')
-    if serv.get("entrega"):
+    if parte == "arriba" and serv.get("entrega"):
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       '<h2 class="text-lg font-extrabold text-slate-900">Qué recibes</h2>'
                       f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{_atr(serv["entrega"])}</p></div>')
-    rel = [r for r in serv.get("relacionados", []) if r in cat_["servicios"]]
-    if rel:
-        enlaces = "".join(
-            f'<li><a href="{ruta_servicio(r, cat_["servicios"][r])}">{_atr(cat_["servicios"][r]["title"])}</a></li>'
-            for r in rel)
-        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
-                      '<h2 class="text-lg font-extrabold text-slate-900">Trámites que suelen ir con este</h2>'
-                      '<p class="mt-2 text-slate-500 text-sm">Quien pide este trámite normalmente necesita también:</p>'
-                      f'<ul class="serv-rel mt-3">{enlaces}</ul></div>')
-    if serv.get("faq"):
+    if parte == "faq" and serv.get("faq"):
         corto = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()   # sin la sigla entre paréntesis, para el título
         preguntas = "".join(
             f'<details class="serv-faq"><summary>{_atr(f["q"])}</summary><p>{_atr(f["a"])}</p></details>'
@@ -3161,7 +3153,7 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict) -> str:
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       f'<h2 class="text-lg font-extrabold text-slate-900">Preguntas frecuentes sobre {_atr(corto)}</h2>'
                       f'<div class="mt-4">{preguntas}</div></div>')
-    return '<div class="space-y-6 mt-6">' + "".join(partes) + "</div>" if partes else ""
+    return '<div class="space-y-6">' + "".join(partes) + "</div>" if partes else ""
 
 
 def _datos_servicio(serv: dict, sid: str, cat_: dict, sitio: str) -> str:
@@ -3283,11 +3275,8 @@ def pagina(nombre: str, sid: str = ""):
             html = _rellenar(html, "sTitle", _atr(serv["title"]))
             html = _rellenar(html, "sDesc", _atr(serv.get("desc", "")))
             html = _rellenar(html, "bcCat", _atr((cat["categorias"].get(serv["category"], {}) or {}).get("label", "")))
-            reqs = (cat["checklists"].get(sid) or {}).get("items", [])
-            if reqs:
-                html = _rellenar(html, "sReq", "".join(
-                    f'<p class="req-estatico">{_atr(x)}</p>' for x in reqs))
             html = _rellenar(html, "sExtra", _bloque_servicio(serv, sid, cat))
+            html = _rellenar(html, "sFaq", _bloque_servicio(serv, sid, cat, "faq"))
             html = html.replace("</title>", "</title>" + _datos_servicio(serv, sid, cat, sitio), 1)
         else:
             ruta = "/servicios"   # sin servicio válido: la dirección oficial es el catálogo
@@ -3409,6 +3398,17 @@ def pagina_servicio(slug: str):
     if any(s.get("slug") == slug for s in catalogo_base()["servicios"].values()):
         return redirect("/servicios", 302)
     return redirect("/servicios", 301)
+
+
+@app.get("/cotizar/<slug>")
+def pagina_cotizar(slug: str):
+    """Cotización de un trámite: precio detallado y datos del cliente. Página de uso, no de búsqueda (noindex)."""
+    for sid, serv in catalogo_publico()["servicios"].items():
+        if serv.get("slug") == slug:
+            resp = Response(_leer_html("cotizar"), mimetype="text/html")
+            resp.headers["X-Robots-Tag"] = "noindex, follow"
+            return resp
+    return redirect("/servicios", 302)
 
 
 @app.get("/sitemap.xml")
