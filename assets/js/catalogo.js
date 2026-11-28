@@ -11,7 +11,9 @@
     const TF = window.TF; if (!TF) return;
     const { D, PAISES, SERV, SYM, state, $, $$, esc, t, tc, money, waLink, saludo, restart, normal } = TF;
 
-    const POR_PAGINA = 6;
+    const POR_VISTA = { tarjetas: 6, cuadricula: 12, filas: 8 };   // servicios por página según la vista
+    const VISTAS = [['tarjetas', 'fa-table-cells-large'], ['cuadricula', 'fa-grip'], ['filas', 'fa-list']];
+    const leerVista = () => { try { const v = localStorage.getItem('tf_vista'); return POR_VISTA[v] ? v : 'tarjetas'; } catch (_) { return 'tarjetas'; } };
     const servUrl = TF.servUrl;
     const flagsOf = k => SERV[k].paises.map(p => PAISES[p].bandera).join(' ');
 
@@ -22,19 +24,21 @@
             cat: (url && (params.get('cat') || '').split(',').every(k => D.categorias[k])) ? params.get('cat') : 'todos',   // una o varias categorías, separadas por coma
             catPais: (url && params.get('pais') === 'mio') ? 'mio' : 'todos',
             catQuery: url ? (params.get('q') || '').slice(0, 60) : '',
-            catPage: 0, catPaginas: 0, catTotal: 0
+            catPage: 0, catPaginas: 0, catTotal: 0,
+            vista: $('catVistas') ? leerVista() : 'tarjetas'   // la vista elegida se recuerda en este navegador
         };
+        const porPagina = () => POR_VISTA[ui.vista];
 
         function tarjeta(k, i) {
             const s = SERV[k], tr = tc('servicios', k), cat = tc('categorias', s.category);
             return `<article class="cat-card" style="animation-delay:${i * 40}ms">
-                <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="cat-top flex items-start justify-between gap-2 mb-2">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid ${D.categorias[s.category].icono} mr-1 text-domBlue"></i>${esc(cat.label)}</span>
                     <span class="cat-flags" title="${esc(t('serv.ideal'))}">${flagsOf(k)}</span></div>
                 <h3><a href="${servUrl(k)}" class="hover:text-domBlue">${esc(tr.title)}</a></h3><p>${esc(tr.desc)}</p>
                 ${TF.tiempo(k) ? `<div class="tiempo-chip"><i class="fa-regular fa-clock" aria-hidden="true"></i>${esc(TF.tiempo(k).txt)}</div>` : ''}
-                ${s.inst.length ? `<div class="flex flex-wrap gap-1 mt-3">${s.inst.map(id => `<a href="/instituciones#${id}" class="inst-tag">${esc(D.instituciones[id].sigla)}</a>`).join('')}</div>` : ''}
-                <div class="flex items-end justify-between gap-2 mt-4">
+                ${s.inst.length ? `<div class="cat-insts flex flex-wrap gap-1 mt-3">${s.inst.map(id => `<a href="/instituciones#${id}" class="inst-tag">${esc(D.instituciones[id].sigla)}</a>`).join('')}</div>` : ''}
+                <div class="cat-bottom flex items-end justify-between gap-2 mt-4">
                     <div class="cat-precio">${esc(t('precio.desde'))}<strong>${money(TF.precio(s).final)}</strong></div>
                     <div class="flex gap-1.5"><a class="cat-btn cat-btn-ghost" href="${servUrl(k)}">${esc(t('cat.ver'))}</a><a class="cat-btn cat-btn-primary" href="/#cotizar=${encodeURIComponent(k)}">${esc(t('cat.cotizar'))}</a></div>
                 </div></article>`;
@@ -45,6 +49,7 @@
                 Object.keys(D.categorias).map(k => `<button class="chip ${ui.cat === k ? 'is-active' : ''}" data-cat="${k}">${D.categorias[k].emoji} ${esc(tc('categorias', k).label)}</button>`).join('');
             const P = tc('paises', state.pais);
             $('catPaisFilter').innerHTML = `<button class="chip ${ui.catPais === 'mio' ? 'is-active' : ''}" data-cpais="mio">${P.bandera} ${esc(t('cat.para', { lugar: P.corto }))}</button><button class="chip ${ui.catPais === 'todos' ? 'is-active' : ''}" data-cpais="todos">🌐 ${esc(t('cat.todos'))}</button>`;
+            if ($('catVistas')) $('catVistas').innerHTML = VISTAS.map(([v, ic]) => `<button type="button" class="vista-btn ${ui.vista === v ? 'is-active' : ''}" data-vista="${v}" aria-pressed="${ui.vista === v}" aria-label="${esc(t('cat.vista.' + v))}" title="${esc(t('cat.vista.' + v))}"><i class="fa-solid ${ic}" aria-hidden="true"></i></button>`).join('');
             const ml = $('catMonedaLabel'); if (ml) ml.textContent = SYM[state.moneda];
             const q = normal(ui.catQuery.trim()), fuera = excluir ? excluir() : null;
             const items = Object.keys(SERV).filter(k => {
@@ -63,10 +68,10 @@
                 return;
             }
             const paginas = [];
-            for (let i = 0; i < items.length; i += POR_PAGINA) paginas.push(items.slice(i, i + POR_PAGINA));
+            for (let i = 0; i < items.length; i += porPagina()) paginas.push(items.slice(i, i + porPagina()));
             ui.catPaginas = paginas.length;
             ui.catPage = Math.min(ui.catPage, paginas.length - 1);
-            $('catGrid').innerHTML = paginas.map((pg, n) => `<div class="cat-page grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-pagina="${n}">${pg.map(tarjeta).join('')}</div>`).join('');
+            $('catGrid').innerHTML = paginas.map((pg, n) => `<div class="cat-page ${ui.vista === 'tarjetas' ? 'grid sm:grid-cols-2 lg:grid-cols-3 gap-4' : 'v-' + ui.vista}" data-pagina="${n}">${pg.map(tarjeta).join('')}</div>`).join('');
             irAPagina(ui.catPage, { animar: false });
         }
 
@@ -88,7 +93,7 @@
                 `<button type="button" class="cat-arrow" data-cat-page="${n - 1}" ${n === 0 ? 'disabled' : ''} aria-label="${esc(t('cat.anterior'))}"><i class="fa-solid fa-chevron-left"></i></button>` +
                 Array.from({ length: total }, (_, i) => `<button type="button" class="cat-num ${i === n ? 'is-active' : ''}" data-cat-page="${i}" aria-label="${esc(t('cat.pagina', { n: i + 1 }))}" ${i === n ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('') +
                 `<button type="button" class="cat-arrow" data-cat-page="${n + 1}" ${n === total - 1 ? 'disabled' : ''} aria-label="${esc(t('cat.siguiente'))}"><i class="fa-solid fa-chevron-right"></i></button>`;
-            const desde = n * POR_PAGINA + 1, hasta = Math.min(ui.catTotal, (n + 1) * POR_PAGINA);
+            const desde = n * porPagina() + 1, hasta = Math.min(ui.catTotal, (n + 1) * porPagina());
             $('catCount').textContent = t(ui.catTotal === 1 ? 'cat.count1' : 'cat.count', { n: ui.catTotal }) + (total > 1 ? ` · ${desde}–${hasta}` : '');
             ajustarAlto();
             if (animar) {   // si el inicio del catálogo quedó arriba de la pantalla, lo trae a la vista
@@ -115,6 +120,12 @@
 
         const filtrar = () => { ui.catPage = 0; renderCatalogo(); guardarFiltros(); };
         $('catChips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { ui.cat = b.dataset.cat; filtrar(); } });
+        if ($('catVistas')) $('catVistas').addEventListener('click', e => {
+            const b = e.target.closest('[data-vista]'); if (!b || b.dataset.vista === ui.vista) return;
+            ui.vista = b.dataset.vista; ui.catPage = 0;
+            try { localStorage.setItem('tf_vista', ui.vista); } catch (_) { /* sin almacenamiento */ }
+            renderCatalogo();
+        });
         $('catPaisFilter').addEventListener('click', e => { const b = e.target.closest('[data-cpais]'); if (b) { ui.catPais = b.dataset.cpais; filtrar(); } });
         $('catSearch').addEventListener('input', e => { ui.catQuery = e.target.value; filtrar(); });
         $('catPager').addEventListener('click', e => { const b = e.target.closest('[data-cat-page]'); if (b && !b.disabled) irAPagina(+b.dataset.catPage); });

@@ -3215,6 +3215,26 @@
       "Quiero pagar mi trámite {code}. ¿Me envías los datos de pago?",
       "I want to pay for my request {code}. Can you send me the payment details?",
       "Je veux payer ma démarche {code}. Pouvez-vous m'envoyer les informations de paiement ?"
+    ],
+    "cat.vista.t": [
+      "Cambiar la forma de ver los servicios",
+      "Change how services are shown",
+      "Changer l'affichage des services"
+    ],
+    "cat.vista.tarjetas": [
+      "Tarjetas",
+      "Cards",
+      "Cartes"
+    ],
+    "cat.vista.cuadricula": [
+      "Cuadrícula",
+      "Grid",
+      "Grille"
+    ],
+    "cat.vista.filas": [
+      "Filas",
+      "Rows",
+      "Lignes"
     ]
   },
   "contenido": {
