@@ -98,6 +98,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 import avisos
 import push
 import calculos
+import cotizacion_pdf
+import traducciones
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("TF_DB_PATH", BASE_DIR / "instance" / "tramitafacil.db"))
@@ -3422,6 +3424,74 @@ def pagina_cotizar(slug: str):
             resp.headers["X-Robots-Tag"] = "noindex, follow"
             return resp
     return redirect("/servicios", 302)
+
+
+@app.get("/cotizacion.pdf")
+def cotizacion_pdf_ruta():
+    """Cotización formal en PDF: ?servicios=a,b,b (repetido = otra persona)&express=1&envio=1&moneda=USD&nombre=…"""
+    if limitar("pdf", 30, 600):
+        return error("Demasiadas descargas seguidas. Intenta de nuevo en unos minutos.", 429)
+    cat = catalogo_publico()
+    cfg = cat["config"]
+    ids = [x.strip() for x in request.args.get("servicios", "").split(",") if x.strip()]
+    if not ids or any(x not in cat["servicios"] for x in ids):
+        return error("Selecciona un trámite válido.")
+    distintos = list(dict.fromkeys(ids))
+    if len(distintos) > MAX_TRAMITES_WEB or len(ids) > MAX_UNIDADES_WEB or any(ids.count(x) > MAX_PERSONAS_WEB for x in distintos):
+        return error("Demasiados trámites en una sola cotización.")
+    moneda = request.args.get("moneda", "DOP").upper()
+    moneda = moneda if moneda in calculos.MONEDAS else "DOP"
+    express, envio = request.args.get("express") == "1", request.args.get("envio") == "1"
+    nombre = " ".join(re.sub(r"[^\w .'\-]", "", request.args.get("nombre", "")).split())[:60]
+    try:
+        tasas = obtener_tasas()
+        cambio = {"DOP": 1.0, "USD": float(tasas["USD"]), "EUR": float(tasas["EUR"])}
+    except Exception:  # noqa: BLE001 — sin tasas en vivo, las de respaldo
+        cambio = {"DOP": 1.0, **{k: float(v) for k, v in cfg.get("tasas_respaldo", {}).items()}}
+    simbolo = {"DOP": "RD$", "USD": "US$", "EUR": "€"}
+
+    def en(dop: float, m: str) -> str:
+        v = dop * cambio.get(m, 1.0)
+        return f"{simbolo[m]} {v:,.0f}" if m == "DOP" else f"{simbolo[m]} {v:,.2f}"
+
+    # Express y courier se cobran una sola vez: en el primer trámite que no sea 100 % digital (igual que en la solicitud)
+    cargo = next((i for i, x in enumerate(ids) if not cat["servicios"][x].get("digital")), 0)
+    precios = [calculos.precio(cat["servicios"][x], cfg, express and i == cargo, envio and i == cargo) for i, x in enumerate(ids)]
+    total = sum(p["total"] for p in precios)
+    hoy = sum(calculos.anticipo(p["total"], cat["servicios"][x]["tax"], None if cat["servicios"][x].get("digital") else cat["servicios"][x]["fee"])
+              for p, x in zip(precios, ids))
+    ui = traducciones.cargar()["ui"]
+    ahora_ = datetime.now(timezone(timedelta(hours=-4)))   # hora de República Dominicana (UTC-4, sin horario de verano)
+    items = []
+    for x in distintos:
+        s_ = cat["servicios"][x]
+        n = ids.count(x)
+        base = calculos.precio(s_, cfg, False, False)["total"] * n
+        tiempo = (cat.get("tiempos", {}).get(x) or {}).get("es")
+        items.append({"titulo": s_["title"], "personas": n, "desc": s_.get("desc", ""), "incluye": s_.get("incluye", []),
+                      "inst": ", ".join(f'{cat["instituciones"][i]["sigla"]} · {cat["instituciones"][i]["nombre"]}' for i in s_.get("inst", []) if i in cat["instituciones"]),
+                      "tiempo": tiempo, "total": base})
+    sitio = cfg.get("sitio", "https://tramitafacilrd.com").rstrip("/")
+    primero = cat["servicios"][ids[0]]
+    ref = cotizacion_pdf.referencia(ahora_, ",".join(ids) + str(express) + str(envio))
+    datos = {
+        "nombre": nombre, "fecha": ahora_, "ref": ref, "items": items,
+        "fmt": lambda v: en(v, moneda),
+        "otras": lambda v: "  ·  ".join(en(v, m) for m in calculos.MONEDAS if m != moneda),
+        "tasas": sum(p["tax"] for p in precios), "honorarios": sum(p["fee"] for p in precios),
+        "itbis": sum(p["itbis"] for p in precios), "itbis_rotulo": f"ITBIS ({round(cfg.get('itbis', 0) * 100)} %)",
+        "express": sum(p["express"] for p in precios), "envio": sum(p["envio"] for p in precios),
+        "total": total, "hoy": hoy, "fin": total - hoy,
+        "pasos": [(ui[f"pago.{i}.t"][0], ui[f"pago.{i}.d"][0]) for i in range(1, 5)],
+        "contacto": {"whatsapp": "+1 (849) 243-1206", "email": cfg.get("email", ""), "sitio": sitio},
+        "url": f"{sitio}/cotizar/{primero['slug']}" if primero.get("slug") else sitio,
+    }
+    pdf = cotizacion_pdf.generar(datos)
+    resp = Response(pdf, mimetype="application/pdf")
+    resp.headers["Content-Disposition"] = f'inline; filename="Cotizacion-TramitaFacil-{ref}.pdf"'
+    resp.headers["Cache-Control"] = "no-store"
+    resp.headers["X-Robots-Tag"] = "noindex"
+    return resp
 
 
 @app.get("/sitemap.xml")
