@@ -102,6 +102,11 @@
     }
 
     // ---------------- dinero y WhatsApp
+    /** Equivalente en las otras monedas (no la elegida), en tono suave: «≈ US$ 42.10 · € 38.90». Referencial, con la tasa del día. */
+    function otrasDivisas(dop) {
+        const otras = ['DOP', 'USD', 'EUR'].filter(m => m !== state.moneda);
+        return `<span>≈</span> ` + otras.map(m => `<b>${esc(money(dop, m))}</b>`).join('<i>·</i>');
+    }
     function money(dop, cur = state.moneda) {
         const v = dop * (state.rates[cur] || 1), dec = cur === 'DOP' ? 0 : 2;
         return `${SYM[cur]} ${v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
@@ -705,7 +710,7 @@ ${ES_APP ? renderTabbar() : ''}`;
     }
     window.TF = {
         precio, compartirTramite,
-        evento, enlaceCliente, enlaceCesta, leerEnlace, cesta, MAX_CESTA, MAX_TIPOS, MAX_PERSONAS,
+        otrasDivisas, evento, enlaceCliente, enlaceCesta, leerEnlace, cesta, MAX_CESTA, MAX_TIPOS, MAX_PERSONAS,
         D, C, PAISES, SERV, SYM, LANGS, RD_TZ, PAGE, IS_HOME, state, servUrl,
         $, $$, esc, store, restart, normal, goTo, homeLink, flagOf, countryName,
         t, tc, applyI18n, money, waLink, waTexto, avisoOficial, igUrl, tiempo, tiempoHtml, incluyeHtml, saludo, lugar, toast, api, apiLista, contacto,

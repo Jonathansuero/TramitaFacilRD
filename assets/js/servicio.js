@@ -46,6 +46,7 @@
     function cotizar() {
         const total = money(TF.precio(SERV[id], false, false).total);
         $('sDesde').textContent = $('sDesde2').textContent = total;
+        $('sDesdeOtras').innerHTML = $('sDesdeOtras2').innerHTML = TF.otrasDivisas(TF.precio(SERV[id], false, false).total);
         $('sCotizar').href = '/cotizar/' + SERV[id].slug;
         $('sWa').href = waLink(saludo(t('wa.servicio', { s: tc('servicios', id).title, total })));
     }
