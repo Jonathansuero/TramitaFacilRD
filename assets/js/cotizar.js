@@ -189,12 +189,11 @@
         enlacePdf();
     }
 
-    /** Enlace a la cotización formal en PDF con lo que hay en pantalla (trámites, personas, Express, envío, moneda y nombre si ya lo escribió). */
+    /** Enlace a la cotización formal en PDF con lo que hay en pantalla (trámites, personas, Express, envío, moneda). */
     function enlacePdf() {
         const q = new URLSearchParams({ servicios: lista.join(','), moneda: state.moneda });
         if (!todosDigitales() && $('pExp').checked) q.set('express', '1');
         if (!todosDigitales() && $('pEnv').checked) q.set('envio', '1');
-        const nombre = $('cNombre').value.trim(); if (nombre) q.set('nombre', nombre);
         $('sPdf').href = '/cotizacion.pdf?' + q;
     }
 
@@ -205,7 +204,6 @@
         if (dePedido) { $('pExp').checked = dePedido.express; $('pEnv').checked = dePedido.envio; $('sCotizacion').classList.remove('hidden'); }
         precio();
         ['pExp', 'pEnv'].forEach(i => $(i).addEventListener('change', precio));
-        $('cNombre').addEventListener('input', enlacePdf);
         $('monedaToggle').addEventListener('click', e => { const b = e.target.closest('[data-moneda]'); if (b) TF.setMoneda(b.dataset.moneda); });
         $('sShare').addEventListener('click', () => {
             const op = { express: $('pExp').checked, envio: $('pEnv').checked };

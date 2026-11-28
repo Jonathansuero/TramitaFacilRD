@@ -154,16 +154,25 @@ def fecha_larga(d: datetime) -> str:
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+def hora_texto(d: datetime) -> str:
+    h12 = d.hour % 12 or 12
+    return f"{h12}:{d.minute:02d} {'a. m.' if d.hour < 12 else 'p. m.'}"
+
+
 def generar(datos: dict) -> bytes:
     """datos:
-        nombre, fecha (datetime), ref, moneda, fmt (callable DOP->texto en la moneda), otras (callable DOP->texto de las otras monedas),
-        items: [{titulo, personas, inst, desc, incluye, tiempo, total}],
-        tasas, honorarios, itbis, express, envio, total, hoy, fin, pasos: [(titulo, detalle)], contacto: {whatsapp, email, sitio}, url
+        fecha (datetime), vence (datetime), ref, moneda, fmt (DOP->texto en la moneda), otras (DOP->texto de las otras monedas),
+        items: [{titulo, personas, inst, desc, incluye, tiempo, unitario, importe, tasa, honorarios}],
+        subtotal, itbis, itbis_rotulo, express, envio, total, hoy, fin, pasos: [(titulo, detalle)],
+        contacto: {whatsapp, email, sitio}, url
     """
     paginas: list[Pagina] = []
     pg = Pagina()
     paginas.append(pg)
     ancho_util = W - 2 * MARGEN
+    fmt = datos["fmt"]
+    c = datos["contacto"]
+    claro = (0.82, 0.88, 0.95)
 
     # ---- encabezado
     pg.rect(0, 0, W, 104, relleno=AZUL)
@@ -174,36 +183,120 @@ def generar(datos: dict) -> bytes:
     pg.texto(MARGEN + 58, 50, "TramitaFácil", "F2", 21, BLANCO)
     pg.texto(MARGEN + 58 + ancho("TramitaFácil", "F2", 21), 50, " RD", "F2", 21, (1, 0.3, 0.37))
     pg.texto(MARGEN + 58, 66, "GESTORÍA DIGITAL DOMINICANA", "F1", 7.5, (0.78, 0.84, 0.92))
-    pg.texto(W - MARGEN, 46, "COTIZACIÓN", "F2", 19, BLANCO, "d")
-    pg.texto(W - MARGEN, 62, "Ref. " + datos["ref"], "F1", 9, (0.82, 0.88, 0.95), "d")
-    pg.texto(W - MARGEN, 75, fecha_larga(datos["fecha"]), "F1", 9, (0.82, 0.88, 0.95), "d")
-    pg.texto(W - MARGEN, 88, "Válida por 48 horas", "F2", 9, DORADO, "d")
+    pg.texto(W - MARGEN, 48, "COTIZACIÓN", "F2", 21, BLANCO, "d")
+    pg.texto(W - MARGEN, 66, "No. " + datos["ref"], "F2", 10.5, DORADO, "d")
+    pg.texto(W - MARGEN, 82, "Documento informativo · no es una factura", "F3", 8, claro, "d")
 
-    y = 128.0
-    if datos.get("nombre"):
-        pg.texto(MARGEN, y, "PREPARADA PARA", "F2", 7.5, GRIS)
-        pg.texto(MARGEN, y + 15, datos["nombre"], "F2", 14, TINTA)
-        y += 34
-    pg.texto(MARGEN, y, "Todo en un solo lugar: te mostramos qué incluye cada trámite y cuánto cuesta, antes de empezar.", "F3", 9.5, GRIS)
-    y += 22
+    # ---- datos de la cotización (emisor y fechas)
+    y = 122.0
+    mitad = (ancho_util - 12) / 2
+    alto_info = 92
+    pg.rect(MARGEN, y, mitad, alto_info, relleno=BLANCO, borde=BORDE, radio=8)
+    pg.rect(MARGEN + mitad + 12, y, mitad, alto_info, relleno=BLANCO, borde=BORDE, radio=8)
+    pg.texto(MARGEN + 14, y + 17, "EMITIDA POR", "F2", 7.5, AZUL)
+    pg.texto(MARGEN + 14, y + 33, "TramitaFácil RD", "F2", 11, TINTA)
+    pg.texto(MARGEN + 14, y + 46, "Gestoría digital dominicana", "F1", 8.5, GRIS)
+    pg.texto(MARGEN + 14, y + 60, "WhatsApp " + c["whatsapp"], "F1", 8.5, GRIS)
+    pg.texto(MARGEN + 14, y + 72, c["email"], "F1", 8.5, GRIS)
+    pg.texto(MARGEN + 14, y + 84, c["sitio"].replace("https://", ""), "F1", 8.5, GRIS)
+    x2 = MARGEN + mitad + 12 + 14
+    pg.texto(x2, y + 17, "DATOS DE LA COTIZACIÓN", "F2", 7.5, AZUL)
+    filas_info = [("Fecha de emisión", fecha_larga(datos["fecha"])),
+                  ("Hora de emisión", hora_texto(datos["fecha"]) + " (hora de RD)"),
+                  ("Válida hasta", fecha_larga(datos["vence"]) + ", " + hora_texto(datos["vence"])),
+                  ("Moneda", {"DOP": "Pesos dominicanos (RD$)", "USD": "Dólares (US$)", "EUR": "Euros (€)"}.get(datos["moneda"], datos["moneda"]))]
+    for i, (k, v) in enumerate(filas_info):
+        pg.texto(x2, y + 34 + i * 14, k, "F1", 8.5, GRIS)
+        pg.texto(MARGEN + 2 * mitad + 12 - 14, y + 34 + i * 14, v, "F2", 8.5, TINTA, "d")
+    y += alto_info + 22
 
     def nueva_pagina() -> float:
         nonlocal pg
         pg = Pagina(); paginas.append(pg)
         pg.rect(0, 0, W, 6, relleno=AZUL)
-        pg.texto(MARGEN, 32, "TramitaFácil RD · Cotización " + datos["ref"], "F2", 9, GRIS)
+        pg.texto(MARGEN, 32, "TramitaFácil RD · Cotización No. " + datos["ref"], "F2", 9, GRIS)
         pg.linea(MARGEN, 40, W - MARGEN, 40)
         return 62.0
 
     def asegurar(alto: float, y_actual: float) -> float:
         return nueva_pagina() if y_actual + alto > H - 62 else y_actual
 
-    # ---- trámites
+    # ---- tabla de trámites
+    cx = [MARGEN, MARGEN + 26, MARGEN + 26 + 236, MARGEN + 26 + 236 + 40, MARGEN + 26 + 236 + 40 + 106]   # #, descripción, cant., unitario, importe
+    der_unit, der_imp = cx[4] - 8, MARGEN + ancho_util - 8
+    pg.texto(MARGEN, y, "SERVICIOS COTIZADOS", "F2", 9, AZUL)
+    y += 10
+
+    def cabecera_tabla(yy: float) -> float:
+        pg.rect(MARGEN, yy, ancho_util, 22, relleno=AZUL, radio=4)
+        pg.texto(cx[0] + 9, yy + 14.5, "No.", "F2", 8, BLANCO)
+        pg.texto(cx[1] + 4, yy + 14.5, "DESCRIPCIÓN", "F2", 8, BLANCO)
+        pg.texto(cx[3] - 6, yy + 14.5, "CANT.", "F2", 8, BLANCO, "d")
+        pg.texto(der_unit, yy + 14.5, "PRECIO UNIT.", "F2", 8, BLANCO, "d")
+        pg.texto(der_imp, yy + 14.5, "IMPORTE", "F2", 8, BLANCO, "d")
+        return yy + 22
+
+    y = cabecera_tabla(y)
+    for n, it in enumerate(datos["items"], 1):
+        lineas_t = ajustar(it["titulo"], "F2", 10, cx[3] - cx[1] - 14)
+        sub = f"Tasa oficial {fmt(it['tasa'])} + honorarios {fmt(it['honorarios'])}"
+        alto = 8 + len(lineas_t) * 12.5 + 12 + 8
+        if y + alto > H - 62:
+            y = cabecera_tabla(nueva_pagina())
+        if n % 2 == 0:
+            pg.rect(MARGEN, y, ancho_util, alto, relleno=GRIS_CLARO)
+        yy = y + 8 + 8
+        pg.texto(cx[0] + 9, yy, str(n), "F1", 9.5, GRIS)
+        for i, l in enumerate(lineas_t):
+            pg.texto(cx[1] + 4, yy + i * 12.5, l, "F2", 10, TINTA)
+        pg.texto(cx[1] + 4, yy + len(lineas_t) * 12.5 - 1, sub, "F1", 8, GRIS)
+        pg.texto(cx[3] - 6, yy, str(it["personas"]), "F1", 9.5, TINTA, "d")
+        pg.texto(der_unit, yy, fmt(it["unitario"]), "F1", 9.5, TINTA, "d")
+        pg.texto(der_imp, yy, fmt(it["importe"]), "F2", 9.5, TINTA, "d")
+        y += alto
+        pg.linea(MARGEN, y, MARGEN + ancho_util, y, BORDE, 0.6)
+    y += 14
+
+    # ---- totales (derecha) y condiciones de pago (izquierda)
+    filas = [("Subtotal (tasas oficiales + honorarios)", datos["subtotal"]), (datos["itbis_rotulo"], datos["itbis"])]
+    if datos.get("express"):
+        filas.append(("Servicio Express", datos["express"]))
+    if datos.get("envio"):
+        filas.append(("Envío por mensajería (courier)", datos["envio"]))
+    ancho_tot = 262.0
+    xt = MARGEN + ancho_util - ancho_tot
+    alto_tot = 12 + len(filas) * 17 + 8 + 38 + 16
+    y = asegurar(alto_tot + 8, y)
+    yy = y + 6
+    for rot, val in filas:
+        pg.texto(xt + 4, yy + 11, rot, "F1", 9, GRIS)
+        pg.texto(xt + ancho_tot - 8, yy + 11, fmt(val), "F2", 9.5, TINTA, "d")
+        yy += 17
+    yy += 4
+    pg.rect(xt, yy, ancho_tot, 36, relleno=AZUL, radio=6)
+    pg.texto(xt + 12, yy + 22.5, "TOTAL ESTIMADO", "F2", 9.5, BLANCO)
+    pg.texto(xt + ancho_tot - 12, yy + 24, fmt(datos["total"]), "F2", 16, DORADO, "d")
+    pg.texto(xt + ancho_tot - 4, yy + 49, "Equivalente aprox.: " + datos["otras"](datos["total"]), "F1", 8, GRIS, "d")
+    # condiciones de pago, a la izquierda
+    ancho_cond = ancho_util - ancho_tot - 18
+    pg.rect(MARGEN, y + 2, ancho_cond, alto_tot - 8, relleno=GRIS_CLARO, radio=8)
+    pg.texto(MARGEN + 12, y + 20, "CONDICIONES DE PAGO", "F2", 7.5, AZUL)
+    pg.texto(MARGEN + 12, y + 40, "Pago inicial (hoy, al empezar)", "F1", 8.5, GRIS)
+    pg.texto(MARGEN + ancho_cond - 12, y + 40, fmt(datos["hoy"]), "F2", 10, TINTA, "d")
+    pg.texto(MARGEN + 12, y + 58, "Pago final (al entregar)", "F1", 8.5, GRIS)
+    pg.texto(MARGEN + ancho_cond - 12, y + 58, fmt(datos["fin"]), "F2", 10, TINTA, "d")
+    for j, l in enumerate(ajustar("El pago inicial cubre la tasa oficial para que la gestión arranque sin esperas.", "F3", 8, ancho_cond - 24)):
+        pg.texto(MARGEN + 12, y + 76 + j * 10, l, "F3", 8, GRIS)
+    y += alto_tot + 18
+
+    # ---- detalle de lo que incluye cada trámite
+    y = asegurar(60, y)
+    pg.texto(MARGEN, y, "DETALLE DE LO QUE INCLUYE CADA TRÁMITE", "F2", 9, AZUL)
+    y += 12
     for n, it in enumerate(datos["items"], 1):
         sangria = 16.0
         interior = ancho_util - 2 * sangria
-        precio_txt = datos["fmt"](it["total"])
-        lineas_t = ajustar(it["titulo"] + (f"  ×{it['personas']} personas" if it["personas"] > 1 else ""), "F2", 12.5, interior - ancho(precio_txt, "F2", 12) - 34)
+        lineas_t = ajustar(it["titulo"], "F2", 11, interior - 36)
         bloques: list[tuple] = []   # (texto, fuente, tam, color, espacio antes, punto, sangría)
         if it.get("inst"):
             bloques += [(l, "F1", 8.5, GRIS, 3, False, 0) for l in ajustar("Se gestiona en: " + it["inst"], "F1", 8.5, interior - 24)]
@@ -216,7 +309,7 @@ def generar(datos: dict) -> bytes:
                     bloques.append((l, "F1", 9.5, TINTA, 3.5 if i == 0 else 1, i == 0, 14))
         if it.get("tiempo"):
             bloques += [(l, "F1", 9, GRIS, 9 if i == 0 else 1.5, False, 0) for i, l in enumerate(ajustar("Tiempo estimado: " + it["tiempo"], "F1", 9, interior - 24))]
-        alto = 16 + len(lineas_t) * 15 + sum(b[4] + b[2] * 1.2 for b in bloques) + 14
+        alto = 16 + len(lineas_t) * 14 + sum(b[4] + b[2] * 1.2 for b in bloques) + 14
         y = asegurar(alto + 10, y)
         pg.rect(MARGEN, y, ancho_util, alto, relleno=BLANCO, borde=BORDE, radio=10)
         pg.rect(MARGEN, y + 14, 4, 20, relleno=ROJO)
@@ -224,9 +317,8 @@ def generar(datos: dict) -> bytes:
         pg.rect(MARGEN + sangria, y + 12, 20, 20, relleno=AZUL, radio=5)
         pg.texto(MARGEN + sangria + 10, y + 26, str(n), "F2", 10.5, BLANCO, "c")
         for i, l in enumerate(lineas_t):
-            pg.texto(MARGEN + sangria + 30, yy + i * 15, l, "F2", 12.5, AZUL)
-        pg.texto(W - MARGEN - sangria, yy, precio_txt, "F2", 12, TINTA, "d")
-        yy += (len(lineas_t) - 1) * 15 + 4
+            pg.texto(MARGEN + sangria + 30, yy + i * 14, l, "F2", 11, AZUL)
+        yy += (len(lineas_t) - 1) * 14 + 4
         for (txt, f, tam, col, antes, punto, extra) in bloques:
             yy += antes + tam * 0.95
             if punto:
@@ -235,39 +327,10 @@ def generar(datos: dict) -> bytes:
             yy += tam * 0.25
         y += alto + 10
 
-    # ---- resumen de precio
-    filas = [("Tasas oficiales", datos["tasas"]), ("Honorarios de gestoría", datos["honorarios"]), (datos["itbis_rotulo"], datos["itbis"])]
-    if datos.get("express"):
-        filas.append(("Servicio Express", datos["express"]))
-    if datos.get("envio"):
-        filas.append(("Envío por mensajería (courier)", datos["envio"]))
-    alto_res = 22 + len(filas) * 19 + 74 + 58
-    y = asegurar(alto_res + 20, y + 6)
-    pg.texto(MARGEN, y + 4, "RESUMEN DE PRECIO", "F2", 9, AZUL)
-    y += 14
-    pg.rect(MARGEN, y, ancho_util, alto_res, relleno=GRIS_CLARO, radio=10)
-    yy = y + 24
-    for rot, val in filas:
-        pg.texto(MARGEN + 16, yy, rot, "F1", 10.5, GRIS)
-        pg.texto(W - MARGEN - 16, yy, datos["fmt"](val), "F2", 10.5, TINTA, "d")
-        yy += 19
-    pg.linea(MARGEN + 16, yy - 6, W - MARGEN - 16, yy - 6, BORDE, 1)
-    pg.texto(MARGEN + 16, yy + 22, "TOTAL ESTIMADO", "F2", 10.5, AZUL)
-    pg.texto(W - MARGEN - 16, yy + 24, datos["fmt"](datos["total"]), "F2", 22, ROJO, "d")
-    pg.texto(W - MARGEN - 16, yy + 41, "Equivalente aprox.: " + datos["otras"](datos["total"]), "F1", 8.5, GRIS, "d")
-    yy += 56
-    mitad = (ancho_util - 32 - 12) / 2
-    for k, (rot, val) in enumerate((("Pago inicial (hoy, al empezar)", datos["hoy"]), ("Pago final (al entregar)", datos["fin"]))):
-        bx = MARGEN + 16 + k * (mitad + 12)
-        pg.rect(bx, yy, mitad, 44, relleno=BLANCO, borde=BORDE, radio=8)
-        pg.texto(bx + 12, yy + 16, rot, "F1", 8.5, GRIS)
-        pg.texto(bx + 12, yy + 35, datos["fmt"](val), "F2", 13, AZUL)
-    y += alto_res + 22
-
     # ---- cómo avanza
     if datos.get("pasos"):
         alto_p = 20 + sum(len(ajustar(d, "F1", 9, ancho_util - 54)) * 11.5 + 20 for _, d in datos["pasos"]) + 6
-        y = asegurar(alto_p + 16, y)
+        y = asegurar(alto_p + 16, y + 6)
         pg.texto(MARGEN, y + 4, "CÓMO PAGAS Y QUÉ PASA DESPUÉS", "F2", 9, AZUL)
         y += 18
         for i, (t, d) in enumerate(datos["pasos"], 1):
@@ -280,36 +343,43 @@ def generar(datos: dict) -> bytes:
             y += len(lineas) * 11.5 + 20
         y += 6
 
-    # ---- notas y contacto
+    # ---- condiciones generales y aceptación
     notas = ["Montos estimados, sujetos a confirmación. Las tasas oficiales las fijan las instituciones y pueden cambiar.",
-             "Esta cotización está disponible durante 48 horas desde su fecha. Los precios en otras monedas son una referencia con la tasa del día.",
+             "Esta cotización es válida hasta " + fecha_larga(datos["vence"]) + ", " + hora_texto(datos["vence"]) + " (48 horas desde su emisión). Los precios en otras monedas son una referencia con la tasa del día.",
              "TramitaFácil RD es una empresa privada de gestoría. No somos una oficina del gobierno ni tenemos vínculo con ninguna institución pública; hacemos el trámite por ti, con tu autorización."]
     lin_notas = [ajustar(n, "F1", 8.5, ancho_util - 28) for n in notas]
-    alto_n = 18 + sum(len(l) * 10.5 + 5 for l in lin_notas) + 60
+    alto_n = 18 + sum(len(l) * 10.5 + 5 for l in lin_notas) + 48
     y = asegurar(alto_n + 10, y)
     pg.rect(MARGEN, y, ancho_util, alto_n, relleno=BLANCO, borde=BORDE, radio=10)
     yy = y + 18
-    pg.texto(MARGEN + 14, yy, "IMPORTANTE", "F2", 8, AZUL)
+    pg.texto(MARGEN + 14, yy, "CONDICIONES", "F2", 8, AZUL)
     yy += 5
     for ls in lin_notas:
-        for j, l in enumerate(ls):
+        for l in ls:
             yy += 10.5
             pg.texto(MARGEN + 14, yy, l, "F1", 8.5, GRIS)
         yy += 5
-    yy += 14
-    c = datos["contacto"]
+    yy += 13
     pg.texto(MARGEN + 14, yy, "Para continuar:", "F2", 9.5, TINTA)
     pg.texto(MARGEN + 14 + ancho("Para continuar:  ", "F2", 9.5), yy, f"WhatsApp {c['whatsapp']}  ·  {c['email']}", "F1", 9.5, TINTA)
-    yy += 14
     if datos.get("url"):
-        pg.texto(MARGEN + 14, yy, "Confirma tu solicitud aquí: ", "F1", 9.5, GRIS)
-        pg.texto(MARGEN + 14 + ancho("Confirma tu solicitud aquí: ", "F1", 9.5), yy, datos["url"].replace("https://", ""), "F2", 9.5, ROJO, enlace=datos["url"])
+        pg.texto(W - MARGEN - 14, yy + 13, datos["url"].replace("https://", ""), "F2", 8.5, ROJO, "d", enlace=datos["url"])
+    y += alto_n + 14
+
+    # aceptación del cliente
+    y = asegurar(92, y)
+    pg.texto(MARGEN, y + 4, "ACEPTACIÓN DEL CLIENTE", "F2", 9, AZUL)
+    y += 44
+    for k, (rot, ancho_l) in enumerate((("Nombre", 210), ("Firma", 170), ("Fecha", 100))):
+        x0 = MARGEN + sum(a + 17 for a in (210, 170, 100)[:k])
+        pg.linea(x0, y, x0 + ancho_l, y, GRIS, 0.7)
+        pg.texto(x0, y + 11, rot, "F1", 8, GRIS)
 
     # ---- pie en todas las páginas
     total = len(paginas)
     for i, p in enumerate(paginas, 1):
         p.linea(MARGEN, H - 40, W - MARGEN, H - 40)
-        p.texto(MARGEN, H - 26, f"TramitaFácil RD · {c['sitio'].replace('https://', '')} · Todos tus trámites en un solo lugar", "F1", 8, GRIS)
+        p.texto(MARGEN, H - 26, f"TramitaFácil RD · {c['sitio'].replace('https://', '')} · Cotización No. {datos['ref']}", "F1", 8, GRIS)
         p.texto(W - MARGEN, H - 26, f"Página {i} de {total}", "F1", 8, GRIS, "d")
     return _escribir(paginas, "Cotización TramitaFácil RD " + datos["ref"])
 

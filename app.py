@@ -3428,7 +3428,7 @@ def pagina_cotizar(slug: str):
 
 @app.get("/cotizacion.pdf")
 def cotizacion_pdf_ruta():
-    """Cotización formal en PDF: ?servicios=a,b,b (repetido = otra persona)&express=1&envio=1&moneda=USD&nombre=…"""
+    """Cotización formal en PDF: ?servicios=a,b,b (repetido = otra persona)&express=1&envio=1&moneda=USD"""
     if limitar("pdf", 30, 600):
         return error("Demasiadas descargas seguidas. Intenta de nuevo en unos minutos.", 429)
     cat = catalogo_publico()
@@ -3442,7 +3442,6 @@ def cotizacion_pdf_ruta():
     moneda = request.args.get("moneda", "DOP").upper()
     moneda = moneda if moneda in calculos.MONEDAS else "DOP"
     express, envio = request.args.get("express") == "1", request.args.get("envio") == "1"
-    nombre = " ".join(re.sub(r"[^\w .'\-]", "", request.args.get("nombre", "")).split())[:60]
     try:
         tasas = obtener_tasas()
         cambio = {"DOP": 1.0, "USD": float(tasas["USD"]), "EUR": float(tasas["EUR"])}
@@ -3466,19 +3465,20 @@ def cotizacion_pdf_ruta():
     for x in distintos:
         s_ = cat["servicios"][x]
         n = ids.count(x)
-        base = calculos.precio(s_, cfg, False, False)["total"] * n
+        p1 = calculos.precio(s_, cfg, False, False)
+        unit = p1["tax"] + p1["fee"]
         tiempo = (cat.get("tiempos", {}).get(x) or {}).get("es")
         items.append({"titulo": s_["title"], "personas": n, "desc": s_.get("desc", ""), "incluye": s_.get("incluye", []),
                       "inst": ", ".join(f'{cat["instituciones"][i]["sigla"]} · {cat["instituciones"][i]["nombre"]}' for i in s_.get("inst", []) if i in cat["instituciones"]),
-                      "tiempo": tiempo, "total": base})
+                      "tiempo": tiempo, "tasa": p1["tax"], "honorarios": p1["fee"], "unitario": unit, "importe": unit * n})
     sitio = cfg.get("sitio", "https://tramitafacilrd.com").rstrip("/")
     primero = cat["servicios"][ids[0]]
     ref = cotizacion_pdf.referencia(ahora_, ",".join(ids) + str(express) + str(envio))
     datos = {
-        "nombre": nombre, "fecha": ahora_, "ref": ref, "items": items,
+        "fecha": ahora_, "vence": ahora_ + timedelta(hours=48), "ref": ref, "moneda": moneda, "items": items,
         "fmt": lambda v: en(v, moneda),
         "otras": lambda v: "  ·  ".join(en(v, m) for m in calculos.MONEDAS if m != moneda),
-        "tasas": sum(p["tax"] for p in precios), "honorarios": sum(p["fee"] for p in precios),
+        "subtotal": sum(p["tax"] + p["fee"] for p in precios),
         "itbis": sum(p["itbis"] for p in precios), "itbis_rotulo": f"ITBIS ({round(cfg.get('itbis', 0) * 100)} %)",
         "express": sum(p["express"] for p in precios), "envio": sum(p["envio"] for p in precios),
         "total": total, "hoy": hoy, "fin": total - hoy,
