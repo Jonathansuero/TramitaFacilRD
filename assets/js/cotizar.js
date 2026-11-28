@@ -214,7 +214,7 @@
         $('sBuscar').addEventListener('input', opcionesPicker);
         $('sOpciones').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; agregar(b.dataset.add); cerrarPicker(); });
         // el buscador se esconde al tocar en cualquier otro lugar (o con Escape)
-        document.addEventListener('click', e => { if (!$('sPicker').hidden && !e.target.closest('.cot-agregar')) cerrarPicker(); });
+        document.addEventListener('click', e => { if (!$('sPicker').hidden && !e.target.closest('#sPicker, #sAgregar')) cerrarPicker(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarPicker(); });
         $('sLista').addEventListener('click', e => {
             const b = e.target.closest('button'); if (!b || b.disabled) return;
