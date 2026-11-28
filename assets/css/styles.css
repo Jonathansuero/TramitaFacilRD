@@ -1236,3 +1236,8 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .serv-cta { background: linear-gradient(150deg, #002D62 0%, #0b2347 60%, #0f172a 100%); color: #fff; border-radius: 1.75rem; padding: 2.5rem 1.5rem; text-align: center; box-shadow: 0 24px 50px -28px rgba(0,45,98,.6); }
 .serv-cta-btn { display: inline-block; margin-top: 1.5rem; background: #CE1126; color: #fff; font-weight: 800; font-size: 1.05rem; padding: .95rem 2.2rem; border-radius: .9rem; box-shadow: 0 10px 24px -10px rgba(206,17,38,.8); transition: background .2s, transform .2s; }
 .serv-cta-btn:hover { background: #b10e20; transform: translateY(-1px); }
+.serv-desde { font-size: 1rem; color: #cbd5e1; }
+.serv-desde strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; font-weight: 800; color: #E9B949; margin-left: .35rem; }
+.serv-desde-cta { margin-top: 1.25rem; font-size: 1rem; color: #cbd5e1; }
+.serv-desde-cta strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; color: #E9B949; margin-left: .35rem; }
+.serv-desde-cta + p + .serv-cta-btn { margin-top: 1rem; }

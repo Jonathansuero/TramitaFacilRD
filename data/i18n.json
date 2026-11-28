@@ -3145,6 +3145,16 @@
       "Cotizar este trámite",
       "Get a quote for this procedure",
       "Obtenir un devis pour cette démarche"
+    ],
+    "serv.desde": [
+      "Desde",
+      "From",
+      "À partir de"
+    ],
+    "serv.desde.nota": [
+      "Precio total estimado, con tasa oficial, honorarios e ITBIS. Lo confirmas en la cotización.",
+      "Estimated total price, including government fee, our fees and ITBIS. You confirm it in the quote.",
+      "Prix total estimé, taxe officielle, honoraires et ITBIS compris. Vous le confirmez dans le devis."
     ]
   },
   "contenido": {
