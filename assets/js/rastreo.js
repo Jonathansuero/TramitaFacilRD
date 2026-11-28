@@ -216,6 +216,7 @@
     function actualizarWa() {
         const code = $('trackInput').value.trim().toUpperCase();
         $('trackWa').href = waLink(saludo(code ? t('wa.rastreo', { code }) : t('wa.rastreo.sin')));
+        $('trackPagarWa').href = waLink(saludo(t('wa.pagar', { code: code || '' }).replace('  ', ' ')));
     }
 
     document.addEventListener('DOMContentLoaded', () => {

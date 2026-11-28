@@ -1289,3 +1289,6 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .track-pagar .tpg-cuentas small { color: #64748B; font-size: .7rem; }
 .track-pagar .tpg-cuentas code { font-weight: 800; font-size: .9rem; color: #0B2A5B; letter-spacing: .03em; }
 .track-pagar .tpg-copiar { font-size: .72rem; font-weight: 700; color: #0B2A5B; background: #E0ECFF; border-radius: .6rem; padding: .3rem .6rem; }
+.track-pagar .tpg-medios { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.track-pagar .tpg-medios li { font-size: .75rem; font-weight: 700; color: #0B2A5B; background: #fff; border: 1px solid #CBD5E1; border-radius: 999px; padding: .2rem .7rem; }
+.track-pagar .tpg-wa { display: inline-block; margin-top: .7rem; font-size: .8rem; font-weight: 800; color: #fff; background: #10B981; border-radius: .8rem; padding: .5rem .9rem; }
