@@ -574,6 +574,562 @@
         "poderes_especiales"
       ]
     },
+    "residencia_permanente": {
+      "title": "Residencia Permanente para Extranjeros (DGM)",
+      "slug": "residencia-permanente-dominicana",
+      "tax": 16800,
+      "fee": 22000,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Expediente y depósito de la solicitud de Residencia Permanente en la DGM, para quien ya cumple los requisitos de su categoría.",
+      "incluye": [
+        "Pago de la tasa oficial de la DGM",
+        "Revisión de que tu categoría y tu tiempo de residencia aplican",
+        "Expediente completo, con documentos legalizados y traducidos si hace falta",
+        "Depósito en la DGM",
+        "Seguimiento hasta el carné de residencia"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Residencia permanente en República Dominicana: DGM",
+      "seo": "Tramitamos tu residencia permanente en la DGM: revisión de tu caso, expediente, depósito y seguimiento, estés en RD o en el exterior. Cotiza gratis.",
+      "intro": "La residencia permanente es el paso que sigue cuando ya tienes una residencia en regla y quieres estabilidad sin renovaciones frecuentes. La DGM revisa que tu categoría y tu historial cumplan, y un expediente mal armado se devuelve y hace perder meses.",
+      "como": [
+        "Revisamos tu situación migratoria actual y te decimos si ya puedes pedirla y con qué documentos.",
+        "Armamos el expediente con tus documentos, legalizados y traducidos al español si vienen de otro país.",
+        "Pagamos la tasa, lo depositamos en la DGM y damos seguimiento hasta que sale el carné."
+      ],
+      "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el acompañamiento hasta la entrega del carné de residencia.",
+      "faq": [
+        {
+          "q": "¿Quién puede pedir la residencia permanente?",
+          "a": "Depende de tu categoría y de tu situación actual. En una revisión corta te decimos si ya aplicas o qué te falta."
+        },
+        {
+          "q": "¿Cuánto cuesta la tasa de la DGM?",
+          "a": "La tasa oficial de solicitud está en nuestra cotización, separada de nuestros honorarios. La DGM puede actualizarla, por eso la confirmamos al iniciar."
+        },
+        {
+          "q": "¿Puedo empezar si estoy fuera del país?",
+          "a": "Sí, la parte documental se adelanta desde afuera. Lo que se pida de forma presencial te lo avisamos antes."
+        },
+        {
+          "q": "¿Qué pasa si mi residencia actual está vencida?",
+          "a": "La DGM cobra recargos por cada mes de atraso. Cuéntanos tu caso y lo ordenamos primero."
+        }
+      ],
+      "relacionados": [
+        "residencia_dominicana",
+        "apostilla_documentos",
+        "traduccion_documentos"
+      ]
+    },
+    "renovacion_residencia_temporal": {
+      "title": "Renovación de Residencia Temporal (DGM)",
+      "slug": "renovacion-de-residencia-temporal",
+      "tax": 7000,
+      "fee": 8500,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "rd"
+      ],
+      "desc": "Renovación del carné de residencia temporal en la DGM, a tiempo para evitar recargos mensuales por atraso.",
+      "incluye": [
+        "Pago de la tasa oficial de renovación",
+        "Revisión de tu categoría y de lo que la DGM pide hoy",
+        "Documentos listos y cargados en la plataforma",
+        "Depósito y seguimiento en la DGM",
+        "Aviso de cada paso hasta tu nuevo carné"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Renovar la residencia temporal en RD: DGM y requisitos",
+      "seo": "Renovamos tu residencia temporal en la DGM antes de que venza: tasa, documentos, depósito y seguimiento, para que no pagues recargos por atraso.",
+      "intro": "La residencia temporal vence y la DGM cobra un recargo por cada mes de atraso. Renovar a tiempo evita multas y problemas para salir y entrar al país. La solicitud en línea además caduca si pasan 90 días sin acción, así que conviene hacerla completa de una vez.",
+      "como": [
+        "Revisamos la fecha de vencimiento de tu carné y qué documentos pide la DGM para tu categoría.",
+        "Preparamos y cargamos tu solicitud en la plataforma con los documentos al día.",
+        "Pagamos la tasa, depositamos lo que haga falta de forma física y damos seguimiento hasta tu carné renovado."
+      ],
+      "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando tu carné renovado esté listo.",
+      "faq": [
+        {
+          "q": "¿Cuándo debo renovar?",
+          "a": "Antes de la fecha de vencimiento de tu carné. Pasada esa fecha la DGM cobra un recargo por cada mes de atraso."
+        },
+        {
+          "q": "¿Qué pasa si cambié de empleador?",
+          "a": "Para residencias con fines laborales hay un procedimiento propio con contrato laboral y registro. Te decimos qué aplica a tu caso."
+        },
+        {
+          "q": "¿Qué pasa si no termino la solicitud en línea?",
+          "a": "La DGM la da por caducada pasados 90 días sin acción y hay que empezar de nuevo. Nosotros la dejamos completa desde el inicio."
+        },
+        {
+          "q": "¿Puedo renovar si estoy fuera del país?",
+          "a": "Gran parte se prepara a distancia con un poder. Te avisamos qué paso necesita presencia y lo coordinamos."
+        }
+      ],
+      "relacionados": [
+        "permiso_reentrada",
+        "duplicado_carnet_residencia",
+        "poderes_especiales"
+      ]
+    },
+    "renovacion_residencia_permanente": {
+      "title": "Renovación de Residencia Permanente (DGM)",
+      "slug": "renovacion-de-residencia-permanente",
+      "tax": 16800,
+      "fee": 8500,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "rd"
+      ],
+      "desc": "Renovación del carné de residencia permanente en la DGM, sin atrasos ni expediente devuelto.",
+      "incluye": [
+        "Pago de la tasa oficial de renovación",
+        "Revisión de la vigencia de tu carné y de lo que pide la DGM",
+        "Documentos listos y cargados en la plataforma",
+        "Depósito y seguimiento en la DGM",
+        "Aviso de cada paso hasta tu nuevo carné"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Renovar la residencia permanente en RD: DGM",
+      "seo": "Renovamos tu carné de residencia permanente en la DGM: tasa, documentos, depósito y seguimiento, sin recargos por atraso.",
+      "intro": "El carné de residencia permanente también tiene fecha de vencimiento y la DGM cobra recargos mensuales por atraso. Renovarlo a tiempo mantiene tu situación al día y evita problemas al viajar.",
+      "como": [
+        "Revisamos la vigencia de tu carné y los documentos que pide la DGM hoy.",
+        "Preparamos tu solicitud y la dejamos cargada en la plataforma.",
+        "Pagamos la tasa, depositamos y damos seguimiento hasta que recibas el carné renovado."
+      ],
+      "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando el carné esté listo.",
+      "faq": [
+        {
+          "q": "¿Cuándo debo renovarlo?",
+          "a": "Antes de la fecha de vencimiento del carné. Después, la DGM cobra un recargo por cada mes de atraso."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Verás la tasa oficial de la DGM y nuestros honorarios por separado en la cotización, antes de pagar nada."
+        },
+        {
+          "q": "¿Qué pasa si perdí el carné?",
+          "a": "Se pide un duplicado, que es otro trámite (ver Duplicado de carné). Si necesitas ambos, te los coordinamos."
+        },
+        {
+          "q": "¿Puedo hacerlo desde el exterior?",
+          "a": "Gran parte se prepara a distancia con un poder. Te avisamos qué paso necesita presencia."
+        }
+      ],
+      "relacionados": [
+        "duplicado_carnet_residencia",
+        "permiso_reentrada",
+        "poderes_especiales"
+      ]
+    },
+    "residencia_rentista_pensionado": {
+      "title": "Residencia para Rentistas, Pensionados o Jubilados (DGM)",
+      "slug": "residencia-rentista-pensionado-jubilado",
+      "tax": 28800,
+      "fee": 25000,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Residencia en RD para quien vive de una renta, pensión o jubilación del exterior, con expediente y depósito en la DGM.",
+      "incluye": [
+        "Pago de la tasa oficial de la DGM",
+        "Revisión de cómo demostrar tu renta o pensión",
+        "Expediente completo, con documentos apostillados y traducidos",
+        "Depósito en la DGM",
+        "Seguimiento hasta el carné de residencia"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Residencia en RD para pensionados y jubilados: DGM",
+      "seo": "Tramitamos la residencia dominicana para rentistas, pensionados y jubilados: expediente, depósito en la DGM y seguimiento, desde el exterior. Cotiza gratis.",
+      "intro": "Muchos dominicanos jubilados en el exterior y extranjeros con pensión eligen retirarse en RD. La residencia de rentista, pensionado o jubilado exige demostrar un ingreso estable del exterior, y los documentos extranjeros deben llegar apostillados y traducidos.",
+      "como": [
+        "Revisamos tu pensión o renta y qué documentos la prueban ante la DGM.",
+        "Armamos el expediente con los documentos de tu país, apostillados y traducidos al español.",
+        "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta tu carné."
+      ],
+      "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el acompañamiento hasta la entrega del carné.",
+      "faq": [
+        {
+          "q": "¿Qué cuenta como renta o pensión?",
+          "a": "Depende de la categoría. En la revisión inicial te decimos qué documento prueba tu ingreso ante la DGM."
+        },
+        {
+          "q": "¿Mis documentos de otro país sirven?",
+          "a": "Sí, apostillados o legalizados en su país de origen y traducidos al español. Te decimos cómo hacerlo."
+        },
+        {
+          "q": "¿Puedo empezar antes de mudarme?",
+          "a": "Sí. Lo más lento es reunir y apostillar los documentos, y eso se adelanta desde allá."
+        },
+        {
+          "q": "¿Se renueva?",
+          "a": "Sí, la residencia tiene renovación con su propia tasa. Te avisamos antes del vencimiento."
+        }
+      ],
+      "relacionados": [
+        "residencia_dominicana",
+        "apostilla_documentos",
+        "traduccion_documentos"
+      ]
+    },
+    "residencia_inversionista": {
+      "title": "Residencia para Inversionistas (DGM)",
+      "slug": "residencia-para-inversionistas",
+      "tax": 42000,
+      "fee": 30000,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Residencia en RD para quien invierte en el país, con el expediente y el depósito en la DGM.",
+      "incluye": [
+        "Pago de la tasa oficial de la DGM",
+        "Revisión de tu inversión y cómo documentarla",
+        "Expediente completo, con documentos apostillados y traducidos",
+        "Depósito en la DGM",
+        "Seguimiento hasta el carné de residencia"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Residencia dominicana por inversión: DGM",
+      "seo": "Tramitamos la residencia dominicana para inversionistas: revisión de la inversión, expediente, depósito en la DGM y seguimiento, desde el exterior.",
+      "intro": "Quien invierte en RD, ya sea en un inmueble o en una empresa, puede pedir una residencia de inversionista. El peso del expediente está en demostrar la inversión y en que los documentos del exterior lleguen apostillados y traducidos.",
+      "como": [
+        "Revisamos tu inversión y qué documentos la prueban ante la DGM.",
+        "Armamos el expediente completo, con tus documentos apostillados y traducidos.",
+        "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta el carné."
+      ],
+      "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el acompañamiento hasta la entrega del carné.",
+      "faq": [
+        {
+          "q": "¿Qué tipo de inversión sirve?",
+          "a": "Depende de la categoría. En la primera revisión vemos tu inversión y te decimos qué la respalda ante la DGM."
+        },
+        {
+          "q": "¿Se extiende a mi familia?",
+          "a": "La DGM tiene renovaciones previstas para inversionistas y su familia. Te explicamos cómo aplica a tu caso."
+        },
+        {
+          "q": "¿Puedo empezar desde afuera?",
+          "a": "Sí. La parte documental se adelanta a distancia."
+        },
+        {
+          "q": "¿Pueden ayudarme con la compra o la empresa?",
+          "a": "Sí, tenemos servicios de estado jurídico del inmueble y constitución de empresas que se coordinan con este."
+        }
+      ],
+      "relacionados": [
+        "residencia_dominicana",
+        "constitucion_empresas",
+        "estado_juridico_inmueble"
+      ]
+    },
+    "duplicado_carnet_residencia": {
+      "title": "Duplicado de Carné de Residencia por Pérdida (DGM)",
+      "slug": "duplicado-de-carne-de-residencia",
+      "tax": 4900,
+      "fee": 2750,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "rd"
+      ],
+      "desc": "Duplicado del carné de residencia temporal, permanente o definitiva cuando se pierde, se roba o se daña.",
+      "incluye": [
+        "Pago de la tasa oficial del duplicado",
+        "Revisión de lo que pide la DGM en tu caso",
+        "Solicitud y documentos preparados",
+        "Depósito y seguimiento en la DGM",
+        "Aviso cuando tu duplicado esté listo"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Duplicado del carné de residencia en RD: DGM",
+      "seo": "Tramitamos el duplicado de tu carné de residencia en la DGM por pérdida, robo o daño: solicitud, tasa, depósito y seguimiento.",
+      "intro": "Perder el carné de residencia complica viajar, abrir una cuenta o hacer cualquier gestión. Se resuelve con un duplicado en la DGM, que tiene su propia tasa y, según el caso, una declaración de lo ocurrido.",
+      "como": [
+        "Nos cuentas qué pasó y verificamos qué documentos pide la DGM para tu categoría.",
+        "Preparamos la solicitud y, si hace falta, la declaración de lo ocurrido.",
+        "Pagamos la tasa, depositamos y damos seguimiento hasta tu duplicado."
+      ],
+      "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando el duplicado esté listo.",
+      "faq": [
+        {
+          "q": "¿Aplica a residencia permanente y temporal?",
+          "a": "Sí, la DGM tiene tasa de duplicado para las residencias temporal, permanente y definitiva."
+        },
+        {
+          "q": "¿Y si mi carné también venció?",
+          "a": "Se pueden hacer renovación y duplicado juntos. Te lo coordinamos para no pagar recargos de más."
+        },
+        {
+          "q": "¿Necesito denuncia?",
+          "a": "Según el caso, la DGM pide una declaración de la pérdida. Te decimos qué necesitas."
+        },
+        {
+          "q": "¿Puedo viajar mientras tanto?",
+          "a": "Te recomendamos confirmar con nosotros antes de salir del país. Hay formas de resolverlo."
+        }
+      ],
+      "relacionados": [
+        "renovacion_residencia_temporal",
+        "renovacion_residencia_permanente",
+        "permiso_reentrada"
+      ]
+    },
+    "permiso_reentrada": {
+      "title": "Permiso de Reentrada para Residentes (DGM)",
+      "slug": "permiso-de-reentrada",
+      "tax": 9800,
+      "fee": 3500,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Permiso para que un residente extranjero pueda salir y volver a entrar a RD sin perder su proceso migratorio.",
+      "incluye": [
+        "Pago de la tasa oficial del permiso",
+        "Revisión de tu estatus y de cuánto tiempo estarás fuera",
+        "Solicitud preparada y depositada en la DGM",
+        "Seguimiento hasta que esté aprobado",
+        "Prórrogas si las necesitas (se cotizan aparte)"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Permiso de reentrada a RD para residentes: DGM",
+      "seo": "Tramitamos el permiso de reentrada en la DGM para residentes que salen de RD: solicitud, tasa, seguimiento y prórrogas si hacen falta.",
+      "intro": "Cuando un extranjero con residencia o con un proceso de residencia en trámite sale del país, puede necesitar un permiso de reentrada para volver sin perder su proceso; depende de su estatus. Si la salida se alarga, la DGM prevé prórrogas que se pagan aparte.",
+      "como": [
+        "Nos dices tus fechas de viaje y tu estatus migratorio actual.",
+        "Preparamos la solicitud del permiso y revisamos qué documentos exige la DGM.",
+        "Pagamos la tasa, depositamos y damos seguimiento hasta la aprobación."
+      ],
+      "entrega": "Recibes la solicitud depositada con su número y el permiso aprobado, escaneado y en original cuando la DGM lo emite.",
+      "faq": [
+        {
+          "q": "¿Quién lo necesita?",
+          "a": "Depende de tu estatus. Si tienes un proceso en trámite o una residencia con esa condición, normalmente sí. Revisamos tu caso antes de cobrar."
+        },
+        {
+          "q": "¿Y si me demoro más fuera?",
+          "a": "Existen prórrogas con su propia tasa. Te decimos cuándo conviene pedirlas."
+        },
+        {
+          "q": "¿Con cuánta anticipación?",
+          "a": "Mientras antes de tu viaje, mejor. Dejarlo para la semana del vuelo es lo que genera problemas."
+        },
+        {
+          "q": "¿Se puede pedir desde afuera?",
+          "a": "La parte documental se adelanta a distancia; avisamos qué paso necesita presencia."
+        }
+      ],
+      "relacionados": [
+        "renovacion_residencia_temporal",
+        "duplicado_carnet_residencia",
+        "movimientos_migratorios"
+      ]
+    },
+    "levantamiento_impedimento_salida": {
+      "title": "Levantamiento de Impedimento de Salida del País (DGM)",
+      "slug": "levantamiento-de-impedimento-de-salida",
+      "tax": 2000,
+      "fee": 2750,
+      "category": "viajes",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "ext",
+        "mundo"
+      ],
+      "desc": "Gestión para levantar un impedimento de salida registrado en Migración y poder viajar sin sorpresas.",
+      "incluye": [
+        "Pago de la tasa oficial de la DGM",
+        "Revisión del origen del impedimento",
+        "Preparación de la solicitud y de los documentos que lo respaldan",
+        "Depósito y seguimiento en la DGM",
+        "Aviso cuando el impedimento quede levantado"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Levantar un impedimento de salida en RD: DGM",
+      "seo": "Gestionamos el levantamiento de un impedimento de salida en la DGM: revisión, solicitud, depósito y seguimiento, para viajar sin sorpresas.",
+      "intro": "Un impedimento de salida impide abordar un vuelo y suele descubrirse en el aeropuerto. Suele venir de un proceso judicial o administrativo, y se levanta cuando la autoridad que lo ordenó lo autoriza y la DGM lo registra.",
+      "como": [
+        "Revisamos tu caso y de dónde viene el impedimento.",
+        "Preparamos la solicitud y los documentos que respaldan el levantamiento.",
+        "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta que quede levantado."
+      ],
+      "entrega": "Recibes la constancia del levantamiento, o la solicitud depositada con su número y el seguimiento hasta que se resuelva.",
+      "faq": [
+        {
+          "q": "¿Cómo sé si tengo un impedimento?",
+          "a": "Se confirma con una certificación de la DGM. Podemos tramitarla junto con la certificación de movimientos migratorios."
+        },
+        {
+          "q": "¿Quién lo levanta?",
+          "a": "La autoridad que lo ordenó, y la DGM lo registra. Te decimos cuál aplica a tu caso."
+        },
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "Depende de quién lo ordenó. Mientras antes empieces, mejor; no esperes al día del viaje."
+        },
+        {
+          "q": "¿Puedo hacerlo desde el exterior?",
+          "a": "En muchos casos sí, con un poder. Revisamos tu situación primero."
+        }
+      ],
+      "relacionados": [
+        "movimientos_migratorios",
+        "poderes_especiales",
+        "permiso_menores"
+      ]
+    },
+    "extension_estadia": {
+      "title": "Extensión de Estadía de Turista o Visitante (DGM)",
+      "slug": "extension-de-estadia",
+      "tax": 3500,
+      "fee": 2750,
+      "category": "viajes",
+      "paises": [
+        "us",
+        "es",
+        "mundo",
+        "ext"
+      ],
+      "desc": "Extensión del tiempo de estadía de un visitante en RD, para evitar el recargo por excederse al salir.",
+      "incluye": [
+        "Cálculo de la tasa según el tiempo adicional",
+        "Solicitud preparada y depositada",
+        "Pago de la tasa oficial de la DGM",
+        "Seguimiento hasta la aprobación",
+        "Aviso cuando tu extensión esté lista"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Extender la estadía en República Dominicana: DGM",
+      "seo": "Tramitamos la extensión de estadía de turistas y visitantes en RD con la DGM, para no pagar recargos al salir. Cotiza gratis.",
+      "intro": "Un visitante que se queda más del tiempo permitido paga un recargo al salir del país. Si tu familiar viene de visita y decide quedarse más, conviene pedir la extensión antes de que venza su estadía.",
+      "como": [
+        "Nos dices cuándo llegó el visitante y hasta cuándo quiere quedarse.",
+        "Calculamos la tasa según el tiempo adicional y preparamos la solicitud.",
+        "Pagamos la tasa, depositamos y damos seguimiento hasta la aprobación."
+      ],
+      "entrega": "Recibes la solicitud depositada con su número y la extensión aprobada, cuando la DGM la emite.",
+      "faq": [
+        {
+          "q": "¿Cuánto cuesta la tasa?",
+          "a": "La DGM la cobra según el tiempo de estadía. Verás el monto separado de nuestros honorarios en la cotización."
+        },
+        {
+          "q": "¿Cuándo debo pedirla?",
+          "a": "Antes de que venza el tiempo permitido al llegar."
+        },
+        {
+          "q": "¿Qué pasa si ya me pasé?",
+          "a": "La DGM cobra el recargo al salir. Escríbenos con tu caso y vemos cómo ordenarlo."
+        },
+        {
+          "q": "¿Sirve para extranjeros que visitan a su familia dominicana?",
+          "a": "Sí. Si un familiar extranjero te visita en RD y quiere quedarse más tiempo, esta es la vía. Revisamos su caso antes de cobrar."
+        }
+      ],
+      "relacionados": [
+        "permiso_reentrada",
+        "e_ticket",
+        "movimientos_migratorios"
+      ]
+    },
+    "permanencia_estudiante_extranjero": {
+      "title": "Permanencia para Estudiantes Extranjeros (DGM)",
+      "slug": "permanencia-estudiante-extranjero",
+      "tax": 7000,
+      "fee": 6000,
+      "category": "viajes",
+      "paises": [
+        "ext",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Permiso de permanencia en RD para estudiantes extranjeros, por primera vez, con expediente y depósito en la DGM.",
+      "incluye": [
+        "Pago de la tasa oficial de la DGM",
+        "Revisión de la carta de la institución educativa",
+        "Solicitud y documentos preparados",
+        "Depósito y seguimiento en la DGM",
+        "Aviso de cada paso hasta tu carné"
+      ],
+      "inst": [
+        "dgm"
+      ],
+      "seo_titulo": "Permanencia de estudiante extranjero en RD: DGM",
+      "seo": "Tramitamos la permanencia de estudiantes extranjeros en la DGM: solicitud, documentos, depósito y seguimiento, desde el exterior o en RD.",
+      "intro": "Un extranjero que estudia en RD, incluyendo muchos hijos de dominicanos nacidos afuera, necesita un permiso de permanencia como estudiante. Se pide por primera vez y se renueva, y depende de la carta de la institución educativa.",
+      "como": [
+        "Revisamos tu caso y la carta de tu centro de estudios.",
+        "Preparamos la solicitud con los documentos al día.",
+        "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta tu carné."
+      ],
+      "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando el carné esté listo.",
+      "faq": [
+        {
+          "q": "¿Aplica a hijos de dominicanos nacidos en el exterior?",
+          "a": "Depende de su nacionalidad y documentos. Lo revisamos primero, antes de cobrar nada."
+        },
+        {
+          "q": "¿Se renueva?",
+          "a": "Sí, la DGM tiene renovación de la permanencia con su propia tasa. Te avisamos antes del vencimiento."
+        },
+        {
+          "q": "¿Qué pide la DGM?",
+          "a": "Normalmente la carta de la institución educativa y documentos personales. Te damos la lista exacta."
+        },
+        {
+          "q": "¿Puedo empezar antes de llegar?",
+          "a": "Sí, la parte documental se adelanta desde afuera."
+        }
+      ],
+      "relacionados": [
+        "certificacion_estudios",
+        "apostilla_documentos",
+        "traduccion_documentos"
+      ]
+    },
     "pasaporte_vip": {
       "title": "Pasaporte Dominicano VIP (DGP)",
       "slug": "pasaporte-dominicano-vip",
@@ -3351,6 +3907,102 @@
         "Nombre completo de la persona del acta",
         "Cédula, o libro, folio y año del acta (si los tienes)",
         "País donde se usará el documento (para apostilla)"
+      ]
+    },
+    "residencia_permanente": {
+      "label": "Residencia permanente",
+      "items": [
+        "Carné o resolución de la residencia actual",
+        "Pasaporte vigente",
+        "Acta de nacimiento apostillada y traducida (si no la tiene en el expediente)",
+        "Antecedentes penales actualizados, según lo pida la DGM",
+        "Comprobación de solvencia económica: al menos 2 documentos (movimiento bancario de 3 meses, bienes, certificados financieros o contrato laboral)"
+      ]
+    },
+    "renovacion_residencia_temporal": {
+      "label": "Renovación residencia temporal",
+      "items": [
+        "Carné de residencia temporal actual",
+        "Pasaporte vigente",
+        "Solicitud en línea completa (caduca a los 90 días sin acción)",
+        "Comprobación de solvencia económica si la DGM la pide: al menos 2 documentos",
+        "Residencia laboral: contrato laboral notariado y legalizado, registro en la TSS y certificación laboral de la empresa"
+      ]
+    },
+    "renovacion_residencia_permanente": {
+      "label": "Renovación residencia permanente",
+      "items": [
+        "Carné de residencia permanente actual",
+        "Pasaporte vigente",
+        "Solicitud en línea completa (caduca a los 90 días sin acción)",
+        "Documentos adicionales que pida la DGM según el caso"
+      ]
+    },
+    "residencia_rentista_pensionado": {
+      "label": "Residencia rentista / pensionado",
+      "items": [
+        "Pasaporte vigente",
+        "Comprobante de la pensión, jubilación o renta, apostillado y traducido",
+        "Antecedentes penales apostillados del país de origen",
+        "Acta de nacimiento apostillada y traducida",
+        "Exámenes médicos en laboratorio autorizado por la DGM",
+        "Movimiento bancario de los últimos 3 meses"
+      ]
+    },
+    "residencia_inversionista": {
+      "label": "Residencia inversionista",
+      "items": [
+        "Pasaporte vigente",
+        "Prueba de la inversión (escritura, registro mercantil o certificación bancaria)",
+        "Antecedentes penales apostillados del país de origen",
+        "Acta de nacimiento apostillada y traducida",
+        "Exámenes médicos en laboratorio autorizado por la DGM"
+      ]
+    },
+    "duplicado_carnet_residencia": {
+      "label": "Duplicado carné de residencia",
+      "items": [
+        "Pasaporte vigente",
+        "Copia del carné perdido, si la hay",
+        "Declaración o denuncia de la pérdida, según pida la DGM",
+        "Fotos y datos actualizados"
+      ]
+    },
+    "permiso_reentrada": {
+      "label": "Permiso de reentrada",
+      "items": [
+        "Pasaporte vigente",
+        "Carné o constancia del proceso de residencia en trámite",
+        "Fechas de salida y regreso",
+        "Motivo del viaje, si la DGM lo pide"
+      ]
+    },
+    "levantamiento_impedimento_salida": {
+      "label": "Levantamiento de impedimento de salida",
+      "items": [
+        "Cédula o pasaporte",
+        "Documento o resolución que originó el impedimento",
+        "Autorización de la autoridad que lo ordenó",
+        "Poder, si se gestiona desde el exterior"
+      ]
+    },
+    "extension_estadia": {
+      "label": "Extensión de estadía",
+      "items": [
+        "Pasaporte vigente del visitante",
+        "Fecha de entrada al país",
+        "Fecha hasta la que desea quedarse",
+        "Datos de contacto en RD"
+      ]
+    },
+    "permanencia_estudiante_extranjero": {
+      "label": "Permanencia de estudiante",
+      "items": [
+        "Pasaporte vigente",
+        "Carta de la institución educativa",
+        "Acta de nacimiento apostillada y traducida",
+        "Antecedentes penales, si la DGM los pide",
+        "Datos del tutor o responsable en RD, si es menor"
       ]
     }
   },

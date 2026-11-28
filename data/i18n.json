@@ -3473,6 +3473,46 @@
         "acta_nacimiento": [
           "Dominican Birth Certificate (JCE)",
           "Dominican birth certificate in the JCE's single format, ready to apostille and sent wherever you are."
+        ],
+        "residencia_permanente": [
+          "Permanent Residency for Foreigners (DGM)",
+          "Application file and filing for Permanent Residency at the DGM, for those who already meet their category's requirements."
+        ],
+        "renovacion_residencia_temporal": [
+          "Temporary Residency Renewal (DGM)",
+          "Renewal of your temporary residency card at the DGM, in time to avoid monthly late fees."
+        ],
+        "renovacion_residencia_permanente": [
+          "Permanent Residency Renewal (DGM)",
+          "Renewal of your permanent residency card at the DGM, with no late fees and no rejected file."
+        ],
+        "residencia_rentista_pensionado": [
+          "Residency for Retirees, Pensioners and Annuitants (DGM)",
+          "Dominican residency for people who live on income, a pension or retirement funds from abroad, with the file and filing at the DGM."
+        ],
+        "residencia_inversionista": [
+          "Residency for Investors (DGM)",
+          "Dominican residency for those who invest in the country, with the file and filing at the DGM."
+        ],
+        "duplicado_carnet_residencia": [
+          "Residency Card Replacement for Loss (DGM)",
+          "Replacement of a temporary, permanent or definitive residency card when it is lost, stolen or damaged."
+        ],
+        "permiso_reentrada": [
+          "Re-entry Permit for Residents (DGM)",
+          "Permit that allows a foreign resident to leave and re-enter the DR without losing their immigration process."
+        ],
+        "levantamiento_impedimento_salida": [
+          "Lifting of Travel Ban (DGM)",
+          "Procedure to lift an exit ban registered at Immigration so you can travel without surprises."
+        ],
+        "extension_estadia": [
+          "Tourist or Visitor Stay Extension (DGM)",
+          "Extension of a visitor's authorized stay in the DR, to avoid the surcharge for overstaying at departure."
+        ],
+        "permanencia_estudiante_extranjero": [
+          "Stay Permit for Foreign Students (DGM)",
+          "Stay permit in the DR for foreign students, first-time, with the file and filing at the DGM."
         ]
       },
       "checklists": {
@@ -3650,6 +3690,102 @@
             "Full name of the person on the record",
             "ID number, or book, folio and year of the record (if you have them)",
             "Country where it will be used (for apostille)"
+          ]
+        ],
+        "residencia_permanente": [
+          "Permanent residency",
+          [
+            "Current residency card or resolution",
+            "Valid passport",
+            "Apostilled and translated birth certificate (if not already on file)",
+            "Updated criminal record, if the DGM requires it",
+            "Proof of financial solvency: at least 2 documents (3 months of bank statements, assets, financial certificates or employment contract)"
+          ]
+        ],
+        "renovacion_residencia_temporal": [
+          "Temporary residency renewal",
+          [
+            "Current temporary residency card",
+            "Valid passport",
+            "Completed online application (expires after 90 days without action)",
+            "Proof of financial solvency if the DGM requests it: at least 2 documents",
+            "Work-based residency: notarized and legalized employment contract, TSS registration and employer certification"
+          ]
+        ],
+        "renovacion_residencia_permanente": [
+          "Permanent residency renewal",
+          [
+            "Current permanent residency card",
+            "Valid passport",
+            "Completed online application (expires after 90 days without action)",
+            "Any additional documents the DGM requests for the case"
+          ]
+        ],
+        "residencia_rentista_pensionado": [
+          "Retiree / pensioner / annuitant residency",
+          [
+            "Valid passport",
+            "Proof of pension, retirement or income, apostilled and translated",
+            "Apostilled criminal record from the country of origin",
+            "Apostilled and translated birth certificate",
+            "Medical exams at a DGM-approved lab",
+            "Bank statements for the last 3 months"
+          ]
+        ],
+        "residencia_inversionista": [
+          "Investor residency",
+          [
+            "Valid passport",
+            "Proof of the investment (deed, commercial registry or bank certification)",
+            "Apostilled criminal record from the country of origin",
+            "Apostilled and translated birth certificate",
+            "Medical exams at a DGM-approved lab"
+          ]
+        ],
+        "duplicado_carnet_residencia": [
+          "Residency card replacement",
+          [
+            "Valid passport",
+            "Copy of the lost card, if available",
+            "Statement or report of the loss, as the DGM requires",
+            "Updated photos and details"
+          ]
+        ],
+        "permiso_reentrada": [
+          "Re-entry permit",
+          [
+            "Valid passport",
+            "Residency card or proof of the pending residency process",
+            "Departure and return dates",
+            "Reason for travel, if the DGM requests it"
+          ]
+        ],
+        "levantamiento_impedimento_salida": [
+          "Lifting of exit ban",
+          [
+            "ID card or passport",
+            "Document or ruling that originated the ban",
+            "Authorization from the authority that ordered it",
+            "Power of attorney, if handled from abroad"
+          ]
+        ],
+        "extension_estadia": [
+          "Stay extension",
+          [
+            "Visitor's valid passport",
+            "Date of entry into the country",
+            "Date until which they wish to stay",
+            "Contact details in the DR"
+          ]
+        ],
+        "permanencia_estudiante_extranjero": [
+          "Student stay permit",
+          [
+            "Valid passport",
+            "Letter from the educational institution",
+            "Apostilled and translated birth certificate",
+            "Criminal record, if the DGM requests it",
+            "Details of the guardian in the DR, if a minor"
           ]
         ]
       },
@@ -4109,6 +4245,46 @@
         "acta_nacimiento": [
           "Acte de naissance dominicain (JCE)",
           "Acte de naissance dominicain au format unique de la JCE, prêt à apostiller et envoyé où que vous soyez."
+        ],
+        "residencia_permanente": [
+          "Résidence permanente pour étrangers (DGM)",
+          "Constitution et dépôt du dossier de résidence permanente à la DGM, pour ceux qui remplissent déjà les conditions de leur catégorie."
+        ],
+        "renovacion_residencia_temporal": [
+          "Renouvellement de la résidence temporaire (DGM)",
+          "Renouvellement de votre carte de résidence temporaire à la DGM, à temps pour éviter les pénalités mensuelles de retard."
+        ],
+        "renovacion_residencia_permanente": [
+          "Renouvellement de la résidence permanente (DGM)",
+          "Renouvellement de votre carte de résidence permanente à la DGM, sans retard ni dossier renvoyé."
+        ],
+        "residencia_rentista_pensionado": [
+          "Résidence pour rentiers, pensionnés ou retraités (DGM)",
+          "Résidence en RD pour ceux qui vivent d'une rente, d'une pension ou d'une retraite de l'étranger, avec dossier et dépôt à la DGM."
+        ],
+        "residencia_inversionista": [
+          "Résidence pour investisseurs (DGM)",
+          "Résidence en RD pour ceux qui investissent dans le pays, avec dossier et dépôt à la DGM."
+        ],
+        "duplicado_carnet_residencia": [
+          "Duplicata de carte de résidence en cas de perte (DGM)",
+          "Duplicata de la carte de résidence temporaire, permanente ou définitive en cas de perte, vol ou dommage."
+        ],
+        "permiso_reentrada": [
+          "Permis de rentrée pour résidents (DGM)",
+          "Permis permettant à un résident étranger de quitter et de revenir en RD sans perdre sa procédure migratoire."
+        ],
+        "levantamiento_impedimento_salida": [
+          "Levée d'interdiction de sortie du territoire (DGM)",
+          "Démarche pour lever une interdiction de sortie enregistrée auprès de l'Immigration afin de voyager sans surprise."
+        ],
+        "extension_estadia": [
+          "Prolongation de séjour pour touriste ou visiteur (DGM)",
+          "Prolongation du séjour autorisé d'un visiteur en RD, pour éviter la majoration en cas de dépassement au départ."
+        ],
+        "permanencia_estudiante_extranjero": [
+          "Permis de séjour pour étudiants étrangers (DGM)",
+          "Permis de séjour en RD pour étudiants étrangers, première demande, avec dossier et dépôt à la DGM."
         ]
       },
       "checklists": {
@@ -4286,6 +4462,102 @@
             "Nom complet de la personne concernée",
             "Numéro de pièce d'identité, ou livre, folio et année de l'acte (si vous les avez)",
             "Pays où il sera utilisé (pour l'apostille)"
+          ]
+        ],
+        "residencia_permanente": [
+          "Résidence permanente",
+          [
+            "Carte ou résolution de la résidence actuelle",
+            "Passeport valide",
+            "Acte de naissance apostillé et traduit (s'il n'est pas déjà au dossier)",
+            "Casier judiciaire à jour, si la DGM l'exige",
+            "Preuve de solvabilité : au moins 2 documents (relevés bancaires de 3 mois, biens, certificats financiers ou contrat de travail)"
+          ]
+        ],
+        "renovacion_residencia_temporal": [
+          "Renouvellement résidence temporaire",
+          [
+            "Carte de résidence temporaire actuelle",
+            "Passeport valide",
+            "Demande en ligne complète (expire après 90 jours sans action)",
+            "Preuve de solvabilité si la DGM la demande : au moins 2 documents",
+            "Résidence pour travail : contrat de travail notarié et légalisé, inscription à la TSS et attestation de l'employeur"
+          ]
+        ],
+        "renovacion_residencia_permanente": [
+          "Renouvellement résidence permanente",
+          [
+            "Carte de résidence permanente actuelle",
+            "Passeport valide",
+            "Demande en ligne complète (expire après 90 jours sans action)",
+            "Documents supplémentaires demandés par la DGM selon le cas"
+          ]
+        ],
+        "residencia_rentista_pensionado": [
+          "Résidence rentier / pensionné",
+          [
+            "Passeport valide",
+            "Justificatif de pension, retraite ou rente, apostillé et traduit",
+            "Casier judiciaire apostillé du pays d'origine",
+            "Acte de naissance apostillé et traduit",
+            "Examens médicaux dans un laboratoire agréé par la DGM",
+            "Relevés bancaires des 3 derniers mois"
+          ]
+        ],
+        "residencia_inversionista": [
+          "Résidence investisseur",
+          [
+            "Passeport valide",
+            "Preuve de l'investissement (acte, registre du commerce ou attestation bancaire)",
+            "Casier judiciaire apostillé du pays d'origine",
+            "Acte de naissance apostillé et traduit",
+            "Examens médicaux dans un laboratoire agréé par la DGM"
+          ]
+        ],
+        "duplicado_carnet_residencia": [
+          "Duplicata carte de résidence",
+          [
+            "Passeport valide",
+            "Copie de la carte perdue, si disponible",
+            "Déclaration de perte, selon l'exigence de la DGM",
+            "Photos et informations à jour"
+          ]
+        ],
+        "permiso_reentrada": [
+          "Permis de rentrée",
+          [
+            "Passeport valide",
+            "Carte ou attestation de la procédure de résidence en cours",
+            "Dates de départ et de retour",
+            "Motif du voyage, si la DGM le demande"
+          ]
+        ],
+        "levantamiento_impedimento_salida": [
+          "Levée d'interdiction de sortie",
+          [
+            "Carte d'identité ou passeport",
+            "Document ou décision à l'origine de l'interdiction",
+            "Autorisation de l'autorité qui l'a ordonnée",
+            "Procuration, si la démarche se fait depuis l'étranger"
+          ]
+        ],
+        "extension_estadia": [
+          "Prolongation de séjour",
+          [
+            "Passeport valide du visiteur",
+            "Date d'entrée dans le pays",
+            "Date jusqu'à laquelle il souhaite rester",
+            "Coordonnées en RD"
+          ]
+        ],
+        "permanencia_estudiante_extranjero": [
+          "Permis de séjour étudiant",
+          [
+            "Passeport valide",
+            "Lettre de l'établissement d'enseignement",
+            "Acte de naissance apostillé et traduit",
+            "Casier judiciaire, si la DGM le demande",
+            "Coordonnées du tuteur en RD, si mineur"
           ]
         ]
       },
