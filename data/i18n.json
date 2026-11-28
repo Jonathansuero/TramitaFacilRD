@@ -3192,14 +3192,29 @@
       "Copié !"
     ],
     "track.pagar.ext": [
-      "Desde el exterior: transferencia internacional o remesa con depósito a una de estas cuentas, a nombre del titular. Si prefieres PayPal, pídenos el enlace por WhatsApp.",
-      "From abroad: international transfer or remittance deposited to one of these accounts, in the holder's name. If you prefer PayPal, ask us for the link on WhatsApp.",
-      "Depuis l'étranger : virement international ou transfert d'argent déposé sur l'un de ces comptes, au nom du titulaire. Si vous préférez PayPal, demandez-nous le lien sur WhatsApp."
+      "Desde el exterior puedes pagar por cualquiera de estos medios. Pídenos los datos por WhatsApp y te los enviamos al momento:",
+      "From abroad you can pay with any of these. Ask us for the details on WhatsApp and we will send them right away:",
+      "Depuis l'étranger, vous pouvez payer par l'un de ces moyens. Demandez-nous les informations sur WhatsApp et nous vous les envoyons aussitôt :"
     ],
     "track.pagar.fin": [
       "Cuando pagues, sube el recibo aquí abajo para que confirmemos tu pago.",
       "Once you pay, upload your receipt below so we can confirm your payment.",
       "Une fois le paiement effectué, téléversez votre reçu ci-dessous pour que nous le confirmions."
+    ],
+    "track.pagar.transf": [
+      "Transferencia internacional",
+      "International transfer",
+      "Virement international"
+    ],
+    "track.pagar.wa": [
+      "Pedir los datos de pago por WhatsApp",
+      "Ask for payment details on WhatsApp",
+      "Demander les informations de paiement sur WhatsApp"
+    ],
+    "wa.pagar": [
+      "Quiero pagar mi trámite {code}. ¿Me envías los datos de pago?",
+      "I want to pay for my request {code}. Can you send me the payment details?",
+      "Je veux payer ma démarche {code}. Pouvez-vous m'envoyer les informations de paiement ?"
     ]
   },
   "contenido": {
