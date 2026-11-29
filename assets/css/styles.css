@@ -93,8 +93,11 @@ section[id], #asesoria { scroll-margin-top: 5rem; }
 #mapa .mar { fill: #0b2a52; }
 .geo-pais { fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.28); stroke-width: .7; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .5s, stroke .5s; }
 .geo-pais.is-hq { fill: rgba(212,175,55,.34); stroke: rgba(212,175,55,.8); }
+.geo-pais.is-todos { fill: rgba(255,226,140,.42); stroke: rgba(255,236,170,.65); }
+.geo-pais.is-todos-suave { fill: rgba(255,226,140,.22); stroke: rgba(255,236,170,.4); }
 .geo-pais.is-eu { fill: rgba(212,175,55,.2); stroke: rgba(212,175,55,.55); }
-.geo-pais.is-on { fill: rgba(212,175,55,.82); stroke: #fff; stroke-width: 1.2; }
+.geo-pais.is-on { fill: rgba(212,175,55,.88); stroke: #fff; stroke-width: 1.2; }
+.geo-pais[data-id="214"].is-on { fill: #E0B93A; stroke: #fff; stroke-width: 1.6; }
 .nodo-oculto { display: none; }
 .ruta:not(.is-active) { opacity: 0; }
 .mapa-mar { fill: #fff; opacity: .22; font-size: 11px; letter-spacing: 6px; font-family: Inter, sans-serif; pointer-events: none; }
@@ -104,7 +107,7 @@ section[id], #asesoria { scroll-margin-top: 5rem; }
 @keyframes dashFlow { to { stroke-dashoffset: -26; } }
 .nodo { cursor: pointer; outline: none; }
 .nodo-punto { fill: #fff; stroke: var(--azul); stroke-width: 3; transition: all .3s; }
-.nodo-hq { fill: var(--rojo); stroke: #fff; }
+.nodo-hq { fill: var(--rojo); stroke: #fff; stroke-width: 2; }
 .nodo-glow { opacity: 0; transition: opacity .4s; }
 .nodo-label { paint-order: stroke; stroke: #0b2a52; stroke-width: 3.5px; stroke-linejoin: round; fill: #e2e8f0; font-size: 12px; font-weight: 700; font-family: Inter, sans-serif; transition: fill .3s; }
 .nodo:hover .nodo-punto, .nodo:focus-visible .nodo-punto { stroke: var(--oro); }
