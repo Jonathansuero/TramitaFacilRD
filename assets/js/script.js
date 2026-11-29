@@ -48,14 +48,17 @@
 
     function renderMapa() {
         const p = state.pais;
-        $$('#mapa .nodo').forEach(n => n.classList.toggle('is-active', n.dataset.pais === p || (p === 'ext' && n.dataset.pais === 'rd')));
+        // solo se ven el lugar elegido y Santo Domingo (la casa): el resto sería ruido sobre un mapa real
+        $$('#mapa .nodo').forEach(n => {
+            const activo = n.dataset.pais === p || (p === 'ext' && n.dataset.pais === 'rd');
+            n.classList.toggle('is-active', activo);
+            n.classList.toggle('nodo-oculto', !activo && n.dataset.pais !== 'rd');
+        });
         $$('#mapa .ruta').forEach(r => r.classList.remove('is-active'));
-        const ruta = { us: 'ruta-us', es: 'ruta-es', mundo: 'ruta-mundo' }[p];
+        const ruta = { us: 'ruta-us', es: 'ruta-es', mundo: 'ruta-mundo', ext: 'ruta-ext' }[p];
         if (ruta) $(ruta).classList.add('is-active');
-        if (p === 'ext') $$('#mapa [data-pais="ext"] .ruta').forEach(r => r.classList.add('is-active'));
         $('anilloExt').classList.toggle('is-on', p === 'ext');
-        const avion = $('avion');
-        if (ruta) { avion.querySelector('mpath').setAttribute('href', '#' + ruta); avion.style.display = ''; } else avion.style.display = 'none';
+        if (window.TF_MAPA_UI) window.TF_MAPA_UI.mostrar(p);
     }
 
     function renderPanel(animate) {
