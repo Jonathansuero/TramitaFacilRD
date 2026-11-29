@@ -89,6 +89,15 @@ section[id], #asesoria { scroll-margin-top: 5rem; }
 .pais-tab.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--rojo), var(--oro), var(--azul)); }
 
 /* ---------- Mapa SVG ---------- */
+#mapa { border-radius: 1rem; }
+#mapa .mar { fill: #0b2a52; }
+.geo-pais { fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.28); stroke-width: .7; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .5s, stroke .5s; }
+.geo-pais.is-hq { fill: rgba(212,175,55,.34); stroke: rgba(212,175,55,.8); }
+.geo-pais.is-eu { fill: rgba(212,175,55,.2); stroke: rgba(212,175,55,.55); }
+.geo-pais.is-on { fill: rgba(212,175,55,.82); stroke: #fff; stroke-width: 1.2; }
+.nodo-oculto { display: none; }
+.ruta:not(.is-active) { opacity: 0; }
+.mapa-mar { fill: #fff; opacity: .22; font-size: 11px; letter-spacing: 6px; font-family: Inter, sans-serif; pointer-events: none; }
 .ruta { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 2; stroke-dasharray: 6 7; }
 .ruta-fina { stroke-width: 1.2; }
 .ruta.is-active { stroke: var(--oro); stroke-width: 2.6; animation: dashFlow 1.2s linear infinite; }
@@ -97,7 +106,7 @@ section[id], #asesoria { scroll-margin-top: 5rem; }
 .nodo-punto { fill: #fff; stroke: var(--azul); stroke-width: 3; transition: all .3s; }
 .nodo-hq { fill: var(--rojo); stroke: #fff; }
 .nodo-glow { opacity: 0; transition: opacity .4s; }
-.nodo-label { fill: #e2e8f0; font-size: 12px; font-weight: 700; font-family: Inter, sans-serif; transition: fill .3s; }
+.nodo-label { paint-order: stroke; stroke: #0b2a52; stroke-width: 3.5px; stroke-linejoin: round; fill: #e2e8f0; font-size: 12px; font-weight: 700; font-family: Inter, sans-serif; transition: fill .3s; }
 .nodo:hover .nodo-punto, .nodo:focus-visible .nodo-punto { stroke: var(--oro); }
 .nodo.is-active .nodo-glow { opacity: 1; animation: glowPulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .nodo.is-active .nodo-punto { fill: var(--oro); stroke: #fff; }

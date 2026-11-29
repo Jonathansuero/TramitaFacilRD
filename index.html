@@ -92,38 +92,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="grid lg:grid-cols-12 gap-8 items-stretch">
             <div class="lg:col-span-7 rounded-3xl bg-gradient-to-br from-slate-900 to-domBlue p-4 sm:p-6 relative overflow-hidden">
                 <svg id="mapa" viewBox="0 0 600 340" class="w-full h-auto" role="img" aria-labelledby="mapaTitulo">
-                    <title id="mapaTitulo">TramitaFácil RD: República Dominicana, Estados Unidos, España y el mundo</title>
+                    <title id="mapaTitulo">Mapa: República Dominicana sombreada, con Estados Unidos, España y el mundo</title>
                     <defs>
-                        <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".12"/></pattern>
                         <radialGradient id="glow"><stop offset="0" stop-color="#D4AF37" stop-opacity=".55"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
                     </defs>
-                    <rect width="600" height="340" fill="url(#dots)"/>
-                    <path d="M40 60 Q120 30 210 55 Q245 90 215 130 Q190 160 150 170 Q95 165 70 135 Q35 100 40 60Z" fill="#ffffff" opacity=".07"/>
-                    <path d="M440 50 Q500 35 560 60 Q575 95 545 120 Q500 140 460 125 Q430 95 440 50Z" fill="#ffffff" opacity=".07"/>
-                    <path d="M225 228 Q250 214 285 222 Q300 234 282 244 Q250 250 230 242Z" fill="#ffffff" opacity=".12"/>
-                    <text x="300" y="322" text-anchor="middle" fill="#ffffff" opacity=".25" font-size="11" letter-spacing="6">ATLÁNTICO</text>
-                    <path id="ruta-us" class="ruta" d="M255 232 Q190 170 150 110"/>
-                    <path id="ruta-es" class="ruta" d="M262 228 Q380 40 500 92"/>
-                    <path id="ruta-mundo" class="ruta" d="M266 238 Q420 300 545 228"/>
-                    <circle id="avion" r="5" fill="#D4AF37"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto"><mpath href="#ruta-us"/></animateMotion></circle>
+                    <rect width="600" height="340" class="mar"/>
+                    <g id="geo"></g>
+                    <path id="ruta-us" class="ruta"/>
+                    <path id="ruta-es" class="ruta"/>
+                    <path id="ruta-mundo" class="ruta"/>
+                    <path id="ruta-ext" class="ruta ruta-fina"/>
+                    <circle id="avion" r="5" fill="#D4AF37"/>
                     <g class="nodo" data-pais="us" tabindex="0" role="button" aria-label="Estados Unidos">
-                        <circle cx="150" cy="110" r="26" fill="url(#glow)" class="nodo-glow"/><circle cx="150" cy="110" r="8" class="nodo-punto"/>
-                        <text x="150" y="82" text-anchor="middle" class="nodo-label">🇺🇸 New York · Miami</text></g>
+                        <g class="gpt" data-lat="40.71" data-lng="-74.0"><circle r="26" fill="url(#glow)" class="nodo-glow"/><circle r="8" class="nodo-punto"/><text y="-18" text-anchor="middle" class="nodo-label">🇺🇸 New York · Miami</text></g>
+                        <g class="gpt" data-lat="25.76" data-lng="-80.19"><circle r="6" class="nodo-punto"/></g></g>
                     <g class="nodo" data-pais="es" tabindex="0" role="button" aria-label="España y Europa">
-                        <circle cx="500" cy="92" r="26" fill="url(#glow)" class="nodo-glow"/><circle cx="500" cy="92" r="8" class="nodo-punto"/>
-                        <text x="500" y="64" text-anchor="middle" class="nodo-label">🇪🇸 Madrid · Europa</text></g>
+                        <g class="gpt" data-lat="40.42" data-lng="-3.70"><circle r="26" fill="url(#glow)" class="nodo-glow"/><circle r="8" class="nodo-punto"/><text y="-18" text-anchor="middle" class="nodo-label">🇪🇸 Madrid</text></g>
+                        <g class="gpt" data-lat="48.86" data-lng="2.35"><circle r="5.5" class="nodo-punto"/><text y="-12" text-anchor="middle" class="nodo-label">🇫🇷 París</text></g>
+                        <g class="gpt" data-lat="41.9" data-lng="12.5"><circle r="5.5" class="nodo-punto"/><text y="-12" text-anchor="middle" class="nodo-label">🇮🇹 Roma</text></g></g>
                     <g class="nodo" data-pais="mundo" tabindex="0" role="button" aria-label="Otros países">
-                        <circle cx="548" cy="226" r="26" fill="url(#glow)" class="nodo-glow"/><circle cx="548" cy="226" r="8" class="nodo-punto"/>
-                        <text x="548" y="200" text-anchor="middle" class="nodo-label">🌐 🇨🇦 🇮🇹 🇵🇷 🇨🇭</text></g>
+                        <g class="gpt" data-lat="43.65" data-lng="-79.38"><circle r="26" fill="url(#glow)" class="nodo-glow"/><circle r="8" class="nodo-punto"/><text y="-18" text-anchor="middle" class="nodo-label">🌐 🇨🇦 🇮🇹 🇵🇷 🇨🇭</text></g></g>
                     <g class="nodo" data-pais="rd" tabindex="0" role="button" aria-label="República Dominicana">
-                        <circle cx="258" cy="232" r="34" fill="url(#glow)" class="nodo-glow"/>
-                        <circle id="anilloExt" cx="258" cy="232" r="22" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 4" opacity="0"/>
-                        <circle cx="258" cy="232" r="10" class="nodo-punto nodo-hq"/>
-                        <text x="258" y="272" text-anchor="middle" class="nodo-label">🇩🇴 Santo Domingo</text></g>
+                        <g class="gpt" data-lat="18.4861" data-lng="-69.9312"><circle r="34" fill="url(#glow)" class="nodo-glow"/>
+                        <circle id="anilloExt" r="22" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 4" opacity="0"/>
+                        <circle r="10" class="nodo-punto nodo-hq"/>
+                        <text y="30" text-anchor="middle" class="nodo-label">🇩🇴 Santo Domingo</text></g></g>
                     <g class="nodo" data-pais="ext" tabindex="0" role="button" aria-label="Extranjeros">
-                        <circle cx="390" cy="180" r="7" class="nodo-punto"/>
-                        <text x="390" y="164" text-anchor="middle" class="nodo-label">🌍 Expats</text>
-                        <path class="ruta ruta-fina" d="M384 184 Q320 200 268 228"/></g>
+                        <g class="gpt" data-lat="26" data-lng="-42"><circle r="7" class="nodo-punto"/><text y="-16" text-anchor="middle" class="nodo-label">🌍 Expats</text></g></g>
+                    <text id="mapaMar" x="300" y="326" text-anchor="middle" class="mapa-mar">ATLÁNTICO</text>
                 </svg>
                 <div id="relojes" class="grid grid-cols-3 gap-2 mt-3"></div>
             </div>
@@ -315,6 +311,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/core.js"></script>
 <script src="/assets/js/cotizador.js"></script>
+<script src="/assets/js/mapa-data.js"></script>
+<script src="/assets/js/mapa.js"></script>
 <script src="/assets/js/script.js"></script>
 </body>
 </html>
