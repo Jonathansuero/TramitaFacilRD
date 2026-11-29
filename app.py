@@ -3261,6 +3261,30 @@ def _instituciones_estaticas(cat_: dict) -> str:
                    for i in cat_.get("instituciones", {}).values())
 
 
+def _imagen_servicio(serv: dict | None, sitio: str) -> str:
+    """Foto del trámite para la vista previa al compartir; si no tiene, la imagen general de la marca."""
+    if serv and serv.get("slug") and (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
+        return f'{sitio}/assets/img/servicios/{serv["slug"]}.jpg'
+    return f"{sitio}/assets/img/og-tramitafacil.png"
+
+
+def _vista_previa(url: str, titulo: str, desc: str, imagen: str, alt: str) -> str:
+    """Etiquetas Open Graph (lo que lee WhatsApp, Facebook e Instagram al pegar un enlace)."""
+    return f"""
+    <meta property="og:site_name" content="TramitaFácil RD">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_DO">
+    <meta property="og:url" content="{_atr(url)}">
+    <meta property="og:title" content="{_atr(titulo)}">
+    <meta property="og:description" content="{_atr(desc)}">
+    <meta property="og:image" content="{_atr(imagen)}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{_atr(alt)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{_atr(imagen)}">"""
+
+
 def pagina(nombre: str, sid: str = ""):
     """Sirve una página pública con canonical y Open Graph ya puestos (sin esperar al JavaScript)."""
     html = _leer_html(nombre)
@@ -3381,7 +3405,25 @@ def sin_www():
 
 @app.get("/")
 def inicio():
-    return pagina("index")
+    resp = pagina("index")
+    ids = [x.strip() for x in request.args.get("cesta", "").split(",") if x.strip()]
+    if ids and resp.status_code == 200:
+        # Enlace de cotización con varios trámites: la vista previa muestra el primero y los nombra
+        cat = catalogo_publico()
+        sitio = cat["config"].get("sitio", "").rstrip("/")
+        servs = [cat["servicios"][k] for k in dict.fromkeys(ids) if k in cat["servicios"]]
+        if servs:
+            nombres = [x["title"] for x in servs]
+            titulo = " + ".join(nombres) if len(nombres) <= 3 else f"{len(nombres)} trámites en RD"
+            html = resp.get_data(as_text=True)
+            for patron, valor in (('og:title', f"{titulo}: tu cotización | TramitaFácil RD"),
+                                  ('og:image:alt', f"{titulo} · TramitaFácil RD")):
+                html = re.sub(rf'(<meta property="{patron}" content=")[^"]*(")', lambda m: m.group(1) + _atr(valor) + m.group(2), html, count=1)
+            img = _imagen_servicio(servs[0], sitio)
+            html = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), html, count=1)
+            html = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), html, count=1)
+            resp.set_data(html)
+    return resp
 
 
 CIUDADES = ("nueva-york", "madrid", "miami", "boston", "barcelona")
@@ -3420,7 +3462,15 @@ def pagina_cotizar(slug: str):
     """Cotización de un trámite: precio detallado y datos del cliente. Página de uso, no de búsqueda (noindex)."""
     for sid, serv in catalogo_publico()["servicios"].items():
         if serv.get("slug") == slug:
-            resp = Response(_leer_html("cotizar"), mimetype="text/html")
+            cat = catalogo_publico()
+            sitio = cat["config"].get("sitio", "").rstrip("/")
+            html = _leer_html("cotizar")
+            # Al compartir la cotización (WhatsApp, Facebook) sale la foto y el nombre del trámite, no la imagen genérica
+            desc = " ".join((serv.get("desc") or "").split())[:200] or "Precio detallado de tu trámite en RD y formulario para enviar tus datos."
+            html = html.replace("</title>", "</title>" + _vista_previa(
+                f"{sitio}/cotizar/{slug}", f'{serv["title"]}: tu cotización | TramitaFácil RD', desc,
+                _imagen_servicio(serv, sitio), f'{serv["title"]} · TramitaFácil RD'), 1)
+            resp = Response(html, mimetype="text/html")
             resp.headers["X-Robots-Tag"] = "noindex, follow"
             return resp
     return redirect("/servicios", 302)

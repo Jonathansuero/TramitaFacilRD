@@ -1479,3 +1479,21 @@ def test_cotizacion_en_pdf(client):
     assert "Apostilla de Documentos" in texto and "TOTAL ESTIMADO" in texto and "Servicio Express" in texto
     assert client.get("/cotizacion.pdf?servicios=no_existe").status_code == 400
     assert client.get("/cotizacion.pdf").status_code == 400
+
+
+def test_vista_previa_al_compartir_cotizacion(client):
+    """El enlace de cotización (el que se manda por WhatsApp) trae la foto del trámite, no la imagen genérica."""
+    cat = CAT
+    sid, serv = next((k, v) for k, v in cat["servicios"].items() if v.get("slug") and v["slug"] == "visa-americana-ds160")
+    r = client.get(f"/cotizar/{serv['slug']}?moneda=USD&src=cotizacion")
+    html = r.get_data(as_text=True)
+    assert r.status_code == 200
+    assert f'/assets/img/servicios/{serv["slug"]}.jpg' in html.split('property="og:image"')[1][:160]
+    assert serv["title"] in html.split('property="og:title"')[1][:200]
+    assert r.headers.get("X-Robots-Tag", "").startswith("noindex")   # sigue sin salir en Google
+    # varios trámites en el enlace: la vista previa usa el primero
+    otros = [k for k, v in cat["servicios"].items() if k != sid][:1]
+    r2 = client.get(f"/?cesta={sid},{otros[0]}")
+    h2 = r2.get_data(as_text=True)
+    assert f'/assets/img/servicios/{serv["slug"]}.jpg' in h2.split('property="og:image"')[1][:160]
+    assert "twitter:image" in h2
