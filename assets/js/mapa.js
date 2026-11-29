@@ -19,11 +19,11 @@
     // Europa (se sombrea suave); España, Francia e Italia se sombrean fuerte y por separado
     const EUROPA = ['008','020','040','112','056','070','100','191','196','203','208','233','246','276','300','348','352','372','428','438','440','442','470','498','492','499','528','807','578','616','620','642','688','703','705','752','756','804','826'];
     const VISTAS = {
-        rd:    { b: [-74.2, 16.6, -66.4, 20.9], on: ['214'], ruta: null },
+        rd:    { b: [-95, 9, 20, 53],           on: ['214'], ruta: null },
         us:    { b: [-87, 16, -65, 44.5],       on: ['840'], ruta: 'ruta-us' },
         es:    { b: [-77, 14, 19, 52],          on: ['724', '250', '380'], eu: EUROPA, ruta: 'ruta-es' },
-        mundo: { b: [-95, 9, 20, 53],           on: ['124', '380', '630', '756'], ruta: 'ruta-mundo' },
-        ext:   { b: [-85, 8, 28, 48],           on: ['214'], ruta: 'ruta-ext' }
+        mundo: { b: [-95, 9, 20, 53],           on: ['124', '380', '630', '756'], todos: 'is-todos', ruta: 'ruta-mundo' },
+        ext:   { b: [-95, 9, 20, 53],           on: ['214'], todos: 'is-todos-suave', ruta: 'ruta-ext' }
     };
     const SD = [18.4861, -69.9312];
     const DESTINO = { 'ruta-us': [40.71, -74.0], 'ruta-es': [40.42, -3.70], 'ruta-mundo': [43.65, -79.38], 'ruta-ext': [26, -42] };
@@ -80,7 +80,7 @@
     }
     function mostrar(pais) {
         const V = VISTAS[pais] || VISTAS.rd;
-        Object.values(paths).forEach(p => p.classList.remove('is-on', 'is-hq', 'is-eu'));
+        Object.values(paths).forEach(p => { p.classList.remove('is-on', 'is-hq', 'is-eu', 'is-todos', 'is-todos-suave'); if (V.todos) p.classList.add(V.todos); });
         (V.eu || []).forEach(id => paths[id] && paths[id].classList.add('is-eu'));
         V.on.forEach(id => paths[id] && paths[id].classList.add('is-on'));
         if (!V.on.includes('214') && paths['214']) paths['214'].classList.add('is-hq');   // RD siempre se distingue como casa
