@@ -10,7 +10,7 @@ const load=f=>JSON.parse(fs.readFileSync('node_modules/world-atlas/'+f));
 const t50=load('countries-50m.json'), t10=load('countries-10m.json'), t110=load('countries-110m.json');
 const f50=feature(t50,t50.objects.countries).features, f10=feature(t10,t10.objects.countries).features;
 const hi=new Set(['214','332']);
-const mid=new Set(['840','724','380','756','630','192','388','044','308','028','659','662','670','052']);
+const mid=new Set(['250','840','724','380','756','630','192','388','044','308','028','659','662','670','052']);
 const f110=feature(t110,t110.objects.countries).features;
 const out={};
 for(const f of f110){ if(hi.has(f.id)||mid.has(f.id)) continue; const d=path(f); if(d) out[f.id]=d; }

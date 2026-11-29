@@ -16,10 +16,12 @@
     const py = lat => -R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
 
     // 214 República Dominicana · 840 EE.UU. · 724 España · 124 Canadá · 380 Italia · 630 Puerto Rico · 756 Suiza · 332 Haití
+    // Europa (se sombrea suave); España, Francia e Italia se sombrean fuerte y por separado
+    const EUROPA = ['008','020','040','112','056','070','100','191','196','203','208','233','246','276','300','348','352','372','428','438','440','442','470','498','492','499','528','807','578','616','620','642','688','703','705','752','756','804','826'];
     const VISTAS = {
         rd:    { b: [-74.2, 16.6, -66.4, 20.9], on: ['214'], ruta: null },
         us:    { b: [-87, 16, -65, 44.5],       on: ['840'], ruta: 'ruta-us' },
-        es:    { b: [-77, 14, 4, 45.5],         on: ['724'], ruta: 'ruta-es' },
+        es:    { b: [-77, 14, 19, 52],          on: ['724', '250', '380'], eu: EUROPA, ruta: 'ruta-es' },
         mundo: { b: [-95, 9, 20, 53],           on: ['124', '380', '630', '756'], ruta: 'ruta-mundo' },
         ext:   { b: [-85, 8, 28, 48],           on: ['214'], ruta: 'ruta-ext' }
     };
@@ -78,12 +80,13 @@
     }
     function mostrar(pais) {
         const V = VISTAS[pais] || VISTAS.rd;
-        Object.values(paths).forEach(p => p.classList.remove('is-on', 'is-hq'));
+        Object.values(paths).forEach(p => p.classList.remove('is-on', 'is-hq', 'is-eu'));
+        (V.eu || []).forEach(id => paths[id] && paths[id].classList.add('is-eu'));
         V.on.forEach(id => paths[id] && paths[id].classList.add('is-on'));
         if (!V.on.includes('214') && paths['214']) paths['214'].classList.add('is-hq');   // RD siempre se distingue como casa
         rutaActiva = V.ruta;
         cancelAnimationFrame(planeRaf); volar(0);
-        svg.querySelector('#mapaTitulo').textContent = pais === 'rd' ? 'Mapa de la República Dominicana' : 'Mapa: República Dominicana y ' + ({ us: 'Estados Unidos', es: 'España', mundo: 'el mundo', ext: 'el exterior' }[pais] || '');
+        svg.querySelector('#mapaTitulo').textContent = pais === 'rd' ? 'Mapa de la República Dominicana' : 'Mapa: República Dominicana y ' + ({ us: 'Estados Unidos', es: 'Europa (España, Francia e Italia)', mundo: 'el mundo', ext: 'el exterior' }[pais] || '');
         const mar = document.getElementById('mapaMar'); if (mar) mar.style.display = (pais === 'es' || pais === 'ext' || pais === 'mundo') ? '' : 'none';
         ir(vistaDe(V.b));
     }

@@ -93,6 +93,7 @@ section[id], #asesoria { scroll-margin-top: 5rem; }
 #mapa .mar { fill: #0b2a52; }
 .geo-pais { fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.28); stroke-width: .7; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .5s, stroke .5s; }
 .geo-pais.is-hq { fill: rgba(212,175,55,.34); stroke: rgba(212,175,55,.8); }
+.geo-pais.is-eu { fill: rgba(212,175,55,.2); stroke: rgba(212,175,55,.55); }
 .geo-pais.is-on { fill: rgba(212,175,55,.82); stroke: #fff; stroke-width: 1.2; }
 .nodo-oculto { display: none; }
 .ruta:not(.is-active) { opacity: 0; }
