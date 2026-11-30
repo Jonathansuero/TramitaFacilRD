@@ -3378,6 +3378,10 @@
           "European Schengen Visa",
           "Schengen file: bookings, travel insurance, form and BLS consular appointment."
         ],
+        "pase_rapido_aeropuerto": [
+          "Airport Fast Pass",
+          "Fast pass at the airport so you don't lose time in lines on your travel day."
+        ],
         "e_ticket": [
           "DR Travel E-Ticket Form",
           "Mandatory digital entry/exit form for the Dominican immigration authority."
@@ -4149,6 +4153,10 @@
         "visa_europea": [
           "Visa Schengen européen",
           "Dossier Schengen : réservations, assurance voyage, formulaire et rendez-vous BLS."
+        ],
+        "pase_rapido_aeropuerto": [
+          "Passage rapide à l'aéroport",
+          "Passage rapide à l'aéroport pour ne pas perdre de temps dans les files le jour du voyage."
         ],
         "e_ticket": [
           "Formulaire E-Ticket de voyage RD",
