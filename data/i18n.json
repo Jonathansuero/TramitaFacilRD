@@ -751,6 +751,21 @@
       "This price includes",
       "Ce prix comprend"
     ],
+    "inc.tasa": [
+      "Tasa oficial",
+      "Official fee",
+      "Taxe officielle"
+    ],
+    "inc.itbis": [
+      "ITBIS (18%)",
+      "VAT / ITBIS (18%)",
+      "ITBIS (18 %)"
+    ],
+    "inc.honorarios": [
+      "Honorarios de TramitaFácil RD",
+      "TramitaFácil RD service fee",
+      "Honoraires de TramitaFácil RD"
+    ],
     "calc.nota": [
       "*Montos estimados sujetos a confirmación. Cotización disponible durante 48 horas.",
       "*Estimated amounts, subject to confirmation. Quote valid for 48 hours.",
