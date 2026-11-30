@@ -525,9 +525,63 @@
         }
       ],
       "relacionados": [
-        "pasaporte_normal",
         "permiso_menores",
-        "visa_ds160"
+        "visa_ds160",
+        "pase_rapido_aeropuerto"
+      ]
+    },
+    "pase_rapido_aeropuerto": {
+      "title": "Pase Rápido en Aeropuerto",
+      "slug": "pase-rapido-aeropuerto",
+      "tax": 0,
+      "fee": 350,
+      "category": "viajes",
+      "paises": [
+        "us",
+        "es",
+        "ext",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Paso rápido en el aeropuerto para que no pierdas tiempo en filas el día de tu viaje.",
+      "incluye": [
+        "El pase rápido es gratis: solo pagas la gestión de TramitaFácil",
+        "Solicitud y gestión de tu pase por nosotros",
+        "Instrucciones claras de cómo usarlo el día del viaje",
+        "Te avisamos por WhatsApp cuando tu pase esté listo"
+      ],
+      "inst": [],
+      "seo_titulo": "Pase rápido en aeropuerto: sin filas el día de tu viaje",
+      "seo": "Gestionamos tu pase rápido en el aeropuerto para que pases sin filas largas. El pase es gratis; solo pagas la gestión de TramitaFácil RD. Cotiza hoy.",
+      "intro": "El pase rápido te permite moverte con más agilidad en el aeropuerto el día del viaje, sin perder horas en filas. El pase en sí no tiene costo: lo que cobramos es la gestión para solicitarlo y dejarlo listo por ti.",
+      "como": [
+        "Nos das tus datos de viaje y de pasaporte.",
+        "Gestionamos la solicitud de tu pase rápido.",
+        "Te lo enviamos con las instrucciones para usarlo en el aeropuerto."
+      ],
+      "entrega": "Recibes tu pase rápido listo para usar, con las instrucciones del día del viaje, por correo o WhatsApp.",
+      "faq": [
+        {
+          "q": "¿Tiene costo el pase rápido?",
+          "a": "El pase en sí es gratis. Solo pagas nuestra gestión, que ves completa en la cotización."
+        },
+        {
+          "q": "¿Viene incluido en el pasaporte?",
+          "a": "Sí, lo incluimos al gestionar tu pasaporte. Si ya tienes pasaporte, puedes pedir solo el pase rápido."
+        },
+        {
+          "q": "¿Cuándo debo pedirlo?",
+          "a": "Lo ideal es pedirlo con tiempo antes de tu vuelo. Escríbenos con tu fecha de viaje y te confirmamos si llegamos a tiempo."
+        },
+        {
+          "q": "¿Qué datos necesitas de mí?",
+          "a": "Tu nombre completo tal como aparece en el pasaporte y los datos de tu viaje. Con eso empezamos."
+        }
+      ],
+      "relacionados": [
+        "pasaporte_electronico",
+        "pasaporte_vip",
+        "e_ticket"
       ]
     },
     "permiso_menores": {
@@ -1225,8 +1279,8 @@
       ],
       "relacionados": [
         "pasaporte_electronico",
-        "pasaporte_normal",
-        "e_ticket"
+        "e_ticket",
+        "pase_rapido_aeropuerto"
       ],
       "destacado": "Retira tu pasaporte el mismo día"
     },
@@ -1249,6 +1303,7 @@
         "Orientación de los documentos a depositar",
         "Acompañamiento hasta la entrega",
         "Revisamos tus documentos antes de la cita para que no te la rechacen",
+        "Pase rápido en aeropuerto",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
@@ -1308,6 +1363,7 @@
         "Orientación sobre los documentos que debes llevar",
         "Si vives fuera, te decimos qué consulado te corresponde",
         "Revisamos tus documentos antes de la cita para que no te la rechacen",
+        "Pase rápido en aeropuerto",
         "Te avisamos por WhatsApp cuando tu pasaporte esté listo para retirar"
       ],
       "inst": [
@@ -1341,9 +1397,9 @@
         }
       ],
       "relacionados": [
-        "pasaporte_normal",
         "pasaporte_vip",
-        "e_ticket"
+        "e_ticket",
+        "pase_rapido_aeropuerto"
       ]
     },
     "visa_ds160": {
