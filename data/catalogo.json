@@ -203,7 +203,10 @@
         "Revisión de qué categoría de residencia te corresponde",
         "Expediente completo, con documentos legalizados y traducidos si hace falta",
         "Depósito en la DGM",
-        "Seguimiento hasta el carné de residencia"
+        "Seguimiento hasta el carné de residencia",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te recordamos la fecha de vencimiento para que no caigas en multas",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -257,7 +260,9 @@
         "Formulario I-90 lleno y revisado",
         "Expediente con copias y fotos que pide USCIS",
         "Instrucciones paso a paso para enviarlo",
-        "Guía de lo que viene después: recibo, biométricos y tiempos"
+        "Guía de lo que viene después: recibo, biométricos y tiempos",
+        "Revisamos tu formulario para evitar errores que retrasen tu renovación",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "uscis"
@@ -313,7 +318,9 @@
         "Revisión de quién pide a quién y qué evidencia hace falta",
         "Guía de qué actas y documentos dominicanos hay que legalizar y apostillar (se cotizan aparte)",
         "Formulario I-130 lleno y evidencias subidas al sistema",
-        "Seguimiento con tu número de recibo"
+        "Seguimiento con tu número de recibo",
+        "Revisamos el formulario y las pruebas para evitar solicitudes de evidencia adicional",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "uscis",
@@ -370,7 +377,9 @@
         "Pago de la tasa de la DGM",
         "Solicitud en Migración y seguimiento",
         "Certificación en PDF",
-        "Original por courier si lo necesitas"
+        "Original por courier si lo necesitas",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -424,7 +433,10 @@
         "Formulario de solicitud lleno y revisado",
         "Reservas de vuelo y hotel",
         "Seguro de viaje",
-        "Revisión del expediente completo antes de la cita"
+        "Revisión del expediente completo antes de la cita",
+        "Lista de verificación del expediente, para que no te la rechacen por papeles incompletos",
+        "Te orientamos sobre el consulado y el centro que te corresponden",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "consulados_ext"
@@ -479,7 +491,8 @@
       "incluye": [
         "Formulario de entrada o salida lleno por nosotros",
         "Revisión de que todo coincida con el pasaporte",
-        "Código QR listo para el aeropuerto, por correo o WhatsApp"
+        "Código QR listo para el aeropuerto, por correo o WhatsApp",
+        "Revisamos tus datos para que no tengas problemas al llegar al aeropuerto"
       ],
       "inst": [
         "dgm"
@@ -535,7 +548,9 @@
         "Revisión de qué firmas hacen falta",
         "Redacción de la autorización notarial",
         "Depósito en Migración y seguimiento",
-        "Permiso entregado antes del viaje (escaneado y original)"
+        "Permiso entregado antes del viaje (escaneado y original)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm",
@@ -592,7 +607,10 @@
         "Revisión de que tu categoría y tu tiempo de residencia aplican",
         "Expediente completo, con documentos legalizados y traducidos si hace falta",
         "Depósito en la DGM",
-        "Seguimiento hasta el carné de residencia"
+        "Seguimiento hasta el carné de residencia",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te recordamos la fecha de vencimiento para que no caigas en multas",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -646,7 +664,10 @@
         "Revisión de tu categoría y de lo que la DGM pide hoy",
         "Documentos listos y cargados en la plataforma",
         "Depósito y seguimiento en la DGM",
-        "Aviso de cada paso hasta tu nuevo carné"
+        "Aviso de cada paso hasta tu nuevo carné",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te recordamos la fecha de vencimiento para que no caigas en multas",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -700,7 +721,10 @@
         "Revisión de la vigencia de tu carné y de lo que pide la DGM",
         "Documentos listos y cargados en la plataforma",
         "Depósito y seguimiento en la DGM",
-        "Aviso de cada paso hasta tu nuevo carné"
+        "Aviso de cada paso hasta tu nuevo carné",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te recordamos la fecha de vencimiento para que no caigas en multas",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -756,7 +780,9 @@
         "Revisión de cómo demostrar tu renta o pensión",
         "Expediente completo, con la guía de qué documentos apostillar y traducir (se cotizan aparte)",
         "Depósito en la DGM",
-        "Seguimiento hasta el carné de residencia"
+        "Seguimiento hasta el carné de residencia",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -812,7 +838,9 @@
         "Revisión de tu inversión y cómo documentarla",
         "Expediente completo, con la guía de qué documentos apostillar y traducir (se cotizan aparte)",
         "Depósito en la DGM",
-        "Seguimiento hasta el carné de residencia"
+        "Seguimiento hasta el carné de residencia",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -866,7 +894,9 @@
         "Revisión de lo que pide la DGM en tu caso",
         "Solicitud y documentos preparados",
         "Depósito y seguimiento en la DGM",
-        "Aviso cuando tu duplicado esté listo"
+        "Aviso cuando tu duplicado esté listo",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -923,7 +953,10 @@
         "Revisión de tu estatus y de cuánto tiempo estarás fuera",
         "Solicitud preparada y depositada en la DGM",
         "Seguimiento hasta que esté aprobado",
-        "Prórrogas si las necesitas (se cotizan aparte)"
+        "Prórrogas si las necesitas (se cotizan aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te recordamos la fecha de vencimiento para que no caigas en multas",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -980,7 +1013,9 @@
         "Revisión del origen del impedimento",
         "Preparación de la solicitud y de los documentos que lo respaldan",
         "Depósito y seguimiento en la DGM",
-        "Aviso cuando el impedimento quede levantado"
+        "Aviso cuando el impedimento quede levantado",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -1036,7 +1071,10 @@
         "Solicitud preparada y depositada",
         "Pago de la tasa oficial de la DGM",
         "Seguimiento hasta la aprobación",
-        "Aviso cuando tu extensión esté lista"
+        "Aviso cuando tu extensión esté lista",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te recordamos la fecha de vencimiento para que no caigas en multas",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -1092,7 +1130,9 @@
         "Revisión de la carta de la institución educativa",
         "Solicitud y documentos preparados",
         "Depósito y seguimiento en la DGM",
-        "Aviso de cada paso hasta tu carné"
+        "Aviso de cada paso hasta tu carné",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgm"
@@ -1149,7 +1189,9 @@
         "Toma de foto",
         "Toma de huellas",
         "Orientación sobre los documentos que debes llevar",
-        "Pase rápido en aeropuerto"
+        "Pase rápido en aeropuerto",
+        "Revisamos tus documentos antes, para que no pierdas tu cita de urgencia",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "pasaportes"
@@ -1205,7 +1247,9 @@
         "Pago del impuesto",
         "Te conseguimos la cita",
         "Orientación de los documentos a depositar",
-        "Acompañamiento hasta la entrega"
+        "Acompañamiento hasta la entrega",
+        "Revisamos tus documentos antes de la cita para que no te la rechacen",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "pasaportes"
@@ -1262,7 +1306,9 @@
         "Toma de foto",
         "Toma de huellas",
         "Orientación sobre los documentos que debes llevar",
-        "Si vives fuera, te decimos qué consulado te corresponde"
+        "Si vives fuera, te decimos qué consulado te corresponde",
+        "Revisamos tus documentos antes de la cita para que no te la rechacen",
+        "Te avisamos por WhatsApp cuando tu pasaporte esté listo para retirar"
       ],
       "inst": [
         "pasaportes"
@@ -1315,7 +1361,10 @@
         "Formulario DS-160 lleno y revisado",
         "Creación de tu perfil en el sistema de citas",
         "Cita en el consulado agendada",
-        "Preparación para la entrevista: qué llevar y qué te van a preguntar"
+        "Preparación para la entrevista: qué llevar y qué te van a preguntar",
+        "Revisamos tus respuestas para evitar errores que compliquen tu visa",
+        "Guía de las preguntas más comunes de la entrevista",
+        "Te acompañamos por WhatsApp hasta el día de tu cita"
       ],
       "inst": [
         "embajada_eeuu"
@@ -1370,7 +1419,9 @@
         "Pago de la tasa de la JCE",
         "Solicitud y retiro en la JCE (el mismo día si se pide temprano)",
         "Certificación escaneada en PDF",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -1425,7 +1476,10 @@
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
         "Acta escaneada en PDF",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Revisamos que tus datos estén correctos antes de solicitarla",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -1481,7 +1535,9 @@
         "Redacción del poder con el alcance exacto que necesitas",
         "Borrador en PDF para que lo revises antes de firmar",
         "Instrucciones para firmarlo en el consulado o ante notario de tu país",
-        "Seguimiento de la gestión para la que se usa el poder"
+        "Seguimiento de la gestión para la que se usa el poder",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "notarios",
@@ -1537,7 +1593,9 @@
         "Pago de la tasa de la JCE",
         "Revisión de qué tipo de corrección aplica",
         "Depósito y seguimiento en la JCE",
-        "Acta corregida en PDF y original por courier"
+        "Acta corregida en PDF y original por courier",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -1594,7 +1652,9 @@
         "Redacción del contrato con tus condiciones (monto, plazo, depósito)",
         "Borrador en PDF para que lo revisen las dos partes",
         "Firma ante notario coordinada",
-        "Copia legalizada para cada parte"
+        "Copia legalizada para cada parte",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "notarios"
@@ -1648,7 +1708,9 @@
         "Pago de los gastos notariales",
         "Redacción del acto con los datos de la pareja y los testigos",
         "Firma ante notario coordinada",
-        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)"
+        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "notarios"
@@ -1703,7 +1765,9 @@
         "Pago de los gastos notariales",
         "Redacción con el texto que espera la institución que te la pide",
         "Firma ante notario coordinada",
-        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)"
+        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "notarios"
@@ -1757,7 +1821,9 @@
         "Redacción del contrato según el acuerdo de las partes",
         "Borrador en PDF para revisar antes de firmar",
         "Firma ante notario coordinada",
-        "Copia legalizada para cada parte"
+        "Copia legalizada para cada parte",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "notarios"
@@ -1813,7 +1879,9 @@
         "Redacción de las estipulaciones (bienes, pensión, hijos)",
         "Firma ante notario de ambas partes",
         "Depósito en el tribunal y seguimiento",
-        "Sentencia e inscripción en el acta, en original y escaneadas"
+        "Sentencia e inscripción en el acta, en original y escaneadas",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "poder_judicial",
@@ -1870,7 +1938,9 @@
         "Revisión del certificado de título y de la carga",
         "Documentos que exige el Registro (incluida la carta de saldo del banco)",
         "Depósito y seguimiento",
-        "Certificado de título actualizado, en original y escaneado"
+        "Certificado de título actualizado, en original y escaneado",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "ji",
@@ -1926,7 +1996,9 @@
         "Pago de la tasa de Jurisdicción Inmobiliaria",
         "Solicitud en el Registro Inmobiliario",
         "Certificación en PDF y original",
-        "Explicación clara de cada carga que aparezca"
+        "Explicación clara de cada carga que aparezca",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "ji"
@@ -1982,7 +2054,8 @@
         "Revisión de tu propiedad en la DGII: declaración, exención y deuda",
         "Cálculo del impuesto o solicitud de exención",
         "Pago y comprobante",
-        "Certificación de estar al día con la DGII"
+        "Certificación de estar al día con la DGII",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgii"
@@ -2037,7 +2110,8 @@
         "Revisión del contrato para confirmar que el depósito aplica",
         "Depósito a nombre de quien corresponde",
         "Comprobante que sirve como prueba de pago",
-        "Depósito mensual al día si lo necesitas"
+        "Depósito mensual al día si lo necesitas",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "bagricola"
@@ -2092,7 +2166,8 @@
         "Pago de los impuestos de la licencia",
         "Te conseguimos la cita en INTRANT",
         "Lista exacta de lo que debes llevar el día de la cita",
-        "Comprobante de pago"
+        "Comprobante de pago",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "intrant"
@@ -2144,7 +2219,9 @@
         "Pago de la tasa de la DGII",
         "Verificación de quién puso la oposición",
         "Carta de saldo o liberación gestionada",
-        "Depósito y seguimiento hasta que el vehículo quede libre"
+        "Depósito y seguimiento hasta que el vehículo quede libre",
+        "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgii",
@@ -2198,7 +2275,9 @@
         "Pago de la tasa de la DGII",
         "Solicitud en la DGII",
         "Certificación en PDF y original por courier",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
+        "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgii"
@@ -2250,7 +2329,9 @@
         "Pago de la tasa de la DGII",
         "Denuncia de pérdida en la Policía Nacional",
         "Publicación del aviso en el periódico",
-        "Depósito en la DGII y retiro de la matrícula nueva"
+        "Depósito en la DGII y retiro de la matrícula nueva",
+        "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgii"
@@ -2305,7 +2386,9 @@
         "Pago del impuesto de traspaso",
         "Verificación en la DGII de que el vehículo está al día y sin oposición",
         "Redacción y legalización del acto de venta",
-        "Matrícula nueva a nombre del comprador, en mano o por courier"
+        "Matrícula nueva a nombre del comprador, en mano o por courier",
+        "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgii",
@@ -2361,7 +2444,8 @@
         "Consulta de lo que debe tu vehículo o tu RNC",
         "Liquidación y pago",
         "Comprobantes de pago",
-        "Certificación de estar al día con la DGII"
+        "Certificación de estar al día con la DGII",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "dgii"
@@ -2412,7 +2496,8 @@
       "incluye": [
         "Reporte oficial con historial de accidentes, millaje y robos",
         "Entrega en PDF por correo",
-        "Puntos de alerta señalados antes de comprar"
+        "Puntos de alerta señalados antes de comprar",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "carfax"
@@ -2465,7 +2550,8 @@
       "incluye": [
         "Consulta de tus multas con tu cédula o tu placa",
         "Detalle de cada multa: fecha y monto",
-        "Pago y comprobante de cada una"
+        "Pago y comprobante de cada una",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "digesett",
@@ -2521,7 +2607,9 @@
         "Pago de la tasa del MESCYT",
         "Depósito para firma y legalización",
         "Título legalizado en PDF y original por courier",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "mescyt"
@@ -2576,7 +2664,9 @@
         "Pago de la tasa de la institución",
         "Depósito en el MINERD o el MESCYT para legalizar",
         "Récord en PDF y original por courier",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "minerd",
@@ -2632,7 +2722,9 @@
         "Pago de la tasa de la institución",
         "Solicitud y retiro en el MINERD o en tu universidad",
         "Certificación en PDF y original por courier",
-        "Lista para legalizar o apostillar (la apostilla se cotiza aparte)"
+        "Lista para legalizar o apostillar (la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "minerd",
@@ -2689,7 +2781,8 @@
         "Redacción y diseño con el formato que piden en tu país destino",
         "En español o en inglés",
         "Entrega en PDF listo para enviar",
-        "Archivo en Word para que lo actualices tú"
+        "Archivo en Word para que lo actualices tú",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [],
       "digital": true,
@@ -2741,7 +2834,9 @@
         "Pago de las tasas del MESCYT y la PGR",
         "Revisión de lo que exige tu profesión",
         "Expediente completo: título legalizado, récord y antecedentes",
-        "Depósito y seguimiento hasta el decreto o la resolución"
+        "Depósito y seguimiento hasta el decreto o la resolución",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "mescyt",
@@ -2798,7 +2893,9 @@
         "Retiro del documento, o lo sacamos primero si hace falta",
         "Depósito en Cancillería y retiro de la apostilla",
         "Documento apostillado en PDF el mismo día",
-        "Original por courier a donde estés"
+        "Original por courier a donde estés",
+        "Te decimos si el país donde lo usarás exige otros pasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "mirex"
@@ -2853,7 +2950,9 @@
         "Pago de la tasa de la institución (JCE, MESCYT, MINERD o PGR)",
         "Depósito en la institución que corresponde",
         "Documento legalizado en PDF y original por courier",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)"
+        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce",
@@ -2912,7 +3011,9 @@
         "Traducción por intérprete judicial autorizado",
         "Firma del intérprete",
         "Entrega en PDF y original",
-        "Idiomas: inglés, francés, italiano y alemán"
+        "Idiomas: inglés, francés, italiano y alemán",
+        "Entrega en PDF para que lo envíes de inmediato",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "interpretes"
@@ -2963,7 +3064,8 @@
       "incluye": [
         "Revisión de tu tesis en Turnitin",
         "Sin guardarla en el repositorio",
-        "Informe en PDF con el porcentaje y las fuentes que coinciden"
+        "Informe en PDF con el porcentaje y las fuentes que coinciden",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [],
       "digital": true,
@@ -3019,7 +3121,9 @@
         "Registro del nombre comercial en ONAPI",
         "Redacción de estatutos y documentos de constitución",
         "Registro Mercantil",
-        "RNC en la DGII"
+        "RNC en la DGII",
+        "Te orientamos sobre RNC y obligaciones fiscales para empezar en regla",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "onapi",
@@ -3074,7 +3178,9 @@
         "Pago de la tasa de ONAPI",
         "Verificación de que el nombre está disponible antes de pagar",
         "Solicitud preparada y depositada",
-        "Certificado de registro en original y escaneado"
+        "Certificado de registro en original y escaneado",
+        "Te orientamos sobre qué hacer después para proteger tu marca",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "onapi"
@@ -3253,7 +3359,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3308,7 +3416,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3363,7 +3473,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3418,7 +3530,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3473,7 +3587,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3528,7 +3644,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3583,7 +3701,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3638,7 +3758,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
@@ -3693,7 +3815,9 @@
         "Pago de la tasa oficial de la JCE",
         "Solicitud del servicio VIP en la JCE",
         "Certificación escaneada en PDF",
-        "Seguimiento con tu código de expediente"
+        "Seguimiento con tu código de expediente",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
         "jce"
