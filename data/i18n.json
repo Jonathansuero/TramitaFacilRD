@@ -751,6 +751,26 @@
       "This price includes",
       "Ce prix comprend"
     ],
+    "inc.tasa": [
+      "Tasa oficial",
+      "Official fee",
+      "Taxe officielle"
+    ],
+    "inc.y_hon": [
+      " y honorarios de TramitaFácil",
+      " and TramitaFácil service fee",
+      " et honoraires de TramitaFácil"
+    ],
+    "inc.tasa_hon": [
+      "Tasa oficial y honorarios",
+      "Official fee and service fee",
+      "Taxe officielle et honoraires"
+    ],
+    "inc.honorarios": [
+      "Honorarios de TramitaFácil",
+      "TramitaFácil service fee",
+      "Honoraires de TramitaFácil"
+    ],
     "calc.nota": [
       "*Montos estimados sujetos a confirmación. Cotización disponible durante 48 horas.",
       "*Estimated amounts, subject to confirmation. Quote valid for 48 hours.",

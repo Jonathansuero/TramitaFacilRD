@@ -127,9 +127,17 @@
     };
     /** «Este precio incluye» + destacado de un trámite (catálogo o panel), para tarjetas oscuras. */
     const incluyeHtml = id => {
-        const s = SERV[id] || {}, lista = s.incluye || [];
+        const s = SERV[id] || {}, resto = s.incluye || [];
+        // Una sola línea (sin montos) para tasa oficial + honorarios: si el trámite ya trae su línea de "Pago de la tasa…", se une a esa para no repetir
+        const pr = s.title ? precio(s, false, false) : null;
+        const reTasa = /^(pago|payment|paiement)\b.*\b(tasas?|impuestos?|gastos|taxe|fees?|tax|costs)\b/i;
+        const iPago = pr && pr.tax ? resto.findIndex(x => reTasa.test(x)) : -1;
+        const primera = !pr ? null
+            : iPago >= 0 ? `${esc(resto[iPago])}${esc(t('inc.y_hon'))}`
+            : `${esc(t(pr.tax ? 'inc.tasa_hon' : 'inc.honorarios'))}`;
+        const lista = [...(primera ? [primera] : []), ...resto.filter((x, i) => i !== iPago).map(x => esc(x))];
         if (!lista.length && !s.destacado) return '';
-        return `<div class="serv-incluye">${lista.length ? `<div class="serv-incluye-t">${esc(t('inc.t'))}</div><ul>${lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`
+        return `<div class="serv-incluye">${lista.length ? `<div class="serv-incluye-t">${esc(t('inc.t'))}</div><ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}`
             + `${s.destacado ? `<div class="serv-destacado"><i class="fa-solid fa-bolt" aria-hidden="true"></i> ${esc(s.destacado)}</div>` : ''}</div>`;
     };
     const igUrl = () => `https://www.instagram.com/${C.instagram}/`;
