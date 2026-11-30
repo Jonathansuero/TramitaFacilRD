@@ -1330,3 +1330,11 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
   .v-filas .cat-card { grid-template-columns: 1fr; }
   .v-filas .cat-bottom { grid-column: 1; grid-row: auto; margin-top: .6rem; align-items: flex-end; }
 }
+
+/* comparativa «por tu cuenta» frente a «con nosotros» en el resumen de la cotización */
+.cot-comparar { margin-bottom: 1rem; padding: .85rem 1rem; border-radius: 1rem; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+.cot-cmp-fila { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; font-size: 13px; color: #CBD5E1; }
+.cot-cmp-fila strong { color: #fff; font-size: 15px; white-space: nowrap; }
+.cot-cmp-con { margin-top: .4rem; padding-top: .4rem; border-top: 1px dashed rgba(255,255,255,.2); color: #fff; font-weight: 700; }
+.cot-cmp-con strong { color: #FACC15; font-size: 17px; }
+.cot-comparar p { margin: .4rem 0 0; font-size: 11.5px; color: #94A3B8; }
