@@ -1245,6 +1245,7 @@
         "Orientación sobre los documentos que debes llevar",
         "Pase rápido en aeropuerto",
         "Revisamos tus documentos antes, para que no pierdas tu cita de urgencia",
+        "Asesoría sobre los países que puedes visitar con tu pasaporte",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
@@ -1304,6 +1305,7 @@
         "Acompañamiento hasta la entrega",
         "Revisamos tus documentos antes de la cita para que no te la rechacen",
         "Pase rápido en aeropuerto",
+        "Asesoría sobre los países que puedes visitar con tu pasaporte",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [
@@ -1364,6 +1366,7 @@
         "Si vives fuera, te decimos qué consulado te corresponde",
         "Revisamos tus documentos antes de la cita para que no te la rechacen",
         "Pase rápido en aeropuerto",
+        "Asesoría sobre los países que puedes visitar con tu pasaporte",
         "Te avisamos por WhatsApp cuando tu pasaporte esté listo para retirar"
       ],
       "inst": [
