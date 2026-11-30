@@ -128,13 +128,9 @@
     /** «Este precio incluye» + destacado de un trámite (catálogo o panel), para tarjetas oscuras. */
     const incluyeHtml = id => {
         const s = SERV[id] || {}, resto = s.incluye || [];
-        // Primero el desglose del precio, en todos los trámites: tasa oficial (si la hay) y honorarios, con sus montos
+        // Primera línea (sin montos): tasa oficial (si la hay) y honorarios; luego todo lo demás que incluye el trámite
         const pr = s.title ? precio(s, false, false) : null;
-        const desglose = pr ? [
-            ...(pr.tax ? [`<b>${esc(t('inc.tasa'))}:</b> ${esc(money(pr.tax))}`] : []),
-            ...(pr.fee ? [`<b>${esc(t('inc.honorarios'))}:</b> ${esc(money(pr.fee))}`] : []),
-            ...(pr.itbis ? [`<b>${esc(t('inc.itbis'))}:</b> ${esc(money(pr.itbis))}`] : [])   // para que las líneas sumen el total
-        ] : [];
+        const desglose = pr ? [`<b>${esc(t(pr.tax ? 'inc.tasa_hon' : 'inc.honorarios'))}</b>`] : [];
         const lista = [...desglose, ...resto.map(x => esc(x))];
         if (!lista.length && !s.destacado) return '';
         return `<div class="serv-incluye">${lista.length ? `<div class="serv-incluye-t">${esc(t('inc.t'))}</div><ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}`

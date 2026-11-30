@@ -756,15 +756,15 @@
       "Official fee",
       "Taxe officielle"
     ],
-    "inc.itbis": [
-      "ITBIS (18%)",
-      "VAT / ITBIS (18%)",
-      "ITBIS (18 %)"
+    "inc.tasa_hon": [
+      "Tasa oficial y honorarios",
+      "Official fee and service fee",
+      "Taxe officielle et honoraires"
     ],
     "inc.honorarios": [
-      "Honorarios de TramitaFácil RD",
-      "TramitaFácil RD service fee",
-      "Honoraires de TramitaFácil RD"
+      "Honorarios de TramitaFácil",
+      "TramitaFácil service fee",
+      "Honoraires de TramitaFácil"
     ],
     "calc.nota": [
       "*Montos estimados sujetos a confirmación. Cotización disponible durante 48 horas.",
