@@ -128,10 +128,14 @@
     /** «Este precio incluye» + destacado de un trámite (catálogo o panel), para tarjetas oscuras. */
     const incluyeHtml = id => {
         const s = SERV[id] || {}, resto = s.incluye || [];
-        // Primera línea (sin montos): tasa oficial (si la hay) y honorarios; luego todo lo demás que incluye el trámite
+        // Una sola línea (sin montos) para tasa oficial + honorarios: si el trámite ya trae su línea de "Pago de la tasa…", se une a esa para no repetir
         const pr = s.title ? precio(s, false, false) : null;
-        const desglose = pr ? [`<b>${esc(t(pr.tax ? 'inc.tasa_hon' : 'inc.honorarios'))}</b>`] : [];
-        const lista = [...desglose, ...resto.map(x => esc(x))];
+        const reTasa = /^(pago|payment|paiement)\b.*\b(tasas?|impuesto|taxe|fees?|tax)\b/i;
+        const iPago = pr && pr.tax ? resto.findIndex(x => reTasa.test(x)) : -1;
+        const primera = !pr ? null
+            : iPago >= 0 ? `<b>${esc(resto[iPago])}${esc(t('inc.y_hon'))}</b>`
+            : `<b>${esc(t(pr.tax ? 'inc.tasa_hon' : 'inc.honorarios'))}</b>`;
+        const lista = [...(primera ? [primera] : []), ...resto.filter((x, i) => i !== iPago).map(x => esc(x))];
         if (!lista.length && !s.destacado) return '';
         return `<div class="serv-incluye">${lista.length ? `<div class="serv-incluye-t">${esc(t('inc.t'))}</div><ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}`
             + `${s.destacado ? `<div class="serv-destacado"><i class="fa-solid fa-bolt" aria-hidden="true"></i> ${esc(s.destacado)}</div>` : ''}</div>`;

@@ -756,6 +756,11 @@
       "Official fee",
       "Taxe officielle"
     ],
+    "inc.y_hon": [
+      " y honorarios de TramitaFácil",
+      " and TramitaFácil service fee",
+      " et honoraires de TramitaFácil"
+    ],
     "inc.tasa_hon": [
       "Tasa oficial y honorarios",
       "Official fee and service fee",
