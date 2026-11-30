@@ -428,7 +428,7 @@
     "visa_europea": {
       "title": "Visado Europeo / Schengen (España, Francia, Italia, etc.)",
       "slug": "visa-schengen-europa",
-      "tax": 5400,
+      "tax": 7951,
       "fee": 9100,
       "category": "viajes",
       "paises": [
@@ -436,7 +436,7 @@
       ],
       "desc": "Gestión de expediente Schengen: reservas, seguro de viaje, formulario y cita consular BLS.",
       "incluye": [
-        "Pago de la tasa consular (€90)",
+        "Pago de la tasa consular y del cargo de servicio de BLS",
         "Cita consular en BLS",
         "Formulario de solicitud lleno y revisado",
         "Reservas de vuelo y hotel",
