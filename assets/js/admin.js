@@ -10,7 +10,7 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const PASOS = { 1: 'Recibido', 2: 'Verificado', 3: 'En la institución', 4: 'Listo' };
     const PLANTILLAS = {
-        1: 'Recibimos tu solicitud. Te contactaremos pronto para validar documentos y pago.',
+        1: '¡Hola! 👋 Recibimos tu solicitud en TramitaFácil RD ✅\n\nYa un asesor la está revisando. En breve te escribimos para confirmar tus documentos y el pago, y arrancamos con tu trámite.\n\nSi tienes dudas, responde por aquí. ¡Estamos contigo! 🇩🇴',
         2: 'Documentos y pago confirmados. Ya estamos preparando tu expediente.',
         3: 'Tu expediente fue depositado en la institución. Te avisaremos de cualquier novedad.',
         4: '¡Tu trámite está listo! Te contactaremos para coordinar la entrega.'

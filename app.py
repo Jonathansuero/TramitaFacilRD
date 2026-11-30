@@ -2829,8 +2829,11 @@ def admin_avisos_visto():
 
 # ---------------------------------------------------------------- mensajes preestablecidos para el cliente
 # servicio_id '' = sirven para todos los trámites. En cada (trámite, paso) el primero (menor «orden») es el de por defecto.
+MENSAJE_RECIBIDO_ANTES = "Recibimos tu solicitud. Te contactaremos pronto para validar documentos y pago."
+MENSAJE_RECIBIDO = ("¡Hola! 👋 Recibimos tu solicitud en TramitaFácil RD ✅\n\nYa un asesor la está revisando. En breve te escribimos "
+                    "para confirmar tus documentos y el pago, y arrancamos con tu trámite.\n\nSi tienes dudas, responde por aquí. ¡Estamos contigo! 🇩🇴")
 MENSAJES_INICIALES = [
-    ("", 1, "Recibimos tu solicitud. Te contactaremos pronto para validar documentos y pago."),
+    ("", 1, MENSAJE_RECIBIDO),
     ("", 2, "Documentos y pago confirmados. Ya estamos preparando tu expediente."),
     ("", 3, "Tu expediente fue depositado en la institución. Te avisaremos de cualquier novedad."),
     ("", 4, "¡Tu trámite está listo! Te contactaremos para coordinar la entrega."),
@@ -2846,6 +2849,12 @@ def mensajes_lista(db: sqlite3.Connection) -> list[dict]:
             db.execute("INSERT INTO mensajes (servicio_id, paso, texto, orden, actualizado, usuario) VALUES (?,?,?,?,?,?)",
                        (sid, paso, texto, i, ts, "sistema"))
         db.execute("INSERT INTO ajustes (clave, valor) VALUES ('mensajes_iniciales', ?)", (ts,))
+        db.commit()
+    # Una sola vez: el mensaje general de «Recibido» pasa al texto nuevo, solo si nadie lo había editado desde el panel
+    if not db.execute("SELECT 1 FROM ajustes WHERE clave='mensaje_recibido_v2'").fetchone():
+        db.execute("UPDATE mensajes SET texto=?, actualizado=? WHERE servicio_id='' AND paso=1 AND usuario='sistema' AND texto=?",
+                   (MENSAJE_RECIBIDO, ahora(), MENSAJE_RECIBIDO_ANTES))
+        db.execute("INSERT INTO ajustes (clave, valor) VALUES ('mensaje_recibido_v2', ?)", (ahora(),))
         db.commit()
     return [dict(r) for r in db.execute("SELECT id, servicio_id, paso, texto, orden, actualizado, usuario FROM mensajes ORDER BY servicio_id, paso, orden, id")]
 
