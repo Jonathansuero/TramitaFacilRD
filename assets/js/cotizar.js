@@ -180,6 +180,9 @@
         $('pTax').textContent = money(c.tax); $('pFee').textContent = money(c.fee); $('pItbis').textContent = money(c.itbis);
         $('pExpV').textContent = '+ ' + money(unico.express); $('pEnvV').textContent = '+ ' + money(C.delivery_fee);
         $('pTotal').textContent = money(c.total);
+        // comparativa: lo que cuesta la tasa oficial haciéndolo por tu cuenta frente al total con nosotros (sin Express ni envío)
+        const base = TF.cesta(lista, false, false), cmp = $('sComparar');
+        if (cmp) { cmp.hidden = !(base.tax > 0); $('cmpSolo').textContent = money(base.tax); $('cmpCon').textContent = money(base.total); }
         $('pOtras').innerHTML = TF.otrasDivisas(c.total);
         // pago en dos partes: la mitad (o la tasa oficial, si es más) al iniciar y el resto al entregar, igual que en el panel
         $('pHoy').textContent = money(c.hoy); $('pFin').textContent = money(c.fin);
