@@ -63,10 +63,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <p id="pTitulo" class="text-sm font-semibold text-sky-200 mb-3"></p>
                     <div id="sLista" class="cot-lista" aria-live="polite"></div>
-                    <div id="sComparar" class="cot-comparar" hidden>
-                        <div class="cot-cmp-fila"><span data-i18n="cmp.solo">Por tu cuenta (solo la tasa oficial)</span><strong id="cmpSolo"></strong></div>
-                        <div class="cot-cmp-fila cot-cmp-con"><span data-i18n="cmp.con">Con TramitaFácil RD</span><strong id="cmpCon"></strong></div>
-                        <p data-i18n="cmp.nota">Suma honorarios, ITBIS y todo lo que incluimos ↓</p>
+                    <div class="cot-formas" aria-label="Dos formas de hacer tu trámite">
+                        <div id="opSolo" class="cot-op cot-op-solo" hidden>
+                            <div class="cot-op-et" data-i18n="op.solo.t">Hazlo por tu cuenta</div>
+                            <div class="cot-op-precio"><strong id="cmpSolo"></strong><small data-i18n="op.solo.p">solo la tasa oficial</small></div>
+                            <p data-i18n="op.solo.d">Puedes hacer el trámite tú mismo: pagas solo la tasa oficial, y te encargas de reunir los documentos, pedir la cita y dar seguimiento.</p>
+                        </div>
+                        <div class="cot-op cot-op-con">
+                            <div class="cot-op-et" data-i18n="op.con.t">Hazlo con TramitaFácil RD</div>
+                            <div class="cot-op-precio"><strong id="cmpCon"></strong><small data-i18n="op.con.p">todo incluido</small></div>
+                            <p data-i18n="op.con.d">Nos encargamos por ti. Pagas la tasa oficial más nuestros honorarios e ITBIS, y esto es lo que recibes:</p>
+                            <div id="sIncluye" class="serv-incluye" hidden></div>
+                        </div>
                     </div>
                     <div class="space-y-2 text-sm">
                         <div id="pTaxRow" class="flex justify-between gap-3 text-slate-300"><span data-i18n="calc.tasas">Tasas oficiales</span><strong id="pTax" class="text-white whitespace-nowrap"></strong></div>
@@ -75,7 +83,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <label id="pExpRow" class="flex items-center justify-between gap-3 text-slate-300 cursor-pointer"><span><input type="checkbox" id="pExp" class="mr-2 rounded"><span data-i18n="calc.exp">Express</span> 🔥</span><strong id="pExpV" class="whitespace-nowrap"></strong></label>
                         <label id="pEnvRow" class="flex items-center justify-between gap-3 text-slate-300 cursor-pointer"><span><input type="checkbox" id="pEnv" class="mr-2 rounded"><span data-i18n="calc.envio">Envío por courier</span></span><strong id="pEnvV" class="whitespace-nowrap"></strong></label>
                     </div>
-                    <div id="sIncluye" class="serv-incluye" hidden></div>
                     <div class="border-t border-white/20 mt-4 pt-4">
                         <div class="text-xs uppercase font-bold tracking-wider text-slate-400" data-i18n="calc.total">Total estimado</div>
                         <div id="pTotal" class="text-3xl font-black text-domGold tabular-nums"></div>

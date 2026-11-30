@@ -741,20 +741,35 @@
       "Extras (Express/Delivery)",
       "Suppléments (Express/Envoi)"
     ],
-    "cmp.solo": [
-      "Por tu cuenta (solo la tasa oficial)",
-      "On your own (official fee only)",
-      "Par vous-même (taxe officielle seulement)"
+    "op.solo.t": [
+      "Hazlo por tu cuenta",
+      "Do it yourself",
+      "Faites-le vous-même"
     ],
-    "cmp.con": [
-      "Con TramitaFácil RD",
-      "With TramitaFácil RD",
-      "Avec TramitaFácil RD"
+    "op.solo.p": [
+      "solo la tasa oficial",
+      "official fee only",
+      "taxe officielle seulement"
     ],
-    "cmp.nota": [
-      "Suma honorarios, ITBIS y todo lo que incluimos ↓",
-      "Adds our service fee, ITBIS and everything we include ↓",
-      "Ajoute honoraires, ITBIS et tout ce que nous incluons ↓"
+    "op.solo.d": [
+      "Puedes hacer el trámite tú mismo: pagas solo la tasa oficial, y te encargas de reunir los documentos, pedir la cita y dar seguimiento.",
+      "You can do the procedure yourself: you pay only the official fee, and you handle the documents, the appointment and the follow-up.",
+      "Vous pouvez faire la démarche vous-même : vous ne payez que la taxe officielle et vous gérez les documents, le rendez-vous et le suivi."
+    ],
+    "op.con.t": [
+      "Hazlo con TramitaFácil RD",
+      "Do it with TramitaFácil RD",
+      "Faites-le avec TramitaFácil RD"
+    ],
+    "op.con.p": [
+      "todo incluido",
+      "all included",
+      "tout inclus"
+    ],
+    "op.con.d": [
+      "Nos encargamos por ti. Pagas la tasa oficial más nuestros honorarios e ITBIS, y esto es lo que recibes:",
+      "We take care of it for you. You pay the official fee plus our service fee and ITBIS, and this is what you get:",
+      "Nous nous en occupons pour vous. Vous payez la taxe officielle plus nos honoraires et l'ITBIS, et voici ce que vous recevez :"
     ],
     "calc.total": [
       "Total estimado",
