@@ -1176,15 +1176,15 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .nosa-flag { width:2.2rem; height:auto; border-radius:3px; box-shadow:0 0 0 1px rgba(255,255,255,.35); flex:none; }
 
 /* ===== Chat guiado (Tramy) ===== */
-#tfChat { position: fixed; left: 0; bottom: 0; z-index: 60; font-family: Inter, system-ui, sans-serif; }
-.tfc-btn { position: fixed; left: 1.1rem; bottom: 1.1rem; display: inline-flex; align-items: center; gap: .6rem; background: #002D62; color: #fff; border: 0; border-radius: 999px; padding: .5rem 1.1rem .5rem .5rem; box-shadow: 0 10px 30px rgba(0,45,98,.35); cursor: pointer; font-weight: 700; font-size: .85rem; transition: transform .15s; }
+#tfChat { position: fixed; right: 0; bottom: 0; z-index: 60; font-family: Inter, system-ui, sans-serif; }
+.tfc-btn { position: fixed; right: 5.4rem; bottom: 1.3rem; display: inline-flex; align-items: center; gap: .6rem; background: #002D62; color: #fff; border: 0; border-radius: 999px; padding: .5rem 1.1rem .5rem .5rem; box-shadow: 0 10px 30px rgba(0,45,98,.35); cursor: pointer; font-weight: 700; font-size: .85rem; transition: transform .15s; }
 .tfc-btn:hover { transform: translateY(-2px); }
 .tfc-btn:focus-visible, .tfc-chip:focus-visible, .tfc-ic:focus-visible, .tfc-send:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 .tfc-av { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #CE1126; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .85rem; letter-spacing: .02em; flex: none; }
 .tfc-av-g { width: 2.6rem; height: 2.6rem; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
 .tfc-av-s { width: 1.8rem; height: 1.8rem; font-size: .62rem; align-self: flex-end; }
 .is-open .tfc-btn { display: none; }
-.tfc-panel { position: fixed; left: 1.1rem; bottom: 1.1rem; width: min(24rem, calc(100vw - 2.2rem)); height: min(40rem, calc(100dvh - 2.2rem)); background: #fff; border-radius: 1.1rem; box-shadow: 0 25px 60px rgba(15,23,42,.35); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
+.tfc-panel { position: fixed; right: 1.1rem; bottom: 5.4rem; width: min(24rem, calc(100vw - 2.2rem)); height: min(36rem, calc(100dvh - 8rem)); background: #fff; border-radius: 1.1rem; box-shadow: 0 25px 60px rgba(15,23,42,.35); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
 .tfc-panel[hidden] { display: none; }
 .tfc-head { background: linear-gradient(135deg, #002D62, #0f172a); color: #fff; display: flex; align-items: center; gap: .7rem; padding: .85rem .9rem; }
 .tfc-who { flex: 1; min-width: 0; line-height: 1.25; }
@@ -1228,12 +1228,13 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .tfc-in:focus { outline: 0; border-color: #002D62; box-shadow: 0 0 0 3px rgba(0,45,98,.15); }
 .tfc-send { background: #002D62; color: #fff; border: 0; width: 2.7rem; height: 2.7rem; border-radius: 50%; cursor: pointer; flex: none; }
 .tfc-send:hover { background: #CE1126; }
-html.is-app .tfc-btn { bottom: 5.4rem; }
+html.is-app .tfc-btn { bottom: 5.4rem; right: 1.1rem; }
+@media (min-width: 1024px) { html.is-app .tfc-btn { bottom: 1.3rem; right: 5.4rem; } }
 @media (max-width: 639px) {
-  .tfc-btn { padding: .4rem; left: .9rem; bottom: .9rem; }
+  .tfc-btn { padding: .4rem; right: .9rem; bottom: .9rem; }
   .tfc-btn-txt { display: none; }
   html.is-app .tfc-btn { bottom: 5.4rem; }
-  .tfc-panel { inset: 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; left: 0; bottom: 0; }
+  .tfc-panel { inset: 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; left: 0; right: 0; bottom: 0; }
   .tfc-msgs { padding-bottom: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tfc-typing .tfc-b i { animation: none; } .tfc-btn { transition: none; } .tfc-msgs { scroll-behavior: auto; } }
