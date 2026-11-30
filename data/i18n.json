@@ -771,6 +771,166 @@
       "We take care of it for you. You pay the official fee plus our service fee and ITBIS, and this is what you get:",
       "Nous nous en occupons pour vous. Vous payez la taxe officielle plus nos honoraires et l'ITBIS, et voici ce que vous recevez :"
     ],
+    "cnf.s1": [
+      "Marca registrada en ONAPI",
+      "Trademark registered with ONAPI",
+      "Marque déposée auprès de l'ONAPI"
+    ],
+    "cnf.s2": [
+      "Tasas oficiales y honorarios, siempre por separado",
+      "Official fees and our fee, always itemized",
+      "Taxes officielles et honoraires, toujours séparés"
+    ],
+    "cnf.s3": [
+      "Código de seguimiento para ver tu trámite en todo momento",
+      "Tracking code to follow your request at any time",
+      "Code de suivi pour suivre votre démarche à tout moment"
+    ],
+    "cnf.s4": [
+      "Si el error es nuestro, repetimos sin cobrar honorarios",
+      "If the mistake is ours, we redo it without charging our fee",
+      "Si l'erreur vient de nous, nous refaisons sans honoraires"
+    ],
+    "cnf.eyebrow": [
+      "Tu tranquilidad",
+      "Peace of mind",
+      "Votre tranquillité"
+    ],
+    "cnf.t": [
+      "Por qué puedes confiar en nosotros",
+      "Why you can trust us",
+      "Pourquoi nous faire confiance"
+    ],
+    "cnf.sub": [
+      "Reglas claras y escritas, antes de que pagues un solo peso.",
+      "Clear, written rules, before you pay a single peso.",
+      "Des règles claires et écrites, avant que vous ne payiez quoi que ce soit."
+    ],
+    "cnf.docs.t": [
+      "Tus documentos, bien cuidados",
+      "Your documents, well protected",
+      "Vos documents, bien protégés"
+    ],
+    "cnf.docs.1": [
+      "Solo los usamos para el trámite que nos encargaste",
+      "We only use them for the request you gave us",
+      "Nous ne les utilisons que pour votre démarche"
+    ],
+    "cnf.docs.2": [
+      "No los vendemos ni los compartimos para publicidad",
+      "We never sell them or share them for advertising",
+      "Nous ne les vendons pas et ne les partageons pas à des fins publicitaires"
+    ],
+    "cnf.docs.3": [
+      "Conexión cifrada (HTTPS) y panel con usuario y contraseña",
+      "Encrypted connection (HTTPS) and a password-protected panel",
+      "Connexion chiffrée (HTTPS) et panneau protégé par mot de passe"
+    ],
+    "cnf.docs.4": [
+      "Si pides borrarlos, se eliminan a los 7 días",
+      "If you ask us to delete them, they are removed within 7 days",
+      "Si vous demandez leur suppression, ils sont effacés sous 7 jours"
+    ],
+    "cnf.docs.5": [
+      "No guardamos números de tarjeta",
+      "We do not store card numbers",
+      "Nous ne conservons aucun numéro de carte"
+    ],
+    "cnf.paso.t": [
+      "Qué pasa después de que pagas",
+      "What happens after you pay",
+      "Que se passe-t-il après le paiement"
+    ],
+    "cnf.paso.1": [
+      "Recibido: confirmamos tu pago y tu solicitud",
+      "Received: we confirm your payment and request",
+      "Reçu : nous confirmons votre paiement et votre demande"
+    ],
+    "cnf.paso.2": [
+      "Verificado: revisamos tus documentos y datos",
+      "Verified: we review your documents and details",
+      "Vérifié : nous contrôlons vos documents et vos données"
+    ],
+    "cnf.paso.3": [
+      "En la institución: depositamos y damos seguimiento",
+      "At the institution: we file it and follow up",
+      "À l'institution : nous déposons et suivons le dossier"
+    ],
+    "cnf.paso.4": [
+      "Listo: te lo entregamos en digital o en físico",
+      "Done: delivered to you digitally or physically",
+      "Terminé : remis en numérique ou en version papier"
+    ],
+    "cnf.paso.n": [
+      "Te avisamos por WhatsApp en cada paso.",
+      "We message you on WhatsApp at every step.",
+      "Nous vous prévenons sur WhatsApp à chaque étape."
+    ],
+    "cnf.si.t": [
+      "Lo que sí y lo que no hacemos",
+      "What we do and what we don't",
+      "Ce que nous faisons et ce que nous ne faisons pas"
+    ],
+    "cnf.si.1": [
+      "Sí: tu expediente llega completo, bien preparado y a tiempo",
+      "Yes: your file arrives complete, well prepared and on time",
+      "Oui : votre dossier arrive complet, bien préparé et à temps"
+    ],
+    "cnf.si.2": [
+      "Sí: si tu caso no se puede resolver, te lo decimos",
+      "Yes: if your case can't be solved, we tell you",
+      "Oui : si votre cas ne peut pas être résolu, nous vous le disons"
+    ],
+    "cnf.no.1": [
+      "No garantizamos aprobaciones: eso lo deciden el consulado o la institución",
+      "We don't guarantee approvals: the consulate or institution decides",
+      "Nous ne garantissons pas les approbations : c'est le consulat ou l'institution qui décide"
+    ],
+    "cnf.no.2": [
+      "No tramitamos nada por vías irregulares",
+      "We never use irregular channels",
+      "Nous n'utilisons jamais de voies irrégulières"
+    ],
+    "cnf.pago.t": [
+      "Pago claro y justo",
+      "Clear and fair payment",
+      "Paiement clair et équitable"
+    ],
+    "cnf.pago.1": [
+      "Las tasas oficiales van separadas de nuestros honorarios",
+      "Official fees are shown apart from our fee",
+      "Les taxes officielles sont séparées de nos honoraires"
+    ],
+    "cnf.pago.2": [
+      "Pagas en dos partes: al iniciar y al entregar",
+      "You pay in two parts: at the start and on delivery",
+      "Vous payez en deux fois : au début et à la livraison"
+    ],
+    "cnf.pago.3": [
+      "Si cancelas antes de empezar, te devolvemos lo pagado",
+      "If you cancel before we start, we refund what you paid",
+      "Si vous annulez avant le début, nous remboursons"
+    ],
+    "cnf.pago.4": [
+      "Si el error es nuestro, repetimos el trámite sin cobrar honorarios",
+      "If the mistake is ours, we redo it without charging our fee",
+      "Si l'erreur vient de nous, nous refaisons sans honoraires"
+    ],
+    "cnf.pago.5": [
+      "Antes de enviar dinero, confirma que escribes a nuestro único WhatsApp oficial: +1 (849) 243-1206",
+      "Before sending money, make sure you are writing to our only official WhatsApp: +1 (849) 243-1206",
+      "Avant d'envoyer de l'argent, vérifiez que vous écrivez à notre seul WhatsApp officiel : +1 (849) 243-1206"
+    ],
+    "cnf.leer": [
+      "Leer los términos completos",
+      "Read the full terms",
+      "Lire les conditions complètes"
+    ],
+    "cnf.priv": [
+      "Política de privacidad",
+      "Privacy policy",
+      "Politique de confidentialité"
+    ],
     "calc.total": [
       "Total estimado",
       "Estimated total",
