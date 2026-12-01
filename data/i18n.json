@@ -296,6 +296,11 @@
       "Message on WhatsApp",
       "Écrire sur WhatsApp"
     ],
+    "reloj.ver": [
+      "Ver {lugar} en el mapa",
+      "Show {lugar} on the map",
+      "Voir {lugar} sur la carte"
+    ],
     "reloj.igual": [
       "Misma hora que RD",
       "Same time as DR",
