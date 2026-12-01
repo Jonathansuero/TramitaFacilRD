@@ -104,6 +104,19 @@
         $('tuHora').textContent = new Intl.DateTimeFormat(state.lang === 'en' ? 'en-US' : state.lang === 'fr' ? 'fr-FR' : 'es-DO', { hour: '2-digit', minute: '2-digit' }).format(new Date());
     }
 
+    // El mapa (165 KB de países) no hace falta para pintar la portada: se carga al acercarse a la sección o cuando el navegador está libre
+    function cargarMapa() {
+        if (cargarMapa.hecho) return; cargarMapa.hecho = true;
+        const add = src => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = ok; document.body.appendChild(s); });
+        add('/assets/js/mapa-data.js').then(() => add('/assets/js/mapa.js')).then(() => { if (window.TF_MAPA_UI) window.TF_MAPA_UI.mostrar(state.pais); });
+    }
+    function initMapaDiferido() {
+        const zona = $('presencia');
+        if (!zona || !('IntersectionObserver' in window)) return cargarMapa();
+        new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); cargarMapa(); } }, { rootMargin: '900px 0px' }).observe(zona);
+        (window.requestIdleCallback || (f => setTimeout(f, 4000)))(cargarMapa, { timeout: 6000 });
+    }
+
     function initPresencia() {
         const pick = e => { const b = e.target.closest('[data-pais]'); if (b) TF.setPais(b.dataset.pais, { toast: true }); return b; };
         $('heroPaises').addEventListener('click', e => { if (pick(e)) goTo('presencia'); });
@@ -351,12 +364,8 @@
     // ============================================================
     // NAVEGACIÓN, EFECTOS, ENLACES PROFUNDOS
     // ============================================================
-    function runCounter(el) {
-        const target = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = performance.now();
-        const step = now => { const p = Math.min((now - t0) / 1400, 1), v = target * (1 - Math.pow(1 - p, 3));
-            el.textContent = pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; if (p < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-    }
+    // las cifras ya vienen escritas en el HTML: no se animan desde cero, para que la portada no parezca estar cargando
+    function runCounter() {}
     function initScrollSpy() {
         // incluye el menú móvil: al abrirlo, queda sombreada la sección que se está viendo
         const links = $$('nav a.nav-link, nav a.mobile-link').filter(a => a.getAttribute('href').startsWith('#')), map = {};
@@ -403,7 +412,7 @@
         // enlace con varios trámites: /?cesta=a,b&express=1&pais=us#solicitar
         const cesta = new URLSearchParams(location.search).get('cesta');
         if (cesta) { const o = TF.leerEnlace(); if (o) TF.cotizador.fijar(o); TF.cotizador.cargarCesta(cesta.split(',')); if (location.hash === '#cotizador') setTimeout(() => goTo('cotizador'), 300); }
-        initPresencia(); initMundo(); initQuiz(); initSolicitud(); initDelegacion();
+        initPresencia(); initMapaDiferido(); initMundo(); initQuiz(); initSolicitud(); initDelegacion();
         $('checklistTabs').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) loadChecklist(b.dataset.key); });
         renderTodo(false);
         empresaSchema();
