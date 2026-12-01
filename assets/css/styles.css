@@ -122,6 +122,9 @@ section[id], #asesoria { scroll-margin-top: 5rem; }
 .reloj .t { font-size: 1.05rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
 .reloj .c { font-size: .65rem; text-transform: uppercase; letter-spacing: .06em; }
 .reloj .d { font-size: .65rem; color: #94a3b8; }
+.reloj { cursor: pointer; }
+.reloj:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+.reloj:focus-visible { outline: 2px solid #D4AF37; outline-offset: 2px; }
 .reloj.is-active { background: rgba(212,175,55,.15); border-color: rgba(212,175,55,.6); }
 .reloj .t, .reloj .c { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 480px) {

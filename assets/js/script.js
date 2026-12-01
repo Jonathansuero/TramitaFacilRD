@@ -86,10 +86,11 @@
 
     // relojes: RD, EE.UU., España y el país exacto si eligió otro
     function relojes() {
-        const list = [{ tz: TF.RD_TZ, c: 'Santo Domingo' }, { tz: 'America/New_York', c: 'NY · Miami' }, { tz: 'Europe/Madrid', c: 'Madrid' }];
+        // p = vista del mapa a la que lleva cada reloj al hacer clic
+        const list = [{ tz: TF.RD_TZ, c: 'Santo Domingo', p: 'rd' }, { tz: 'America/New_York', c: 'NY · Miami', p: 'us' }, { tz: 'Europe/Madrid', c: 'Madrid', p: 'es' }];
         const row = state.detalle && D.paises_mundo.find(r => r[0] === state.detalle);
-        if (row && !list.some(l => l.tz === row[1])) list[2] = { tz: row[1], c: countryName(row[0]) };
-        else if (state.pais === 'mundo' && !row) list[2] = { tz: PAISES.mundo.tz, c: 'Toronto' };
+        if (row && !list.some(l => l.tz === row[1])) list[2] = { tz: row[1], c: countryName(row[0]), p: state.pais };
+        else if (state.pais === 'mundo' && !row) list[2] = { tz: PAISES.mundo.tz, c: 'Toronto', p: 'mundo' };
         return list;
     }
     function tickClocks() {
@@ -97,7 +98,7 @@
         $('relojes').innerHTML = relojes().map(r => {
             const off = TF.offsetMin(r.tz), h = off / 60;
             const diff = off === 0 ? t('reloj.igual') : t('reloj.diff', { h: `${h > 0 ? '+' : ''}${Number.isInteger(h) ? h : h.toFixed(1)}` });
-            return `<div class="reloj ${r.tz === active ? 'is-active' : ''}"><div class="c">${esc(r.c)}</div><div class="t">${TF.fmtHora(r.tz)}</div><div class="d">${diff}</div></div>`;
+            return `<div class="reloj ${r.tz === active ? 'is-active' : ''}" role="button" tabindex="0" data-pais="${r.p}" aria-label="${esc(t('reloj.ver', { lugar: r.c }))}"><div class="c">${esc(r.c)}</div><div class="t">${TF.fmtHora(r.tz)}</div><div class="d">${diff}</div></div>`;
         }).join('');
         $('rdHora2').textContent = TF.fmtHora(TF.RD_TZ);
         $('tuHora').textContent = new Intl.DateTimeFormat(state.lang === 'en' ? 'en-US' : state.lang === 'fr' ? 'fr-FR' : 'es-DO', { hour: '2-digit', minute: '2-digit' }).format(new Date());
@@ -112,6 +113,10 @@
             n.addEventListener('click', go);
             n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
         });
+        // al tocar un reloj, el mapa se mueve a esa zona
+        const irZona = e => { const r = e.target.closest('.reloj[data-pais]'); if (r) TF.setPais(r.dataset.pais, { toast: true }); };
+        $('relojes').addEventListener('click', irZona);
+        $('relojes').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); irZona(e); } });
         setInterval(tickClocks, 15000);
     }
 
