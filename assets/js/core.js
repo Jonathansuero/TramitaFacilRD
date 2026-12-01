@@ -643,9 +643,10 @@ ${ES_APP ? renderTabbar() : ''}`;
         document.addEventListener('click', e => { if (e.target.closest('[data-instalar-app]')) instalar(); });
         if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
         // La versión nueva se instala sola y en silencio: se ve en la próxima página que se abra (sin avisos).
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js').catch(() => { /* sin service worker: el sitio funciona igual */ });
-        });
+        // Se registra con calma (unos segundos después de abrir) para que la descarga en segundo plano
+        // no le quite velocidad a la primera visita.
+        const registrar = () => navigator.serviceWorker.register('sw.js').catch(() => { /* sin service worker: el sitio funciona igual */ });
+        window.addEventListener('load', () => setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(registrar, { timeout: 6000 }) : registrar()), 3500));
     }
 
     // ---------------- API pública

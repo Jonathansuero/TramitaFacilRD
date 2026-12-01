@@ -1369,3 +1369,7 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .cnf-pasos li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #002D62; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .cnf-nota { margin-top: .75rem; font-size: 13px; font-weight: 700; color: #16A34A; }
 .cnf-link { display: inline-block; margin-top: .85rem; font-size: 13px; font-weight: 700; color: #002D62; text-decoration: underline; }
+
+/* Cabecera: espacio y franja azul reservados desde el primer instante (evita pantalla vacía y saltos al cargar) */
+#tf-header.tf-hdr-sk:empty { min-height: 5.6rem; background: linear-gradient(#002D62 0, #002D62 1.9rem, #fff 1.9rem); border-bottom: 1px solid #e2e8f0; }
+@media (min-width: 1024px) { #tf-header.tf-hdr-sk:empty { min-height: 6.6rem; } }
