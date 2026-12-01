@@ -76,8 +76,8 @@ section[id], #asesoria { scroll-margin-top: 5rem; }
 .float-slow { animation: floatY 9s ease-in-out infinite; }
 .float-slower { animation: floatY 13s ease-in-out infinite reverse; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
-.hero-in { animation: heroIn .8s ease both; }
-.hero-in-delay { animation: heroIn .8s .2s ease both; }
+.hero-in { animation: heroIn .4s ease both; }
+.hero-in-delay { animation: heroIn .4s .08s ease both; }
 
 /* ---------- Presencia: tabs de país ---------- */
 .pais-tab { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; padding: 1rem; border-radius: 1.25rem; border: 1.5px solid var(--borde); background: #fff; text-align: left; transition: all .25s; overflow: hidden; }
