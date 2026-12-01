@@ -946,15 +946,15 @@ def descarga(token: str):
         datos = _firmador().loads(token, max_age=DIAS_ENLACE * 86400)
     except BadSignature:
         return Response("Este enlace no es válido o ya venció. Descarga tus documentos en la página de rastreo con tu código.",
-                        status=410, mimetype="text/plain; charset=utf-8")
+                        status=410, mimetype="text/plain")
     r = get_db().execute("SELECT a.* FROM archivos a JOIN seguimiento s ON s.codigo = a.codigo"
                          " WHERE a.id=? AND a.clase='entrega' AND s.eliminado IS NULL", (int(datos.get("a", 0)),)).fetchone()
     ruta = carpeta_archivos() / r["archivo"] if r else None
     if r and not archivos_desbloqueados(get_db(), r["codigo"]):
         return Response("Tus archivos se desbloquean cuando administración confirme el pago del 50% restante. Escríbenos por WhatsApp si ya pagaste.",
-                        status=423, mimetype="text/plain; charset=utf-8")
+                        status=423, mimetype="text/plain")
     if not r or not ruta.is_file():
-        return Response("Este documento ya no está disponible. Escríbenos por WhatsApp.", status=404, mimetype="text/plain; charset=utf-8")
+        return Response("Este documento ya no está disponible. Escríbenos por WhatsApp.", status=404, mimetype="text/plain")
     resp = send_file(ruta, mimetype=r["tipo"], as_attachment=True, download_name=r["nombre"])
     resp.headers["Cache-Control"] = "private, no-store"
     resp.headers["X-Robots-Tag"] = "noindex, nofollow"
@@ -3566,6 +3566,57 @@ def sitemap():
     return Response(texto, mimetype="application/xml")
 
 
+@app.get("/llms.txt")
+def llms_txt():
+    """Resumen del sitio en texto simple para asistentes de IA (ChatGPT, Gemini, Perplexity…).
+    Se arma solo con el catálogo vigente: no lleva precios (cambian) y omite los trámites ocultos."""
+    cat = catalogo_base()
+    cfg = cat["config"]
+    sitio = cfg.get("sitio", "").rstrip("/")
+    ocultos = ocultos_guardados()
+    L = [
+        "# TramitaFácil RD",
+        "",
+        "> Gestoría digital dominicana. Hacemos trámites en República Dominicana (pasaportes, apostillas, poderes, "
+        "actas, residencias, visas, licencia, inmobiliarios y más) para dominicanos que viven en el exterior y para "
+        "extranjeros en RD, sin que tengan que viajar. La cotización se hace en línea y el seguimiento por WhatsApp.",
+        "",
+        "## Datos del negocio",
+        f"- Sitio: {sitio}",
+        f"- WhatsApp: +{cfg.get('whatsapp', '')}",
+        f"- Correo: {cfg.get('email', '')}",
+        f"- Instagram: https://www.instagram.com/{cfg.get('instagram', '')}",
+        "- Idiomas del sitio: español, inglés y francés",
+        "- Monedas de cotización: RD$, US$ y €",
+        "- Los precios vigentes de cada trámite están en su página; el total depende de la tasa oficial y los honorarios.",
+        "",
+        "## Páginas principales",
+        f"- [Todos los trámites]({sitio}/servicios)",
+        f"- [Guía para la diáspora]({sitio}/diaspora)",
+        f"- [Preguntas frecuentes]({sitio}/preguntas)",
+        f"- [Rastrear una solicitud]({sitio}/rastreo)",
+        f"- [Quiénes somos]({sitio}/nosotros)",
+        "",
+        "## Guías",
+    ]
+    for slug in GUIAS:
+        L.append(f"- [{slug.replace(chr(45), chr(32)).capitalize().replace('Ipi', 'IPI')}]({sitio}/guias/{slug})")
+    L += ["", "## Trámites"]
+    cats = cat["categorias"]
+    por_cat = {}
+    for sid, sv in cat["servicios"].items():
+        if sid in ocultos or not sv.get("slug"):
+            continue
+        por_cat.setdefault(sv.get("category", ""), []).append(sv)
+    for ck, lista in por_cat.items():
+        L.append(f"### {cats.get(ck, {}).get('label', ck)}")
+        for sv in lista:
+            desc = (sv.get("desc") or "").strip().replace("\n", " ")
+            L.append(f"- [{sv['title']}]({sitio}/servicios/{sv['slug']}): {desc}")
+        L.append("")
+    return Response("\n".join(L), mimetype="text/plain")
+
+
 @app.get("/assets/js/data.js")
 def assets_data():
     """data.js con los cambios del panel ya puestos (precios y trámites ocultos): la página nace con lo
@@ -3641,7 +3692,7 @@ def pausa():
     if os.environ.get("TF_PAUSA") != "1":
         return None
     ruta = request.path
-    if ruta == "/admin" or ruta.startswith(("/api/admin", "/assets/", "/descarga/")) or ruta in ("/robots.txt", "/sw.js"):
+    if ruta == "/admin" or ruta.startswith(("/api/admin", "/assets/", "/descarga/")) or ruta in ("/robots.txt", "/sw.js", "/llms.txt"):
         return None
     if ruta.startswith("/api/"):
         return error("Estamos en mantenimiento. Escríbenos por WhatsApp: +1 (849) 243-1206.", 503)
