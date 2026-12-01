@@ -93,10 +93,15 @@ async function pagina(req) {
 async function recurso(req, nombre) {
     const cache = await caches.open(nombre);
     const guardado = await cache.match(req, { ignoreSearch: nombre === CACHE });
-    const red = fetch(req).then(resp => {
-        if (resp && (resp.ok || resp.type === 'opaque')) cache.put(req, resp.clone());
-        return resp;
-    }).catch(() => guardado || Response.error());
+    const guardar = resp => { if (resp && (resp.ok || resp.type === 'opaque')) cache.put(req, resp.clone()); return resp; };
+    // Scripts, estilos y datos del sitio: primero la red (hasta 3 s) para que NUNCA se mezclen versiones viejas y nuevas
+    // (eso dejaba textos como «cnf.t» a la vista). Si la red tarda o falla, la copia guardada.
+    if (nombre === CACHE && /\.(js|css|json)$/.test(new URL(req.url).pathname)) {
+        const red = fetch(req).then(guardar);
+        if (!guardado) return red.catch(() => Response.error());
+        return Promise.race([red, new Promise(r => setTimeout(() => r(guardado), 3000))]).catch(() => guardado);
+    }
+    const red = fetch(req).then(guardar).catch(() => guardado || Response.error());
     return guardado || red;
 }
 
