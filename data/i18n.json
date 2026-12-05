@@ -3717,6 +3717,10 @@
           "Trade Name Registration (ONAPI)",
           "Brand / trade name registration at the National Industrial Property Office."
         ],
+        "nombre_comercial_persona_fisica_onapi": [
+          "Trade Name for an Individual (ONAPI)",
+          "We register your business name at ONAPI in your own name, as an individual, with no need to set up a company."
+        ],
         "certificacion_estudios": [
           "Academic Certificate (High School / University)",
           "We request and pick up your high school certificate at MINERD or your university studies certificate, ready to be legalized or apostilled."
@@ -4085,6 +4089,15 @@
             "Apostilled and translated birth certificate",
             "Criminal record, if the DGM requests it",
             "Details of the guardian in the DR, if a minor"
+          ]
+        ],
+        "nombre_comercial_persona_fisica_onapi": [
+          "Trade name, individual",
+          [
+            "Copy of your Dominican ID, both sides",
+            "The name you want to register, plus a second option in case it is taken",
+            "What your business does, to choose the activities the name will protect",
+            "Phone or email and address to receive notifications"
           ]
         ]
       },
@@ -4493,6 +4506,10 @@
           "Enregistrement de nom commercial (ONAPI)",
           "Enregistrement de marque / nom commercial à l'Office national de la propriété industrielle."
         ],
+        "nombre_comercial_persona_fisica_onapi": [
+          "Nom commercial pour personne physique (ONAPI)",
+          "Nous enregistrons le nom de votre activité à l'ONAPI à votre nom, en tant que personne physique, sans devoir constituer une société."
+        ],
         "certificacion_estudios": [
           "Certificat d'études (baccalauréat / université)",
           "Nous demandons et récupérons votre certificat de baccalauréat au MINERD ou votre certificat d'études universitaires, prêt à être légalisé ou apostillé."
@@ -4861,6 +4878,15 @@
             "Acte de naissance apostillé et traduit",
             "Casier judiciaire, si la DGM le demande",
             "Coordonnées du tuteur en RD, si mineur"
+          ]
+        ],
+        "nombre_comercial_persona_fisica_onapi": [
+          "Nom commercial, personne physique",
+          [
+            "Copie de votre carte d'identité dominicaine, recto-verso",
+            "Le nom que vous voulez enregistrer, et une deuxième option au cas où il serait pris",
+            "Ce que fait votre activité, pour choisir les activités que le nom protégera",
+            "Téléphone ou courriel et adresse pour recevoir les notifications"
           ]
         ]
       },

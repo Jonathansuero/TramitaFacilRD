@@ -3385,7 +3385,65 @@
       "relacionados": [
         "constitucion_empresas",
         "contrato_notarial",
-        "declaracion_jurada"
+        "nombre_comercial_persona_fisica_onapi"
+      ]
+    },
+    "nombre_comercial_persona_fisica_onapi": {
+      "title": "Nombre Comercial para Persona Física (ONAPI)",
+      "slug": "nombre-comercial-persona-fisica-onapi",
+      "tax": 4755,
+      "fee": 2645,
+      "category": "empresas",
+      "paises": [
+        "rd",
+        "ext"
+      ],
+      "desc": "Registramos el nombre de tu negocio en ONAPI a tu nombre, como persona física, sin necesidad de constituir una empresa.",
+      "incluye": [
+        "Pago de la tasa de ONAPI",
+        "Verificamos que el nombre esté disponible antes de pagar",
+        "Solicitud preparada y depositada a tu nombre, como persona física",
+        "Lista de actividades que el nombre va a proteger, redactada contigo",
+        "Certificado de registro en original y escaneado",
+        "Te avisamos antes de que venza el registro, para que lo renueves a tiempo",
+        "Un asesor dedicado a tu caso, de principio a fin",
+        "Asesoría para tus futuros trámites, como cliente de la casa",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+      ],
+      "inst": [
+        "onapi"
+      ],
+      "seo_titulo": "Registrar nombre comercial en ONAPI como persona física",
+      "seo": "¿Tienes un negocio y no has constituido empresa? Registramos su nombre comercial en ONAPI a tu nombre, como persona física, con tu cédula. Cotiza gratis.",
+      "intro": "Si tienes un negocio a tu nombre y no has constituido una empresa, puedes registrar su nombre comercial en ONAPI como persona física, con tu cédula. El registro te da un certificado de ONAPI que respalda que ese nombre es tuyo y te sirve para defenderlo si alguien más quiere usarlo.",
+      "como": [
+        "Revisamos en ONAPI que el nombre esté disponible y reunimos tus datos: cédula, dirección y actividad de tu negocio.",
+        "Preparamos y depositamos la solicitud a tu nombre, como persona física, con las actividades que el nombre va a proteger.",
+        "Pagamos la tasa, damos seguimiento y te entregamos el certificado cuando ONAPI lo emite."
+      ],
+      "entrega": "Recibes el certificado de registro de ONAPI en original y escaneado, a tu nombre como persona física, con una duración de 10 años que se puede renovar.",
+      "faq": [
+        {
+          "q": "¿Necesito constituir una empresa para registrarlo?",
+          "a": "No. Como persona física lo registras a tu nombre, con tu cédula. Si más adelante constituyes una empresa, el nombre se puede traspasar a ella."
+        },
+        {
+          "q": "¿Cuánto dura el registro?",
+          "a": "Dura 10 años y se puede renovar por períodos iguales. Te avisamos antes de que venza para que no lo pierdas."
+        },
+        {
+          "q": "¿Qué incluye el costo?",
+          "a": "La tasa oficial de ONAPI por el registro del nombre comercial y nuestros honorarios por prepararlo, depositarlo y darle seguimiento. Ves cada monto por separado antes de pagar."
+        },
+        {
+          "q": "¿Qué datos necesito para registrarlo?",
+          "a": "Tu nombre y apellido, tu cédula, tu dirección y teléfono, el nombre que quieres registrar y las actividades que ese nombre va a identificar. Nosotros preparamos y depositamos la solicitud."
+        }
+      ],
+      "relacionados": [
+        "registro_empresa_onapi",
+        "constitucion_empresas",
+        "pagina_web_basico"
       ]
     },
     "pagina_web_basico": {
@@ -4319,6 +4377,15 @@
         "Acta de nacimiento apostillada y traducida",
         "Antecedentes penales, si la DGM los pide",
         "Datos del tutor o responsable en RD, si es menor"
+      ]
+    },
+    "nombre_comercial_persona_fisica_onapi": {
+      "label": "Nombre comercial persona física",
+      "items": [
+        "Copia de tu cédula, por ambos lados",
+        "El nombre que quieres registrar, y una segunda opción por si ya está tomado",
+        "Qué hace tu negocio, para elegir las actividades que protegerá el nombre",
+        "Teléfono o correo y dirección para recibir notificaciones"
       ]
     }
   },
