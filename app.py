@@ -3098,6 +3098,9 @@ GUIAS = {
     "ipi-propiedad-desde-el-exterior": {"fecha": "2026-11-11",
                                         "servicios": ["ipi_impuesto", "estado_juridico_inmueble",
                                                       "pagos_impuestos", "poderes_especiales"]},
+    "visa-schengen-para-dominicanos": {"fecha": "2026-12-05",
+                                       "servicios": ["visa_europea", "pasaporte_electronico", "acta_nacimiento",
+                                                     "apostilla_documentos"]},
 }
 
 PAGINAS = {"promo", "servicios", "servicio", "casos", "instituciones", "diaspora", "rastreo", "preguntas", "calculadora",
@@ -3600,7 +3603,7 @@ def llms_txt():
         "## Guías",
     ]
     for slug in GUIAS:
-        L.append(f"- [{slug.replace(chr(45), chr(32)).capitalize().replace('Ipi', 'IPI')}]({sitio}/guias/{slug})")
+        L.append(f"- [{slug.replace(chr(45), chr(32)).capitalize().replace('Ipi', 'IPI').replace('schengen', 'Schengen')}]({sitio}/guias/{slug})")
     L += ["", "## Trámites"]
     cats = cat["categorias"]
     por_cat = {}
