@@ -3101,6 +3101,10 @@ GUIAS = {
     "visa-schengen-para-dominicanos": {"fecha": "2026-12-05",
                                        "servicios": ["visa_europea", "pasaporte_electronico", "acta_nacimiento",
                                                      "apostilla_documentos"]},
+    "vivir-en-espana-siendo-dominicano": {"fecha": "2026-12-05",
+                                          "servicios": ["pasaporte_electronico", "acta_nacimiento", "legalizacion_mescyt",
+                                                        "apostilla_documentos", "legalizacion_documentos",
+                                                        "poderes_especiales"]},
 }
 
 PAGINAS = {"promo", "servicios", "servicio", "casos", "instituciones", "diaspora", "rastreo", "preguntas", "calculadora",
@@ -3603,7 +3607,7 @@ def llms_txt():
         "## Guías",
     ]
     for slug in GUIAS:
-        L.append(f"- [{slug.replace(chr(45), chr(32)).capitalize().replace('Ipi', 'IPI').replace('schengen', 'Schengen')}]({sitio}/guias/{slug})")
+        L.append(f"- [{slug.replace(chr(45), chr(32)).capitalize().replace('Ipi', 'IPI').replace('schengen', 'Schengen').replace('espana', 'España')}]({sitio}/guias/{slug})")
     L += ["", "## Trámites"]
     cats = cat["categorias"]
     por_cat = {}
