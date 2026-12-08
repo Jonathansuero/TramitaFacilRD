@@ -28,7 +28,7 @@
         const ultimo = reales.length ? reales[reales.length - 1] : null;
         return `<div class="chat ${verde ? 'chat-wa' : 'chat-gris'}">
             <div class="chat-cab ${verde ? 'chat-cab-wa' : 'chat-cab-gris'}">
-                ${verde ? '<span class="chat-tf-logo">TF</span>' : '<span class="chat-avatar"></span>'}
+                ${verde ? '<img class="chat-tf-logo" src="/assets/img/app/icon-192.png?v=2" alt="" width="32" height="32" loading="lazy" decoding="async">' : '<span class="chat-avatar"></span>'}
                 <span><b>${esc(de)}</b>${verde ? `<small>${esc(t('crs.enlinea'))}</small>` : ''}</span>
             </div>
             <div class="chat-cuerpo">${mensajes.map(m =>
