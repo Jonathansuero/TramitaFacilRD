@@ -600,7 +600,7 @@ html.is-app input, html.is-app textarea, html.is-app [contenteditable], html.is-
 .chat-cab-wa { background: #0E7A52; color: #fff; }
 .chat-cab-wa small { display: block; font-size: .7rem; color: #D1FAE5; }
 .chat-avatar { width: 32px; height: 32px; border-radius: 50%; background: #8D5524; flex-shrink: 0; }
-.chat-tf-logo { width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #002D62; font-weight: 900; font-size: .8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chat-tf-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: #002D62; display: block; flex-shrink: 0; }
 .chat-cuerpo { display: flex; flex-direction: column; gap: .5rem; padding: .8rem; }
 .chat-b { max-width: 86%; padding: .55rem .75rem; border-radius: 1rem; }
 .chat-yo-gris { align-self: flex-end; background: #D9DEE5; border-bottom-right-radius: .3rem; }
