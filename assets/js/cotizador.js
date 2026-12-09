@@ -129,7 +129,7 @@
         const select = $('calcServiceSelect'), q = normal(filter.trim()), usados = new Set(cart);
         let html = '';
         Object.keys(D.categorias).forEach(cat => {
-            const items = Object.keys(SERV).filter(k => SERV[k].category === cat && !usados.has(k) && (!q || normal(tc('servicios', k).title + ' ' + SERV[k].title).includes(q)));
+            const items = Object.keys(SERV).filter(k => SERV[k].category === cat && !TF.porWa(k) && !usados.has(k) && (!q || normal(tc('servicios', k).title + ' ' + SERV[k].title).includes(q)));
             if (items.length) html += `<optgroup label="${D.categorias[cat].emoji} ${esc(tc('categorias', cat).label)}">` + items.map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('') + '</optgroup>';
         });
         select.innerHTML = `<option value="" disabled selected>${esc(t('cart.elegir'))}</option>` + (html || `<option value="" disabled>${esc(t('calc.sinres'))}</option>`);
@@ -221,7 +221,7 @@
 
     /** Elige un servicio en la calculadora (desde el catálogo, el asistente o un enlace). */
     function seleccionar(k) {
-        if (!montado() || !SERV[k]) return;
+        if (!montado() || !SERV[k] || TF.porWa(k)) return;   // los de «a determinar por WhatsApp» no se calculan
         cart = [k]; aviso('');
         $('calcServiceSearch').value = '';
         buildServiceSelect('');
@@ -272,7 +272,7 @@
     /** Carga varios trámites a la vez (desde un enlace compartido o desde la ficha de un trámite). */
     function cargarCesta(lista) {
         if (!montado()) return;
-        const v = []; lista.filter(k => SERV[k]).forEach(k => { if (v.length < TF.MAX_CESTA && v.filter(x => x === k).length < TF.MAX_PERSONAS && (v.includes(k) || new Set(v).size < TF.MAX_TIPOS)) v.push(k); });
+        const v = []; lista.filter(k => SERV[k] && !TF.porWa(k)).forEach(k => { if (v.length < TF.MAX_CESTA && v.filter(x => x === k).length < TF.MAX_PERSONAS && (v.includes(k) || new Set(v).size < TF.MAX_TIPOS)) v.push(k); });
         if (!v.length) return;
         cart = v; ordenar(); aviso('');
         $('calcServiceSearch').value = ''; buildServiceSelect('');

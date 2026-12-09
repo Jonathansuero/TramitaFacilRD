@@ -31,6 +31,7 @@ Los sellos de las instituciones son de diseño propio (siglas + nombre) y **no r
 ### Traducciones
 - Textos en `data/i18n.json` (`ui`: `[español, inglés, francés]`; `contenido`: servicios, países, etc.).
 - `python manage.py i18n` avisa si falta alguna traducción o si una página usa un texto que no existe.
+- Un trámite con `"por_whatsapp": true` (y `tax`/`fee` en 0) no publica precio: muestra «A determinar por WhatsApp», lleva al cliente a WhatsApp y no entra en la calculadora, el formulario ni la cotización en PDF. Así están los de la categoría «Legal con abogado».
 - Si agregas un servicio en `catalogo.json`, agrega su traducción en `i18n.json` → `contenido.en.servicios` y `contenido.fr.servicios`; mientras tanto se muestra en español.
 
 ## Novedades v2

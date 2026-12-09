@@ -22,6 +22,7 @@
             cat: '¿Qué tipo de trámite necesitas?', serv: 'Estos son los trámites de **{cat}**. Elige uno:', otra: '← Otra categoría',
             total: 'Precio total', totalNota: 'incluye la tasa del Estado, nuestros honorarios e ITBIS', hoy: 'Para empezar', hoyNota: 'el resto lo pagas cuando te entregamos', tiempo: 'Tiempo', ante: 'Ante', incluye: 'Qué incluye', docs: 'Documentos que te pediremos',
             solicitar: 'Solicitar este trámite', otro: 'Ver otro trámite', detalle: 'Ver detalle completo', calc: 'Abrir la calculadora',
+            precioWa: 'A determinar por WhatsApp', precioWaNota: 'un abogado aliado revisa tu caso y te lo cotizamos antes de empezar', consultarWa: 'Consultar por WhatsApp',
             elegido: 'Perfecto. Para registrar tu solicitud necesito unos datos. ¿Cuál es tu **nombre completo**?',
             wa: 'Gracias, {n}. ¿Cuál es tu número de **WhatsApp**? Si no vives en RD, incluye el código de tu país (por ejemplo +1 o +34).',
             email: '¿Y tu **correo electrónico**?',
@@ -57,6 +58,7 @@
             cat: 'What kind of procedure do you need?', serv: 'These are the **{cat}** procedures. Pick one:', otra: '← Another category',
             total: 'Total price', totalNota: 'includes the government fee, our fees and ITBIS (tax)', hoy: 'To start', hoyNota: 'you pay the rest when we deliver', tiempo: 'Time', ante: 'Before', incluye: 'What is included', docs: 'Documents we will ask for',
             solicitar: 'Request this procedure', otro: 'See another procedure', detalle: 'See full details', calc: 'Open the calculator',
+            precioWa: 'To be set via WhatsApp', precioWaNota: 'a partner lawyer reviews your case and we quote it before you start', consultarWa: 'Ask on WhatsApp',
             elegido: 'Great. To register your request I need a few details. What is your **full name**?',
             wa: 'Thanks, {n}. What is your **WhatsApp** number? If you do not live in the DR, include your country code (for example +1 or +34).',
             email: 'And your **email**?',
@@ -92,6 +94,7 @@
             cat: 'Quel type de démarche vous faut-il ?', serv: 'Voici les démarches de **{cat}**. Choisissez-en une :', otra: '← Autre catégorie',
             total: 'Prix total', totalNota: 'comprend la taxe de l’État, nos honoraires et l’ITBIS', hoy: 'Pour commencer', hoyNota: 'le reste se paie à la livraison', tiempo: 'Délai', ante: 'Auprès de', incluye: 'Ce qui est inclus', docs: 'Documents que nous demanderons',
             solicitar: 'Demander cette démarche', otro: 'Voir une autre démarche', detalle: 'Voir le détail complet', calc: 'Ouvrir le calculateur',
+            precioWa: 'À fixer par WhatsApp', precioWaNota: 'un avocat partenaire examine votre cas et nous vous donnons le coût avant de commencer', consultarWa: 'Demander sur WhatsApp',
             elegido: 'Parfait. Pour enregistrer votre demande, il me faut quelques informations. Quel est votre **nom complet** ?',
             wa: 'Merci, {n}. Quel est votre numéro **WhatsApp** ? Si vous ne vivez pas en RD, ajoutez l’indicatif de votre pays (par exemple +1 ou +33).',
             email: 'Et votre **e-mail** ?',
@@ -234,8 +237,8 @@
             <strong class="tfc-card-t">${esc(tr.title)}</strong>
             <p>${esc(tr.desc)}</p>
             <dl>
-              <div><dt>${T_('total')}</dt><dd><b>${esc(money(p.total))}</b><small>${T_('totalNota')}</small></dd></div>
-              <div><dt>${T_('hoy')}</dt><dd><b>${esc(money(p.hoy))}</b><small>${T_('hoyNota')}</small></dd></div>
+              ${TF.porWa(s) ? `<div><dt>${T_('total')}</dt><dd><b>${T_('precioWa')}</b><small>${T_('precioWaNota')}</small></dd></div>` : `<div><dt>${T_('total')}</dt><dd><b>${esc(money(p.total))}</b><small>${T_('totalNota')}</small></dd></div>
+              <div><dt>${T_('hoy')}</dt><dd><b>${esc(money(p.hoy))}</b><small>${T_('hoyNota')}</small></dd></div>`}
               ${tm ? `<div><dt>${T_('tiempo')}</dt><dd>${esc(tm.txt)}</dd></div>` : ''}
               ${ante ? `<div><dt>${T_('ante')}</dt><dd>${esc(ante)}</dd></div>` : ''}
             </dl>
@@ -247,7 +250,8 @@
         burbuja(fichaHtml(k), 'bot').classList.add('tfc-ancha');
         await espera(250);
         opciones([
-            { t: `<i class="fa-solid fa-paper-plane"></i> ${T_('solicitar')}`, a: 'solicitar', cls: 'tfc-chip-p' },
+            TF.porWa(k) ? { t: `<i class="fa-brands fa-whatsapp"></i> ${T_('consultarWa')}`, href: TF.waConsulta(k), cls: 'tfc-chip-p' }
+                : { t: `<i class="fa-solid fa-paper-plane"></i> ${T_('solicitar')}`, a: 'solicitar', cls: 'tfc-chip-p' },
             { t: T_('otro'), a: 'cotizar2' },
             { t: T_('detalle'), href: TF.servUrl(k) },
             { t: T_('m_menu'), a: 'menu', cls: 'tfc-chip-g' }

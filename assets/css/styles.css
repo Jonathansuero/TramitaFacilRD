@@ -1385,3 +1385,17 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .legal-js .legal-card:not(.is-in) { opacity: 1; transform: none; }
 }
+
+/* ---------- Trámites legales con abogado: el precio se determina por WhatsApp ---------- */
+.cat-precio-wa strong { font-size: .86rem; line-height: 1.25; color: #15803d; }
+.serv-desde-wa { display: flex; align-items: center; gap: .55rem; font-size: 1rem; color: #cbd5e1; }
+.serv-desde-wa i { color: #4ade80; font-size: 1.5rem; }
+.serv-desde-wa strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.55rem; font-weight: 800; color: #E9B949; }
+.serv-desde-wa.hidden { display: none; }
+.serv-cta-btn-wa { background: #16a34a; box-shadow: 0 10px 24px -10px rgba(22,163,74,.8); }
+.serv-cta-btn-wa:hover { background: #15803d; }
+.serv-aviso-legal { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; border-radius: 1.5rem; padding: 1.1rem 1.25rem; font-size: .82rem; line-height: 1.6; }
+.serv-aviso-legal strong { display: block; color: #451a03; font-size: .92rem; margin-bottom: .25rem; }
+.serv-aviso-legal.hidden { display: none; }
+.serv-desde-cta-wa strong { font-size: 1.5rem; }
+@media (max-width: 480px) { .serv-desde-wa strong { font-size: 1.3rem; } .serv-desde-wa i { font-size: 1.3rem; } .serv-desde-cta-wa strong { font-size: 1.3rem; } }

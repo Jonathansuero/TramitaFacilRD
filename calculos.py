@@ -72,6 +72,8 @@ def composicion(tramites: list, servicios: dict, cfg: dict) -> dict:
         if precio is None:
             continue
         s = servicios.get(t.get("servicio_id") or "")
+        if s and s.get("por_whatsapp"):   # precio acordado por WhatsApp: se toma como un trámite puesto a mano
+            s = None
         if s:
             base = s["tax"] + s["fee"]
             imp = round(base * tasa_itbis)
@@ -104,6 +106,8 @@ def cotizar(catalogo: dict, servicio: str, express: bool = False, envio: bool = 
 
     cfg = catalogo["config"]
     s = servicios[servicio]
+    if s.get("por_whatsapp"):   # trámites legales con abogado: sin precio publicado
+        raise ValueError("Ese trámite se cotiza por WhatsApp: escríbenos y un abogado aliado revisa tu caso.")
     # Un trámite digital (sin institución ni documentos físicos) no tiene Express ni courier.
     if s.get("digital"):
         express = envio = False

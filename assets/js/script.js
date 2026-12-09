@@ -185,7 +185,8 @@
             <p class="text-xs text-slate-600 mt-1">${esc(tr.desc)}</p>
             <p class="text-xs text-slate-500 mt-2">${esc(t('serv.ideal'))}: ${s.paises.map(p => `${PAISES[p].bandera} ${esc(tc('paises', p).corto)}`).join(' · ')}</p>
             ${s.inst.length ? `<p class="text-xs text-slate-500 mt-1">${esc(t('serv.ante'))}: ${s.inst.map(i => `<a class="font-bold text-domBlue hover:underline" href="/instituciones#${i}">${esc(D.instituciones[i].sigla)}</a>`).join(', ')}</p>` : ''}
-            <div class="mt-3 text-xs font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">${esc(t('quiz.base'))} ${money(TF.precio(s).final)}</div>`;
+            <div class="mt-3 text-xs font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">${TF.porWa(s) ? esc(t('precio.wa')) : `${esc(t('quiz.base'))} ${money(TF.precio(s).final)}`}</div>`;
+        $('quizCalcBtn').classList.toggle('hidden', TF.porWa(s));   // a determinar por WhatsApp: no hay cálculo, solo la ficha
         $('quizPageBtn').href = servUrl(k);
         $('quizStep2').classList.add('hidden'); $('quizStep3').classList.remove('hidden'); quizDots(3);
     }
@@ -204,8 +205,9 @@
     // ============================================================
     function buildFormServicios() {
         const cur = $('fServicio').value;
-        $('fServicio').innerHTML = Object.keys(D.categorias).map(cat => `<optgroup label="${D.categorias[cat].emoji} ${esc(tc('categorias', cat).label)}">` +
-            Object.keys(SERV).filter(k => SERV[k].category === cat).map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('') + '</optgroup>').join('');
+        $('fServicio').innerHTML = Object.keys(D.categorias).map(cat => [cat, TF.cotizables().filter(k => SERV[k].category === cat)]).filter(([, ks]) => ks.length)
+            .map(([cat, ks]) => `<optgroup label="${D.categorias[cat].emoji} ${esc(tc('categorias', cat).label)}">` +
+            ks.map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('') + '</optgroup>').join('');
         if (cur) $('fServicio').value = cur;
     }
     function quickSelect(k) {
@@ -387,6 +389,7 @@
         if (location.hash === '#solicitar') { irASolicitud(); return; }   // enlace compartido con varios trámites
         const m = location.hash.match(/^#(cotizar|requisitos|solicitar|pais)=([\w-]+)$/); if (!m) return;
         const [, tipo, val] = m;
+        if ((tipo === 'cotizar' || tipo === 'solicitar') && TF.porWa(val)) { location.replace(servUrl(val)); return; }   // se cotiza por WhatsApp desde su ficha
         if (tipo === 'cotizar' && SERV[val]) quickSelect(val);
         if (tipo === 'requisitos' && D.checklists[val]) openChecklist(val);
         if (tipo === 'solicitar' && SERV[val]) irASolicitud(val);

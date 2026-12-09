@@ -8,8 +8,9 @@
     const renderPrefijos = () => TF.contacto.llenar($('fPrefijo'), $('fTel'), TF.contacto.prefijoInicial());
     function buildServicios() {
         const cur = $('fServicio').value;
-        $('fServicio').innerHTML = Object.keys(D.categorias).map(cat => `<optgroup label="${D.categorias[cat].emoji} ${esc(tc('categorias', cat).label)}">` +
-            Object.keys(SERV).filter(k => SERV[k].category === cat).map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('') + '</optgroup>').join('');
+        $('fServicio').innerHTML = Object.keys(D.categorias).map(cat => [cat, TF.cotizables().filter(k => SERV[k].category === cat)]).filter(([, ks]) => ks.length)
+            .map(([cat, ks]) => `<optgroup label="${D.categorias[cat].emoji} ${esc(tc('categorias', cat).label)}">` +
+            ks.map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('') + '</optgroup>').join('');
         if (cur) $('fServicio').value = cur;
     }
     function buildPaises() {

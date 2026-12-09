@@ -1497,3 +1497,70 @@ def test_vista_previa_al_compartir_cotizacion(client):
     h2 = r2.get_data(as_text=True)
     assert f'/assets/img/servicios/{serv["slug"]}.jpg' in h2.split('property="og:image"')[1][:160]
     assert "twitter:image" in h2
+
+
+# ------------------------------------------------ trámites legales con abogado: precio «a determinar por WhatsApp»
+def _por_whatsapp():
+    return {k: v for k, v in CAT["servicios"].items() if v.get("por_whatsapp")}
+
+
+def test_tramites_legales_con_abogado_en_el_catalogo():
+    legales = _por_whatsapp()
+    assert len(legales) == 17
+    assert CAT["categorias"]["legal_abogado"]["label"] == "Legal con abogado"
+    for sid, s in legales.items():
+        assert s["category"] == "legal_abogado" and s["tax"] == 0 and s["fee"] == 0, sid   # sin precio publicado
+        # nunca prometen resultados ni precios, y es un abogado aliado quien lleva el caso
+        texto = " ".join([s["desc"], s["intro"], s["entrega"], *s["como"], *(f["a"] for f in s["faq"])]).lower()
+        assert not any(x in texto for x in ("te garantizamos", "garantizado", "100 %", "sin falta", "rd$")), sid
+        assert any("abogado" in x.lower() for x in s["como"]), sid
+    # los que no son legales no se tocan: todos siguen con precio
+    assert all(s["tax"] + s["fee"] > 0 for k, s in CAT["servicios"].items() if k not in legales)
+
+
+def test_tramite_a_determinar_por_whatsapp_no_se_cotiza_ni_se_pide(client):
+    sid, slug = "divorcio_incompatibilidad", "divorcio-por-incompatibilidad-de-caracteres"
+    # la calculadora, la solicitud y el PDF lo rechazan con un mensaje claro
+    r = client.post("/api/cotizar", json={"servicio": sid, "moneda": "DOP"})
+    assert r.status_code == 400 and "WhatsApp" in r.json["error"]
+    r = client.post("/api/solicitud", json={"nombre": "Ana Rodríguez", "contacto": "+34 600 000 000 · ana@correo.com", "pais": "es",
+                                            "servicio": sid, "moneda": "EUR", "acepta": True})
+    assert r.status_code == 400 and "WhatsApp" in r.json["error"]
+    r = client.post("/api/solicitud", json={"nombre": "Ana Rodríguez", "contacto": "+34 600 000 000 · ana@correo.com", "pais": "es",
+                                            "servicios": ["apostilla_documentos", sid], "acepta": True})
+    assert r.status_code == 400
+    assert client.get(f"/cotizacion.pdf?servicios={sid}").status_code == 400
+    # la página de cotizar no existe para él: vuelve a la ficha
+    c = client.get(f"/cotizar/{slug}")
+    assert c.status_code == 302 and c.headers["Location"] == f"/servicios/{slug}"
+    # la ficha se lee sin JavaScript, sin precio en los datos para Google, con sus preguntas
+    import json as _json, re as _re
+    html = client.get(f"/servicios/{slug}").get_data(as_text=True)
+    assert "Divorcio por Incompatibilidad de Caracteres" in html and "¿Puedo divorciarme aunque mi pareja no quiera?" in html
+    bloques = [_json.loads(x) for x in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, _re.S)]
+    servicio = next(t for b in bloques for t in b.get("@graph", []) if t["@type"] == "Service")
+    assert "offers" not in servicio
+    assert 'id="sPrecioWa"' in html and 'id="sWaBtn"' in html
+    # el catálogo estático lista la categoría nueva
+    assert "Legal con abogado" in client.get("/servicios").get_data(as_text=True)
+    # un trámite normal sigue igual
+    assert client.post("/api/cotizar", json={"servicio": "apostilla_documentos"}).json["total"] == 2974
+
+
+def test_panel_trámite_a_determinar_por_whatsapp(client):
+    from werkzeug.security import generate_password_hash
+    os.environ["TF_ADMIN_HASH"] = generate_password_hash("clave-whatsapp-1")
+    try:
+        client.post("/api/admin/login", json={"clave": "clave-whatsapp-1"})
+        # el panel no deja ponerle un precio fijo en la página…
+        r = client.post("/api/admin/precio", json={"servicio": "cobro_deudas", "tax": 1000, "fee": 2000})
+        assert r.status_code == 400 and "WhatsApp" in r.json["error"]
+        lista = {x["id"]: x for x in client.get("/api/admin/precios").json["servicios"]}
+        assert lista["cobro_deudas"]["por_whatsapp"] and not lista["apostilla_documentos"]["por_whatsapp"]
+        # …y para abrir el expediente hay que poner el precio acordado
+        base = {"nombre": "Rosa Almonte", "contacto": "8295550000", "pais": "us"}
+        assert client.post("/api/admin/nuevo", json={**base, "servicios": [{"servicio": "cobro_deudas"}]}).status_code == 400
+        r = client.post("/api/admin/nuevo", json={**base, "servicios": [{"servicio": "cobro_deudas", "precio": 15000}]})
+        assert r.status_code == 201 and r.json["expediente"]["total_dop"] == 15000
+    finally:
+        os.environ.pop("TF_ADMIN_HASH", None)

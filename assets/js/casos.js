@@ -12,9 +12,10 @@
     // ---------------- formulario "Inicia Solicitud"
     function renderForm() {
         const sel = $('kServicio'), actual = sel.value;
-        sel.innerHTML = Object.keys(D.categorias).map(cat => `<optgroup label="${esc(tc('categorias', cat).label)}">${
-            Object.keys(SERV).filter(k => SERV[k].category === cat).map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('')}</optgroup>`).join('');
-        sel.value = actual && SERV[actual] ? actual : (CASOS[0] ? CASOS[0].servicio : Object.keys(SERV)[0]);
+        sel.innerHTML = Object.keys(D.categorias).map(cat => [cat, TF.cotizables().filter(k => SERV[k].category === cat)]).filter(([, ks]) => ks.length)
+            .map(([cat, ks]) => `<optgroup label="${esc(tc('categorias', cat).label)}">${
+            ks.map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('')}</optgroup>`).join('');
+        sel.value = actual && SERV[actual] && !TF.porWa(actual) ? actual : (CASOS[0] ? CASOS[0].servicio : TF.cotizables()[0]);
         ct.llenar($('kPrefijo'), $('kTel'), ct.prefijoInicial());
         $('kPais').innerHTML = Object.keys(PAISES).map(k => `<option value="${k}">${PAISES[k].bandera} ${esc(tc('paises', k).nombre)}</option>`).join('');
         $('kPais').value = state.pais;
