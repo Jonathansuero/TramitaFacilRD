@@ -689,8 +689,10 @@ ${ES_APP ? renderTabbar() : ''}`;
         const hoy = Math.round(Math.min(total, ini));
         return { tax: s.tax || 0, fee: s.fee || 0, itbis, final, express: ex, envio: en, total, hoy, fin: total - hoy };
     }
-    /** Trámite legal con abogado: no tiene precio publicado; el costo se determina por WhatsApp (data/catalogo.json → "por_whatsapp"). */
+    /** Trámite sin precio publicado: el costo se determina por WhatsApp (data/catalogo.json → "por_whatsapp"). */
     const porWa = k => { const s = typeof k === 'string' ? SERV[k] : k; return !!(s && s.por_whatsapp); };
+    /** «A determinar por WhatsApp» que lleva un abogado aliado (categoría «Legal con abogado»): solo esos muestran el aviso legal. */
+    const conAbogado = k => { const s = typeof k === 'string' ? SERV[k] : k; return !!(s && s.por_whatsapp && s.category === 'legal_abogado'); };
     /** Los que se pueden cotizar y pedir en la página (todos menos los de «a determinar por WhatsApp»). */
     const cotizables = () => Object.keys(SERV).filter(k => !porWa(k));
     /** Precio corto para listas: «Desde RD$ …», o «A determinar por WhatsApp». */
@@ -726,7 +728,7 @@ ${ES_APP ? renderTabbar() : ''}`;
         window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     }
     window.TF = {
-        precio, compartirTramite, porWa, cotizables, precioTxt, waConsulta,
+        precio, compartirTramite, porWa, conAbogado, cotizables, precioTxt, waConsulta,
         otrasDivisas, evento, enlaceCliente, enlaceCesta, leerEnlace, cesta, MAX_CESTA, MAX_TIPOS, MAX_PERSONAS,
         D, C, PAISES, SERV, SYM, LANGS, RD_TZ, PAGE, IS_HOME, state, servUrl,
         $, $$, esc, store, restart, normal, goTo, homeLink, flagOf, countryName,

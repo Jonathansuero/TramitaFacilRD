@@ -1151,8 +1151,8 @@ def api_solicitud():
         return error("Selecciona desde dónde nos escribes.")
     if not ids or any(x not in cat["servicios"] for x in ids):
         return error("Selecciona un trámite válido.")
-    if any(cat["servicios"][x].get("por_whatsapp") for x in ids):   # trámites legales con abogado: se cotizan por WhatsApp
-        return error("Ese trámite se cotiza por WhatsApp: escríbenos y un abogado aliado revisa tu caso.")
+    if any(cat["servicios"][x].get("por_whatsapp") for x in ids):   # sin precio publicado: se cotizan por WhatsApp
+        return error(calculos.aviso_por_whatsapp([cat["servicios"][x] for x in ids]))
     distintos = list(dict.fromkeys(ids))
     if len(distintos) > MAX_TRAMITES_WEB or len(ids) > MAX_UNIDADES_WEB:
         return error(f"Puedes pedir hasta {MAX_TRAMITES_WEB} trámites distintos y {MAX_UNIDADES_WEB} en total a la vez. Para más, escríbenos por WhatsApp.")
@@ -3168,7 +3168,7 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         titulo_img = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()
         partes.append(f'<img class="serv-img" src="/assets/img/servicios/{slug}.jpg" width="1200" height="630"'
                       f' loading="lazy" decoding="async"'
-                      f' alt="{_atr(titulo_img)} — {"con abogado aliado, por WhatsApp" if serv.get("por_whatsapp") else "lo gestionamos en RD sin que viajes"} · TramitaFácil RD">')
+                      f' alt="{_atr(titulo_img)} — {"con abogado aliado, por WhatsApp" if calculos.con_abogado(serv) else "cotización por WhatsApp" if serv.get("por_whatsapp") else "lo gestionamos en RD sin que viajes"} · TramitaFácil RD">')
     if parte == "arriba" and serv.get("intro"):
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       '<h2 class="text-lg font-extrabold text-slate-900">¿Qué es y cuándo te lo piden?</h2>'
@@ -3512,7 +3512,7 @@ def cotizacion_pdf_ruta():
     if not ids or any(x not in cat["servicios"] for x in ids):
         return error("Selecciona un trámite válido.")
     if any(cat["servicios"][x].get("por_whatsapp") for x in ids):
-        return error("Ese trámite se cotiza por WhatsApp: escríbenos y un abogado aliado revisa tu caso.")
+        return error(calculos.aviso_por_whatsapp([cat["servicios"][x] for x in ids]))
     distintos = list(dict.fromkeys(ids))
     if len(distintos) > MAX_TRAMITES_WEB or len(ids) > MAX_UNIDADES_WEB or any(ids.count(x) > MAX_PERSONAS_WEB for x in distintos):
         return error("Demasiados trámites en una sola cotización.")

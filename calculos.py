@@ -94,6 +94,18 @@ def composicion(tramites: list, servicios: dict, cfg: dict) -> dict:
     return {"tasas": round(tasas, 2), "itbis": round(itbis, 2), "honorarios": round(honorarios, 2), "inicial": round(inicial, 2)}
 
 
+
+def con_abogado(s: dict) -> bool:
+    """Trámite «a determinar por WhatsApp» que lleva un abogado aliado (categoría «Legal con abogado»)."""
+    return bool(s.get("por_whatsapp") and s.get("category") == "legal_abogado")
+
+
+def aviso_por_whatsapp(servicios: list[dict]) -> str:
+    """Mensaje cuando alguien intenta cotizar o pedir por la web un trámite sin precio publicado."""
+    quien = "un abogado aliado revisa tu caso" if any(con_abogado(s) for s in servicios) else "te decimos el costo antes de empezar"
+    return f"Ese trámite se cotiza por WhatsApp: escríbenos y {quien}."
+
+
 def cotizar(catalogo: dict, servicio: str, express: bool = False, envio: bool = False,
             moneda: str = "DOP", tasas: dict | None = None) -> dict:
     """Desglose de una cotización. Los montos base están en DOP."""
@@ -106,8 +118,8 @@ def cotizar(catalogo: dict, servicio: str, express: bool = False, envio: bool = 
 
     cfg = catalogo["config"]
     s = servicios[servicio]
-    if s.get("por_whatsapp"):   # trámites legales con abogado: sin precio publicado
-        raise ValueError("Ese trámite se cotiza por WhatsApp: escríbenos y un abogado aliado revisa tu caso.")
+    if s.get("por_whatsapp"):   # sin precio publicado: se cotiza por WhatsApp
+        raise ValueError(aviso_por_whatsapp([s]))
     # Un trámite digital (sin institución ni documentos físicos) no tiene Express ni courier.
     if s.get("digital"):
         express = envio = False

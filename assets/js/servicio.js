@@ -24,7 +24,7 @@
         // Trámite legal con abogado: el precio se determina por WhatsApp, así que no hay pasos de pago ni garantía de repetir
         ['sPasosBox', 'sPagoBox', 'sCnf'].forEach(x => $(x).classList.toggle('hidden', wa || (x === 'sPasosBox' && dig)));
         $('sInstBox').classList.toggle('hidden', dig || (wa && !s.inst.length));
-        $('sAvisoLegal').classList.toggle('hidden', !wa);
+        $('sAvisoLegal').classList.toggle('hidden', !TF.conAbogado(s));   // el aviso de «abogado aliado» solo va en los trámites legales
         pintarExtra();
         $('bcCat').textContent = cat.label;
         $('sCat').innerHTML = `<i class="fa-solid ${D.categorias[s.category].icono} mr-1"></i>${esc(cat.label)}`;
@@ -51,7 +51,11 @@
         const wa = TF.porWa(id);
         ['sDesdeHero', 'sCtaNormal'].forEach(x => $(x).classList.toggle('hidden', wa));
         ['sPrecioWa', 'sCtaWa'].forEach(x => $(x).classList.toggle('hidden', !wa));
-        if (wa) { $('sWaBtn').href = TF.waConsulta(id); return; }   // «A determinar por WhatsApp»: no hay precio ni cotización
+        if (wa) {   // «A determinar por WhatsApp»: no hay precio ni cotización
+            const ab = TF.conAbogado(id), tx = ab ? [t('serv.cta.wa.t'), t('serv.cta.wa.d')] : [t('serv.cta.wa2.t'), t('serv.cta.wa2.d')];
+            [['sCtaWaT', 't'], ['sCtaWaD', 'd']].forEach(([x, suf], n) => { $(x).dataset.i18n = (ab ? 'serv.cta.wa.' : 'serv.cta.wa2.') + suf; $(x).textContent = tx[n]; });
+            $('sWaBtn').href = TF.waConsulta(id); return;
+        }
         const total = money(TF.precio(SERV[id], false, false).total);
         $('sDesde').textContent = $('sDesde2').textContent = total;
         $('sDesdeOtras').innerHTML = $('sDesdeOtras2').innerHTML = TF.otrasDivisas(TF.precio(SERV[id], false, false).total);

@@ -71,8 +71,9 @@ def html_de(sid: str, serv: dict, cat: dict) -> str:
     tiempo = (cat.get("tiempos", {}).get(sid) or {}).get("es", "")
     segunda = f"Listo en {tiempo[0].lower()}{tiempo[1:]}" if tiempo and len(tiempo) < 46 else "Lo recibes donde estés"
     primera = "Lo gestionamos sin que viajes"
-    if serv.get("por_whatsapp"):   # trámite legal: sin precio ni plazos prometidos
-        primera, segunda = "Te atendemos por WhatsApp", "Con abogado aliado"
+    if serv.get("por_whatsapp"):   # sin precio ni plazos prometidos
+        primera = "Te atendemos por WhatsApp"
+        segunda = "Con abogado aliado" if serv["category"] == "legal_abogado" else "Te cotizamos antes de empezar"
     return PLANTILLA.format(categoria=esc(cat["categorias"][serv["category"]]["label"]), primera=esc(primera),
                             titulo=esc(titulo), chips=chips, tam=tam, segunda=esc(segunda))
 
