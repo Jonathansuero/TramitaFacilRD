@@ -162,6 +162,12 @@
       "emoji": "⚖️",
       "resumen": "Poderes, soltería, rectificación JCE, divorcio"
     },
+    "legal_abogado": {
+      "label": "Legal con abogado",
+      "icono": "fa-gavel",
+      "emoji": "👨‍⚖️",
+      "resumen": "Familia, herencias, inmuebles, deudas y migración, con un abogado aliado"
+    },
     "inmobiliario": {
       "label": "Inmobiliario",
       "icono": "fa-house-lock",
@@ -4104,6 +4110,974 @@
         "cert_cedula_bancos",
         "certificacion_solteria"
       ]
+    },
+    "divorcio_incompatibilidad": {
+      "title": "Divorcio por Incompatibilidad de Caracteres",
+      "slug": "divorcio-por-incompatibilidad-de-caracteres",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para divorciarte cuando la otra persona no está de acuerdo. Un abogado aliado lleva el caso ante el tribunal.",
+      "incluye": [
+        "Presentación del caso ante el tribunal por el abogado aliado",
+        "Seguimiento de las audiencias y de la sentencia",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial",
+        "jce"
+      ],
+      "seo_titulo": "Divorcio por incompatibilidad de caracteres en RD",
+      "seo": "Divorcio en RD cuando uno de los dos no quiere o no está de acuerdo. Un abogado aliado lleva el caso y te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "La incompatibilidad de caracteres es una de las causas de divorcio que reconoce la ley dominicana, y es la que suele usarse cuando uno de los dos no quiere divorciarse o no hay acuerdo sobre los bienes y los hijos. Es un proceso ante el tribunal, por eso lo lleva un abogado. Si los dos están de acuerdo, el divorcio por mutuo consentimiento suele ser un camino más corto.",
+      "como": [
+        "Nos cuentas tu situación por WhatsApp: si hay hijos, si hay bienes y dónde vive cada uno.",
+        "Un abogado aliado revisa tu caso, te explica el camino y te dice qué documentos hacen falta.",
+        "Si aceptas la cotización, el abogado presenta el caso y nosotros te avisamos de cada avance."
+      ],
+      "entrega": "Recibes la sentencia de divorcio y la constancia de su inscripción en el acta, cuando el tribunal las emita, escaneadas y en original.",
+      "faq": [
+        {
+          "q": "¿Puedo divorciarme aunque mi pareja no quiera?",
+          "a": "En general sí es posible plantearlo por esta vía, porque la ley no exige que los dos estén de acuerdo. El abogado te explica cómo se aplica a tu caso y qué puede responder la otra parte."
+        },
+        {
+          "q": "¿Tengo que viajar a República Dominicana?",
+          "a": "Depende del caso. Muchas veces el abogado actúa con un poder firmado en el consulado o ante notario, pero el tribunal puede pedir tu presencia en algún momento. Eso se aclara al revisar tu caso."
+        },
+        {
+          "q": "¿Cuánto tarda un divorcio contencioso?",
+          "a": "No podemos prometer un tiempo, porque lo marcan el tribunal y la actitud de la otra parte. Cuando hay desacuerdo suele tardar más que uno de mutuo consentimiento."
+        },
+        {
+          "q": "¿Qué pasa con los hijos y los bienes?",
+          "a": "Se pueden definir en el mismo proceso o en procesos aparte, según el caso. El abogado te dice qué conviene pedir y qué pruebas ayudan."
+        }
+      ],
+      "relacionados": [
+        "divorcio_mutuo_acuerdo",
+        "pension_alimentaria",
+        "guarda_visitas"
+      ]
+    },
+    "exequatur_sentencia_extranjera": {
+      "title": "Reconocer en RD una Sentencia Extranjera (Exequátur)",
+      "slug": "exequatur-sentencia-extranjera",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para que un divorcio, una custodia u otra sentencia dictada fuera valga en República Dominicana.",
+      "incluye": [
+        "Revisión de que la sentencia y sus traducciones estén completas",
+        "Solicitud del exequátur ante el tribunal por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial",
+        "interpretes"
+      ],
+      "seo_titulo": "Exequátur en RD: reconocer una sentencia extranjera",
+      "seo": "Haz valer en RD un divorcio, una custodia u otra sentencia dictada en el exterior. Un abogado aliado pide el exequátur y te acompañamos por WhatsApp.",
+      "intro": "Una sentencia dictada en otro país no surte efecto automáticamente en República Dominicana. Para eso existe el exequátur, un procedimiento ante el tribunal regulado por la Ley 544-14 de Derecho Internacional Privado. Es lo que suele hacer falta, por ejemplo, para inscribir en el acta un divorcio hecho en el exterior.",
+      "como": [
+        "Nos envías por WhatsApp una foto de la sentencia y nos cuentas para qué la necesitas en RD.",
+        "El abogado aliado revisa si el documento cumple lo que se pide, como la legalización y la traducción por intérprete judicial.",
+        "Si aceptas la cotización, el abogado solicita el exequátur y te avisamos del avance."
+      ],
+      "entrega": "Recibes la decisión del tribunal sobre el exequátur y, si se concede, la sentencia lista para presentarla donde la necesites en RD, como la JCE.",
+      "faq": [
+        {
+          "q": "¿Mi divorcio hecho en el exterior ya vale en RD?",
+          "a": "No automáticamente. Para que conste en tu acta y se pueda usar aquí, normalmente hay que pasarlo por el exequátur. El abogado te confirma si tu caso lo necesita."
+        },
+        {
+          "q": "¿Qué documentos piden?",
+          "a": "En general, la sentencia con su legalización o apostilla y su traducción por intérprete judicial. Los requisitos exactos los confirma el abogado al ver tu documento."
+        },
+        {
+          "q": "¿El tribunal siempre concede el exequátur?",
+          "a": "No se puede asegurar. El tribunal revisa que se cumplan las condiciones de la ley, y por eso conviene que el abogado revise la sentencia antes de presentarla."
+        },
+        {
+          "q": "¿Puedo hacerlo viviendo fuera del país?",
+          "a": "Sí, en muchos casos. El abogado te representa en RD con un poder y tú sigues el avance por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "divorcio_mutuo_acuerdo",
+        "apostilla_documentos",
+        "poderes_especiales"
+      ]
+    },
+    "pension_alimentaria": {
+      "title": "Pensión Alimentaria para Hijos Menores",
+      "slug": "pension-alimentaria",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para reclamar o fijar la manutención de un hijo menor, con un abogado aliado que lleva el caso.",
+      "incluye": [
+        "Orientación sobre los documentos que suelen pedirse, como el acta de nacimiento del menor",
+        "Presentación de la solicitud ante el tribunal por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial",
+        "jce"
+      ],
+      "seo_titulo": "Pensión alimentaria en RD: reclámala con abogado",
+      "seo": "Reclama o fija la pensión alimentaria de un hijo menor en RD. Un abogado aliado lleva el caso y te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "La pensión alimentaria es la ayuda económica que debe aportar quien tiene la obligación de mantener a un hijo menor. En República Dominicana se regula por la Ley 136-03, el Código de protección de niños, niñas y adolescentes, modificada por la Ley 52-07, y se pide ante el tribunal de niños, niñas y adolescentes.",
+      "como": [
+        "Nos cuentas por WhatsApp la situación: edad del menor, con quién vive y si ya existe algún acuerdo.",
+        "El abogado aliado revisa tu caso y te dice qué documentos conviene reunir.",
+        "Si aceptas la cotización, el abogado presenta la solicitud y te avisamos de cada audiencia y de cada decisión."
+      ],
+      "entrega": "Recibes la decisión del tribunal sobre la pensión y copia de los documentos del caso, escaneados.",
+      "faq": [
+        {
+          "q": "¿Cómo se decide el monto de la pensión?",
+          "a": "Lo fija el tribunal, tomando en cuenta las necesidades del menor y los medios de quien debe pagar. Por eso no podemos adelantar una cifra: el abogado te orienta con tu caso."
+        },
+        {
+          "q": "¿Puedo reclamarla si vivo fuera del país?",
+          "a": "Sí, en muchos casos. Tu abogado puede actuar por ti con un poder, y nosotros te avisamos por WhatsApp de cada audiencia."
+        },
+        {
+          "q": "¿Y si ya hay una pensión y quiero cambiarla?",
+          "a": "Se puede pedir una modificación cuando cambian las circunstancias. El abogado evalúa si tu caso la justifica y qué pruebas ayudan."
+        },
+        {
+          "q": "¿Qué documentos suelen hacer falta?",
+          "a": "Normalmente el acta de nacimiento del menor y datos de la otra parte, y a veces pruebas de gastos. El abogado te dice la lista exacta para tu caso."
+        }
+      ],
+      "relacionados": [
+        "guarda_visitas",
+        "divorcio_incompatibilidad",
+        "acta_nacimiento"
+      ]
+    },
+    "guarda_visitas": {
+      "title": "Guarda y Régimen de Visitas",
+      "slug": "guarda-y-regimen-de-visitas",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para definir con quién vive un menor y cómo se reparte el tiempo con cada padre.",
+      "incluye": [
+        "Orientación sobre qué se puede pedir según tu situación",
+        "Presentación del caso ante el tribunal por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial"
+      ],
+      "seo_titulo": "Guarda y régimen de visitas en RD",
+      "seo": "Define con quién vive un menor y cómo se organizan las visitas en República Dominicana. Un abogado aliado lleva el caso y te acompañamos por WhatsApp.",
+      "intro": "La guarda define con quién vive el menor y el régimen de visitas establece cómo y cuándo comparte tiempo con el otro padre o madre. Cuando no hay acuerdo, o cuando se quiere dejar por escrito con validez legal, se acude al tribunal que atiende los asuntos de niños, niñas y adolescentes.",
+      "como": [
+        "Nos cuentas por WhatsApp cómo es la situación hoy: dónde vive el menor y cómo son las visitas.",
+        "El abogado aliado revisa tu caso y te explica qué se puede pedir y qué suele tener en cuenta el tribunal.",
+        "Si aceptas la cotización, el abogado lleva el caso y te avisamos de las audiencias y de las decisiones."
+      ],
+      "entrega": "Recibes la decisión del tribunal sobre la guarda y las visitas, y copia de los documentos del caso, escaneados.",
+      "faq": [
+        {
+          "q": "¿Qué tiene en cuenta el tribunal?",
+          "a": "El interés del menor. Por eso el abogado te ayuda a presentar bien la situación del niño, y no podemos asegurar un resultado."
+        },
+        {
+          "q": "¿Se puede cambiar una guarda ya fijada?",
+          "a": "Puede pedirse una modificación cuando las circunstancias cambian de forma importante. El abogado te dice si tu caso la justifica."
+        },
+        {
+          "q": "¿Un padre que vive en otro país puede tener visitas?",
+          "a": "Sí, el régimen puede adaptarse a la distancia, por ejemplo con visitas en vacaciones o contacto por videollamada. Se plantea al tribunal según cada caso."
+        },
+        {
+          "q": "¿Necesito un acuerdo previo con la otra parte?",
+          "a": "No es obligatorio. Si hay acuerdo, el caso suele avanzar más fácil; si no lo hay, el tribunal decide después de escuchar a las partes."
+        }
+      ],
+      "relacionados": [
+        "pension_alimentaria",
+        "divorcio_incompatibilidad",
+        "consulta_legal_abogado"
+      ]
+    },
+    "adopcion": {
+      "title": "Adopción: Acompañamiento Legal",
+      "slug": "adopcion-acompanamiento-legal",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Orientación y acompañamiento de un abogado aliado en el proceso de adopción.",
+      "incluye": [
+        "Explicación de las etapas y de los requisitos del proceso",
+        "Acompañamiento legal durante el procedimiento",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial"
+      ],
+      "seo_titulo": "Adopción en RD: acompañamiento con abogado",
+      "seo": "Acompañamiento legal en el proceso de adopción en República Dominicana. Un abogado aliado te orienta y te acompañamos por WhatsApp en cada etapa.",
+      "intro": "La adopción es un proceso legal con requisitos y etapas definidas, en el que intervienen instituciones del Estado y el tribunal. Un abogado te explica qué se pide en tu situación y te acompaña para que cada documento y cada paso se presenten correctamente.",
+      "como": [
+        "Nos cuentas por WhatsApp tu situación y qué tipo de adopción tienes en mente.",
+        "El abogado aliado te explica las etapas y los requisitos que aplican a tu caso.",
+        "Si aceptas la cotización, el abogado te acompaña en el proceso y nosotros te mantenemos al tanto por WhatsApp."
+      ],
+      "entrega": "Recibes la orientación escrita de los pasos y, durante el proceso, copia escaneada de los documentos que se vayan presentando.",
+      "faq": [
+        {
+          "q": "¿Cuánto dura un proceso de adopción?",
+          "a": "No se puede prometer un plazo: depende de las instituciones y del tribunal, y cada caso es distinto. El abogado te da una idea realista al conocer tu situación."
+        },
+        {
+          "q": "¿Pueden adoptar personas que viven en el exterior?",
+          "a": "Hay reglas específicas según la situación de cada persona. El abogado revisa si puedes iniciar el proceso y qué condiciones aplican."
+        },
+        {
+          "q": "¿Ustedes garantizan la adopción?",
+          "a": "No. La decisión final la toma el tribunal. Nuestro trabajo es que el expediente esté bien llevado, con un abogado que te represente."
+        },
+        {
+          "q": "¿Qué información necesito para empezar?",
+          "a": "Cuéntanos tu situación familiar y el caso que tienes en mente. El abogado te dirá qué documentos reunir y en qué orden."
+        }
+      ],
+      "relacionados": [
+        "guarda_visitas",
+        "consulta_legal_abogado",
+        "acta_nacimiento"
+      ]
+    },
+    "determinacion_herederos": {
+      "title": "Determinación de Herederos",
+      "slug": "determinacion-de-herederos",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para que la ley reconozca quiénes son los herederos de una persona fallecida con bienes en RD.",
+      "incluye": [
+        "Revisión de los documentos del fallecido y de los herederos",
+        "Solicitud de la determinación de herederos por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "ji"
+      ],
+      "seo_titulo": "Determinación de herederos en RD con abogado",
+      "seo": "Reconoce legalmente quiénes son los herederos de un familiar fallecido con bienes en RD. Un abogado aliado lleva el trámite y te avisamos por WhatsApp.",
+      "intro": "Cuando una persona fallece dejando bienes, hay que establecer legalmente quiénes son sus herederos antes de repartir o transferir nada. Esa determinación es el primer paso de casi toda herencia con inmuebles en República Dominicana, y se tramita ante la Jurisdicción Inmobiliaria.",
+      "como": [
+        "Nos cuentas por WhatsApp quién falleció, qué bienes dejó y quiénes son los familiares.",
+        "El abogado aliado te dice qué actas y documentos hacen falta, entre ellos las actas de nacimiento, matrimonio y defunción.",
+        "Si aceptas la cotización, el abogado hace la solicitud y te avisamos de cada avance."
+      ],
+      "entrega": "Recibes la decisión que determina quiénes son los herederos, lista para usarla en los pasos siguientes de la herencia, escaneada y en original.",
+      "faq": [
+        {
+          "q": "¿Para qué sirve determinar los herederos?",
+          "a": "Sirve para dejar establecido quiénes tienen derecho sobre los bienes del fallecido. Sin esto, normalmente no se puede transferir un inmueble ni repartir la herencia."
+        },
+        {
+          "q": "¿Pueden hacerlo los herederos que viven en el exterior?",
+          "a": "Sí, en muchos casos. Cada heredero puede dar un poder para que el abogado actúe por él y así nadie tiene que viajar."
+        },
+        {
+          "q": "¿Qué actas suelen pedir?",
+          "a": "Normalmente las actas de defunción, de nacimiento de los herederos y de matrimonio si aplica. El abogado te confirma la lista según el caso."
+        },
+        {
+          "q": "¿Y si hay desacuerdo entre los herederos?",
+          "a": "Se puede complicar y tardar más. El abogado te explica las opciones antes de empezar, y nosotros no prometemos plazos."
+        }
+      ],
+      "relacionados": [
+        "sucesion_impuesto",
+        "particion_bienes_herencia",
+        "estado_juridico_inmueble"
+      ]
+    },
+    "sucesion_impuesto": {
+      "title": "Declaración de Sucesión e Impuesto Sucesoral (DGII)",
+      "slug": "declaracion-de-sucesion-impuesto-sucesoral",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para declarar una herencia ante la DGII y pagar el impuesto sucesoral, requisito para transferir los bienes.",
+      "incluye": [
+        "Revisión de los bienes y documentos de la herencia",
+        "Declaración jurada de sucesión ante la DGII por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "dgii"
+      ],
+      "seo_titulo": "Declaración de sucesión e impuesto sucesoral DGII",
+      "seo": "Declara una herencia ante la DGII y liquida el impuesto sucesoral en República Dominicana. Un abogado aliado lleva el trámite y te acompañamos por WhatsApp.",
+      "intro": "Para transferir a nombre de los herederos los bienes de una persona fallecida, hay que declarar la sucesión ante la Dirección General de Impuestos Internos y liquidar el impuesto que corresponde. Sin ese paso, normalmente no se puede completar la transferencia en el Registro de Títulos.",
+      "como": [
+        "Nos cuentas por WhatsApp qué bienes dejó la persona fallecida y quiénes son los herederos.",
+        "El abogado aliado revisa los documentos y prepara lo que debe declararse ante la DGII.",
+        "Si aceptas la cotización, el abogado presenta la declaración, y te avisamos del pago y de los siguientes pasos."
+      ],
+      "entrega": "Recibes la constancia de la declaración de sucesión y del pago del impuesto, escaneada y en original, para continuar con la transferencia de los bienes.",
+      "faq": [
+        {
+          "q": "¿Quién tiene que declarar la sucesión?",
+          "a": "La declaración corresponde a los herederos o a quienes los representan. Con un poder, el abogado puede hacerlo por ellos aunque vivan fuera."
+        },
+        {
+          "q": "¿Cuánto es el impuesto sucesoral?",
+          "a": "Depende del valor de los bienes y de lo que establezca la DGII en cada caso. Por eso el costo se cotiza por WhatsApp y las tasas del Estado se muestran separadas de los honorarios."
+        },
+        {
+          "q": "¿Se puede transferir el inmueble sin declarar la sucesión?",
+          "a": "En general no: la declaración es parte de los requisitos. El abogado te explica el orden de los pasos según tu caso."
+        },
+        {
+          "q": "¿Hay plazos para declarar?",
+          "a": "Existen plazos y consecuencias si se dejan pasar, por eso conviene consultar cuanto antes. El abogado te confirma lo que aplica a tu caso."
+        }
+      ],
+      "relacionados": [
+        "determinacion_herederos",
+        "particion_bienes_herencia",
+        "estado_juridico_inmueble"
+      ]
+    },
+    "particion_bienes_herencia": {
+      "title": "Partición de Bienes y Transferencia del Inmueble Heredado",
+      "slug": "particion-de-bienes-y-transferencia-herencia",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para repartir una herencia y poner el inmueble heredado a nombre de los herederos.",
+      "incluye": [
+        "Revisión del estado del inmueble y de los documentos de la sucesión",
+        "Gestión de la partición y de la transferencia por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "ji"
+      ],
+      "seo_titulo": "Partición de herencia y transferencia de inmueble RD",
+      "seo": "Reparte la herencia y pasa el inmueble a nombre de los herederos en República Dominicana. Un abogado aliado lleva el trámite y te avisamos por WhatsApp.",
+      "intro": "Cuando ya se determinó quiénes son los herederos y se declaró la sucesión, falta repartir los bienes y registrar el inmueble a nombre de quien corresponda. Es el paso que deja la herencia resuelta en papel y evita problemas al vender o heredar de nuevo.",
+      "como": [
+        "Nos cuentas por WhatsApp en qué punto está la herencia y qué inmuebles hay.",
+        "El abogado aliado revisa el estado de los documentos y te dice qué falta para llegar a la transferencia.",
+        "Si aceptas la cotización, el abogado gestiona la partición y el registro, y te avisamos de cada avance."
+      ],
+      "entrega": "Si el trámite se completa, recibes la constancia del registro del inmueble a nombre de los herederos que corresponda, con copia escaneada de los documentos del proceso.",
+      "faq": [
+        {
+          "q": "¿Todos los herederos tienen que estar de acuerdo?",
+          "a": "Si están de acuerdo, el proceso suele ser más sencillo. Si no, hay otras vías y puede tardar más. El abogado te explica cuál aplica."
+        },
+        {
+          "q": "¿Puedo vender un inmueble que aún no se ha transferido?",
+          "a": "Normalmente se necesita que el inmueble esté a nombre de quien lo vende. Por eso conviene completar antes la partición y la transferencia."
+        },
+        {
+          "q": "¿Se puede hacer si vivo en otro país?",
+          "a": "Sí, en muchos casos. Con un poder, el abogado actúa por ti y tú sigues cada avance desde donde estés."
+        },
+        {
+          "q": "¿Qué pasa si la herencia tiene más de un inmueble?",
+          "a": "Se organiza cómo se reparten y se tramita cada uno. El abogado te explica el orden y qué documentos pide cada caso."
+        }
+      ],
+      "relacionados": [
+        "determinacion_herederos",
+        "sucesion_impuesto",
+        "estado_juridico_inmueble"
+      ]
+    },
+    "testamento": {
+      "title": "Testamento",
+      "slug": "testamento",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para dejar por escrito, con validez legal, qué pasa con tus bienes en República Dominicana.",
+      "incluye": [
+        "Orientación sobre qué se puede incluir y cómo",
+        "Redacción y formalización por el abogado aliado y el notario",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "notarios"
+      ],
+      "seo_titulo": "Testamento en RD: déjalo claro con abogado",
+      "seo": "Deja por escrito, con validez legal, qué pasa con tus bienes en República Dominicana. Un abogado aliado te orienta y te acompañamos por WhatsApp.",
+      "intro": "El testamento es el documento con el que decides qué pasará con tus bienes después de tu fallecimiento, dentro de lo que permite la ley. Bien hecho, evita discusiones entre la familia y trámites más largos cuando llegue el momento.",
+      "como": [
+        "Nos cuentas por WhatsApp qué bienes tienes en RD y a quiénes quieres incluir.",
+        "El abogado aliado te explica qué puedes dejar y cómo, y redacta el documento contigo.",
+        "Si aceptas la cotización, se formaliza ante notario según lo que exige la ley y te entregamos copia."
+      ],
+      "entrega": "Recibes copia escaneada de tu testamento una vez formalizado, y el abogado te explica dónde queda guardado el original.",
+      "faq": [
+        {
+          "q": "¿Puedo dejarle mis bienes a quien yo quiera?",
+          "a": "No del todo: la ley dominicana protege una parte de la herencia para ciertos herederos. El abogado te explica qué margen tienes en tu situación."
+        },
+        {
+          "q": "¿Tengo que hacerlo en República Dominicana?",
+          "a": "No necesariamente, pero un testamento hecho fuera tiene sus propios pasos para ejecutarse en RD. Por eso conviene consultar antes de decidir dónde otorgarlo."
+        },
+        {
+          "q": "¿Se puede cambiar más adelante?",
+          "a": "Sí, un testamento puede modificarse o revocarse mientras la persona viva. El abogado te dice cómo hacerlo para que quede claro."
+        },
+        {
+          "q": "¿Quién guarda el testamento?",
+          "a": "Depende de cómo se otorgue. El abogado te explica las opciones y dónde queda guardado el original para que tu familia lo pueda encontrar."
+        }
+      ],
+      "relacionados": [
+        "testamento_extranjero_rd",
+        "determinacion_herederos",
+        "poderes_especiales"
+      ]
+    },
+    "testamento_extranjero_rd": {
+      "title": "Ejecutar en RD un Testamento Hecho en el Extranjero",
+      "slug": "ejecutar-testamento-extranjero-en-rd",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para hacer valer en República Dominicana un testamento otorgado en otro país.",
+      "incluye": [
+        "Revisión del testamento y de las traducciones necesarias",
+        "Solicitud de su ejecución en RD por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial",
+        "interpretes"
+      ],
+      "seo_titulo": "Ejecutar en RD un testamento hecho en el extranjero",
+      "seo": "Haz valer en República Dominicana un testamento otorgado en otro país. Un abogado aliado revisa tu documento y te acompañamos por WhatsApp.",
+      "intro": "Un testamento otorgado fuera del país no se aplica de manera automática en República Dominicana cuando hay bienes aquí. Hay que seguir el procedimiento que establece la Ley 544-14 de Derecho Internacional Privado para que sea reconocido y pueda ejecutarse.",
+      "como": [
+        "Nos envías por WhatsApp una copia del testamento y nos cuentas qué bienes hay en RD.",
+        "El abogado aliado revisa el documento y te dice si falta legalización o traducción por intérprete judicial.",
+        "Si aceptas la cotización, el abogado pide el reconocimiento y te avisamos de cada avance."
+      ],
+      "entrega": "Recibes la decisión que permite ejecutar el testamento en RD, con copia escaneada de los documentos del proceso.",
+      "faq": [
+        {
+          "q": "¿Mi testamento hecho en otro país vale en RD?",
+          "a": "Puede valer, pero hay que seguir un procedimiento para que se reconozca aquí. El abogado te confirma qué aplica a tu documento."
+        },
+        {
+          "q": "¿Necesito traducirlo?",
+          "a": "Si el testamento no está en español, normalmente se pide su traducción por un intérprete judicial. El abogado te lo confirma al ver el documento."
+        },
+        {
+          "q": "¿Qué pasa si el testamento no cumple lo que exige RD?",
+          "a": "Eso lo revisa el abogado al analizar tu caso. Según lo que encuentre, te dirá qué opciones hay antes de iniciar nada."
+        },
+        {
+          "q": "¿Pueden hacerlo mis familiares sin viajar?",
+          "a": "En muchos casos sí, con un poder para que el abogado actúe en RD y avisándoles por WhatsApp de cada avance."
+        }
+      ],
+      "relacionados": [
+        "testamento",
+        "determinacion_herederos",
+        "exequatur_sentencia_extranjera"
+      ]
+    },
+    "deslinde_saneamiento": {
+      "title": "Deslinde, Saneamiento y Subdivisión de Terrenos",
+      "slug": "deslinde-saneamiento-y-subdivision",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para definir o corregir los linderos de un terreno, o dividirlo, con abogado y agrimensor.",
+      "incluye": [
+        "Revisión de los documentos y del estado del terreno",
+        "Coordinación con el agrimensor y con la Jurisdicción Inmobiliaria",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "ji"
+      ],
+      "seo_titulo": "Deslinde, saneamiento y subdivisión de terrenos RD",
+      "seo": "Define o corrige los linderos de un terreno en República Dominicana, o divídelo. Un abogado aliado lleva el trámite y te avisamos por WhatsApp.",
+      "intro": "El deslinde define con exactitud dónde empieza y termina un terreno; el saneamiento regulariza su situación legal; y la subdivisión lo divide en varias parcelas. Son trámites de la Jurisdicción Inmobiliaria que suelen requerir un agrimensor y un abogado.",
+      "como": [
+        "Nos cuentas por WhatsApp dónde está el terreno y cuál es el problema: linderos, títulos o división.",
+        "El abogado aliado revisa tus documentos y te explica cuál de estos trámites necesitas.",
+        "Si aceptas la cotización, coordinamos al abogado y al agrimensor y te avisamos de cada avance."
+      ],
+      "entrega": "Recibes el resultado del trámite registrado en la Jurisdicción Inmobiliaria, con copia escaneada de los planos y documentos.",
+      "faq": [
+        {
+          "q": "¿Cuál es la diferencia entre deslinde y saneamiento?",
+          "a": "El deslinde precisa los límites del terreno, y el saneamiento regulariza su situación legal. El abogado te dice cuál necesitas leyendo tus documentos."
+        },
+        {
+          "q": "¿Hace falta un agrimensor?",
+          "a": "Normalmente sí, porque hay que medir el terreno y preparar los planos. Nosotros coordinamos el trabajo entre el abogado y el agrimensor."
+        },
+        {
+          "q": "¿Puedo hacerlo si el terreno lo cuida un familiar?",
+          "a": "Sí, y con un poder el abogado puede actuar por ti. Mientras tanto te avisamos por WhatsApp de cada paso."
+        },
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "Depende del tipo de trámite y de la Jurisdicción Inmobiliaria, así que no prometemos plazos. El abogado te da una idea realista al conocer el caso."
+        }
+      ],
+      "relacionados": [
+        "estado_juridico_inmueble",
+        "particion_bienes_herencia",
+        "hipotecas_cargas"
+      ]
+    },
+    "desalojo_alquileres": {
+      "title": "Desalojo y Cobro de Alquileres",
+      "slug": "desalojo-y-cobro-de-alquileres",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para recuperar un inmueble alquilado o cobrar rentas atrasadas, con un abogado aliado.",
+      "incluye": [
+        "Revisión del contrato de alquiler y de los pagos pendientes",
+        "Seguimiento del caso por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial"
+      ],
+      "seo_titulo": "Desalojo y cobro de alquileres en RD con abogado",
+      "seo": "Recupera tu inmueble alquilado o cobra rentas atrasadas en RD. Un abogado aliado lleva el caso y te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "Muchas personas que viven fuera tienen una casa o un local alquilado en República Dominicana. Si el inquilino deja de pagar o no entrega el inmueble, hay que seguir el procedimiento legal; hacerlo por cuenta propia puede traer problemas.",
+      "como": [
+        "Nos envías por WhatsApp el contrato de alquiler y nos cuentas qué pasó: pagos atrasados o no entrega.",
+        "El abogado aliado revisa el caso y te explica qué camino legal conviene.",
+        "Si aceptas la cotización, el abogado actúa por ti y te avisamos de cada paso."
+      ],
+      "entrega": "Recibes la decisión que corresponda y copia escaneada de los documentos del caso.",
+      "faq": [
+        {
+          "q": "¿Puedo sacar al inquilino yo mismo?",
+          "a": "No conviene: hay un procedimiento legal que seguir, y actuar por cuenta propia puede causarte problemas. El abogado te explica cómo hacerlo bien."
+        },
+        {
+          "q": "¿Y si no tengo contrato escrito?",
+          "a": "Se puede estudiar el caso con otras pruebas, como mensajes o recibos de pago. Cuéntanos cómo es tu situación y el abogado te orienta."
+        },
+        {
+          "q": "¿Se puede hacer viviendo en el exterior?",
+          "a": "Sí, con un poder el abogado actúa en RD. Tú sigues el caso por WhatsApp sin necesidad de viajar, salvo que el tribunal lo exija."
+        },
+        {
+          "q": "¿Pueden asegurar que cobraré lo atrasado?",
+          "a": "No. Podemos ayudarte a reclamar bien, pero que se cobre depende de lo que decida el tribunal y de la situación del inquilino."
+        }
+      ],
+      "relacionados": [
+        "cobro_deudas",
+        "estado_juridico_inmueble",
+        "consulta_legal_abogado"
+      ]
+    },
+    "cobro_deudas": {
+      "title": "Cobro de Deudas",
+      "slug": "cobro-de-deudas",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para reclamar legalmente una deuda que no te han pagado, con un abogado aliado.",
+      "incluye": [
+        "Revisión de las pruebas de la deuda: pagarés, contratos, mensajes o recibos",
+        "Gestión de la reclamación por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial"
+      ],
+      "seo_titulo": "Cobro de deudas en RD con abogado",
+      "seo": "Reclama legalmente una deuda impaga en República Dominicana. Un abogado aliado revisa tu caso y te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "Si alguien te debe dinero y no paga, el primer paso es revisar qué pruebas tienes de esa deuda y cuál es el camino legal más conveniente. Un abogado te dice si conviene reclamar de forma amistosa o ir directo al tribunal.",
+      "como": [
+        "Nos cuentas por WhatsApp quién te debe, cuánto y desde cuándo, y nos envías lo que tengas que lo pruebe.",
+        "El abogado aliado revisa tus pruebas y te explica las opciones: reclamación amistosa o judicial.",
+        "Si aceptas la cotización, el abogado hace la reclamación y te avisamos de cada avance."
+      ],
+      "entrega": "Recibes copia escaneada de la reclamación y de la decisión que corresponda.",
+      "faq": [
+        {
+          "q": "¿Necesito un documento firmado para reclamar?",
+          "a": "Ayuda mucho, pero no siempre es lo único. Los mensajes, transferencias y recibos también pueden servir. El abogado evalúa tus pruebas."
+        },
+        {
+          "q": "¿Pueden asegurarme que recupero mi dinero?",
+          "a": "No. Lo que sí hacemos es que el abogado presente bien el caso. Recuperar el dinero depende del tribunal y de la situación de quien debe."
+        },
+        {
+          "q": "¿Se puede reclamar una deuda desde el exterior?",
+          "a": "Sí, en muchos casos con un poder para que el abogado actúe en RD. Tú sigues el caso por WhatsApp."
+        },
+        {
+          "q": "¿Cuándo conviene no reclamar?",
+          "a": "Cuando el costo del proceso es mayor que lo que se espera recuperar, o las pruebas son muy débiles. El abogado te lo dice con honestidad antes de empezar."
+        }
+      ],
+      "relacionados": [
+        "desalojo_alquileres",
+        "consulta_legal_abogado",
+        "poderes_especiales"
+      ]
+    },
+    "prestaciones_laborales": {
+      "title": "Reclamación de Prestaciones Laborales",
+      "slug": "reclamacion-de-prestaciones-laborales",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para reclamar lo que te corresponde tras trabajar en República Dominicana, con un abogado aliado.",
+      "incluye": [
+        "Revisión de tu situación laboral y de los documentos que tengas",
+        "Gestión de la reclamación por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial"
+      ],
+      "seo_titulo": "Reclamación de prestaciones laborales en RD",
+      "seo": "Reclama lo que te corresponde tras trabajar en República Dominicana. Un abogado aliado revisa tu caso y te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "Quien trabajó en República Dominicana y terminó la relación con su empleador puede tener derechos que reclamar. Los derechos laborales tienen plazos, por eso conviene revisar el caso cuanto antes con un abogado.",
+      "como": [
+        "Nos cuentas por WhatsApp dónde trabajaste, durante cuánto tiempo y cómo terminó la relación.",
+        "El abogado aliado revisa tu caso, te explica qué podrías reclamar y qué documentos ayudan.",
+        "Si aceptas la cotización, el abogado hace la reclamación y te avisamos de cada avance."
+      ],
+      "entrega": "Recibes copia escaneada de la reclamación y de la decisión o del acuerdo que se logre.",
+      "faq": [
+        {
+          "q": "¿Qué documentos me ayudan a reclamar?",
+          "a": "Contrato, recibos de pago, carta de despido o renuncia y mensajes con tu empleador. Aun sin todo, el abogado puede evaluar tu caso."
+        },
+        {
+          "q": "¿Cuánto me corresponde?",
+          "a": "Depende del tiempo trabajado, el salario y cómo terminó la relación. No damos cifras sin ver tu caso: el abogado te explica qué se puede reclamar."
+        },
+        {
+          "q": "¿Hay un plazo para reclamar?",
+          "a": "Sí, existen plazos y se pierden derechos si se dejan pasar. Por eso conviene consultar pronto."
+        },
+        {
+          "q": "¿Puedo reclamar si ahora vivo en otro país?",
+          "a": "En muchos casos sí, con un poder para que el abogado actúe en RD. Tú sigues el caso por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "cobro_deudas",
+        "consulta_legal_abogado",
+        "poderes_especiales"
+      ]
+    },
+    "accidente_transito_seguro": {
+      "title": "Accidente de Tránsito y Reclamo de Seguro",
+      "slug": "accidente-de-transito-y-reclamo-de-seguro",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para reclamar los daños de un accidente de tránsito ante la aseguradora o el tribunal.",
+      "incluye": [
+        "Revisión de los documentos del accidente y de la póliza",
+        "Gestión del reclamo por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "digesett",
+        "poder_judicial"
+      ],
+      "seo_titulo": "Accidente de tránsito y reclamo de seguro en RD",
+      "seo": "Reclama los daños de un accidente de tránsito en República Dominicana. Un abogado aliado revisa tu caso y te acompañamos por WhatsApp.",
+      "intro": "Después de un accidente de tránsito hay que reunir pruebas, saber quién es responsable y reclamar los daños, ya sea a la aseguradora o por la vía judicial. Hacerlo bien desde el inicio ayuda a que el reclamo esté mejor sustentado.",
+      "como": [
+        "Nos cuentas por WhatsApp qué pasó, cuándo y si hubo heridos o solo daños materiales.",
+        "El abogado aliado revisa lo que tengas, como el acta policial, fotos y póliza, y te explica el camino.",
+        "Si aceptas la cotización, el abogado hace el reclamo y te avisamos de cada avance."
+      ],
+      "entrega": "Recibes copia escaneada del reclamo y de la respuesta de la aseguradora o de la decisión que corresponda.",
+      "faq": [
+        {
+          "q": "¿Qué debo guardar después del accidente?",
+          "a": "El acta policial, fotos del lugar y de los daños, datos de los involucrados y de testigos, y la póliza del seguro. Todo eso ayuda al reclamo."
+        },
+        {
+          "q": "¿Puedo reclamar si el accidente fue hace tiempo?",
+          "a": "Hay plazos para reclamar, por eso conviene consultar cuanto antes. El abogado te dice qué aplica a tu caso."
+        },
+        {
+          "q": "¿El reclamo siempre se paga?",
+          "a": "No se puede asegurar. Depende de las pruebas, de la póliza y de lo que decida la aseguradora o el tribunal."
+        },
+        {
+          "q": "¿Puedo hacerlo si no estoy en RD?",
+          "a": "En muchos casos sí, con un poder para que el abogado te represente. Tú sigues el avance por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "consulta_legal_abogado",
+        "cobro_deudas",
+        "poderes_especiales"
+      ]
+    },
+    "naturalizacion_dominicana": {
+      "title": "Naturalización Dominicana",
+      "slug": "naturalizacion-dominicana",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "mundo"
+      ],
+      "desc": "Para solicitar la nacionalidad dominicana por naturalización, con acompañamiento legal.",
+      "incluye": [
+        "Revisión de si cumples los requisitos de la ley",
+        "Preparación y seguimiento del expediente por el abogado aliado",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "mip"
+      ],
+      "seo_titulo": "Naturalización dominicana: solicita con abogado",
+      "seo": "Solicita la nacionalidad dominicana por naturalización. Un abogado aliado revisa los requisitos y te acompañamos por WhatsApp durante todo el proceso.",
+      "intro": "La naturalización es el proceso por el cual una persona extranjera puede obtener la nacionalidad dominicana cumpliendo lo que establece la ley, entre otras normas la Ley 1683, y las reglas del Ministerio de Interior y Policía. El expediente tiene muchos documentos y conviene prepararlo con cuidado.",
+      "como": [
+        "Nos cuentas por WhatsApp tu situación: tu nacionalidad, cuánto tiempo llevas en RD y tu estatus migratorio.",
+        "El abogado aliado revisa si cumples los requisitos y te dice qué documentos hay que reunir.",
+        "Si aceptas la cotización, el abogado prepara y presenta el expediente, y te avisamos de cada avance."
+      ],
+      "entrega": "Recibes copia escaneada del expediente presentado y de cada respuesta de la institución. La decisión final no depende de nosotros.",
+      "faq": [
+        {
+          "q": "¿Cuánto tarda la naturalización?",
+          "a": "No podemos prometer un plazo. Depende de la revisión del expediente por las instituciones. El abogado te da una idea al conocer tu caso."
+        },
+        {
+          "q": "¿Garantizan que me den la nacionalidad?",
+          "a": "No. La decisión es de las autoridades dominicanas. Nuestro trabajo es que tu expediente esté completo y bien presentado."
+        },
+        {
+          "q": "¿Qué requisitos piden?",
+          "a": "Hay requisitos de la ley y del Ministerio de Interior y Policía, y pueden cambiar. El abogado te dice cuáles aplican a ti y qué documentos hay que reunir."
+        },
+        {
+          "q": "¿Necesito estar en el país?",
+          "a": "Normalmente se exige residir en el país, por eso es clave revisar tu caso antes de empezar. El abogado te lo confirma."
+        }
+      ],
+      "relacionados": [
+        "consulta_legal_abogado",
+        "apostilla_documentos",
+        "acta_nacimiento"
+      ]
+    },
+    "consulta_legal_abogado": {
+      "title": "Consulta Legal con Abogado",
+      "slug": "consulta-legal-con-abogado",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Cuéntanos tu caso y un abogado aliado te dice qué camino seguir antes de decidir.",
+      "incluye": [
+        "Revisión de tu situación por un abogado aliado",
+        "Explicación de las opciones y de los pasos siguientes",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [],
+      "seo_titulo": "Consulta legal con abogado en RD, por WhatsApp",
+      "seo": "Cuéntanos tu caso por WhatsApp y un abogado aliado te explica qué camino seguir en República Dominicana, antes de que decidas nada.",
+      "intro": "Hay situaciones en las que no sabes por dónde empezar: una herencia, un problema con un inmueble, un conflicto familiar o una deuda. La consulta sirve para contar tu caso a un abogado y saber qué opciones tienes, antes de gastar dinero en un trámite que quizás no es el que necesitas.",
+      "como": [
+        "Nos escribes por WhatsApp y nos cuentas tu caso con tus palabras.",
+        "Te decimos qué abogado aliado puede ayudarte y cómo sería la consulta.",
+        "El abogado te explica tus opciones y los pasos siguientes. Si decides seguir, te cotizamos el trámite."
+      ],
+      "entrega": "Recibes la orientación del abogado y, si decides avanzar, la propuesta del trámite que corresponda, con su cotización.",
+      "faq": [
+        {
+          "q": "¿La consulta me compromete a algo?",
+          "a": "No. Primero te cotizamos la consulta por WhatsApp, y recién entonces decides. Si luego quieres un trámite, se cotiza aparte."
+        },
+        {
+          "q": "¿Es solo para temas de República Dominicana?",
+          "a": "Sí, trabajamos asuntos legales en RD, aunque vivas en otro país. Si tu caso involucra otro país, el abogado te dice hasta dónde se puede ayudar."
+        },
+        {
+          "q": "¿Me dan una respuesta inmediata?",
+          "a": "Depende del caso y de la disponibilidad del abogado. Te avisamos por WhatsApp cuándo y cómo será la consulta."
+        },
+        {
+          "q": "¿Qué pasa si mi caso es urgente?",
+          "a": "Cuéntanoslo desde el primer mensaje. Aun así, no podemos prometer tiempos, y ante una emergencia personal debes acudir a las autoridades."
+        }
+      ],
+      "relacionados": [
+        "divorcio_incompatibilidad",
+        "determinacion_herederos",
+        "cobro_deudas"
+      ]
     }
   },
   "checklists": {
@@ -4584,7 +5558,7 @@
       "sigla": "PJ",
       "tipo": "publica",
       "nombre": "Poder Judicial",
-      "desc": "Procesos como el divorcio por mutuo consentimiento."
+      "desc": "Procesos judiciales como divorcios, pensiones, herencias y reclamaciones."
     },
     "camara": {
       "sigla": "Cámaras de Comercio",
@@ -4639,6 +5613,12 @@
       "tipo": "internacional",
       "nombre": "Consulados europeos y centros de visado",
       "desc": "Expedientes de visado Schengen y reunificación familiar."
+    },
+    "mip": {
+      "sigla": "MIP",
+      "tipo": "publica",
+      "nombre": "Ministerio de Interior y Policía",
+      "desc": "Solicitudes de naturalización dominicana."
     }
   },
   "paises_mundo": [

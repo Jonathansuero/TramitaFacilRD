@@ -1151,6 +1151,8 @@ def api_solicitud():
         return error("Selecciona desde dónde nos escribes.")
     if not ids or any(x not in cat["servicios"] for x in ids):
         return error("Selecciona un trámite válido.")
+    if any(cat["servicios"][x].get("por_whatsapp") for x in ids):   # trámites legales con abogado: se cotizan por WhatsApp
+        return error("Ese trámite se cotiza por WhatsApp: escríbenos y un abogado aliado revisa tu caso.")
     distintos = list(dict.fromkeys(ids))
     if len(distintos) > MAX_TRAMITES_WEB or len(ids) > MAX_UNIDADES_WEB:
         return error(f"Puedes pedir hasta {MAX_TRAMITES_WEB} trámites distintos y {MAX_UNIDADES_WEB} en total a la vez. Para más, escríbenos por WhatsApp.")
@@ -1376,6 +1378,8 @@ def servicio_pedido(item: dict, cat: dict) -> tuple[str, str, float | None] | st
     if sid not in cat["servicios"]:
         return "Elige el trámite."
     s = cat["servicios"][sid]
+    if precio is None and s.get("por_whatsapp"):   # trámite legal con abogado: el precio se acuerda por WhatsApp, hay que ponerlo a mano
+        return "Pon el precio acordado: este trámite se cotiza por WhatsApp."
     return sid, s["title"], precio if precio is not None else calculos.precio(s, cat["config"])["final"]
 
 
@@ -2930,7 +2934,7 @@ def admin_precios():
         inc, dest = incluye.get(sid, (s.get("incluye", []), s.get("destacado", "")))
         servicios.append({"id": sid, "title": s["title"], "category": s["category"], "tax": _entero(tax), "fee": _entero(fee),
                           "tax_base": s["tax"], "fee_base": s["fee"], "modificado": sid in guardados, "oculto": sid in ocultos,
-                          "incluye": inc, "destacado": dest, "incluye_mod": sid in incluye})
+                          "incluye": inc, "destacado": dest, "incluye_mod": sid in incluye, "por_whatsapp": bool(s.get("por_whatsapp"))})
     historial = [dict(r) for r in get_db().execute(
         "SELECT * FROM precios_historial ORDER BY id DESC LIMIT 100").fetchall()]
     for h in historial:
@@ -2948,6 +2952,8 @@ def admin_precio():
     sid = str(d.get("servicio", ""))
     if sid not in base:
         return error("Ese servicio no existe.", 404)
+    if base[sid].get("por_whatsapp"):
+        return error("Este trámite se cotiza por WhatsApp: no tiene precio fijo en la página.")
     antes = catalogo()["servicios"][sid]
     if d.get("restaurar"):
         tax, fee = base[sid]["tax"], base[sid]["fee"]
@@ -3162,7 +3168,7 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         titulo_img = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()
         partes.append(f'<img class="serv-img" src="/assets/img/servicios/{slug}.jpg" width="1200" height="630"'
                       f' loading="lazy" decoding="async"'
-                      f' alt="{_atr(titulo_img)} — lo gestionamos en RD sin que viajes · TramitaFácil RD">')
+                      f' alt="{_atr(titulo_img)} — {"con abogado aliado, por WhatsApp" if serv.get("por_whatsapp") else "lo gestionamos en RD sin que viajes"} · TramitaFácil RD">')
     if parte == "arriba" and serv.get("intro"):
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       '<h2 class="text-lg font-extrabold text-slate-900">¿Qué es y cuándo te lo piden?</h2>'
@@ -3193,13 +3199,14 @@ def _datos_servicio(serv: dict, sid: str, cat_: dict, sitio: str) -> str:
     tax, fee = precios_guardados().get(sid, (serv.get("tax", 0), serv.get("fee", 0)))
     grafo = [{"@type": "Service", "name": serv["title"], "description": serv.get("desc", ""),
               "serviceType": serv["title"], "url": url, "areaServed": {"@type": "Country", "name": "República Dominicana"},
-              "provider": {"@type": "Organization", "name": "TramitaFácil RD", "url": sitio + "/"},
-              "offers": {"@type": "Offer", "url": url, "price": str(calculos.precio({"tax": _entero(tax), "fee": _entero(fee)}, cat_["config"])["final"]),
-                         "priceCurrency": "DOP", "availability": "https://schema.org/InStock"}},
+              "provider": {"@type": "Organization", "name": "TramitaFácil RD", "url": sitio + "/"}},
              {"@type": "BreadcrumbList", "itemListElement": [
                  {"@type": "ListItem", "position": 1, "name": "Inicio", "item": sitio + "/"},
                  {"@type": "ListItem", "position": 2, "name": "Servicios", "item": sitio + "/servicios"},
                  {"@type": "ListItem", "position": 3, "name": serv["title"], "item": url}]}]
+    if not serv.get("por_whatsapp"):   # los trámites «a determinar por WhatsApp» no publican un precio
+        grafo[0]["offers"] = {"@type": "Offer", "url": url, "price": str(calculos.precio({"tax": _entero(tax), "fee": _entero(fee)}, cat_["config"])["final"]),
+                              "priceCurrency": "DOP", "availability": "https://schema.org/InStock"}
     if serv.get("faq"):
         grafo.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f["q"],
@@ -3478,6 +3485,8 @@ def pagina_cotizar(slug: str):
     """Cotización de un trámite: precio detallado y datos del cliente. Página de uso, no de búsqueda (noindex)."""
     for sid, serv in catalogo_publico()["servicios"].items():
         if serv.get("slug") == slug:
+            if serv.get("por_whatsapp"):   # sin precio publicado: se consulta desde la ficha del trámite
+                return redirect(ruta_servicio(sid, serv), 302)
             cat = catalogo_publico()
             sitio = cat["config"].get("sitio", "").rstrip("/")
             html = _leer_html("cotizar")
@@ -3502,6 +3511,8 @@ def cotizacion_pdf_ruta():
     ids = [x.strip() for x in request.args.get("servicios", "").split(",") if x.strip()]
     if not ids or any(x not in cat["servicios"] for x in ids):
         return error("Selecciona un trámite válido.")
+    if any(cat["servicios"][x].get("por_whatsapp") for x in ids):
+        return error("Ese trámite se cotiza por WhatsApp: escríbenos y un abogado aliado revisa tu caso.")
     distintos = list(dict.fromkeys(ids))
     if len(distintos) > MAX_TRAMITES_WEB or len(ids) > MAX_UNIDADES_WEB or any(ids.count(x) > MAX_PERSONAS_WEB for x in distintos):
         return error("Demasiados trámites en una sola cotización.")

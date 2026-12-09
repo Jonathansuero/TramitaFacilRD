@@ -464,7 +464,7 @@ const st = { pais: null, cat: null, sid: null, express: false, envio: false, mon
 
 $('#paises').innerHTML = PAISES.map(p => `<button type="button" class="lp-pill" data-pais="${p[0]}" aria-pressed="false">${p[1]} ${esc(p[4])}</button>`).join('');
 $('#f_pais').innerHTML = '<option value="">Selecciona…</option>' + PAISES.map(p => `<option value="${p[0]}">${p[1]} ${p[2]}</option>`).join('');
-$('#cats').innerHTML = Object.entries(D.categorias).map(([k, c]) => `<button class="lp-chip" data-cat="${k}"><span class="ci"><i class="fa-solid ${c.icono}"></i></span><b>${esc(c.label)}</b></button>`).join('');
+$('#cats').innerHTML = Object.entries(D.categorias).filter(([k]) => TF.cotizables().some(s => SERV[s].category === k)).map(([k, c]) => `<button class="lp-chip" data-cat="${k}"><span class="ci"><i class="fa-solid ${c.icono}"></i></span><b>${esc(c.label)}</b></button>`).join('');
 
 function ir(n) {
   document.querySelectorAll('.lp-paso').forEach((p, i) => p.classList.toggle('on', i + 1 === n || (n === 3 && p.id === 'p4' )));
@@ -510,7 +510,7 @@ const opt = (k, dest) => { const s = SERV[k];
   return `<button class="lp-opt" data-sid="${k}"><span class="ci">${ico(k)}</span><div class="t">${esc(s.title)}</div><div class="p"><small>desde</small>${fmt(s.tax + s.fee, st.moneda)}</div></button>`; };
 function pintaLista() {
   const dest = (D.paises[st.pais] || {}).destacados || [];
-  const ids = Object.keys(SERV).filter(k => SERV[k].category === st.cat).sort((a, b) => dest.includes(b) - dest.includes(a));
+  const ids = TF.cotizables().filter(k => SERV[k].category === st.cat).sort((a, b) => dest.includes(b) - dest.includes(a));
   $('#t2').textContent = D.categorias[st.cat].label;
   $('#lista').innerHTML = ids.map(k => opt(k, dest)).join('');
 }
@@ -519,7 +519,7 @@ const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
 $('#bus').addEventListener('input', e => {
   const t = norm(e.target.value.trim()), box = $('#resBus');
   if (t.length < 2) { box.hidden = true; $('#areas').hidden = false; return; }
-  const ids = Object.keys(SERV).filter(k => norm(SERV[k].title + ' ' + (SERV[k].desc || '') + ' ' + k).includes(t)).sort((a, b) => norm(SERV[b].title).includes(t) - norm(SERV[a].title).includes(t)).slice(0, 8);
+  const ids = TF.cotizables().filter(k => norm(SERV[k].title + ' ' + (SERV[k].desc || '') + ' ' + k).includes(t)).sort((a, b) => norm(SERV[b].title).includes(t) - norm(SERV[a].title).includes(t)).slice(0, 8);
   $('#areas').hidden = true; box.hidden = false;
   box.innerHTML = ids.length ? ids.map(k => opt(k)).join('') : '<p class="lp-ayuda" style="margin:0">No encontramos ese trámite. Escríbenos por WhatsApp y te ayudamos.</p>';
 });
@@ -665,7 +665,7 @@ TF.on('moneda', () => { pintaCar(); if (st.sid) pintaCot(); });
 
 // ?servicio=slug&pais=us: anuncio directo a un trámite
 const pre = q.get('servicio');
-if (pre) { const id = Object.keys(SERV).find(k => k === pre || SERV[k].slug === pre);
+if (pre) { const id = TF.cotizables().find(k => k === pre || SERV[k].slug === pre);
   if (id) { const p = PAISES.find(x => x[0] === q.get('pais')); if (p) { st.pais = p[0]; st.moneda = p[3]; marcaPais(); } elegir(id); setTimeout(() => window.scrollTo(0, 0), 0); } }
 })();
 </script>

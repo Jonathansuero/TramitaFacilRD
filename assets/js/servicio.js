@@ -19,8 +19,12 @@
         // En español manda el título pensado para Google; en otros idiomas, el nombre traducido
         document.title = (state.lang === 'es' && s.seo_titulo) || tr.title;
         // Trámite 100 % digital: sin Express, courier, institución ni poder. Se adapta la página.
-        const dig = !!s.digital;
+        const dig = !!s.digital, wa = TF.porWa(s);
         ['sPasosBox', 'sInstBox', 'sExterior'].forEach(x => $(x).classList.toggle('hidden', dig));
+        // Trámite legal con abogado: el precio se determina por WhatsApp, así que no hay pasos de pago ni garantía de repetir
+        ['sPasosBox', 'sPagoBox', 'sCnf'].forEach(x => $(x).classList.toggle('hidden', wa || (x === 'sPasosBox' && dig)));
+        $('sInstBox').classList.toggle('hidden', dig || (wa && !s.inst.length));
+        $('sAvisoLegal').classList.toggle('hidden', !wa);
         pintarExtra();
         $('bcCat').textContent = cat.label;
         $('sCat').innerHTML = `<i class="fa-solid ${D.categorias[s.category].icono} mr-1"></i>${esc(cat.label)}`;
@@ -44,6 +48,10 @@
 
     /** El botón Cotizar lleva a la página con el precio detallado y el formulario. */
     function cotizar() {
+        const wa = TF.porWa(id);
+        ['sDesdeHero', 'sCtaNormal'].forEach(x => $(x).classList.toggle('hidden', wa));
+        ['sPrecioWa', 'sCtaWa'].forEach(x => $(x).classList.toggle('hidden', !wa));
+        if (wa) { $('sWaBtn').href = TF.waConsulta(id); return; }   // «A determinar por WhatsApp»: no hay precio ni cotización
         const total = money(TF.precio(SERV[id], false, false).total);
         $('sDesde').textContent = $('sDesde2').textContent = total;
         $('sDesdeOtras').innerHTML = $('sDesdeOtras2').innerHTML = TF.otrasDivisas(TF.precio(SERV[id], false, false).total);

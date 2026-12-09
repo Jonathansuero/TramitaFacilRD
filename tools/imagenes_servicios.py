@@ -49,7 +49,7 @@ PLANTILLA = """<!doctype html><html lang="es"><head><meta charset="utf-8"><style
     <div class="eyebrow">{categoria}</div>
     <h1>{titulo}</h1>
     <div class="chips">{chips}</div>
-    <div class="valor"><span>Lo gestionamos sin que viajes</span><span>{segunda}</span></div>
+    <div class="valor"><span>{primera}</span><span>{segunda}</span></div>
     <div class="pie">
       <div class="logo">TF<i></i></div>
       <div class="marca">TramitaFácil<b>RD</b></div>
@@ -70,7 +70,10 @@ def html_de(sid: str, serv: dict, cat: dict) -> str:
                     for i in serv.get("inst", []) if i in cat["instituciones"])
     tiempo = (cat.get("tiempos", {}).get(sid) or {}).get("es", "")
     segunda = f"Listo en {tiempo[0].lower()}{tiempo[1:]}" if tiempo and len(tiempo) < 46 else "Lo recibes donde estés"
-    return PLANTILLA.format(categoria=esc(cat["categorias"][serv["category"]]["label"]),
+    primera = "Lo gestionamos sin que viajes"
+    if serv.get("por_whatsapp"):   # trámite legal: sin precio ni plazos prometidos
+        primera, segunda = "Te atendemos por WhatsApp", "Con abogado aliado"
+    return PLANTILLA.format(categoria=esc(cat["categorias"][serv["category"]]["label"]), primera=esc(primera),
                             titulo=esc(titulo), chips=chips, tam=tam, segunda=esc(segunda))
 
 

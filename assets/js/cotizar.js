@@ -10,9 +10,10 @@
     const idDeUrl = () => porSlug(decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || ''));
     let id = idDeUrl();
     if (!SERV[id]) { location.replace('/servicios'); return; }   // trámite inexistente u oculto
+    if (TF.porWa(id)) { location.replace(TF.servUrl(id)); return; }   // «a determinar por WhatsApp»: se consulta desde su ficha
     // Varios trámites bajo un solo código: la lista parte del trámite de la página (+ ?cesta=a,b de un enlace). Repetido = otra persona.
     let lista = [id];
-    const deEnlace = (new URLSearchParams(location.search).get('cesta') || '').split(',').filter(k => SERV[k]);
+    const deEnlace = (new URLSearchParams(location.search).get('cesta') || '').split(',').filter(k => SERV[k] && !TF.porWa(k));
     if (deEnlace.length) { lista = deEnlace.slice(0, TF.MAX_CESTA); id = lista[0]; }
     const grupos = () => { const m = new Map(); lista.forEach(k => m.set(k, (m.get(k) || 0) + 1)); return [...m]; };
     const todosDigitales = () => lista.every(k => SERV[k].digital);
@@ -73,7 +74,7 @@
     function opcionesPicker() {
         const q = TF.normal ? TF.normal($('sBuscar').value) : $('sBuscar').value.toLowerCase();
         const n = x => (TF.normal ? TF.normal(x) : x.toLowerCase());
-        const res = Object.keys(SERV).filter(k => !q || n(tc('servicios', k).title).includes(q))
+        const res = TF.cotizables().filter(k => !q || n(tc('servicios', k).title).includes(q))
             .sort((a, b) => SERV[b].paises.includes(state.pais) - SERV[a].paises.includes(state.pais)).slice(0, 8);
         $('sOpciones').innerHTML = res.map(k => `<li><button type="button" data-add="${k}"><span>${esc(tc('servicios', k).title)}${lista.includes(k) ? ` <small>(${esc(t('cart.mas'))})</small>` : ''}</span><em>${esc(money(TF.precio(SERV[k], false, false).total))}</em></button></li>`).join('')
             || `<li class="cot-sinres">${esc(t('calc.sinres'))}</li>`;

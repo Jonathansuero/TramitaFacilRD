@@ -28,7 +28,7 @@
                 <p class="text-xs text-slate-600 mt-1">${esc(tr.desc)}</p>
                 <p class="text-xs text-slate-500 mt-2">${esc(t('serv.ideal'))}: ${s.paises.map(p => `${PAISES[p].bandera} ${esc(tc('paises', p).corto)}`).join(' · ')}</p>
                 ${s.inst.length ? `<p class="text-xs text-slate-500 mt-1">${esc(t('serv.ante'))}: ${s.inst.map(i => `<a class="font-bold text-domBlue hover:underline" href="/instituciones#${i}">${esc(D.instituciones[i].sigla)}</a>`).join(', ')}</p>` : ''}
-                <div class="mt-3 text-xs font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">${esc(t('quiz.base'))} ${money(TFx.precio(s).final)}</div>`;
+                <div class="mt-3 text-xs font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">${TFx.porWa(s) ? esc(t('precio.wa')) : `${esc(t('quiz.base'))} ${money(TFx.precio(s).final)}`}</div>`;
             $('quizPageBtn').href = servUrl(k);
             $('quizCalcBtn').href = servUrl(k);
             const n = D.config.whatsapp;

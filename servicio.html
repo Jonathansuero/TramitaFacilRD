@@ -47,7 +47,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h1 id="sTitle" class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight mt-3 max-w-4xl"></h1>
             <p id="sDesc" class="text-slate-300 text-base sm:text-lg mt-4 max-w-3xl"></p>
             <div class="flex flex-wrap gap-2 mt-6" id="sInstHero"></div>
-            <p class="serv-desde mt-6"><span data-i18n="serv.desde">Desde</span> <strong id="sDesde"></strong> <span id="sDesdeOtras" class="otras-divisas otras-inline"></span></p>
+            <p class="serv-desde mt-6" id="sDesdeHero"><span data-i18n="serv.desde">Desde</span> <strong id="sDesde"></strong> <span id="sDesdeOtras" class="otras-divisas otras-inline"></span></p>
+            <p class="serv-desde-wa mt-6 hidden" id="sPrecioWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><strong data-i18n="precio.wa">A determinar por WhatsApp</strong></p>
         </div>
     </section>
 
@@ -78,7 +79,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <p data-i18n="serv.exterior.d">Podemos representarte con un poder firmado en el consulado dominicano o ante notario con apostilla en tu país.</p>
                     <a href="/diaspora" class="font-bold text-domBlue hover:underline" data-i18n="pres.guia">Ver la guía para la diáspora</a>
                 </div>
-            <div class="cnf-caja cnf-caja-claro"><ul class="cnf-franja" aria-label="Por qué confiar en TramitaFácil RD">
+            <div id="sAvisoLegal" class="serv-aviso-legal hidden"><strong data-i18n="serv.legal.t">Cómo funciona un trámite con abogado</strong><span data-i18n="serv.legal.d">TramitaFácil RD es una gestoría, no un despacho de abogados: la representación legal la ejerce un abogado aliado. El costo de cada caso se determina por WhatsApp, con los honorarios del abogado y las tasas del Estado por separado. No prometemos resultados ni plazos: los deciden el tribunal o la institución.</span></div>
+            <div class="cnf-caja cnf-caja-claro" id="sCnf"><ul class="cnf-franja" aria-label="Por qué confiar en TramitaFácil RD">
                 <li><i class="fa-solid fa-stamp" aria-hidden="true"></i><span data-i18n="cnf.s1">Marca registrada en ONAPI</span></li>
                 <li><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span data-i18n="cnf.s2">Tasas oficiales y honorarios, siempre por separado</span></li>
                 <li><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i><span data-i18n="cnf.s3">Código de seguimiento para ver tu trámite en todo momento</span></li>
@@ -86,6 +88,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </ul></div>
             <!-- Al final: cuando ya leyó todo, pasa a la cotización con el precio y sus datos -->
             <div class="serv-cta">
+              <div id="sCtaNormal">
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold" data-i18n="serv.cta.t">¿Listo para empezar?</h2>
                 <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="serv.cta.d">Ve el precio detallado y deja tus datos en un solo paso. Sin compromiso hasta que confirmes.</p>
                 <p class="serv-desde-cta"><span data-i18n="serv.desde">Desde</span> <strong id="sDesde2"></strong></p>
@@ -94,6 +97,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a id="sCotizar" href="/servicios" class="serv-cta-btn" data-i18n="serv.cotizar">Cotizar este trámite</a>
                 <a id="sPdf" href="/cotizacion.pdf" target="_blank" rel="noopener" class="block mt-4 text-sm font-bold text-sky-200 hover:text-white underline"><i class="fa-solid fa-file-pdf mr-1" aria-hidden="true"></i> <span data-i18n="cot.pdf">Descargar cotización en PDF</span></a>
                 <a id="sWa" href="#" target="_blank" rel="noopener" class="block mt-2 text-sm font-bold text-sky-200 hover:text-white underline"><i class="fa-brands fa-whatsapp mr-1"></i> <span data-i18n="serv.wa">Consultar por WhatsApp</span></a>
+              </div>
+              <div id="sCtaWa" class="hidden">
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold" data-i18n="serv.cta.wa.t">¿Quieres que revisemos tu caso?</h2>
+                <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="serv.cta.wa.d">Cuéntanos tu situación por WhatsApp. Un abogado aliado la revisa y te decimos el costo antes de empezar. Sin compromiso.</p>
+                <p class="serv-desde-cta serv-desde-cta-wa"><strong data-i18n="precio.wa">A determinar por WhatsApp</strong></p>
+                <a id="sWaBtn" href="#" target="_blank" rel="noopener" class="serv-cta-btn serv-cta-btn-wa"><i class="fa-brands fa-whatsapp mr-1" aria-hidden="true"></i> <span data-i18n="serv.wa">Consultar por WhatsApp</span></a>
+              </div>
             </div>
         </div>
     </section>

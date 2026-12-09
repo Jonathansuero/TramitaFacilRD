@@ -3450,6 +3450,41 @@
       "Filas",
       "Rows",
       "Lignes"
+    ],
+    "precio.wa": [
+      "A determinar por WhatsApp",
+      "To be set via WhatsApp",
+      "À fixer par WhatsApp"
+    ],
+    "cat.wa": [
+      "WhatsApp",
+      "WhatsApp",
+      "WhatsApp"
+    ],
+    "wa.legal": [
+      "📄 Me interesa: *{s}*\n💬 Quiero saber el costo y cómo empezar",
+      "📄 I'm interested in: *{s}*\n💬 I'd like to know the cost and how to start",
+      "📄 Ça m'intéresse : *{s}*\n💬 Je voudrais connaître le coût et comment commencer"
+    ],
+    "serv.cta.wa.t": [
+      "¿Quieres que revisemos tu caso?",
+      "Want us to review your case?",
+      "Voulez-vous que nous examinions votre cas ?"
+    ],
+    "serv.cta.wa.d": [
+      "Cuéntanos tu situación por WhatsApp. Un abogado aliado la revisa y te decimos el costo antes de empezar. Sin compromiso.",
+      "Tell us your situation on WhatsApp. A partner lawyer reviews it and we tell you the cost before you start. No commitment.",
+      "Racontez-nous votre situation sur WhatsApp. Un avocat partenaire l'examine et nous vous donnons le coût avant de commencer. Sans engagement."
+    ],
+    "serv.legal.t": [
+      "Cómo funciona un trámite con abogado",
+      "How a service with a lawyer works",
+      "Comment fonctionne une démarche avec avocat"
+    ],
+    "serv.legal.d": [
+      "TramitaFácil RD es una gestoría, no un despacho de abogados: la representación legal la ejerce un abogado aliado. El costo de cada caso se determina por WhatsApp, con los honorarios del abogado y las tasas del Estado por separado. No prometemos resultados ni plazos: los deciden el tribunal o la institución.",
+      "TramitaFácil RD is a service agency, not a law firm: legal representation is provided by a partner lawyer. The cost of each case is set via WhatsApp, with the lawyer's fees and government fees shown separately. We do not promise results or timelines: the court or the institution decides them.",
+      "TramitaFácil RD est un service de démarches, pas un cabinet d'avocats : la représentation juridique est assurée par un avocat partenaire. Le coût de chaque dossier est fixé par WhatsApp, avec les honoraires de l'avocat et les frais de l'État séparés. Nous ne promettons ni résultats ni délais : ils dépendent du tribunal ou de l'institution."
     ]
   },
   "contenido": {
@@ -3534,6 +3569,10 @@
         "legales": [
           "Legal & Civil Status",
           "Powers of attorney, single status, JCE corrections, divorce"
+        ],
+        "legal_abogado": [
+          "Legal with a lawyer",
+          "Family, inheritance, property, debts and immigration, with a partner lawyer"
         ],
         "inmobiliario": [
           "Real Estate",
@@ -3816,6 +3855,74 @@
         "permanencia_estudiante_extranjero": [
           "Stay Permit for Foreign Students (DGM)",
           "Stay permit in the DR for foreign students, first-time, with the file and filing at the DGM."
+        ],
+        "divorcio_incompatibilidad": [
+          "Divorce for Incompatibility of Character",
+          "For getting divorced when the other person does not agree. A partner lawyer handles the case in court."
+        ],
+        "exequatur_sentencia_extranjera": [
+          "Recognize a Foreign Judgment in the DR (Exequatur)",
+          "So that a divorce, custody order or other judgment issued abroad is valid in the Dominican Republic."
+        ],
+        "pension_alimentaria": [
+          "Child Support",
+          "To claim or set support for a minor child, with a partner lawyer handling the case."
+        ],
+        "guarda_visitas": [
+          "Custody and Visitation",
+          "To define who a minor lives with and how time is shared with each parent."
+        ],
+        "adopcion": [
+          "Adoption: Legal Support",
+          "Guidance and support from a partner lawyer through the adoption process."
+        ],
+        "determinacion_herederos": [
+          "Determination of Heirs",
+          "So the law recognizes who the heirs are of a deceased person with assets in the DR."
+        ],
+        "sucesion_impuesto": [
+          "Succession Filing and Inheritance Tax (DGII)",
+          "To declare an estate with the DGII and pay the inheritance tax, required before transferring assets."
+        ],
+        "particion_bienes_herencia": [
+          "Estate Division and Transfer of Inherited Property",
+          "To divide an inheritance and register inherited property in the heirs' names."
+        ],
+        "testamento": [
+          "Will",
+          "To set down in writing, with legal validity, what happens to your assets in the Dominican Republic."
+        ],
+        "testamento_extranjero_rd": [
+          "Enforce a Foreign Will in the DR",
+          "To make a will issued in another country valid in the Dominican Republic."
+        ],
+        "deslinde_saneamiento": [
+          "Boundary Survey, Land Regularization and Subdivision",
+          "To define or correct a plot's boundaries, or divide it, with a lawyer and a surveyor."
+        ],
+        "desalojo_alquileres": [
+          "Eviction and Rent Collection",
+          "To recover a rented property or collect overdue rent, with a partner lawyer."
+        ],
+        "cobro_deudas": [
+          "Debt Collection",
+          "To legally claim a debt that has not been paid, with a partner lawyer."
+        ],
+        "prestaciones_laborales": [
+          "Labor Benefits Claim",
+          "To claim what you are owed after working in the Dominican Republic, with a partner lawyer."
+        ],
+        "accidente_transito_seguro": [
+          "Traffic Accident and Insurance Claim",
+          "To claim damages from a traffic accident from the insurer or in court."
+        ],
+        "naturalizacion_dominicana": [
+          "Dominican Naturalization",
+          "To apply for Dominican nationality by naturalization, with legal support."
+        ],
+        "consulta_legal_abogado": [
+          "Legal Consultation with a Lawyer",
+          "Tell us your case and a partner lawyer explains which path to take before you decide."
         ]
       },
       "checklists": {
@@ -4156,7 +4263,7 @@
         ],
         "poder_judicial": [
           "Judicial Branch",
-          "Proceedings such as divorce by mutual consent."
+          "Court cases such as divorces, child support, inheritances and claims."
         ],
         "camara": [
           "Chambers of Commerce and Production",
@@ -4193,6 +4300,10 @@
         "consulados_ext": [
           "European consulates and visa centers",
           "Schengen visa and family reunification files."
+        ],
+        "mip": [
+          "Ministry of the Interior and Police",
+          "Applications for Dominican naturalization."
         ]
       },
       "faq": [
@@ -4323,6 +4434,10 @@
         "legales": [
           "Juridique et état civil",
           "Procurations, célibat, rectifications JCE, divorce"
+        ],
+        "legal_abogado": [
+          "Juridique avec avocat",
+          "Famille, successions, immobilier, dettes et migration, avec un avocat partenaire"
         ],
         "inmobiliario": [
           "Immobilier",
@@ -4605,6 +4720,74 @@
         "permanencia_estudiante_extranjero": [
           "Permis de séjour pour étudiants étrangers (DGM)",
           "Permis de séjour en RD pour étudiants étrangers, première demande, avec dossier et dépôt à la DGM."
+        ],
+        "divorcio_incompatibilidad": [
+          "Divorce pour incompatibilité de caractères",
+          "Pour divorcer lorsque l'autre personne n'est pas d'accord. Un avocat partenaire suit le dossier devant le tribunal."
+        ],
+        "exequatur_sentencia_extranjera": [
+          "Faire reconnaître en RD un jugement étranger (exequatur)",
+          "Pour qu'un divorce, une garde ou un autre jugement rendu à l'étranger soit valable en République dominicaine."
+        ],
+        "pension_alimentaria": [
+          "Pension alimentaire pour enfants mineurs",
+          "Pour réclamer ou fixer la pension d'un enfant mineur, avec un avocat partenaire qui suit le dossier."
+        ],
+        "guarda_visitas": [
+          "Garde et droit de visite",
+          "Pour définir chez qui vit un mineur et comment le temps est partagé avec chaque parent."
+        ],
+        "adopcion": [
+          "Adoption : accompagnement juridique",
+          "Conseils et accompagnement d'un avocat partenaire dans la procédure d'adoption."
+        ],
+        "determinacion_herederos": [
+          "Détermination des héritiers",
+          "Pour que la loi reconnaisse qui sont les héritiers d'une personne décédée ayant des biens en RD."
+        ],
+        "sucesion_impuesto": [
+          "Déclaration de succession et droits de succession (DGII)",
+          "Pour déclarer une succession auprès de la DGII et payer l'impôt successoral, étape requise avant de transférer les biens."
+        ],
+        "particion_bienes_herencia": [
+          "Partage de la succession et transfert du bien hérité",
+          "Pour partager une succession et enregistrer le bien hérité au nom des héritiers."
+        ],
+        "testamento": [
+          "Testament",
+          "Pour décider par écrit, avec valeur légale, du sort de vos biens en République dominicaine."
+        ],
+        "testamento_extranjero_rd": [
+          "Faire exécuter en RD un testament fait à l'étranger",
+          "Pour faire valoir en République dominicaine un testament établi dans un autre pays."
+        ],
+        "deslinde_saneamiento": [
+          "Bornage, régularisation et division de terrains",
+          "Pour définir ou corriger les limites d'un terrain, ou le diviser, avec un avocat et un géomètre."
+        ],
+        "desalojo_alquileres": [
+          "Expulsion et recouvrement des loyers",
+          "Pour récupérer un bien loué ou recouvrer des loyers impayés, avec un avocat partenaire."
+        ],
+        "cobro_deudas": [
+          "Recouvrement de créances",
+          "Pour réclamer légalement une dette impayée, avec un avocat partenaire."
+        ],
+        "prestaciones_laborales": [
+          "Réclamation de prestations de travail",
+          "Pour réclamer ce qui vous est dû après avoir travaillé en République dominicaine, avec un avocat partenaire."
+        ],
+        "accidente_transito_seguro": [
+          "Accident de la route et réclamation d'assurance",
+          "Pour réclamer les dommages d'un accident de la route auprès de l'assureur ou devant le tribunal."
+        ],
+        "naturalizacion_dominicana": [
+          "Naturalisation dominicaine",
+          "Pour demander la nationalité dominicaine par naturalisation, avec un accompagnement juridique."
+        ],
+        "consulta_legal_abogado": [
+          "Consultation juridique avec un avocat",
+          "Racontez-nous votre cas et un avocat partenaire vous explique la marche à suivre avant de décider."
         ]
       },
       "checklists": {
@@ -4945,7 +5128,7 @@
         ],
         "poder_judicial": [
           "Pouvoir judiciaire",
-          "Procédures comme le divorce par consentement mutuel."
+          "Procédures judiciaires comme divorces, pensions alimentaires, successions et réclamations."
         ],
         "camara": [
           "Chambres de commerce et de production",
@@ -4982,6 +5165,10 @@
         "consulados_ext": [
           "Consulats européens et centres de visa",
           "Dossiers de visa Schengen et regroupement familial."
+        ],
+        "mip": [
+          "Ministère de l'Intérieur et de la Police",
+          "Demandes de naturalisation dominicaine."
         ]
       },
       "faq": [
