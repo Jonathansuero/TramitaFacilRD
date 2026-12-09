@@ -1505,17 +1505,54 @@ def _por_whatsapp():
 
 
 def test_tramites_legales_con_abogado_en_el_catalogo():
-    legales = _por_whatsapp()
+    por_wa = _por_whatsapp()
+    legales = {k: v for k, v in por_wa.items() if v["category"] == "legal_abogado"}
     assert len(legales) == 17
     assert CAT["categorias"]["legal_abogado"]["label"] == "Legal con abogado"
-    for sid, s in legales.items():
-        assert s["category"] == "legal_abogado" and s["tax"] == 0 and s["fee"] == 0, sid   # sin precio publicado
-        # nunca prometen resultados ni precios, y es un abogado aliado quien lleva el caso
+    for sid, s in por_wa.items():
+        assert s["tax"] == 0 and s["fee"] == 0, sid   # sin precio publicado
+        # nunca prometen resultados ni precios
         texto = " ".join([s["desc"], s["intro"], s["entrega"], *s["como"], *(f["a"] for f in s["faq"])]).lower()
         assert not any(x in texto for x in ("te garantizamos", "garantizado", "100 %", "sin falta", "rd$")), sid
+    # en los legales es un abogado aliado quien lleva el caso
+    for sid, s in legales.items():
         assert any("abogado" in x.lower() for x in s["como"]), sid
-    # los que no son legales no se tocan: todos siguen con precio
-    assert all(s["tax"] + s["fee"] > 0 for k, s in CAT["servicios"].items() if k not in legales)
+    # los que no tienen «a determinar por WhatsApp» no se tocan: todos siguen con precio
+    assert all(s["tax"] + s["fee"] > 0 for k, s in CAT["servicios"].items() if k not in por_wa)
+
+
+GESTORIA_POR_WHATSAPP = ["antecedentes_penales", "acta_matrimonio", "acta_defuncion",
+                         "declaracion_tardia_nacimiento", "menaje_casa_retorno", "vehiculo_retorno"]
+
+
+def test_tramites_de_gestoria_a_determinar_por_whatsapp(client):
+    """Antecedentes penales, actas y retorno definitivo: sin precio publicado, pero sin el aviso de «abogado aliado»."""
+    from calculos import con_abogado
+    assert len(_por_whatsapp()) == 17 + len(GESTORIA_POR_WHATSAPP)
+    assert CAT["instituciones"]["dga"]["sigla"] == "DGA"
+    for sid in GESTORIA_POR_WHATSAPP:
+        s = CAT["servicios"][sid]
+        assert s["por_whatsapp"] and s["category"] != "legal_abogado" and not con_abogado(s), sid
+        # la calculadora, el PDF y la página de cotizar lo rechazan con un mensaje que no habla de abogados
+        r = client.post("/api/cotizar", json={"servicio": sid, "moneda": "DOP"})
+        assert r.status_code == 400 and "WhatsApp" in r.json["error"] and "abogado" not in r.json["error"], sid
+        assert client.get(f"/cotizacion.pdf?servicios={sid}").status_code == 400
+        c = client.get(f"/cotizar/{s['slug']}")
+        assert c.status_code == 302 and c.headers["Location"] == f"/servicios/{s['slug']}"
+        # la ficha existe, sin precio en los datos para Google, con su imagen y sin decir «abogado aliado» en ella
+        import json as _json, re as _re
+        html = client.get(f"/servicios/{s['slug']}").get_data(as_text=True)
+        assert 'id="sPrecioWa"' in html and "cotización por WhatsApp" in html and "con abogado aliado, por WhatsApp" not in html, sid
+        bloques = [_json.loads(x) for x in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, _re.S)]
+        servicio = next(t for b in bloques for t in b.get("@graph", []) if t["@type"] == "Service")
+        assert "offers" not in servicio, sid
+    # los legales con abogado siguen hablando del abogado aliado
+    assert "abogado" in client.post("/api/cotizar", json={"servicio": "cobro_deudas"}).json["error"]
+    # Aduanas decide la exoneración: no prometemos resultado ni un porcentaje, y se avisa que la cita es personal
+    for sid in ("menaje_casa_retorno", "vehiculo_retorno"):
+        s = CAT["servicios"][sid]
+        texto = " ".join([s["desc"], s["intro"], s["entrega"], *s["como"], *(f["a"] for f in s["faq"])])
+        assert "Aduanas" in s["entrega"] and "%" not in texto and "personalmente" in " ".join(s["como"]), sid
 
 
 def test_tramite_a_determinar_por_whatsapp_no_se_cotiza_ni_se_pide(client):

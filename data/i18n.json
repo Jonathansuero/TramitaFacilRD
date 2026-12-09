@@ -3485,6 +3485,16 @@
       "TramitaFácil RD es una gestoría, no un despacho de abogados: la representación legal la ejerce un abogado aliado. El costo de cada caso se determina por WhatsApp, con los honorarios del abogado y las tasas del Estado por separado. No prometemos resultados ni plazos: los deciden el tribunal o la institución.",
       "TramitaFácil RD is a service agency, not a law firm: legal representation is provided by a partner lawyer. The cost of each case is set via WhatsApp, with the lawyer's fees and government fees shown separately. We do not promise results or timelines: the court or the institution decides them.",
       "TramitaFácil RD est un service de démarches, pas un cabinet d'avocats : la représentation juridique est assurée par un avocat partenaire. Le coût de chaque dossier est fixé par WhatsApp, avec les honoraires de l'avocat et les frais de l'État séparés. Nous ne promettons ni résultats ni délais : ils dépendent du tribunal ou de l'institution."
+    ],
+    "serv.cta.wa2.t": [
+      "¿Quieres que lo gestionemos por ti?",
+      "Want us to handle it for you?",
+      "Voulez-vous que nous nous en occupions ?"
+    ],
+    "serv.cta.wa2.d": [
+      "Cuéntanos tu caso por WhatsApp y te decimos el costo exacto antes de empezar, con las tasas del Estado y nuestro honorario por separado. Sin compromiso.",
+      "Tell us your case on WhatsApp and we will give you the exact cost before you start, with government fees and our fee shown separately. No commitment.",
+      "Racontez-nous votre cas sur WhatsApp et nous vous donnons le coût exact avant de commencer, avec les frais de l'État et nos honoraires séparés. Sans engagement."
     ]
   },
   "contenido": {
@@ -3923,6 +3933,30 @@
         "consulta_legal_abogado": [
           "Legal Consultation with a Lawyer",
           "Tell us your case and a partner lawyer explains which path to take before you decide."
+        ],
+        "antecedentes_penales": [
+          "Certificate of No Criminal Record (PGR)",
+          "The Attorney General's Office certificate showing you have no criminal record in the DR, for residency, studies and procedures abroad."
+        ],
+        "acta_matrimonio": [
+          "Dominican Marriage Certificate (JCE)",
+          "Dominican marriage certificate in the JCE's single format, ready to apostille and sent wherever you are."
+        ],
+        "acta_defuncion": [
+          "Dominican Death Certificate (JCE)",
+          "Dominican death certificate in the JCE's single format, for inheritance, insurance, pensions and procedures abroad."
+        ],
+        "declaracion_tardia_nacimiento": [
+          "Late Birth Registration (JCE)",
+          "To register with the JCE the birth of a person who was never declared, with guidance on the documents needed."
+        ],
+        "menaje_casa_retorno": [
+          "Household Goods Duty Exemption (Permanent Return)",
+          "For Dominicans moving back to live in the DR who want to bring their household goods under the Customs exemption, with the file ready to submit."
+        ],
+        "vehiculo_retorno": [
+          "Vehicle Duty Exemption (Permanent Return)",
+          "For Dominicans moving back to the DR who want to bring their vehicle with the partial tax exemption from Customs."
         ]
       },
       "checklists": {
@@ -4304,6 +4338,10 @@
         "mip": [
           "Ministry of the Interior and Police",
           "Applications for Dominican naturalization."
+        ],
+        "dga": [
+          "Customs Directorate General",
+          "Duty exemptions for household goods and vehicles for Dominicans returning to live in the country."
         ]
       },
       "faq": [
@@ -4788,6 +4826,30 @@
         "consulta_legal_abogado": [
           "Consultation juridique avec un avocat",
           "Racontez-nous votre cas et un avocat partenaire vous explique la marche à suivre avant de décider."
+        ],
+        "antecedentes_penales": [
+          "Certificat de casier judiciaire vierge (PGR)",
+          "Le certificat du Procureur général attestant que vous n'avez pas de casier judiciaire en RD, pour une résidence, des études ou des démarches à l'étranger."
+        ],
+        "acta_matrimonio": [
+          "Acte de mariage dominicain (JCE)",
+          "Acte de mariage dominicain au format unique de la JCE, prêt à apostiller et envoyé où que vous soyez."
+        ],
+        "acta_defuncion": [
+          "Acte de décès dominicain (JCE)",
+          "Acte de décès dominicain au format unique de la JCE, pour une succession, une assurance, une pension ou des démarches à l'étranger."
+        ],
+        "declaracion_tardia_nacimiento": [
+          "Déclaration de naissance tardive (JCE)",
+          "Pour faire enregistrer à la JCE la naissance d'une personne jamais déclarée, avec des conseils sur les documents nécessaires."
+        ],
+        "menaje_casa_retorno": [
+          "Exonération des biens du ménage (retour définitif)",
+          "Pour les Dominicains qui reviennent vivre en RD et veulent apporter leur déménagement avec l'exonération des Douanes, avec un dossier prêt à déposer."
+        ],
+        "vehiculo_retorno": [
+          "Exonération du véhicule (retour définitif)",
+          "Pour les Dominicains qui reviennent vivre en RD et veulent apporter leur véhicule avec l'exonération partielle des taxes des Douanes."
         ]
       },
       "checklists": {
@@ -5169,6 +5231,10 @@
         "mip": [
           "Ministère de l'Intérieur et de la Police",
           "Demandes de naturalisation dominicaine."
+        ],
+        "dga": [
+          "Direction générale des douanes",
+          "Exonérations pour les biens du ménage et les véhicules des Dominicains qui reviennent vivre au pays."
         ]
       },
       "faq": [

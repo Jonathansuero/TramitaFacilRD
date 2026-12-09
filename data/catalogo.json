@@ -5078,6 +5078,357 @@
         "determinacion_herederos",
         "cobro_deudas"
       ]
+    },
+    "antecedentes_penales": {
+      "title": "Certificado de No Antecedentes Penales (PGR)",
+      "slug": "certificado-de-no-antecedentes-penales",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Certificado de la Procuraduría que acredita que no tienes antecedentes penales en RD, para residencia, estudios y trámites en el exterior.",
+      "incluye": [
+        "Solicitud del certificado en la Procuraduría General de la República",
+        "Pago de la tasa oficial",
+        "Certificado escaneado en PDF",
+        "Te orientamos sobre si el país donde lo usarás exige apostilla (la apostilla se cotiza aparte)",
+        "Revisamos tus datos antes de solicitarlo para evitar rechazos",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "pgr"
+      ],
+      "seo_titulo": "Certificado de no antecedentes penales en RD",
+      "seo": "Solicita el certificado de no antecedentes penales de la Procuraduría de RD desde el exterior, con apostilla si la necesitas. Te cotizamos por WhatsApp.",
+      "intro": "El certificado de no antecedentes penales, que mucha gente llama papel de buena conducta, es el documento de la Procuraduría General de la República que piden para residencias, naturalizaciones, estudios o trabajo en otro país. Lo difícil para quien vive fuera no es el papel, sino pedirlo con los datos exactos y a tiempo, porque muchas instituciones lo aceptan solo si es reciente.",
+      "como": [
+        "Nos escribes por WhatsApp y nos dices para qué lo necesitas y en qué país o institución lo vas a presentar.",
+        "Revisamos tus datos, lo solicitamos en la Procuraduría y te decimos si donde lo vas a usar piden apostilla.",
+        "Te enviamos el certificado en PDF y, si lo pediste apostillado, el original por courier a donde estés."
+      ],
+      "entrega": "Recibes el certificado escaneado en PDF y, si lo necesitas en papel o apostillado, el original por courier a la dirección que nos indiques.",
+      "faq": [
+        {
+          "q": "¿Para qué me lo piden?",
+          "a": "Es un requisito frecuente en trámites de residencia y naturalización, en solicitudes de estudio en otros países y en procesos migratorios como la regularización. Cada institución te dice si lo exige y con cuánta antigüedad."
+        },
+        {
+          "q": "¿Es lo mismo que el certificado de vida y costumbres?",
+          "a": "No. Se le llama «buena conducta» a dos documentos distintos: la certificación de no antecedentes penales de la Procuraduría y el certificado de vida y costumbres del Ministerio de Interior y Policía. Confirma cuál te exige la institución; si no estás seguro, pregúntanos."
+        },
+        {
+          "q": "¿Necesita apostilla?",
+          "a": "Depende de dónde lo vayas a presentar. Si es en otro país, muchas veces sí. Dinos el país y la institución y te decimos qué corresponde; la apostilla se cotiza aparte."
+        },
+        {
+          "q": "¿Por cuánto tiempo sirve el certificado?",
+          "a": "Lo decide la institución que te lo pide: algunas lo aceptan solo si es reciente. Conviene pedirlo cuando ya sabes cuándo lo vas a presentar, y si dudas, pregúntanos antes de solicitarlo."
+        }
+      ],
+      "relacionados": [
+        "apostilla_documentos",
+        "naturalizacion_dominicana",
+        "residencia_dominicana"
+      ]
+    },
+    "acta_matrimonio": {
+      "title": "Acta de Matrimonio Dominicana (JCE)",
+      "slug": "acta-de-matrimonio",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Acta de matrimonio dominicana en el formato único de la JCE, lista para apostillar y enviada a donde estés.",
+      "incluye": [
+        "Pago de la tasa de la JCE",
+        "Solicitud y retiro del acta en la oficialía",
+        "Acta escaneada en PDF",
+        "Te orientamos sobre si el país donde lo usarás exige apostilla (la apostilla se cotiza aparte)",
+        "Revisamos que los datos de los dos cónyuges estén correctos antes de solicitarla",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "jce"
+      ],
+      "seo_titulo": "Acta de matrimonio dominicana desde el exterior",
+      "seo": "Pedimos tu acta de matrimonio en la JCE, en el formato único vigente, apostillada si la necesitas y enviada a donde estés. Te cotizamos por WhatsApp.",
+      "intro": "El acta de matrimonio prueba que el matrimonio quedó registrado en República Dominicana. Se pide para peticiones familiares y residencias en otro país, para un divorcio, para una herencia y hasta para traer tu mudanza al regresar al país. Desde el exterior suele atrasarse, porque la oficialía donde se inscribió queda en RD.",
+      "como": [
+        "Nos das los nombres completos de los dos cónyuges y, si los tienes, el libro, el folio, el año y la oficialía donde se inscribió.",
+        "La pedimos en la JCE y la retiramos cuando está lista, en el formato único vigente desde julio de 2025.",
+        "Si la vas a usar fuera del país, la apostillamos antes de enviártela."
+      ],
+      "entrega": "Te llega el acta escaneada en PDF y, si la pediste apostillada, el original por courier a la dirección que nos indiques.",
+      "faq": [
+        {
+          "q": "¿Y si no recuerdo en qué oficialía se inscribió?",
+          "a": "Cuéntanos la fecha aproximada, el lugar y los nombres de los dos. Con esos datos podemos buscarla; si no la encontramos, te decimos qué otras vías hay."
+        },
+        {
+          "q": "¿Sirve para una petición familiar o para la residencia en otro país?",
+          "a": "Es uno de los documentos que suelen pedir. Si la van a presentar en otro país, pídela apostillada de una vez para no repetir la gestión, y confirma con la oficina que te atiende el formato que aceptan."
+        },
+        {
+          "q": "¿Qué pasa si hay un error en los nombres o en las fechas?",
+          "a": "Mejor corregirlo antes de usarla: un acta con error te deja el mismo problema en papel nuevo. Cuéntanos qué dice y te decimos si corresponde una rectificación."
+        },
+        {
+          "q": "¿Cuánto tarda en salir?",
+          "a": "Depende de la oficialía donde está inscrita y del estado del registro. No podemos prometer un plazo exacto, pero te avisamos por WhatsApp en cada paso."
+        }
+      ],
+      "relacionados": [
+        "acta_nacimiento",
+        "apostilla_documentos",
+        "peticiones_familiares"
+      ]
+    },
+    "acta_defuncion": {
+      "title": "Acta de Defunción Dominicana (JCE)",
+      "slug": "acta-de-defuncion",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Acta de defunción dominicana en el formato único de la JCE, para herencias, seguros, pensiones y trámites en el exterior.",
+      "incluye": [
+        "Pago de la tasa de la JCE",
+        "Solicitud y retiro del acta en la oficialía",
+        "Acta escaneada en PDF",
+        "Te orientamos sobre si el país donde lo usarás exige apostilla (la apostilla se cotiza aparte)",
+        "Revisamos los datos de la persona fallecida antes de solicitarla",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "jce"
+      ],
+      "seo_titulo": "Acta de defunción dominicana desde el exterior",
+      "seo": "Pedimos el acta de defunción en la JCE, en el formato único vigente, apostillada si la necesitas y enviada a donde estés. Te cotizamos por WhatsApp.",
+      "intro": "El acta de defunción es uno de los primeros papeles que piden después de un fallecimiento: para abrir una sucesión, cobrar un seguro, cerrar una cuenta o reclamar una pensión. Para la familia que está fuera del país, pedirla en una oficialía de República Dominicana es una carga más en un momento difícil, y por eso la gestionamos por ti.",
+      "como": [
+        "Nos das el nombre completo de la persona fallecida y, si lo tienes, la fecha, el lugar del fallecimiento y la oficialía donde se registró.",
+        "La pedimos en la JCE y la retiramos cuando está lista, en el formato único vigente.",
+        "Si la vas a usar en otro país, la apostillamos antes de enviártela."
+      ],
+      "entrega": "Te llega el acta escaneada en PDF y, si la pediste apostillada, el original por courier a la dirección que nos indiques.",
+      "faq": [
+        {
+          "q": "¿Para qué trámites se usa?",
+          "a": "Para determinar herederos y declarar la sucesión, cobrar seguros y pensiones y cerrar cuentas. Si tu caso es una herencia, te orientamos hacia el trámite legal que corresponde, con un abogado aliado."
+        },
+        {
+          "q": "¿Cómo ubican el acta si no tengo el libro y el folio?",
+          "a": "Con el nombre completo, la fecha y el lugar del fallecimiento podemos buscarla en la oficialía correspondiente. Si tienes el libro y el folio, la encontramos más rápido."
+        },
+        {
+          "q": "¿Necesita apostilla?",
+          "a": "Si la vas a presentar fuera de RD, lo normal es que sí. Dinos el país y la institución y te confirmamos qué corresponde; la apostilla se cotiza aparte."
+        },
+        {
+          "q": "¿Es lo mismo que la declaración de herederos?",
+          "a": "No. El acta de defunción es solo el documento. La declaración de herederos y la sucesión son trámites legales aparte, que se hacen con un abogado aliado y se cotizan por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "determinacion_herederos",
+        "sucesion_impuesto",
+        "apostilla_documentos"
+      ]
+    },
+    "declaracion_tardia_nacimiento": {
+      "title": "Declaración de Nacimiento Fuera de Plazo (JCE)",
+      "slug": "declaracion-tardia-de-nacimiento",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para registrar en la JCE el nacimiento de una persona que nunca fue declarada, con orientación sobre los documentos que se necesitan.",
+      "incluye": [
+        "Revisión de tu caso y de los documentos que exige la JCE",
+        "Preparación del expediente",
+        "Seguimiento del trámite ante la JCE",
+        "Si tu caso necesita un abogado aliado, te lo decimos desde el principio",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "jce"
+      ],
+      "seo_titulo": "Declaración tardía de nacimiento en la JCE",
+      "seo": "Registra en la JCE un nacimiento que no se declaró a tiempo. Revisamos tu caso, los documentos y si hace falta un abogado. Te cotizamos por WhatsApp.",
+      "intro": "Cuando un nacimiento no se declara a tiempo, la persona queda sin acta de nacimiento y, sin ella, no puede sacar la cédula ni el pasaporte. La Ley 4-23 amplió a 180 días el plazo para declarar un nacimiento sin que sea tardío; pasado ese tiempo, o si una persona adulta nunca fue registrada, se hace la declaración fuera de plazo.",
+      "como": [
+        "Nos cuentas por WhatsApp quién no está registrado, su edad, dónde nació y qué documentos tiene.",
+        "Revisamos tu caso con lo que exige la JCE y te decimos qué documentos hacen falta y si el caso necesita un abogado aliado.",
+        "Si decides avanzar, te cotizamos, preparamos el expediente y le damos seguimiento, avisándote por WhatsApp en cada paso."
+      ],
+      "entrega": "Cuando la JCE termina el registro, recibes el acta de nacimiento escaneada en PDF y, si la necesitas apostillada o en papel, la enviamos por courier.",
+      "faq": [
+        {
+          "q": "¿Cuánto tiempo hay para declarar un nacimiento sin que sea tardío?",
+          "a": "La Ley 4-23 amplió ese plazo de 60 a 180 días. Pasado ese tiempo, el registro se considera fuera de plazo y sigue el procedimiento de declaración tardía."
+        },
+        {
+          "q": "¿Hace falta ir a un tribunal?",
+          "a": "Depende del caso y de lo que la JCE exija en ese momento: es lo primero que revisamos. Si el tuyo necesita pasar por un tribunal, un abogado aliado te acompaña y todo se cotiza por separado."
+        },
+        {
+          "q": "Mi hijo nació en el exterior, ¿es lo mismo?",
+          "a": "No. Un nacimiento ocurrido en otro país se inscribe por otro procedimiento. Escríbenos con los datos y te decimos cuál corresponde."
+        },
+        {
+          "q": "¿Sirve para sacar la cédula y el pasaporte?",
+          "a": "Sí: el acta de nacimiento es el documento base para la cédula y para el pasaporte. Por eso conviene resolver primero el registro y después iniciar los demás trámites."
+        }
+      ],
+      "relacionados": [
+        "acta_nacimiento",
+        "rectificacion_actas_jce",
+        "pasaporte_normal"
+      ]
+    },
+    "menaje_casa_retorno": {
+      "title": "Exoneración de Menaje de Casa (Retorno Definitivo)",
+      "slug": "exoneracion-menaje-de-casa-retorno-definitivo",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "viajes",
+      "paises": [
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para dominicanos que regresan a vivir a RD y quieren traer su mudanza con la exoneración de Aduanas, con el expediente listo para presentar.",
+      "incluye": [
+        "Revisión de si cumples las condiciones de Aduanas, como haber vivido 2 años o más en el exterior",
+        "Lista de los documentos que pide Aduanas y revisión de los tuyos",
+        "Orientación para llenar el formulario de declaración de ajuares",
+        "Te decimos qué hacer antes de embarcar la mudanza",
+        "Te orientamos para la cita en Aduanas, que es personal",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "dga"
+      ],
+      "seo_titulo": "Exoneración de menaje de casa al regresar a RD",
+      "seo": "¿Regresas a vivir a República Dominicana? Te explicamos los requisitos de Aduanas para la exoneración de menaje de casa y preparamos tu expediente.",
+      "intro": "Si vas a regresar a vivir a República Dominicana después de varios años fuera, Aduanas contempla una exoneración de impuestos para tu menaje de casa y efectos personales, con base en la Ley 146-00. Aduanas pide requisitos concretos: tiempo de residencia en el exterior, documentos de la mudanza, formularios y una cita personal. Lo mejor es tenerlos claros antes de embarcar nada.",
+      "como": [
+        "Nos cuentas por WhatsApp desde dónde regresas, cuántos años llevas fuera y qué piensas traer.",
+        "Revisamos con los requisitos de Aduanas qué documentos tienes y cuáles faltan, y te decimos qué hacer antes de embarcar.",
+        "Preparamos tu expediente y te orientamos para la cita en Aduanas, que debes atender tú personalmente."
+      ],
+      "entrega": "Recibes tu expediente revisado y la guía de los pasos con Aduanas, y te acompañamos por WhatsApp hasta la cita. La decisión sobre la exoneración la toma Aduanas.",
+      "faq": [
+        {
+          "q": "¿Quién puede pedir la exoneración de menaje?",
+          "a": "Según los requisitos que publica Aduanas: dominicanos que fijan residencia definitiva en RD tras vivir 2 años o más en el exterior, estudiantes dominicanos que regresan tras estudiar más de 2 años afuera, y extranjeros que obtuvieron residencia en RD. Confirmamos tu caso antes de empezar."
+        },
+        {
+          "q": "¿Puedo mandar la mudanza antes de tener el visto bueno?",
+          "a": "Aduanas indica que la mudanza se embarca solo después de recibir su información. Por eso conviene escribirnos antes de embarcar nada, no después."
+        },
+        {
+          "q": "¿Puede alguien hacer la cita por mí?",
+          "a": "No. Según Aduanas el trámite es personal y requiere cita previa, y no se puede usar el turno de otra persona. Nosotros te dejamos el expediente listo y te explicamos cómo llegar a la cita."
+        },
+        {
+          "q": "¿Estos requisitos siguen vigentes?",
+          "a": "Aduanas publica los requisitos en su página y pueden cambiar. Antes de empezar los revisamos para tu caso y te avisamos si hay alguna diferencia."
+        }
+      ],
+      "relacionados": [
+        "vehiculo_retorno",
+        "acta_matrimonio",
+        "apostilla_documentos"
+      ]
+    },
+    "vehiculo_retorno": {
+      "title": "Exoneración de Vehículo (Retorno Definitivo)",
+      "slug": "exoneracion-vehiculo-retorno-definitivo",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "impuestos_vehiculos",
+      "paises": [
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para dominicanos que regresan a vivir a RD y quieren traer su vehículo con la exoneración parcial de impuestos de Aduanas.",
+      "incluye": [
+        "Revisión de las condiciones de Aduanas: 2 años o más en el exterior, vehículo de no más de 5 años de fabricación y que no sea suntuoso",
+        "Revisión del título del vehículo y del resto de tus documentos",
+        "Orientación para llenar los formularios de Aduanas",
+        "Te decimos qué hacer antes de embarcar el vehículo",
+        "Te orientamos para la cita en Aduanas, que es personal",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "dga"
+      ],
+      "seo_titulo": "Exoneración de vehículo al regresar a RD",
+      "seo": "¿Regresas a vivir a República Dominicana con tu vehículo? Te explicamos los requisitos de Aduanas para la exoneración parcial y preparamos tu expediente.",
+      "intro": "Si regresas a vivir a República Dominicana, Aduanas contempla una exoneración parcial de impuestos para el vehículo que traes, con base en la Ley 168. Las condiciones son concretas: haber vivido 2 años o más en el exterior, tener el vehículo a tu nombre desde hace al menos un año, que no pase de 5 años de fabricación y que no sea suntuoso. Conviene revisarlo todo antes de embarcar el vehículo.",
+      "como": [
+        "Nos cuentas desde dónde regresas, cuántos años llevas fuera y los datos del vehículo: marca, modelo, año y desde cuándo es tuyo.",
+        "Revisamos si cumple lo que pide Aduanas y qué documentos faltan, entre ellos el título, el conocimiento de embarque y los formularios.",
+        "Preparamos tu expediente y te orientamos para la cita en Aduanas, que debes atender tú personalmente."
+      ],
+      "entrega": "Recibes tu expediente revisado y la guía de los pasos con Aduanas. La exoneración y el monto que se exonera los decide Aduanas, no nosotros.",
+      "faq": [
+        {
+          "q": "¿Qué vehículos no se pueden traer con la exoneración?",
+          "a": "Aduanas indica que no se deben traer vehículos con más de 5 años de fabricación ni vehículos suntuosos. Además, tienes que poder probar que el vehículo es tuyo desde hace al menos un año."
+        },
+        {
+          "q": "¿Cuánto me van a exonerar?",
+          "a": "Aduanas lo llama exoneración parcial de impuestos y su documento de requisitos no indica un porcentaje ni un monto, así que no podemos darte una cifra por adelantado. El costo de nuestro servicio sí te lo decimos por WhatsApp antes de empezar."
+        },
+        {
+          "q": "¿Puedo traer un vehículo que todavía debo en el banco?",
+          "a": "Si el vehículo tiene financiamiento, Aduanas pide una carta de saldo de la entidad financiera, además del título. Revisamos tus documentos para ver cómo queda tu caso."
+        },
+        {
+          "q": "¿Cuándo debo escribirles?",
+          "a": "Antes de embarcar el vehículo: Aduanas indica que solo se embarca después de estar bien informado. Escríbenos con los datos del vehículo y te decimos si cumple."
+        }
+      ],
+      "relacionados": [
+        "menaje_casa_retorno",
+        "traspaso_vehicular",
+        "duplicado_matricula"
+      ]
     }
   },
   "checklists": {
@@ -5619,6 +5970,12 @@
       "tipo": "publica",
       "nombre": "Ministerio de Interior y Policía",
       "desc": "Solicitudes de naturalización dominicana."
+    },
+    "dga": {
+      "sigla": "DGA",
+      "tipo": "publica",
+      "nombre": "Dirección General de Aduanas",
+      "desc": "Exoneraciones de menaje de casa y de vehículos para dominicanos que regresan a vivir al país."
     }
   },
   "paises_mundo": [
