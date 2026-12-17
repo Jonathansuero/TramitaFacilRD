@@ -3650,6 +3650,18 @@
           "US B1/B2 Visa (DS-160)",
           "Full DS-160 form, profile setup and consular appointment."
         ],
+        "asesoria_visa_americana": [
+          "US Visa Advisory (B1/B2)",
+          "3 hours of advice to prepare for your interview: we review your DS-160 and your documents and practice the questions with you."
+        ],
+        "asesoria_visa_europea": [
+          "European (Schengen) Visa Advisory",
+          "3 hours of advice to build a solid Schengen file: we review your form, bookings, insurance and funds before you submit it."
+        ],
+        "asesoria_visa_canadiense": [
+          "Canadian Visa Advisory",
+          "3 hours of advice to apply for your Canada visitor visa: we review your forms and documents before you submit them."
+        ],
         "certificacion_solteria": [
           "Single Status Certificate (JCE)",
           "Official JCE document certifying single civil status."
@@ -4542,6 +4554,18 @@
         "visa_ds160": [
           "Visa américain B1/B2 (DS-160)",
           "Formulaire DS-160 complet, création du profil et rendez-vous consulaire."
+        ],
+        "asesoria_visa_americana": [
+          "Conseil pour le visa américain (B1/B2)",
+          "3 heures de conseil pour vous préparer à l'entretien : nous révisons votre DS-160 et vos documents et nous répétons les questions avec vous."
+        ],
+        "asesoria_visa_europea": [
+          "Conseil pour le visa européen (Schengen)",
+          "3 heures de conseil pour constituer un dossier Schengen solide : nous révisons le formulaire, les réservations, l'assurance et les fonds avant le dépôt."
+        ],
+        "asesoria_visa_canadiense": [
+          "Conseil pour le visa canadien",
+          "3 heures de conseil pour demander votre visa de visiteur pour le Canada : nous révisons vos formulaires et vos documents avant le dépôt."
         ],
         "certificacion_solteria": [
           "Certificat de célibat (JCE)",
