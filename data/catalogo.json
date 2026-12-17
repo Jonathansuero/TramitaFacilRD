@@ -1514,6 +1514,186 @@
         "visa_europea"
       ]
     },
+    "asesoria_visa_americana": {
+      "title": "Asesoría para Visa Americana (B1/B2)",
+      "slug": "asesoria-visa-americana",
+      "tax": 0,
+      "fee": 5000,
+      "category": "viajes",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "3 horas de asesoría para llegar preparado a tu entrevista: revisamos tu DS-160 y tus documentos, y practicamos las preguntas contigo.",
+      "incluye": [
+        "3 horas de asesoría personalizada por videollamada o WhatsApp, en el horario que acordemos",
+        "Análisis de tu caso: motivo del viaje, vínculos con tu país, situación económica e historial de viajes",
+        "Revisión de tu formulario DS-160 para detectar errores o respuestas que no cuadran entre sí",
+        "Revisión de los documentos que vas a llevar a la entrevista",
+        "Simulacro de entrevista consular con las preguntas más comunes",
+        "Cómo explicar tu viaje con claridad y con la verdad, y los errores más comunes en la entrevista",
+        "Orientación si ya te negaron la visa antes",
+        "Lista final de pendientes antes de tu cita",
+        "Un asesor dedicado a tu caso, de principio a fin",
+        "Asesoría para tus futuros trámites, como cliente de la casa"
+      ],
+      "inst": [],
+      "digital": true,
+      "seo_titulo": "Asesoría para la visa americana: prepara tu DS-160 y tu entrevista",
+      "seo": "Asesoría de 3 horas para tu visa americana B1/B2: revisamos tu DS-160 y tus documentos y practicamos la entrevista consular contigo, estés donde estés.",
+      "intro": "En la visa americana, lo que decide el cónsul se juega en pocos minutos de entrevista y en lo que dice tu formulario. La mayoría de los problemas vienen de respuestas que no cuadran con el DS-160, de documentos que no sustentan el viaje o de llegar sin saber qué te van a preguntar. La asesoría es para llegar a ese día con el caso claro y preparado.",
+      "como": [
+        "Nos escribes por WhatsApp, nos cuentas tu caso y agendamos tu asesoría.",
+        "Revisamos contigo tu DS-160 y tus documentos, y te señalamos qué corregir o reforzar.",
+        "Practicamos la entrevista con las preguntas más comunes y te dejamos la lista final de pendientes."
+      ],
+      "entrega": "Recibes tus 3 horas de asesoría, tu formulario y tus documentos revisados con las correcciones señaladas, la práctica de la entrevista y tu lista final de pendientes.",
+      "faq": [
+        {
+          "q": "¿Me garantizan la visa?",
+          "a": "No, y desconfía de quien te lo prometa: la visa la decide el cónsul en la entrevista. Lo que hacemos es que llegues con tu DS-160 y tus documentos bien armados y que expliques tu viaje con claridad y con la verdad. No preparamos respuestas falsas ni documentos que no sean reales: un dato falso puede traerte consecuencias serias y afectar tus solicitudes futuras."
+        },
+        {
+          "q": "¿Cómo son las 3 horas de asesoría?",
+          "a": "Son 3 horas con un asesor de TramitaFácil RD, por videollamada o WhatsApp, en el horario que acordemos, también si vives fuera de RD. Las usamos para revisar tu DS-160 y tus documentos y para practicar la entrevista; si necesitas más tiempo, lo conversamos por WhatsApp."
+        },
+        {
+          "q": "¿Incluye pagar la tasa o sacar la cita?",
+          "a": "No. Esta asesoría es de revisión y preparación; la tasa consular y la cita se pagan aparte. Si prefieres que lo hagamos todo por ti, tenemos el servicio completo del DS-160."
+        },
+        {
+          "q": "¿Y si ya me negaron la visa antes?",
+          "a": "Se puede volver a solicitar. En la asesoría revisamos qué pudo pasar y qué ha cambiado en tu caso antes de que pagues otra cita."
+        }
+      ],
+      "relacionados": [
+        "visa_ds160",
+        "pasaporte_vip",
+        "asesoria_visa_europea"
+      ]
+    },
+    "asesoria_visa_europea": {
+      "title": "Asesoría para Visa Europea (Schengen)",
+      "slug": "asesoria-visa-schengen",
+      "tax": 0,
+      "fee": 5000,
+      "category": "viajes",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "3 horas de asesoría para armar un expediente Schengen sólido: revisamos tu formulario, reservas, seguro y fondos antes de entregarlo.",
+      "incluye": [
+        "3 horas de asesoría personalizada por videollamada o WhatsApp, en el horario que acordemos",
+        "Análisis de tu caso: motivo del viaje, vínculos con tu país, fondos e historial de viajes",
+        "Te decimos a qué consulado y a qué centro de visado te toca presentar tu solicitud",
+        "Revisión de tu formulario de solicitud para detectar errores o datos que no cuadran",
+        "Revisión de tu expediente: reservas, seguro de viaje, carta de trabajo o estudios y sustento de fondos",
+        "Lista de verificación para que no te la rechacen por papeles incompletos",
+        "Orientación si te la negaron antes o si te piden una entrevista",
+        "Preparación para el día de la entrega de tus documentos en el centro de visado",
+        "Un asesor dedicado a tu caso, de principio a fin",
+        "Asesoría para tus futuros trámites, como cliente de la casa"
+      ],
+      "inst": [],
+      "digital": true,
+      "seo_titulo": "Asesoría para visa Schengen: expediente sólido para España, Francia e Italia",
+      "seo": "Asesoría de 3 horas para tu visa Schengen: revisamos formulario, reservas, seguro y sustento de fondos para que entregues un expediente completo y coherente.",
+      "intro": "La mayoría de los rechazos de visa Schengen no se deben al país que eliges, sino al expediente: reservas que no cuadran con el motivo del viaje, un seguro que no cumple, fondos sin sustentar o un formulario con datos distintos a los documentos. La asesoría es para revisarlo todo contigo antes de entregarlo.",
+      "como": [
+        "Nos escribes por WhatsApp, nos cuentas a dónde viajas y agendamos tu asesoría.",
+        "Revisamos contigo tu formulario y tu expediente, y te señalamos qué falta, qué sobra y qué no cuadra.",
+        "Te dejamos la lista de verificación final y te preparamos para el día de la entrega en el centro de visado."
+      ],
+      "entrega": "Recibes tus 3 horas de asesoría, tu formulario y tu expediente revisados con las correcciones señaladas y tu lista de verificación final.",
+      "faq": [
+        {
+          "q": "¿Me garantizan la visa?",
+          "a": "No, y desconfía de quien te lo prometa: la decisión es del consulado del país al que viajas. Lo que hacemos es que tu expediente llegue completo y coherente, y que lo presentes con la verdad. No preparamos documentos que no sean reales: un dato falso en un visado puede traerte consecuencias serias y afectar tus solicitudes futuras."
+        },
+        {
+          "q": "¿Cómo son las 3 horas de asesoría?",
+          "a": "Son 3 horas con un asesor de TramitaFácil RD, por videollamada o WhatsApp, en el horario que acordemos, también si vives fuera de RD. Las usamos para revisar tu formulario y tu expediente y para dejar lista tu lista de verificación; si necesitas más tiempo, lo conversamos por WhatsApp."
+        },
+        {
+          "q": "¿Incluye pagar la tasa, las reservas o sacar la cita?",
+          "a": "No. Esta asesoría es de revisión y preparación; la tasa, la cita y las reservas se pagan aparte. Si prefieres que lo gestionemos todo por ti, tenemos el servicio completo del visado Schengen."
+        },
+        {
+          "q": "¿Debo comprar los pasajes antes de la asesoría?",
+          "a": "Mejor no pagar nada que no se pueda cancelar sin consultarlo antes. En la asesoría revisamos qué reservas y qué seguro te piden para tu caso."
+        }
+      ],
+      "relacionados": [
+        "visa_europea",
+        "pasaporte_vip",
+        "asesoria_visa_americana"
+      ]
+    },
+    "asesoria_visa_canadiense": {
+      "title": "Asesoría para Visa Canadiense",
+      "slug": "asesoria-visa-canadiense",
+      "tax": 0,
+      "fee": 5000,
+      "category": "viajes",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "3 horas de asesoría para solicitar tu visa de visitante a Canadá: revisamos tus formularios y tus documentos antes de presentarlos.",
+      "incluye": [
+        "3 horas de asesoría personalizada por videollamada o WhatsApp, en el horario que acordemos",
+        "Análisis de tu caso: propósito del viaje, vínculos con tu país, fondos e historial de viajes",
+        "Revisión de tus formularios de IRCC para detectar errores o respuestas que no cuadran",
+        "Revisión de tus documentos de soporte: fondos, trabajo o estudios, vínculos familiares y carta de invitación si visitas a alguien",
+        "Orientación para armar la carta que explica tu viaje, cuando hace falta",
+        "Orientación para la toma de huellas y foto en el centro de visas de Santo Domingo",
+        "Orientación si ya te negaron la visa antes",
+        "Lista final de pendientes antes de enviar tu solicitud",
+        "Un asesor dedicado a tu caso, de principio a fin",
+        "Asesoría para tus futuros trámites, como cliente de la casa"
+      ],
+      "inst": [],
+      "digital": true,
+      "seo_titulo": "Asesoría para la visa de Canadá para dominicanos",
+      "seo": "Asesoría de 3 horas para tu visa de visitante a Canadá: revisamos tus formularios de IRCC y tus documentos para que presentes una solicitud completa.",
+      "intro": "Los dominicanos necesitan visa de visitante para viajar a Canadá, y muchas solicitudes se deciden solo con lo que presentas en línea: no siempre hay una entrevista para explicarte. Por eso el formulario, la carta de explicación y los documentos de soporte tienen que contar la misma historia, con claridad y con la verdad.",
+      "como": [
+        "Nos escribes por WhatsApp, nos cuentas tu viaje y agendamos tu asesoría.",
+        "Revisamos contigo tus formularios y tus documentos, y te señalamos qué corregir o reforzar.",
+        "Te dejamos la lista final de pendientes y te orientamos para el día de tu cita de huellas."
+      ],
+      "entrega": "Recibes tus 3 horas de asesoría, tus formularios y documentos revisados con las correcciones señaladas y tu lista final de pendientes.",
+      "faq": [
+        {
+          "q": "¿Me garantizan la visa?",
+          "a": "No, y desconfía de quien te lo prometa: la decisión es de IRCC, el gobierno de Canadá. Lo que hacemos es que tu solicitud y tus documentos cuenten la misma historia, con claridad y con la verdad. No preparamos documentos que no sean reales: declarar algo falso a IRCC puede traerte consecuencias serias y afectar tus solicitudes futuras."
+        },
+        {
+          "q": "¿Cómo son las 3 horas de asesoría?",
+          "a": "Son 3 horas con un asesor de TramitaFácil RD, por videollamada o WhatsApp, en el horario que acordemos, también si vives fuera de RD. Las usamos para revisar tus formularios y tus documentos de soporte y para armar contigo la carta que explica tu viaje; si necesitas más tiempo, lo conversamos por WhatsApp."
+        },
+        {
+          "q": "¿Incluye llenar y enviar la solicitud o pagar las tasas?",
+          "a": "No. Esta asesoría es de revisión y acompañamiento: la solicitud la presentas tú y las tasas de IRCC se pagan aparte. Nosotros revisamos lo que vas a presentar antes de que lo envíes."
+        },
+        {
+          "q": "¿Hay entrevista?",
+          "a": "Muchas solicitudes se deciden solo con los formularios y los documentos. Si te piden una entrevista, te preparamos."
+        }
+      ],
+      "relacionados": [
+        "pasaporte_vip",
+        "asesoria_visa_americana",
+        "asesoria_visa_europea"
+      ]
+    },
     "certificacion_solteria": {
       "title": "Certificación de Soltería (JCE)",
       "slug": "certificacion-de-solteria",

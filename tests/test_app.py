@@ -1601,3 +1601,26 @@ def test_panel_trámite_a_determinar_por_whatsapp(client):
         assert r.status_code == 201 and r.json["expediente"]["total_dop"] == 15000
     finally:
         os.environ.pop("TF_ADMIN_HASH", None)
+
+
+ASESORIAS_VISA = ["asesoria_visa_americana", "asesoria_visa_europea", "asesoria_visa_canadiense"]
+
+
+def test_asesorias_de_visa(client):
+    base = Path(__file__).resolve().parent.parent
+    for sid in ASESORIAS_VISA:
+        s = CAT["servicios"][sid]
+        # honorario de RD$5,000 sin tasas, y es un servicio digital (sin Express ni courier)
+        assert s["category"] == "viajes" and s["tax"] == 0 and s["fee"] == 5000 and s["digital"], sid
+        assert s["inst"] == [], sid   # las hacemos nosotros: no hay «fecha que fija la institución»
+        assert any("3 horas" in x for x in s["incluye"]), sid
+        assert all(r in CAT["servicios"] for r in s["relacionados"]), sid
+        # nunca prometen la visa ni resultados
+        texto = " ".join([s["desc"], s["intro"], s["entrega"], *s["como"], *s["incluye"], *(f["a"] for f in s["faq"])]).lower()
+        assert not any(x in texto for x in ("te garantizamos", "garantizado", "100 %", "sin falta")), sid
+        assert any("garantizan la visa" in f["q"].lower() for f in s["faq"]), sid
+        # se cotiza con el ITBIS del sitio y tiene su ficha e imagen
+        assert client.post("/api/cotizar", json={"servicio": sid}).json["total"] == 5900, sid
+        assert client.get(f"/servicios/{s['slug']}").status_code == 200, sid
+        assert (base / "assets" / "img" / "servicios" / f"{s['slug']}.jpg").exists(), sid
+    assert traducciones.verificar(CAT, traducciones.cargar()) == []
