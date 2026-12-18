@@ -365,7 +365,7 @@ def test_icono_y_logo_para_google(client):
     assert r.status_code == 200 and r.data[:4] == b"\x00\x00\x01\x00"
     html = client.get("/").get_data(as_text=True)
     assert 'sizes="192x192" href="/assets/img/app/icon-192.png"' in html
-    assert '"@type": "Organization"' in html and "/assets/img/app/icon-512.png" in html
+    assert '"@type": "ProfessionalService"' in html and "/assets/img/app/icon-512.png" in html   # la empresa, con su logo
     assert client.get("/assets/img/app/icon-192.png").status_code == 200
 
 
@@ -1624,3 +1624,190 @@ def test_asesorias_de_visa(client):
         assert client.get(f"/servicios/{s['slug']}").status_code == 200, sid
         assert (base / "assets" / "img" / "servicios" / f"{s['slug']}.jpg").exists(), sid
     assert traducciones.verificar(CAT, traducciones.cargar()) == []
+
+
+# ------------------------------------------------ GEO: que los asistentes de IA lean y citen la página
+BOTS_DE_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot",
+              "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended"]
+
+
+def _bloques_ld(client, ruta):
+    import json as _json
+    import re as _re
+    html = client.get(ruta).get_data(as_text=True)
+    return [_json.loads(x) for x in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, _re.S)]
+
+
+def _nodos_ld(client, ruta):
+    return [n for b in _bloques_ld(client, ruta) for n in b.get("@graph", [])]
+
+
+def test_robots_deja_leer_a_los_asistentes_de_ia(client):
+    from urllib.robotparser import RobotFileParser
+    texto = client.get("/robots.txt").get_data(as_text=True)
+    rp = RobotFileParser()
+    rp.parse(texto.splitlines())
+    for bot in BOTS_DE_IA:
+        assert f"User-agent: {bot}\n" in texto, bot   # nombrados a propósito: son bienvenidos
+    for bot in BOTS_DE_IA + ["Googlebot", "bingbot", "*"]:
+        # un bot con su propio grupo ignora el grupo "*": las reglas del panel y la API deben repetirse en su grupo
+        assert rp.can_fetch(bot, "/servicios/apostilla-de-documentos"), bot
+        assert rp.can_fetch(bot, "/guias/pasaporte-dominicano"), bot
+        assert not rp.can_fetch(bot, "/admin"), bot
+        assert not rp.can_fetch(bot, "/api/cotizar"), bot
+    assert "Sitemap: https://tramitafacilrd.com/sitemap.xml" in texto
+
+
+def test_llms_txt_cuenta_quienes_somos_y_sus_limites(client):
+    import re as _re
+    import app as app_module
+    r = client.get("/llms.txt")
+    assert r.status_code == 200 and r.headers["Content-Type"].startswith("text/plain")
+    t = r.get_data(as_text=True)
+    for seccion in ("## In English", "## Datos del negocio", "## Cómo funciona", "## Lo que debes saber",
+                    "## Guías", "## Preguntas frecuentes", "## Trámites"):
+        assert seccion in t, seccion
+    assert "not a law firm" in t and "No somos un despacho de abogados" in t     # lo que no somos, dicho claro
+    assert "No garantizamos visas" in t and "único número oficial" in t
+    assert "lunes a viernes de 8:00 a 18:00" in t and "sábado de 9:00 a 13:00" in t   # el horario sale de la configuración
+    # cada guía con su título real y su fecha de revisión
+    for slug, g in app_module.GUIAS.items():
+        titulo = client.get(f"/guias/{slug}").get_data(as_text=True)
+        h1 = _re.search(r"<h1[^>]*>(.*?)</h1>", titulo, _re.S).group(1).strip()
+        assert f"[{h1}]({CAT['config']['sitio']}/guias/{slug}): actualizada el {g['fecha']}" in t, slug
+    # las preguntas generales del sitio, las mismas que se ven en /preguntas
+    assert all(f["q"] in t for f in CAT["faq"])
+    # no lleva precios (cambian y viven en cada ficha)
+    assert not _re.search(r"RD\$\s?\d", t)
+
+
+def test_llms_txt_omite_los_tramites_ocultos(client, monkeypatch):
+    import app as app_module
+    assert "/servicios/apostilla-de-documentos)" in client.get("/llms.txt").get_data(as_text=True)
+    monkeypatch.setattr(app_module, "ocultos_guardados", lambda: {"apostilla_documentos"})
+    assert "/servicios/apostilla-de-documentos)" not in client.get("/llms.txt").get_data(as_text=True)
+
+
+def test_la_empresa_es_la_misma_en_todas_las_paginas(client):
+    sitio = CAT["config"]["sitio"]
+    org_id = sitio + "/#organizacion"
+    inicio = _nodos_ld(client, "/")
+    org = next(n for n in inicio if n.get("@id") == org_id)
+    # ficha completa: qué es, dónde opera, cómo contactarla, en qué idiomas y cuándo atiende
+    assert org["@type"] == "ProfessionalService" and org["name"] == "TramitaFácil RD"
+    assert org["address"] == {"@type": "PostalAddress", "addressLocality": "Santo Domingo", "addressCountry": "DO"}
+    assert org["telephone"] == "+" + CAT["config"]["whatsapp"] and org["email"] == CAT["config"]["email"]
+    assert {a["name"] for a in org["areaServed"]} >= {"República Dominicana", "Estados Unidos", "España"}
+    assert org["contactPoint"]["availableLanguage"] == ["Spanish", "English", "French"]
+    assert org["contactPoint"]["hoursAvailable"][0]["opens"] == "08:00"
+    assert org["contactPoint"]["hoursAvailable"][1]["dayOfWeek"] == "Saturday"
+    sitio_web = next(n for n in inicio if n["@type"] == "WebSite")
+    assert sitio_web["publisher"] == {"@id": org_id}
+    # la ficha del trámite y la guía apuntan a la misma empresa
+    servicio = next(n for n in _nodos_ld(client, "/servicios/apostilla-de-documentos") if n["@type"] == "Service")
+    assert servicio["provider"]["@id"] == org_id and servicio["@id"].endswith("/servicios/apostilla-de-documentos#servicio")
+    articulo = next(n for n in _nodos_ld(client, "/guias/pasaporte-dominicano") if n["@type"] == "Article")
+    assert articulo["author"]["@id"] == org_id and articulo["publisher"]["@id"] == org_id
+    # Quiénes somos: página sobre la empresa, con su ficha completa
+    nosotros = _nodos_ld(client, "/nosotros")
+    sobre = next(n for n in nosotros if n["@type"] == "AboutPage")
+    assert sobre["about"] == {"@id": org_id} and any(n.get("@id") == org_id and "contactPoint" in n for n in nosotros)
+
+
+def test_preguntas_frecuentes_con_datos_estructurados(client):
+    faq = next(n for n in _nodos_ld(client, "/preguntas") if n["@type"] == "FAQPage")
+    assert [(q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]] == [(f["q"], f["a"]) for f in CAT["faq"]]
+    html = client.get("/preguntas").get_data(as_text=True)
+    assert all(f["q"].replace("&", "&amp;") in html for f in CAT["faq"])   # y están escritas en la página
+
+
+def test_ficha_con_resumen_escrito_en_el_html(client):
+    import re as _re
+    cfg = CAT["config"]
+    s = CAT["servicios"]["apostilla_documentos"]
+    p = calculos.precio(s, cfg)
+    html = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
+    caja = _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', html, _re.S).group(0)
+    # el precio de la caja es el mismo que el de los datos estructurados y el del cálculo
+    assert f"Desde RD$ {p['final']:,.0f}" in caja and f"tasa oficial RD$ {p['tax']:,.0f}" in caja
+    assert f"honorarios RD$ {p['fee']:,.0f}" in caja and f"ITBIS RD$ {p['itbis']:,.0f}" in caja
+    servicio = next(n for n in _nodos_ld(client, "/servicios/apostilla-de-documentos") if n["@type"] == "Service")
+    assert servicio["offers"]["price"] == str(p["final"])
+    assert "Express" in caja   # trámite con entrega física: Express y courier son opcionales y se suman aparte
+    for x in s["incluye"]:
+        assert x in caja, x
+    assert "Ministerio de Relaciones Exteriores (MIREX)" in caja and 'href="/instituciones#mirex"' in caja
+    assert "despacho de abogados" not in caja   # ese aviso es solo de los trámites con abogado
+    # el precio ya viene escrito en los lugares donde el JavaScript lo pinta, y lo que no corresponde sale oculto
+    assert f'<strong id="sDesde">RD$ {p["final"]:,.0f}</strong>' in html and f'<strong id="sDesde2">RD$ {p["final"]:,.0f}</strong>' in html
+    assert _re.search(r'id="sPrecioWa"[^>]* hidden>', html) and _re.search(r'id="sCtaWa"[^>]* hidden>', html)
+    assert not _re.search(r'id="sDesdeHero"[^>]*hidden', html) and not _re.search(r'id="sCtaNormal"[^>]*hidden', html)
+
+
+def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
+    import re as _re
+    caja = lambda ruta: _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', client.get(ruta).get_data(as_text=True), _re.S).group(0)
+    digital = caja("/servicios/asesoria-visa-americana")
+    assert "Desde RD$ 5,900 (honorarios RD$ 5,000, ITBIS RD$ 900)" in digital and "no lleva entrega Express ni courier" in digital
+    assert "tasa oficial" not in digital   # sin tasa del Estado no se inventa una
+    # un trámite con abogado no publica precio: lo dice y explica quién representa
+    legal = caja("/servicios/compra-segura-de-inmueble")
+    assert "A determinar por WhatsApp" in legal and "RD$" not in legal
+    assert "no un despacho de abogados" in legal and "Jurisdicción Inmobiliaria" in legal
+    html = client.get("/servicios/compra-segura-de-inmueble").get_data(as_text=True)
+    assert _re.search(r'id="sDesdeHero"[^>]* hidden>', html) and _re.search(r'id="sCtaNormal"[^>]* hidden>', html)
+    assert not _re.search(r'id="sPrecioWa"[^>]*hidden', html) and not _re.search(r'id="sCtaWa"[^>]*hidden', html)
+
+
+def test_resumen_sigue_los_cambios_de_precio_del_panel(client, monkeypatch):
+    import app as app_module
+    monkeypatch.setattr(app_module, "precios_guardados", lambda: {"apostilla_documentos": (1000, 2000)})
+    html = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
+    assert "Desde RD$ 3,540 (tasa oficial RD$ 1,000, honorarios RD$ 2,000, ITBIS RD$ 540)" in html   # 3,000 + 18 %
+
+
+def test_api_servicio_entrega_el_resumen(client):
+    d = client.get("/api/servicio/apostilla_documentos").json
+    assert d["ok"] and 'id="sResumen"' in d["resumen"] and "Este precio incluye" in d["resumen"]
+    html = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
+    assert d["resumen"] in html   # lo que dibuja el navegador al cambiar de trámite es lo mismo que escribe el servidor
+    js = (Path(__file__).resolve().parents[1] / "assets" / "js" / "servicio.js").read_text(encoding="utf-8")
+    assert "d.resumen" in js and "removeAttribute('hidden')" in js
+
+
+def test_visibilidad_desde_el_servidor():
+    import app as app_module
+    v = app_module._visibilidad
+    base = '<p class="a hidden" id="x">t</p><div id="y">u</div>'
+    assert v(base, "x", True) == '<p class="a" id="x">t</p><div id="y">u</div>'
+    assert v(base, "x", False) == '<p class="a hidden" id="x" hidden>t</p><div id="y">u</div>'
+    assert v(base, "y", False) == '<p class="a hidden" id="x">t</p><div id="y" class="hidden" hidden>u</div>'
+    assert v(v(base, "x", False), "x", True) == '<p class="a" id="x">t</p><div id="y">u</div>'   # se puede deshacer
+    assert v(base, "z", False) == base   # un id que no existe no cambia nada
+
+
+def test_fecha_visible_de_cada_guia_coincide_con_la_que_ve_google(client):
+    import re as _re
+    import app as app_module
+    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+             "noviembre", "diciembre"]
+    for slug, g in app_module.GUIAS.items():
+        html = client.get(f"/guias/{slug}").get_data(as_text=True)
+        d, m, a = _re.search(r"Última actualización: (\d+) de (\w+) de (\d{4})", html).groups()
+        assert f"{a}-{meses.index(m) + 1:02d}-{int(d):02d}" == g["fecha"], slug
+        articulo = next(n for n in _nodos_ld(client, f"/guias/{slug}") if n["@type"] == "Article")
+        assert articulo["dateModified"] == g["fecha"], slug
+
+
+def test_una_sola_ficha_de_empresa_y_un_solo_faqpage_por_pagina(client):
+    """Los datos estructurados los escribe el servidor. Si el JavaScript agregara otros, habría dos fichas de la
+    empresa o dos FAQPage en la misma página (Google marca el segundo FAQPage como error)."""
+    base = Path(__file__).resolve().parents[1] / "assets" / "js"
+    for js in ("script.js", "preguntas.js"):
+        assert "application/ld+json" not in (base / js).read_text(encoding="utf-8"), js
+    for ruta in ("/", "/nosotros", "/preguntas", "/servicios/apostilla-de-documentos", "/guias/pasaporte-dominicano"):
+        nodos = _nodos_ld(client, ruta)
+        ids = [n["@id"] for n in nodos if "@id" in n]
+        assert len(ids) == len(set(ids)), ruta                                   # ningún nodo repetido
+        assert sum(n["@type"] == "FAQPage" for n in nodos) <= 1, ruta
+        assert sum(n["@type"] == "ProfessionalService" for n in nodos) <= 1, ruta

@@ -29,15 +29,11 @@
         $(`faqBtn-${i}`).setAttribute('aria-expanded', open);
     }
 
-    /** Datos estructurados para que Google muestre las preguntas en los resultados. */
-    function schema() {
-        const add = obj => { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(obj); document.head.appendChild(s); };
-        add({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-    }
+    // Los datos estructurados de las preguntas (FAQPage) los escribe el servidor en el HTML (app.py → pagina):
+    // agregarlos también aquí daría dos FAQPage en la misma página, y Google lo marca como error.
 
     document.addEventListener('DOMContentLoaded', () => {
         render();
-        schema();
         $('faqSearch').addEventListener('input', e => { query = e.target.value; render(); });
         $('faqContainer').addEventListener('click', e => { const b = e.target.closest('[data-faq]'); if (b) toggle(b.dataset.faq); });
         TF.on('lang', render);

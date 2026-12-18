@@ -122,6 +122,24 @@ python -m pytest -q                                 # pruebas
 
 Pasos del rastreo: 1 Recibido · 2 Verificado · 3 En Entidad · 4 Listo.
 
+## Visibilidad en asistentes de IA (GEO)
+
+ChatGPT, Claude, Perplexity y Gemini leen la página **sin ejecutar JavaScript**: lo que debe poder citarse tiene que venir
+escrito en el HTML que sale del servidor.
+
+- **`robots.txt`**: nombra a los buscadores de IA para dejarlos pasar. Cada grupo repite `Disallow: /api/` y `/admin`,
+  porque un bot con su propio grupo ignora el grupo `*`. Si agregas un bot, repite esas dos líneas.
+- **`/llms.txt`** (app.py → `llms_txt`): se arma solo con el catálogo y las guías (el título sale del `<h1>` de cada guía).
+  No lleva precios. Los textos fijos (quiénes somos, límites, cómo funciona) están en esa función: si cambia el horario
+  o algún compromiso del sitio, se cambia ahí.
+- **«En resumen» de cada trámite** (app.py → `_resumen_servicio`): precio con su desglose, qué incluye, dónde se gestiona.
+  Sale de `tax`, `fee`, `incluye` e `inst` del catálogo (con los cambios del panel), así que no hay que escribirlo aparte.
+- **Datos estructurados**: la empresa tiene un solo `@id` (`/#organizacion`, app.py → `_org_ref` y `_org_completa`) y todas
+  las páginas apuntan a él. **No agregues JSON-LD desde JavaScript**: duplicaría la ficha de la empresa o el `FAQPage`
+  (hay una prueba que lo vigila).
+- Una guía nueva: el archivo, su línea en `GUIAS` (con la fecha) y la misma fecha escrita en «Última actualización»
+  (otra prueba comprueba que coincidan).
+
 ## Si agregas clases de Tailwind nuevas
 
 ```bash
