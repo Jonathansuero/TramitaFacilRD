@@ -1507,7 +1507,7 @@ def _por_whatsapp():
 def test_tramites_legales_con_abogado_en_el_catalogo():
     por_wa = _por_whatsapp()
     legales = {k: v for k, v in por_wa.items() if v["category"] == "legal_abogado"}
-    assert len(legales) == 17
+    assert len(legales) == 25
     assert CAT["categorias"]["legal_abogado"]["label"] == "Legal con abogado"
     for sid, s in por_wa.items():
         assert s["tax"] == 0 and s["fee"] == 0, sid   # sin precio publicado
@@ -1528,7 +1528,7 @@ GESTORIA_POR_WHATSAPP = ["antecedentes_penales", "acta_matrimonio", "acta_defunc
 def test_tramites_de_gestoria_a_determinar_por_whatsapp(client):
     """Antecedentes penales, actas y retorno definitivo: sin precio publicado, pero sin el aviso de «abogado aliado»."""
     from calculos import con_abogado
-    assert len(_por_whatsapp()) == 17 + len(GESTORIA_POR_WHATSAPP)
+    assert len(_por_whatsapp()) == 25 + len(GESTORIA_POR_WHATSAPP)
     assert CAT["instituciones"]["dga"]["sigla"] == "DGA"
     for sid in GESTORIA_POR_WHATSAPP:
         s = CAT["servicios"][sid]
