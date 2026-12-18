@@ -3942,6 +3942,38 @@
           "Dominican Naturalization",
           "To apply for Dominican nationality by naturalization, with legal support."
         ],
+        "reconocimiento_hijo_paternidad": [
+          "Recognition of a Child and Paternity Claim",
+          "To have a child legally recognized by the father, voluntarily or through a claim, with a partner lawyer handling the case."
+        ],
+        "particion_bienes_divorcio": [
+          "Division of Property After Divorce",
+          "To divide the assets acquired during the marriage, by agreement or by lawsuit, with a partner lawyer."
+        ],
+        "union_hecho_reconocimiento": [
+          "Recognition of a De Facto Union (Cohabitation)",
+          "To legally prove a couple's union without marriage and claim the rights it creates, with a partner lawyer."
+        ],
+        "rectificacion_judicial_cambio_nombre": [
+          "Judicial Correction of a Civil Record and Name Change",
+          "When a record can't be fixed administratively, or you need a name change, a partner lawyer handles the process."
+        ],
+        "capitulaciones_matrimoniales": [
+          "Prenuptial Agreement (Separation of Property)",
+          "To agree before a notary, before the wedding, on how the marriage's property will be handled, with a partner lawyer."
+        ],
+        "compra_segura_inmueble": [
+          "Safe Property Purchase: Legal Review Before You Pay",
+          "Before you hand over money for land, a house or an apartment, a partner lawyer reviews the title, the seller and the contract."
+        ],
+        "reclamo_constructora_vendedor": [
+          "Claim Against a Builder or Seller Who Failed to Deliver",
+          "If you paid for a home or land and never received it, a partner lawyer assesses your case and the ways to claim."
+        ],
+        "revision_contratos_abogado": [
+          "Contract Review Before Signing",
+          "A partner lawyer reads your contract before you sign and tells you what risks it has and what to change."
+        ],
         "consulta_legal_abogado": [
           "Legal Consultation with a Lawyer",
           "Tell us your case and a partner lawyer explains which path to take before you decide."
@@ -4354,6 +4386,10 @@
         "dga": [
           "Customs Directorate General",
           "Duty exemptions for household goods and vehicles for Dominicans returning to live in the country."
+        ],
+        "tse": [
+          "Superior Electoral Tribunal",
+          "Judicial rectification of civil registry records."
         ]
       },
       "faq": [
@@ -4847,6 +4883,38 @@
           "Naturalisation dominicaine",
           "Pour demander la nationalité dominicaine par naturalisation, avec un accompagnement juridique."
         ],
+        "reconocimiento_hijo_paternidad": [
+          "Reconnaissance d'enfant et action en paternité",
+          "Pour qu'un enfant soit légalement reconnu par son père, volontairement ou par action en justice, avec un avocat partenaire qui suit le dossier."
+        ],
+        "particion_bienes_divorcio": [
+          "Partage des biens après le divorce",
+          "Pour partager les biens acquis pendant le mariage, à l'amiable ou en justice, avec un avocat partenaire."
+        ],
+        "union_hecho_reconocimiento": [
+          "Reconnaissance d'une union de fait (concubinage)",
+          "Pour prouver légalement une union sans mariage et faire valoir les droits qu'elle crée, avec un avocat partenaire."
+        ],
+        "rectificacion_judicial_cambio_nombre": [
+          "Rectification judiciaire d'un acte et changement de nom",
+          "Quand un acte ne peut pas être corrigé par voie administrative, ou si vous devez changer de nom, un avocat partenaire mène la procédure."
+        ],
+        "capitulaciones_matrimoniales": [
+          "Contrat de mariage (séparation de biens)",
+          "Pour convenir devant notaire, avant le mariage, de la gestion des biens du couple, avec un avocat partenaire."
+        ],
+        "compra_segura_inmueble": [
+          "Achat immobilier sûr : vérification juridique avant de payer",
+          "Avant de verser de l'argent pour un terrain, une maison ou un appartement, un avocat partenaire examine le titre, le vendeur et le contrat."
+        ],
+        "reclamo_constructora_vendedor": [
+          "Réclamation contre un constructeur ou un vendeur défaillant",
+          "Si vous avez payé un logement ou un terrain sans l'avoir reçu, un avocat partenaire évalue votre dossier et les voies de recours."
+        ],
+        "revision_contratos_abogado": [
+          "Révision de contrats avant signature",
+          "Un avocat partenaire lit votre contrat avant que vous signiez et vous dit quels risques il comporte et quoi modifier."
+        ],
         "consulta_legal_abogado": [
           "Consultation juridique avec un avocat",
           "Racontez-nous votre cas et un avocat partenaire vous explique la marche à suivre avant de décider."
@@ -5259,6 +5327,10 @@
         "dga": [
           "Direction générale des douanes",
           "Exonérations pour les biens du ménage et les véhicules des Dominicains qui reviennent vivre au pays."
+        ],
+        "tse": [
+          "Tribunal supérieur électoral",
+          "Rectification judiciaire des actes d'état civil."
         ]
       },
       "faq": [

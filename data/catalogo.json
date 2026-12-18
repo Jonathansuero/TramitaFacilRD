@@ -5204,6 +5204,466 @@
         "acta_nacimiento"
       ]
     },
+    "reconocimiento_hijo_paternidad": {
+      "title": "Reconocimiento de Hijo y Demanda de Paternidad",
+      "slug": "reconocimiento-de-hijo-y-paternidad",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para que un hijo sea reconocido legalmente por su padre, de forma voluntaria o por demanda, con un abogado aliado que lleva el caso.",
+      "incluye": [
+        "Orientación sobre el reconocimiento voluntario y sobre la demanda cuando el padre no reconoce",
+        "Acompañamiento en la prueba de ADN que ordene el tribunal",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial",
+        "jce"
+      ],
+      "seo_titulo": "Reconocimiento de hijo y paternidad en RD, con abogado",
+      "seo": "Reconoce legalmente a un hijo en RD, de forma voluntaria o con demanda de paternidad y ADN. Un abogado aliado lleva el caso y te acompañamos por WhatsApp.",
+      "intro": "Reconocer a un hijo es lo que le da, ante la ley, su filiación: su apellido y los derechos de pensión y herencia que vienen con ella. Si el padre quiere reconocerlo, se formaliza ante el Oficial del Estado Civil. Si no, se puede pedir ante el tribunal de niños, niñas y adolescentes, donde el juez puede ordenar la prueba de ADN. Se rige por la Ley 136-03.",
+      "como": [
+        "Nos cuentas por WhatsApp la situación: edad del hijo, si el padre lo reconoce o no, y qué documentos tienes.",
+        "El abogado aliado revisa tu caso y te dice si conviene el reconocimiento voluntario o una demanda.",
+        "Si aceptas la cotización, el abogado lleva el proceso y te avisamos de cada audiencia y de cada decisión."
+      ],
+      "entrega": "Recibes la decisión del tribunal o la constancia del reconocimiento, y copia de los documentos del caso, escaneados.",
+      "faq": [
+        {
+          "q": "¿Hay un plazo para reclamar la paternidad?",
+          "a": "La ley dominicana establece que la acción para reclamar la filiación no prescribe, así que se puede pedir en cualquier momento. Aun así, conviene no esperar: con el tiempo es más difícil reunir pruebas."
+        },
+        {
+          "q": "¿Es obligatoria la prueba de ADN?",
+          "a": "Cuando el padre no reconoce al hijo, la prueba de ADN es la prueba principal y el tribunal puede ordenarla. El abogado te explica cómo se organiza en tu caso."
+        },
+        {
+          "q": "¿Se puede hacer si vivo fuera del país?",
+          "a": "Sí, en muchos casos. El abogado puede actuar por ti con un poder y te explica qué debes hacer personalmente."
+        },
+        {
+          "q": "¿Qué cambia después del reconocimiento?",
+          "a": "El reconocimiento se inscribe en el registro civil y el hijo queda vinculado legalmente a su padre. Sobre pensión o guarda, el abogado te orienta según tu caso."
+        }
+      ],
+      "relacionados": [
+        "pension_alimentaria",
+        "guarda_visitas",
+        "acta_nacimiento"
+      ]
+    },
+    "particion_bienes_divorcio": {
+      "title": "Partición de Bienes Tras el Divorcio",
+      "slug": "particion-de-bienes-tras-el-divorcio",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para repartir los bienes que se compraron durante el matrimonio, por acuerdo o por demanda, con un abogado aliado.",
+      "incluye": [
+        "Revisión de los bienes y las deudas que formaron parte del matrimonio",
+        "Orientación sobre el plazo de dos años desde que se publica el divorcio",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial",
+        "notarios"
+      ],
+      "seo_titulo": "Partición de bienes tras el divorcio en RD, con abogado",
+      "seo": "Reparte los bienes del matrimonio después del divorcio en RD, por acuerdo o por demanda. Hay un plazo de dos años. Un abogado aliado lleva tu caso.",
+      "intro": "Cuando un matrimonio se disuelve por divorcio y no se pactó otro régimen, los bienes comprados durante el matrimonio forman una comunidad que hay que liquidar y repartir. Se puede hacer de común acuerdo o, si no lo hay, con una demanda en partición. Hay un plazo importante: la ley da dos años desde que se publica la sentencia de divorcio; pasado ese tiempo, se presume que la partición se hizo a favor de quien conserva los bienes.",
+      "como": [
+        "Nos escribes por WhatsApp y nos cuentas cuándo fue el divorcio y qué bienes hay: inmuebles, vehículos, cuentas, negocios y deudas.",
+        "El abogado aliado revisa tu caso, el plazo y si conviene un acuerdo o una demanda.",
+        "Si aceptas la cotización, el abogado lleva el proceso y te avisamos de cada paso."
+      ],
+      "entrega": "Recibes el acuerdo de partición o la decisión del tribunal, y copia de los documentos del caso, escaneados.",
+      "faq": [
+        {
+          "q": "¿Qué pasa si ya pasaron los dos años?",
+          "a": "El plazo es el principal obstáculo, pero cada caso es distinto. El abogado revisa si hubo acuerdos, a nombre de quién están los bienes y qué opciones quedan. Cuanto antes se consulte, mejor."
+        },
+        {
+          "q": "¿Se puede hacer si el divorcio fue en el extranjero?",
+          "a": "Depende de cada caso: para que el divorcio tenga efecto en RD puede hacer falta reconocerlo aquí. Si esa es tu situación, mira también el exequátur de sentencia extranjera."
+        },
+        {
+          "q": "¿Y si nos casamos con separación de bienes?",
+          "a": "Entonces cada uno conserva lo suyo y no hay comunidad que repartir. El abogado revisa tus capitulaciones y te dice qué queda por resolver."
+        },
+        {
+          "q": "¿Puedo hacerlo desde el exterior?",
+          "a": "Sí, en muchos casos. El abogado puede actuar por ti con un poder y te avisamos de cada paso por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "divorcio_incompatibilidad",
+        "divorcio_mutuo_acuerdo",
+        "exequatur_sentencia_extranjera"
+      ]
+    },
+    "union_hecho_reconocimiento": {
+      "title": "Reconocimiento de Unión de Hecho (Concubinato)",
+      "slug": "reconocimiento-de-union-de-hecho",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para probar legalmente una unión de pareja sin matrimonio y reclamar los derechos que genera, con un abogado aliado.",
+      "incluye": [
+        "Revisión de las pruebas que tienes de la convivencia: documentos, fotos, hijos en común y testigos",
+        "Explicación de los derechos que se pueden reclamar y de cómo se prueban",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial"
+      ],
+      "seo_titulo": "Reconocimiento de unión de hecho (concubinato) en RD",
+      "seo": "Prueba legalmente tu unión de pareja sin matrimonio en RD y reclama sus derechos. Un abogado aliado revisa tu caso y te acompañamos por WhatsApp.",
+      "intro": "La Constitución dominicana reconoce la unión singular y estable entre un hombre y una mujer libres de impedimento matrimonial que forman un hogar de hecho, y establece que genera derechos y deberes personales y patrimoniales. Para hacerlos valer, por ejemplo al separarse o cuando uno de los dos fallece, hay que probar la unión. Como no existe una ley que regule el procedimiento con claridad, suele hacer falta un abogado.",
+      "como": [
+        "Nos escribes por WhatsApp y nos cuentas cuánto tiempo convivieron, si tienen hijos y qué bienes hay.",
+        "El abogado aliado revisa las pruebas que tienes y te dice qué derechos se pueden reclamar en tu caso.",
+        "Si aceptas la cotización, el abogado lleva el proceso y te avisamos de cada audiencia."
+      ],
+      "entrega": "Recibes la decisión del tribunal y copia de los documentos del caso, escaneados.",
+      "faq": [
+        {
+          "q": "¿Cualquier pareja que vive junta tiene estos derechos?",
+          "a": "No automáticamente. La unión tiene que ser singular y estable, y hay que poder probarla. El abogado evalúa si tu caso lo cumple."
+        },
+        {
+          "q": "¿Qué pruebas suelen servir?",
+          "a": "Documentos que muestren la vida en común, como contratos, cuentas, seguros o fotos, los hijos en común y los testigos. El abogado te dice cuáles pesan más en tu caso."
+        },
+        {
+          "q": "¿Sirve la declaración jurada de unión libre?",
+          "a": "Puede servir como una prueba más, pero no sustituye un reconocimiento cuando hay un conflicto. El abogado te dice si en tu caso hace falta ir más allá."
+        },
+        {
+          "q": "¿Se puede reclamar desde el exterior?",
+          "a": "Sí, en muchos casos, con un poder para el abogado. Te avisamos de cada paso por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "declaracion_union_libre",
+        "particion_bienes_divorcio",
+        "determinacion_herederos"
+      ]
+    },
+    "rectificacion_judicial_cambio_nombre": {
+      "title": "Rectificación Judicial de Acta y Cambio de Nombre",
+      "slug": "rectificacion-judicial-y-cambio-de-nombre",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Cuando un acta no se puede corregir por la vía administrativa, o necesitas cambiar un nombre, un abogado aliado lleva el proceso.",
+      "incluye": [
+        "Revisión del acta y del error o cambio que necesitas, para saber qué vía te corresponde",
+        "Orientación para reunir los documentos que respaldan el cambio",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "jce",
+        "tse"
+      ],
+      "seo_titulo": "Rectificación judicial de actas y cambio de nombre en RD",
+      "seo": "¿Tu acta tiene un error que la JCE no puede corregir, o necesitas un cambio de nombre? Un abogado aliado lleva el proceso y te acompañamos por WhatsApp.",
+      "intro": "Un error en un acta de nacimiento, matrimonio o defunción no siempre obliga a ir a un tribunal: la Ley 4-23, Orgánica de los Actos del Estado Civil, permite ciertas correcciones administrativas. Pero esa vía no sirve para datos de filiación, estado civil o nacionalidad, ni cuando hay controversia. En esos casos la rectificación es jurisdiccional y se pide ante el Tribunal Superior Electoral. El cambio de nombre, además, es un proceso distinto.",
+      "como": [
+        "Nos escribes por WhatsApp y nos mandas una foto del acta, indicando qué error tiene o qué cambio necesitas.",
+        "El abogado aliado revisa si se puede corregir por la vía administrativa o si hace falta una rectificación judicial o un cambio de nombre.",
+        "Si aceptas la cotización, el abogado lleva el proceso y te avisamos de cada paso."
+      ],
+      "entrega": "Recibes la decisión que ordena la corrección o el cambio, y copia de los documentos del caso, escaneados.",
+      "faq": [
+        {
+          "q": "¿Siempre tengo que ir a un tribunal para corregir un acta?",
+          "a": "No. Hay correcciones administrativas permitidas por la ley, y para eso tienes nuestro servicio de Rectificación de Actas de la JCE. El abogado te dice cuándo tu caso necesita la vía judicial."
+        },
+        {
+          "q": "¿Puedo pedir el cambio de nombre y la rectificación en una misma solicitud?",
+          "a": "No. Son procesos distintos y la ley no permite mezclarlos en una sola instancia. Si necesitas los dos, el abogado los tramita por separado."
+        },
+        {
+          "q": "¿Qué datos suelen requerir la vía judicial?",
+          "a": "Los de filiación, estado civil o nacionalidad, y los casos donde hay una controversia o pueden afectarse derechos de otras personas."
+        },
+        {
+          "q": "¿Puedo hacerlo desde el exterior?",
+          "a": "Sí, en muchos casos, con un poder para el abogado. Te explica qué debes hacer tú y te avisamos por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "rectificacion_actas_jce",
+        "acta_nacimiento",
+        "reconocimiento_hijo_paternidad"
+      ]
+    },
+    "capitulaciones_matrimoniales": {
+      "title": "Capitulaciones Matrimoniales (Separación de Bienes)",
+      "slug": "capitulaciones-matrimoniales",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Para acordar ante notario cómo se manejarán los bienes del matrimonio antes de casarte, con un abogado aliado.",
+      "incluye": [
+        "Explicación de los regímenes de bienes y de cuál te conviene",
+        "Redacción de las capitulaciones y su firma ante notario, antes de la boda",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "notarios"
+      ],
+      "seo_titulo": "Capitulaciones matrimoniales en RD: separación de bienes",
+      "seo": "Firma ante notario cómo se manejarán los bienes de tu matrimonio antes de la boda en RD. Un abogado aliado te explica y te acompañamos por WhatsApp.",
+      "intro": "En República Dominicana, si los esposos no acuerdan nada, rige la comunidad legal de bienes: lo que se compra durante el matrimonio pertenece a los dos. Para tener otro régimen, como la separación de bienes, hay que firmar capitulaciones matrimoniales ante notario antes de la boda. Después de casarse, ya no es el momento.",
+      "como": [
+        "Nos escribes por WhatsApp y nos cuentas cuándo y dónde se casan, y qué bienes tiene cada uno.",
+        "El abogado aliado te explica las opciones y prepara las capitulaciones contigo.",
+        "Se firman ante notario antes del matrimonio y el abogado te dice cómo registrarlas."
+      ],
+      "entrega": "Recibes copia de las capitulaciones firmadas ante notario.",
+      "faq": [
+        {
+          "q": "¿Qué pasa si no firmamos capitulaciones?",
+          "a": "Se aplica la comunidad legal de bienes: lo adquirido durante el matrimonio se considera de los dos."
+        },
+        {
+          "q": "¿Puedo hacerlo después de casarme?",
+          "a": "Como regla, no: se otorgan antes de la boda. Si ya te casaste, el abogado revisa qué opciones tienes."
+        },
+        {
+          "q": "¿Tienen que firmar los dos?",
+          "a": "Sí, ambos son parte. Si uno de los dos vive fuera, el abogado te explica cómo organizar la firma."
+        },
+        {
+          "q": "¿Para quién conviene?",
+          "a": "Para quien llega al matrimonio con bienes, un negocio o hijos de otra relación, o quiere dejar claro desde el inicio qué es de cada uno. El abogado te orienta según tu situación."
+        }
+      ],
+      "relacionados": [
+        "certificacion_solteria",
+        "poderes_especiales",
+        "particion_bienes_divorcio"
+      ]
+    },
+    "compra_segura_inmueble": {
+      "title": "Compra Segura de Inmueble: Revisión Legal Antes de Pagar",
+      "slug": "compra-segura-de-inmueble",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Antes de entregar dinero por un terreno, casa o apartamento, un abogado aliado revisa el título, al vendedor y el contrato.",
+      "incluye": [
+        "Revisión del estado jurídico del inmueble: a nombre de quién está y si tiene hipotecas o cargas",
+        "Revisión del contrato o la promesa de venta antes de que firmes o pagues",
+        "Si es un proyecto en construcción, revisión de la desarrolladora y de sus permisos",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "ji"
+      ],
+      "seo_titulo": "Compra segura de inmueble en RD: revisión legal antes de pagar",
+      "seo": "Antes de pagar por una propiedad en RD, un abogado aliado revisa el título, al vendedor y el contrato. Te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "Comprar un inmueble en República Dominicana desde el exterior es una de las inversiones más comunes de la diáspora, y también donde más se repiten los engaños: no es fácil verificar la propiedad en persona y muchas veces se depende de un familiar o de un intermediario. La revisión legal es para que un abogado mire el título, al vendedor y el contrato antes de que entregues dinero.",
+      "como": [
+        "Nos escribes por WhatsApp con lo que tienes: el anuncio, los datos del vendedor, el contrato o la promesa de venta y lo que ya hayas pagado, si es el caso.",
+        "El abogado aliado revisa el estado jurídico del inmueble y el contrato, y te explica los riesgos que encuentre.",
+        "Si decides seguir con la compra, el abogado te dice los pasos que siguen y te cotizamos cada uno antes de empezar."
+      ],
+      "entrega": "Recibes la opinión del abogado sobre lo revisado, con los riesgos que encontró y los pasos que recomienda.",
+      "faq": [
+        {
+          "q": "¿Pueden asegurarme que la compra no tiene riesgo?",
+          "a": "No se puede prometer riesgo cero. El abogado revisa lo que se puede comprobar en los registros y en los documentos, y te dice con claridad lo que encuentra y lo que queda por verificar."
+        },
+        {
+          "q": "¿Qué conviene hacer antes de enviar dinero?",
+          "a": "Que se revise el inmueble y el contrato primero. Evita pagar reservas o iniciales a un familiar o intermediario sin que un abogado haya visto los documentos."
+        },
+        {
+          "q": "¿Puedo hacerlo viviendo fuera del país?",
+          "a": "Sí. Nos escribes por WhatsApp, el abogado revisa los documentos que le envíes y, si hace falta actuar en RD, puede hacerlo por ti con un poder."
+        },
+        {
+          "q": "¿Qué documentos debo tener a mano?",
+          "a": "El anuncio o la oferta, los datos del vendedor, el contrato o la promesa de venta y los recibos de lo que hayas pagado. El abogado te dice qué más pedir según el caso."
+        }
+      ],
+      "relacionados": [
+        "estado_juridico_inmueble",
+        "reclamo_constructora_vendedor",
+        "poderes_especiales"
+      ]
+    },
+    "reclamo_constructora_vendedor": {
+      "title": "Reclamo a Constructora o Vendedor que Incumplió",
+      "slug": "reclamo-a-constructora-o-vendedor",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Si pagaste por una vivienda o un terreno y no te lo entregaron, un abogado aliado evalúa tu caso y las vías para reclamar.",
+      "incluye": [
+        "Revisión de tu contrato, tus recibos y tus comunicaciones con la constructora o el vendedor",
+        "Explicación de las vías para reclamar y de los riesgos de cada una",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "poder_judicial"
+      ],
+      "seo_titulo": "Reclamo a constructora o vendedor que incumplió, en RD",
+      "seo": "¿Pagaste por una casa, apartamento o terreno en RD y no te lo entregaron? Un abogado aliado evalúa tu caso y te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "Pasa cuando se paga por un apartamento en planos, una casa o un terreno y el inmueble no se entrega, no llega a existir o se entrega distinto a lo prometido. Muchos de los afectados viven en el exterior y manejaron la compra a distancia. El primer paso es que un abogado revise lo que firmaste y lo que pagaste, para saber qué reclamar y por qué vía.",
+      "como": [
+        "Nos escribes por WhatsApp y nos cuentas qué se compró, cuánto se pagó y qué ha pasado desde entonces.",
+        "El abogado aliado revisa tu contrato y tus comprobantes de pago, y te explica las vías que tienes.",
+        "Si aceptas la cotización, el abogado lleva el reclamo y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Recibes la respuesta o la decisión que resulte del reclamo y copia de los documentos del caso, escaneados.",
+      "faq": [
+        {
+          "q": "¿Voy a recuperar mi dinero?",
+          "a": "No se puede prometer. Depende de tu contrato, de las pruebas que tengas y de lo que decida la autoridad o el tribunal. El abogado evalúa tu caso antes de que decidas si seguir."
+        },
+        {
+          "q": "¿Qué debo guardar desde ya?",
+          "a": "El contrato, los recibos y las transferencias, las conversaciones con el vendedor, la publicidad del proyecto y los datos de la empresa. No firmes nada nuevo sin que un abogado lo revise."
+        },
+        {
+          "q": "¿Puedo reclamar desde el exterior?",
+          "a": "Sí, en muchos casos. El abogado puede actuar por ti con un poder y te avisamos por WhatsApp de cada novedad."
+        },
+        {
+          "q": "¿Importa si hace tiempo que pagué?",
+          "a": "Sí, el tiempo puede afectar el caso. Conviene consultar cuanto antes, aunque creas que ya es tarde."
+        }
+      ],
+      "relacionados": [
+        "compra_segura_inmueble",
+        "estado_juridico_inmueble",
+        "consulta_legal_abogado"
+      ]
+    },
+    "revision_contratos_abogado": {
+      "title": "Revisión de Contratos Antes de Firmar",
+      "slug": "revision-de-contratos-con-abogado",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Un abogado aliado lee tu contrato antes de que firmes y te dice qué riesgos tiene y qué conviene cambiar.",
+      "incluye": [
+        "Lectura del contrato completo por un abogado aliado",
+        "Explicación en lenguaje simple de los riesgos y de las cláusulas que conviene cambiar",
+        "Revisión de tu caso por un abogado aliado",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "notarios"
+      ],
+      "seo_titulo": "Revisión de contratos con abogado en RD, antes de firmar",
+      "seo": "¿Vas a firmar un contrato en RD? Un abogado aliado lo revisa antes y te dice qué riesgos tiene. Te acompañamos por WhatsApp, aunque vivas fuera.",
+      "intro": "Compraventas, promesas de venta, alquileres, contratos de construcción o préstamos entre familiares: un contrato mal armado, o con cláusulas que no entiendes, puede costar mucho más que revisarlo antes de firmar. Esta revisión es para que un abogado lo lea contigo y te diga qué riesgos tiene.",
+      "como": [
+        "Nos escribes por WhatsApp y nos envías el contrato, en foto o PDF, y nos cuentas qué quieres lograr.",
+        "El abogado aliado lo lee y te explica los riesgos y las cláusulas que conviene cambiar.",
+        "Si decides pedir cambios o seguir con el trámite, te cotizamos ese paso antes de empezar."
+      ],
+      "entrega": "Recibes la opinión del abogado sobre el contrato, con los riesgos que encontró y lo que recomienda cambiar.",
+      "faq": [
+        {
+          "q": "¿Revisan un contrato que ya firmé?",
+          "a": "Sí, también. Puede ayudarte a entender qué obligaciones tienes y qué opciones quedan, aunque algunas cosas ya no se puedan cambiar."
+        },
+        {
+          "q": "¿Pueden detectar si es una estafa?",
+          "a": "Pueden señalar riesgos y datos que no cuadran en el contrato, pero eso no sustituye verificar al vendedor ni al inmueble. Para comprar un inmueble tenemos la revisión legal antes de pagar."
+        },
+        {
+          "q": "¿Qué contratos revisan?",
+          "a": "Compraventas y promesas de venta, alquileres, contratos de construcción y préstamos o acuerdos entre personas, entre otros. Cuéntanos el tuyo y el abogado te dice si lo puede revisar."
+        },
+        {
+          "q": "¿Me redactan un contrato desde cero?",
+          "a": "Para eso ya tenemos el servicio de Contrato Notarial o Legalizado General. Si tu caso es más complejo, escríbenos por WhatsApp."
+        }
+      ],
+      "relacionados": [
+        "contrato_notarial",
+        "contratos_alquiler",
+        "compra_segura_inmueble"
+      ]
+    },
     "consulta_legal_abogado": {
       "title": "Consulta Legal con Abogado",
       "slug": "consulta-legal-con-abogado",
@@ -6156,6 +6616,12 @@
       "tipo": "publica",
       "nombre": "Dirección General de Aduanas",
       "desc": "Exoneraciones de menaje de casa y de vehículos para dominicanos que regresan a vivir al país."
+    },
+    "tse": {
+      "sigla": "TSE",
+      "tipo": "publica",
+      "nombre": "Tribunal Superior Electoral",
+      "desc": "Rectificación judicial de actas del estado civil."
     }
   },
   "paises_mundo": [
