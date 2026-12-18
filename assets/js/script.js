@@ -352,16 +352,8 @@
         renderPrefijos();
     }
 
-    // ============================================================
-    // DATOS ESTRUCTURADOS (Google)
-    // ============================================================
-    function empresaSchema() {
-        const s = document.createElement('script'); s.type = 'application/ld+json';
-        s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'TramitaFácil RD', telephone: '+' + C.whatsapp, email: C.email, url: C.sitio, sameAs: [TF.igUrl()],
-            availableLanguage: ['es', 'en', 'fr'], areaServed: D.paises_mundo.map(r => r[0]),
-            address: { '@type': 'PostalAddress', addressLocality: 'Santo Domingo', addressCountry: 'DO' } });
-        document.head.appendChild(s);
-    }
+    // Los datos estructurados de la empresa (Google y asistentes de IA) los escribe el servidor en el HTML
+    // (app.py → _org_completa): aquí no se vuelven a agregar, para que no haya dos fichas de la misma empresa.
 
     // ============================================================
     // NAVEGACIÓN, EFECTOS, ENLACES PROFUNDOS
@@ -418,7 +410,6 @@
         initPresencia(); initMapaDiferido(); initMundo(); initQuiz(); initSolicitud(); initDelegacion();
         $('checklistTabs').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) loadChecklist(b.dataset.key); });
         renderTodo(false);
-        empresaSchema();
 
         TF.on('lang', () => renderTodo(false));
         TF.on('pais', d => renderTodo(d.animate !== false));

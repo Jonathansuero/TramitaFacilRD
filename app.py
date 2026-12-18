@@ -780,7 +780,8 @@ def api_servicio(sid: str):
     if not serv:
         return error("Ese trámite no existe.", 404)
     return jsonify({"ok": True, "id": sid, "titulo": serv["title"], "intro": serv.get("intro", ""),
-                    "como": serv.get("como", []), "entrega": serv.get("entrega", ""), "faq": serv.get("faq", [])})
+                    "como": serv.get("como", []), "entrega": serv.get("entrega", ""), "faq": serv.get("faq", []),
+                    "resumen": _resumen_servicio(serv, catalogo_publico())})
 
 
 @app.get("/api/tasas")
@@ -3159,9 +3160,72 @@ def _rellenar(html: str, elemento_id: str, dentro: str) -> str:
     return patron.sub(lambda m: m.group(1) + dentro + m.group(3), html, count=1)
 
 
+def _dop(n: float) -> str:
+    return f"RD$ {n:,.0f}"
+
+
+def _resumen_servicio(serv: dict, cat_: dict) -> str:
+    """«En resumen»: precio, qué incluye y dónde se gestiona, escritos en el HTML. Los asistentes de IA (ChatGPT, Claude,
+    Perplexity) leen la página sin ejecutar JavaScript: sin esto no verían ni el precio ni lo que incluye."""
+    filas = []
+    if serv.get("por_whatsapp"):
+        if calculos.con_abogado(serv):
+            precio = ("A determinar por WhatsApp. Un abogado aliado revisa tu caso y te dice el costo antes de empezar, "
+                      "con los honorarios del abogado y las tasas del Estado por separado.")
+        else:
+            precio = ("A determinar por WhatsApp. Te decimos el costo antes de empezar, con la tasa del Estado y "
+                      "nuestros honorarios por separado.")
+    else:
+        p = calculos.precio(serv, cat_["config"])
+        desglose = [f"{nombre} {_dop(p[k])}" for nombre, k in
+                    (("tasa oficial", "tax"), ("honorarios", "fee"), ("ITBIS", "itbis")) if p[k]]
+        precio = f"Desde {_dop(p['final'])} ({', '.join(desglose)}). También se cotiza en US$ y en €."
+        precio += (" Es un servicio digital: no lleva entrega Express ni courier." if serv.get("digital")
+                   else " Si pides entrega Express o envío por courier, se suman aparte.")
+    filas.append(("Precio", f"<p>{_atr(precio)}</p>"))
+    incluye = [str(x) for x in serv.get("incluye", []) if str(x).strip()]
+    if incluye:
+        filas.append(("Este precio incluye" if not serv.get("por_whatsapp") else "El servicio incluye",
+                      "<ul>" + "".join(f"<li>{_atr(x)}</li>" for x in incluye) + "</ul>"))
+    insts = [(i, cat_["instituciones"][i]) for i in serv.get("inst", []) if i in cat_.get("instituciones", {})]
+    if insts:
+        filas.append(("Dónde se gestiona", "<p>" + ", ".join(
+            f'<a href="/instituciones#{_atr(i)}">{_atr(x.get("nombre", ""))}{" (" + _atr(x["sigla"]) + ")" if x.get("sigla") else ""}</a>'
+            for i, x in insts) + "</p>"))
+    if calculos.con_abogado(serv):
+        filas.append(("Quién lo hace", "<p>TramitaFácil RD es una gestoría, no un despacho de abogados: la representación "
+                                       "legal la ejerce un abogado aliado. No prometemos resultados ni plazos: los decide "
+                                       "el tribunal o la institución.</p>"))
+    filas.append(("Cómo lo pides", "<p>En línea o por WhatsApp, desde cualquier país. Cada expediente tiene un código "
+                                   "para seguir tu trámite en la página.</p>"))
+    dl = "".join(f"<div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in filas)
+    return ('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sResumen">'
+            '<h2 class="text-lg font-extrabold text-slate-900">En resumen</h2>'
+            f'<dl class="serv-resumen mt-4">{dl}</dl></div>')
+
+
+def _visibilidad(html: str, elemento_id: str, visible: bool) -> str:
+    """Deja un elemento visible u oculto ya desde el servidor, igual que lo hará el JavaScript (clase y atributo `hidden`).
+    Así quien lee el HTML sin JavaScript no ve, por ejemplo, «A determinar por WhatsApp» en un trámite con precio fijo."""
+    patron = re.compile(r'<([a-zA-Z0-9]+)([^>]*\bid="' + re.escape(elemento_id) + r'"[^>]*)>')
+
+    def cambiar(m):
+        attrs = re.sub(r"\s+hidden(?=\s|$)", "", m.group(2))
+        clase = re.search(r'\bclass="([^"]*)"', attrs)
+        clases = [c for c in (clase.group(1).split() if clase else []) if c != "hidden"]
+        if not visible:
+            clases.append("hidden")
+        if clase:
+            attrs = attrs.replace(clase.group(0), f'class="{" ".join(clases)}"')
+        elif clases:
+            attrs += f' class="{" ".join(clases)}"'
+        return f"<{m.group(1)}{attrs}{'' if visible else ' hidden'}>"
+    return patron.sub(cambiar, html, count=1)
+
+
 def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") -> str:
-    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen, qué es, cómo lo hacemos,
-    qué recibes; parte="faq": preguntas frecuentes (van al final de la página)."""
+    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen, resumen, qué es, cómo lo
+    hacemos, qué recibes; parte="faq": preguntas frecuentes (van al final de la página)."""
     partes = []
     slug = serv.get("slug", "")
     if parte == "arriba" and slug and (BASE_DIR / "assets" / "img" / "servicios" / f"{slug}.jpg").exists():
@@ -3169,6 +3233,8 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         partes.append(f'<img class="serv-img" src="/assets/img/servicios/{slug}.jpg" width="1200" height="630"'
                       f' loading="lazy" decoding="async"'
                       f' alt="{_atr(titulo_img)} — {"con abogado aliado, por WhatsApp" if calculos.con_abogado(serv) else "cotización por WhatsApp" if serv.get("por_whatsapp") else "lo gestionamos en RD sin que viajes"} · TramitaFácil RD">')
+    if parte == "arriba":
+        partes.append(_resumen_servicio(serv, cat_))
     if parte == "arriba" and serv.get("intro"):
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       '<h2 class="text-lg font-extrabold text-slate-900">¿Qué es y cuándo te lo piden?</h2>'
@@ -3193,13 +3259,47 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
     return '<div class="space-y-6">' + "".join(partes) + "</div>" if partes else ""
 
 
+def _org_ref(sitio: str) -> dict:
+    """La empresa con el mismo @id en todas las páginas: así Google y los asistentes de IA entienden que el trámite,
+    la guía y la portada hablan de una sola empresa."""
+    return {"@type": "ProfessionalService", "@id": sitio + "/#organizacion", "name": "TramitaFácil RD", "url": sitio + "/"}
+
+
+def _org_completa(cfg: dict, sitio: str) -> dict:
+    """Ficha completa de la empresa (portada y Quiénes somos): qué hace, dónde opera, cómo contactarla y en qué idiomas."""
+    h = cfg.get("horario", {})
+    horas = []
+    if h.get("lun_vie"):
+        horas.append({"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                      "opens": f"{h['lun_vie'][0]:02d}:00", "closes": f"{h['lun_vie'][1]:02d}:00"})
+    if h.get("sabado"):
+        horas.append({"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday",
+                      "opens": f"{h['sabado'][0]:02d}:00", "closes": f"{h['sabado'][1]:02d}:00"})
+    contacto = {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + cfg.get("whatsapp", ""),
+                "email": cfg.get("email", ""), "availableLanguage": ["Spanish", "English", "French"]}
+    if horas:
+        contacto["hoursAvailable"] = horas   # horario de República Dominicana
+    return {**_org_ref(sitio), "alternateName": "TramitaFacilRD",
+            "description": ("Gestoría digital dominicana: hacemos trámites en República Dominicana (pasaportes, apostillas, poderes, "
+                            "actas, residencias, visas, licencia e inmobiliarios) para dominicanos que viven en el exterior y para "
+                            "extranjeros en RD, sin que tengan que viajar."),
+            "slogan": "Todos tus trámites en un solo lugar",
+            "logo": sitio + "/assets/img/app/icon-512.png", "image": sitio + "/assets/img/og-tramitafacil.png",
+            "email": cfg.get("email", ""), "telephone": "+" + cfg.get("whatsapp", ""),
+            "address": {"@type": "PostalAddress", "addressLocality": "Santo Domingo", "addressCountry": "DO"},
+            "areaServed": [{"@type": "Country", "name": "República Dominicana"}, {"@type": "Country", "name": "Estados Unidos"},
+                           {"@type": "Country", "name": "España"}, {"@type": "Continent", "name": "Europa"}],
+            "knowsLanguage": ["es", "en", "fr"], "contactPoint": contacto,
+            "sameAs": [f"https://www.instagram.com/{cfg.get('instagram', '')}"]}
+
+
 def _datos_servicio(serv: dict, sid: str, cat_: dict, sitio: str) -> str:
     """Datos estructurados del trámite para Google: el servicio, las migas y las preguntas."""
     url = sitio + ruta_servicio(sid, serv)
     tax, fee = precios_guardados().get(sid, (serv.get("tax", 0), serv.get("fee", 0)))
-    grafo = [{"@type": "Service", "name": serv["title"], "description": serv.get("desc", ""),
+    grafo = [{"@type": "Service", "@id": url + "#servicio", "name": serv["title"], "description": serv.get("desc", ""),
               "serviceType": serv["title"], "url": url, "areaServed": {"@type": "Country", "name": "República Dominicana"},
-              "provider": {"@type": "Organization", "name": "TramitaFácil RD", "url": sitio + "/"}},
+              "provider": _org_ref(sitio)},
              {"@type": "BreadcrumbList", "itemListElement": [
                  {"@type": "ListItem", "position": 1, "name": "Inicio", "item": sitio + "/"},
                  {"@type": "ListItem", "position": 2, "name": "Servicios", "item": sitio + "/servicios"},
@@ -3222,9 +3322,8 @@ def _datos_guia(slug: str, titulo: str, desc: str, url: str, sitio: str, html: s
     grafo = [{"@type": "Article", "headline": titulo[:110], "description": desc, "url": url,
               "inLanguage": "es-DO", "datePublished": fecha, "dateModified": fecha,
               "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-              "author": {"@type": "Organization", "name": "TramitaFácil RD", "url": sitio + "/"},
-              "publisher": {"@type": "Organization", "name": "TramitaFácil RD", "url": sitio + "/",
-                            "logo": {"@type": "ImageObject", "url": f"{sitio}/assets/img/og-tramitafacil.png"}}},
+              "author": _org_ref(sitio),
+              "publisher": {**_org_ref(sitio), "logo": {"@type": "ImageObject", "url": f"{sitio}/assets/img/og-tramitafacil.png"}}},
              {"@type": "BreadcrumbList", "itemListElement": [
                  {"@type": "ListItem", "position": 1, "name": "Inicio", "item": sitio + "/"},
                  {"@type": "ListItem", "position": 2, "name": "Guías", "item": sitio + "/guias"},
@@ -3339,6 +3438,15 @@ def pagina(nombre: str, sid: str = ""):
             html = _rellenar(html, "bcCat", _atr((cat["categorias"].get(serv["category"], {}) or {}).get("label", "")))
             html = _rellenar(html, "sExtra", _bloque_servicio(serv, sid, cat))
             html = _rellenar(html, "sFaq", _bloque_servicio(serv, sid, cat, "faq"))
+            # El precio y el bloque que corresponde ya vienen en el HTML (el JavaScript hace lo mismo al cargar)
+            por_wa = bool(serv.get("por_whatsapp"))
+            if not por_wa:
+                desde = _dop(calculos.precio(serv, cat["config"])["final"])
+                html = _rellenar(html, "sDesde", desde)
+                html = _rellenar(html, "sDesde2", desde)
+            for elemento, visible in (("sDesdeHero", not por_wa), ("sCtaNormal", not por_wa),
+                                      ("sPrecioWa", por_wa), ("sCtaWa", por_wa)):
+                html = _visibilidad(html, elemento, visible)
             html = html.replace("</title>", "</title>" + _datos_servicio(serv, sid, cat, sitio), 1)
         else:
             ruta = "/servicios"   # sin servicio válido: la dirección oficial es el catálogo
@@ -3382,19 +3490,25 @@ def pagina(nombre: str, sid: str = ""):
         if ruta.startswith("/diaspora/"):
             migas.append({"@type": "ListItem", "position": 2, "name": "Diáspora", "item": sitio + "/diaspora"})
         migas.append({"@type": "ListItem", "position": len(migas) + 1, "name": nombre_pag, "item": url})
-        datos_pag = {"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-DO",
-             "isPartOf": {"@type": "WebSite", "name": "TramitaFácil RD", "url": sitio + "/"}},
-            {"@type": "BreadcrumbList", "itemListElement": migas}]}
+        pagina_ld = {"@type": "AboutPage" if nombre == "nosotros" else "WebPage", "name": titulo, "description": desc,
+                     "url": url, "inLanguage": "es-DO",
+                     "isPartOf": {"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD", "url": sitio + "/"}}
+        grafo_pag = [pagina_ld, {"@type": "BreadcrumbList", "itemListElement": migas}]
+        if nombre == "nosotros":   # la página sobre la empresa: aquí va su ficha completa
+            pagina_ld["about"] = {"@id": sitio + "/#organizacion"}
+            grafo_pag.append(_org_completa(cat["config"], sitio))
+        if nombre == "preguntas" and cat.get("faq"):   # las mismas preguntas que se ven escritas en la página
+            grafo_pag.append({"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                for f in cat["faq"]]})
+        datos_pag = {"@context": "https://schema.org", "@graph": grafo_pag}
         etiquetas += '\n    <script type="application/ld+json">' + json.dumps(datos_pag, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     if nombre == "index":
         # Para Google: nombre del sitio y logo de la empresa (no depende del JavaScript)
         org = {"@context": "https://schema.org", "@graph": [
-            {"@type": "WebSite", "name": "TramitaFácil RD", "alternateName": "TramitaFacilRD", "url": sitio + "/"},
-            {"@type": "Organization", "name": "TramitaFácil RD", "url": sitio + "/",
-             "logo": sitio + "/assets/img/app/icon-512.png", "email": cat["config"].get("email", ""),
-             "telephone": "+" + cat["config"].get("whatsapp", ""),
-             "sameAs": [f"https://www.instagram.com/{cat['config'].get('instagram', '')}"]}]}
+            {"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD", "alternateName": "TramitaFacilRD",
+             "url": sitio + "/", "inLanguage": "es-DO", "publisher": {"@id": sitio + "/#organizacion"}},
+            _org_completa(cat["config"], sitio)]}
         etiquetas += '\n    <script type="application/ld+json">' + json.dumps(org, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     html = html.replace("</title>", "</title>" + etiquetas, 1)
     return Response(html, mimetype="text/html")
@@ -3584,14 +3698,21 @@ def sitemap():
     return Response(texto, mimetype="application/xml")
 
 
+def _titulo_guia(slug: str) -> str:
+    """El título (h1) escrito en el archivo de la guía."""
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", _leer_html(f"guia-{slug}"), re.S)
+    return html_lib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else slug.replace("-", " ").capitalize()
+
+
 @app.get("/llms.txt")
 def llms_txt():
-    """Resumen del sitio en texto simple para asistentes de IA (ChatGPT, Gemini, Perplexity…).
+    """Resumen del sitio en texto simple para asistentes de IA (ChatGPT, Gemini, Perplexity, Claude…).
     Se arma solo con el catálogo vigente: no lleva precios (cambian) y omite los trámites ocultos."""
     cat = catalogo_base()
     cfg = cat["config"]
     sitio = cfg.get("sitio", "").rstrip("/")
     ocultos = ocultos_guardados()
+    h = cfg.get("horario", {})
     L = [
         "# TramitaFácil RD",
         "",
@@ -3599,26 +3720,62 @@ def llms_txt():
         "actas, residencias, visas, licencia, inmobiliarios y más) para dominicanos que viven en el exterior y para "
         "extranjeros en RD, sin que tengan que viajar. La cotización se hace en línea y el seguimiento por WhatsApp.",
         "",
+        "## In English",
+        "TramitaFácil RD is a Dominican online paperwork agency (a gestoría) based in Santo Domingo. It handles "
+        "procedures in the Dominican Republic on behalf of Dominicans living abroad and of foreigners in the country: "
+        "passports, apostilles, powers of attorney, birth certificates and other civil records, residency, driver's "
+        "licenses, property tax (IPI), visa support and more. It is a private service, not a government office, and "
+        "not a law firm: legal acts are signed by allied lawyers and notaries. Quotes are free, show the official fee "
+        "and the service fee separately, and are given in DOP, USD or EUR. The main contact channel is WhatsApp. "
+        "The website interface is available in Spanish, English and French; the detailed service pages and guides "
+        "are written in Spanish.",
+        "",
         "## Datos del negocio",
         f"- Sitio: {sitio}",
-        f"- WhatsApp: +{cfg.get('whatsapp', '')}",
+        "- Oficina: Santo Domingo, República Dominicana",
+        "- Atendemos clientes en Estados Unidos, España, el resto de Europa y cualquier otro país",
+        f"- WhatsApp: +{cfg.get('whatsapp', '')} (único número oficial)",
         f"- Correo: {cfg.get('email', '')}",
         f"- Instagram: https://www.instagram.com/{cfg.get('instagram', '')}",
+    ]
+    if h.get("lun_vie") and h.get("sabado"):
+        L.append(f"- Horario de atención (hora de República Dominicana): lunes a viernes de {h['lun_vie'][0]}:00 a {h['lun_vie'][1]}:00; "
+                 f"sábado de {h['sabado'][0]}:00 a {h['sabado'][1]}:00")
+    L += [
         "- Idiomas del sitio: español, inglés y francés",
         "- Monedas de cotización: RD$, US$ y €",
         "- Los precios vigentes de cada trámite están en su página; el total depende de la tasa oficial y los honorarios.",
+        "",
+        "## Cómo funciona",
+        "1. Cotizas en línea (la tasa oficial y los honorarios se muestran por separado) o por WhatsApp. Cotizar es gratis.",
+        "2. Haces un pago inicial, que cubre la tasa oficial, y recibes un código de expediente.",
+        "3. Hacemos el trámite en las instituciones y lo sigues con tu código en la página de rastreo.",
+        "4. Te entregamos el resultado y pagas el resto.",
+        "",
+        "## Lo que debes saber",
+        "- No somos una oficina del gobierno ni tenemos vínculo con ninguna institución pública: es un servicio privado.",
+        "- No somos un despacho de abogados: los actos que exigen un profesional los firma un abogado o notario aliado.",
+        "- No garantizamos visas, residencias ni aprobaciones, y no prometemos plazos: lo deciden los consulados y las instituciones.",
+        "- Algunos trámites exigen presencia del titular, por ejemplo la foto y las huellas del pasaporte.",
+        "- Si alguien escribe desde otro número diciendo que es TramitaFácil RD, confírmalo por el WhatsApp oficial antes de enviar dinero.",
         "",
         "## Páginas principales",
         f"- [Todos los trámites]({sitio}/servicios)",
         f"- [Guía para la diáspora]({sitio}/diaspora)",
         f"- [Preguntas frecuentes]({sitio}/preguntas)",
+        f"- [Instituciones donde gestionamos]({sitio}/instituciones)",
+        f"- [Calculadoras (IPI, traspaso, costo de un trámite)]({sitio}/calculadora)",
+        f"- [Casos reales]({sitio}/casos)",
         f"- [Rastrear una solicitud]({sitio}/rastreo)",
         f"- [Quiénes somos]({sitio}/nosotros)",
         "",
         "## Guías",
     ]
-    for slug in GUIAS:
-        L.append(f"- [{slug.replace(chr(45), chr(32)).capitalize().replace('Ipi', 'IPI').replace('schengen', 'Schengen').replace('espana', 'España')}]({sitio}/guias/{slug})")
+    for slug, g in GUIAS.items():
+        L.append(f"- [{_titulo_guia(slug)}]({sitio}/guias/{slug}): actualizada el {g['fecha']}")
+    L += ["", "## Preguntas frecuentes"]
+    for f in cat.get("faq", []):
+        L.append(f"- **{f['q']}** {' '.join(f['a'].split())}")
     L += ["", "## Trámites"]
     cats = cat["categorias"]
     por_cat = {}

@@ -1,4 +1,30 @@
+# TramitaFácil RD
+# Las páginas públicas las puede leer cualquier buscador y cualquier asistente de IA.
+# El panel (/admin) y la API (/api/) no son públicos.
+
 User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+# Asistentes y buscadores de IA. Se nombran para dejar claro que son bienvenidos: así pueden citar
+# TramitaFácil RD cuando alguien pregunta por un trámite en República Dominicana.
+# Un bot que tiene su propio grupo ignora el grupo "*" de arriba, por eso este grupo repite las reglas.
+#   OAI-SearchBot / ChatGPT-User   OpenAI: búsqueda de ChatGPT y páginas que abre un usuario
+#   Claude-SearchBot / Claude-User  Anthropic: búsqueda de Claude y páginas que abre un usuario
+#   PerplexityBot / Perplexity-User Perplexity: búsqueda y páginas que abre un usuario
+#   GPTBot / ClaudeBot              lectura para entrenar modelos (permitida: así los modelos conocen la marca)
+#   Google-Extended / Applebot-Extended  permiso para usar la web en Gemini y en Apple Intelligence
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
 Disallow: /admin

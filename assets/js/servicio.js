@@ -49,6 +49,8 @@
     /** El botón Cotizar lleva a la página con el precio detallado y el formulario. */
     function cotizar() {
         const wa = TF.porWa(id);
+        // el servidor ya marcó lo que no corresponde con `hidden` (para quien lee el HTML sin JavaScript): desde aquí manda la clase
+        ['sDesdeHero', 'sCtaNormal', 'sPrecioWa', 'sCtaWa'].forEach(x => $(x).removeAttribute('hidden'));
         ['sDesdeHero', 'sCtaNormal'].forEach(x => $(x).classList.toggle('hidden', wa));
         ['sPrecioWa', 'sCtaWa'].forEach(x => $(x).classList.toggle('hidden', !wa));
         if (wa) {   // «A determinar por WhatsApp»: no hay precio ni cotización
@@ -79,7 +81,7 @@
     function extraHtml(d) {
         const caja = (titulo, dentro) => `<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8"><h2 class="text-lg font-extrabold text-slate-900">${esc(titulo)}</h2>${dentro}</div>`;
         const corto = String(d.titulo || '').replace(/\s*\([^)]*\)/g, '').trim();
-        let html = '';
+        let html = d.resumen || '';   // «En resumen»: lo arma el servidor (precio, qué incluye, dónde se gestiona)
         if (d.intro) html += caja('¿Qué es y cuándo te lo piden?', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.intro)}</p>`);
         if ((d.como || []).length) html += caja('Cómo lo hacemos, estés donde estés', `<ol class="serv-como mt-4">${d.como.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`);
         if (d.entrega) html += caja('Qué recibes', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.entrega)}</p>`);
