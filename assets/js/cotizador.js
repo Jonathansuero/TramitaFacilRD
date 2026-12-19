@@ -126,10 +126,10 @@
     }
 
     function buildServiceSelect(filter = '') {
-        const select = $('calcServiceSelect'), q = normal(filter.trim()), usados = new Set(cart);
+        const select = $('calcServiceSelect'), palabras = normal(filter.trim()).split(/\s+/).filter(Boolean), usados = new Set(cart);
         let html = '';
         Object.keys(D.categorias).forEach(cat => {
-            const items = Object.keys(SERV).filter(k => SERV[k].category === cat && !TF.porWa(k) && !usados.has(k) && (!q || normal(tc('servicios', k).title + ' ' + SERV[k].title).includes(q)));
+            const items = Object.keys(SERV).filter(k => SERV[k].category === cat && !TF.porWa(k) && !usados.has(k) && (!palabras.length || (txt => palabras.every(w => txt.includes(w)))(normal(tc('servicios', k).title + ' ' + SERV[k].title))));
             if (items.length) html += `<optgroup label="${D.categorias[cat].emoji} ${esc(tc('categorias', cat).label)}">` + items.map(k => `<option value="${k}">${esc(tc('servicios', k).title)}</option>`).join('') + '</optgroup>';
         });
         select.innerHTML = `<option value="" disabled selected>${esc(t('cart.elegir'))}</option>` + (html || `<option value="" disabled>${esc(t('calc.sinres'))}</option>`);

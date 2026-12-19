@@ -53,17 +53,17 @@
             $('catPaisFilter').innerHTML = `<button class="chip ${ui.catPais === 'mio' ? 'is-active' : ''}" data-cpais="mio">${P.bandera} ${esc(t('cat.para', { lugar: P.corto }))}</button><button class="chip ${ui.catPais === 'todos' ? 'is-active' : ''}" data-cpais="todos">🌐 ${esc(t('cat.todos'))}</button>`;
             if ($('catVistas')) $('catVistas').innerHTML = VISTAS.map(([v, ic]) => `<button type="button" class="vista-btn ${ui.vista === v ? 'is-active' : ''}" data-vista="${v}" aria-pressed="${ui.vista === v}" aria-label="${esc(t('cat.vista.' + v))}" title="${esc(t('cat.vista.' + v))}"><i class="fa-solid ${ic}" aria-hidden="true"></i></button>`).join('');
             const ml = $('catMonedaLabel'); if (ml) ml.textContent = SYM[state.moneda];
-            const q = normal(ui.catQuery.trim()), fuera = excluir ? excluir() : null;
+            const palabras = normal(ui.catQuery.trim()).split(/\s+/).filter(Boolean), fuera = excluir ? excluir() : null;
             const items = Object.keys(SERV).filter(k => {
                 const s = SERV[k], tr = tc('servicios', k);
                 return k !== fuera && (ui.cat === 'todos' || ui.cat.split(',').includes(s.category)) && (ui.catPais === 'todos' || s.paises.includes(state.pais)) &&
-                    (!q || normal(tr.title + ' ' + tr.desc + ' ' + s.title + ' ' + s.inst.map(i => D.instituciones[i].sigla).join(' ')).includes(q));
+                    (!palabras.length || (txt => palabras.every(w => txt.includes(w)))(normal(tr.title + ' ' + tr.desc + ' ' + s.title + ' ' + s.inst.map(i => D.instituciones[i].sigla).join(' '))));
             });
             ui.catTotal = items.length;
             if (!items.length) {
                 ui.catPaginas = 0; ui.catPage = 0;
                 $('catGrid').style.transform = '';
-                $('catGrid').innerHTML = `<div class="cat-page"><div class="text-center py-10 text-sm text-slate-500">${esc(t('cat.vacio'))} <button class="text-domBlue font-bold underline" data-reset-cat>${esc(t('cat.vertodos'))}</button> · <a class="text-emerald-700 font-bold underline" target="_blank" rel="noopener" href="${waLink(saludo(t('wa.buscar', { q: ui.catQuery })))}">${esc(t('cat.preguntar'))}</a></div></div>`;
+                $('catGrid').innerHTML = `<div class="cat-page"><div class="text-center py-10 text-sm text-slate-500">${esc(t('cat.vacio'))} <button class="text-domBlue font-bold underline" data-reset-cat>${esc(t('cat.vertodos'))}</button> · <a class="text-emerald-700 font-bold underline" target="_blank" rel="noopener" href="${waLink(saludo(t('wa.buscar', { q: ui.catQuery })))}">${esc(t('cat.preguntar'))}</a>${ui.catQuery.trim() ? ` · <a class="text-domBlue font-bold underline" href="/directorio?q=${encodeURIComponent(ui.catQuery.trim())}">${esc(t('cat.directorio'))}</a>` : ''}</div></div>`;
                 $('catPager').innerHTML = '';
                 $('catCount').textContent = t('cat.count', { n: 0 });
                 ajustarAlto();

@@ -3495,6 +3495,251 @@
       "Cuéntanos tu caso por WhatsApp y te decimos el costo exacto antes de empezar, con las tasas del Estado y nuestro honorario por separado. Sin compromiso.",
       "Tell us your case on WhatsApp and we will give you the exact cost before you start, with government fees and our fee shown separately. No commitment.",
       "Racontez-nous votre cas sur WhatsApp et nous vous donnons le coût exact avant de commencer, avec les frais de l'État et nos honoraires séparés. Sans engagement."
+    ],
+    "nav.directorio": [
+      "Trámites del Estado",
+      "Government procedures",
+      "Démarches de l'État"
+    ],
+    "dir.t": [
+      "Directorio de trámites del Estado dominicano",
+      "Directory of Dominican government procedures",
+      "Annuaire des démarches de l'État dominicain"
+    ],
+    "dir.sub": [
+      "Busca cualquier trámite del Estado: cuánto cuesta oficialmente y si se hace en línea, por teléfono o presencial. Si quieres que lo gestionemos por ti, te cotizamos por WhatsApp.",
+      "Look up any government procedure: its official cost and whether it is done online, by phone or in person. If you want us to handle it for you, we quote it on WhatsApp.",
+      "Trouvez n'importe quelle démarche de l'État : son coût officiel et si elle se fait en ligne, par téléphone ou sur place. Si vous voulez que nous nous en occupions, nous vous envoyons un devis sur WhatsApp."
+    ],
+    "dir.stat.total": [
+      "trámites",
+      "procedures",
+      "démarches"
+    ],
+    "dir.stat.linea": [
+      "en línea",
+      "online",
+      "en ligne"
+    ],
+    "dir.stat.gratis": [
+      "gratuitos",
+      "free",
+      "gratuites"
+    ],
+    "dir.p1.t": [
+      "1. Busca tu trámite",
+      "1. Find your procedure",
+      "1. Trouvez votre démarche"
+    ],
+    "dir.p1.d": [
+      "Escribe lo que necesitas o elige un sector.",
+      "Type what you need or pick a sector.",
+      "Écrivez ce dont vous avez besoin ou choisissez un secteur."
+    ],
+    "dir.p2.t": [
+      "2. Mira el costo oficial",
+      "2. Check the official cost",
+      "2. Vérifiez le coût officiel"
+    ],
+    "dir.p2.d": [
+      "Te mostramos lo que cobra el Estado y por qué canal se hace.",
+      "We show what the government charges and through which channel it is done.",
+      "Nous affichons ce que facture l'État et par quel canal la démarche se fait."
+    ],
+    "dir.p3.t": [
+      "3. Escríbenos",
+      "3. Message us",
+      "3. Écrivez-nous"
+    ],
+    "dir.p3.d": [
+      "Te decimos si podemos gestionarlo por ti y cuánto cuesta nuestro servicio, antes de empezar.",
+      "We tell you whether we can handle it for you and what our service costs, before we start.",
+      "Nous vous disons si nous pouvons nous en occuper et combien coûte notre service, avant de commencer."
+    ],
+    "dir.ph": [
+      "🔍 Buscar trámite: licencia, pasaporte, marca…",
+      "🔍 Search a procedure: license, passport, trademark…",
+      "🔍 Rechercher une démarche : permis, passeport, marque…"
+    ],
+    "dir.sector.todos": [
+      "Todos los sectores",
+      "All sectors",
+      "Tous les secteurs"
+    ],
+    "dir.sector.aria": [
+      "Sector",
+      "Sector",
+      "Secteur"
+    ],
+    "dir.f.todos": [
+      "Todos",
+      "All",
+      "Tous"
+    ],
+    "dir.f.gratis": [
+      "Gratis",
+      "Free",
+      "Gratuit"
+    ],
+    "dir.c.w": [
+      "En línea",
+      "Online",
+      "En ligne"
+    ],
+    "dir.c.t": [
+      "Teléfono",
+      "Phone",
+      "Téléphone"
+    ],
+    "dir.c.p": [
+      "Presencial",
+      "In person",
+      "Sur place"
+    ],
+    "dir.count": [
+      "Mostrando {n} de {total} trámites",
+      "Showing {n} of {total} procedures",
+      "{n} démarches affichées sur {total}"
+    ],
+    "dir.vacio": [
+      "No encontramos ese trámite en la lista.",
+      "We could not find that procedure in the list.",
+      "Nous n'avons pas trouvé cette démarche dans la liste."
+    ],
+    "dir.vacio.wa": [
+      "Pregúntanos por WhatsApp",
+      "Ask us on WhatsApp",
+      "Demandez-nous sur WhatsApp"
+    ],
+    "dir.costo": [
+      "Costo oficial",
+      "Official cost",
+      "Coût officiel"
+    ],
+    "dir.gratis": [
+      "Gratis",
+      "Free",
+      "Gratuit"
+    ],
+    "dir.desde": [
+      "Desde",
+      "From",
+      "À partir de"
+    ],
+    "dir.varia": [
+      "Según el caso",
+      "Depends on the case",
+      "Selon le cas"
+    ],
+    "dir.confirmar": [
+      "Por confirmar",
+      "To be confirmed",
+      "À confirmer"
+    ],
+    "dir.diy": [
+      "Puedes hacerlo tú mismo en línea",
+      "You can do it yourself online",
+      "Vous pouvez le faire vous-même en ligne"
+    ],
+    "dir.consultar": [
+      "Consultar",
+      "Ask us",
+      "Nous consulter"
+    ],
+    "dir.vergob": [
+      "Ver en gob.do",
+      "See on gob.do",
+      "Voir sur gob.do"
+    ],
+    "dir.wa": [
+      "Quisiera consultar este trámite del Estado: {tramite} ({inst}). ¿Pueden gestionarlo y cuánto cuesta su servicio?",
+      "I would like to ask about this government procedure: {tramite} ({inst}). Can you handle it, and how much does your service cost?",
+      "Je voudrais me renseigner sur cette démarche de l'État : {tramite} ({inst}). Pouvez-vous vous en occuper, et combien coûte votre service ?"
+    ],
+    "dir.wa.general": [
+      "Busco un trámite del Estado y no sé por dónde empezar.",
+      "I am looking for a government procedure and I don't know where to start.",
+      "Je cherche une démarche de l'État et je ne sais pas par où commencer."
+    ],
+    "dir.fuente": [
+      "Fuente: portal del Estado (gob.do). Información verificada el {fecha}.",
+      "Source: the government portal (gob.do). Information checked on {fecha}.",
+      "Source : portail de l'État (gob.do). Informations vérifiées le {fecha}."
+    ],
+    "dir.nombres": [
+      "Los nombres de los trámites se muestran como los publica el Estado, en español.",
+      "Procedure names are shown as the government publishes them, in Spanish.",
+      "Les noms des démarches sont affichés tels que l'État les publie, en espagnol."
+    ],
+    "dir.aviso": [
+      "Somos gestores independientes y no somos parte del Estado. Esta lista se basa en lo publicado en gob.do y puede cambiar: confirma siempre en la fuente oficial. Que un trámite aparezca aquí no significa que lo gestionemos: escríbenos y te decimos si podemos y cuánto cuesta nuestro servicio, que se suma al costo oficial. En los trámites gratuitos y en línea que marcamos «Con nosotros», nuestro honorario es fijo: es lo único que pagas, más ITBIS.",
+      "We are an independent agency and not part of the government. This list is based on what gob.do publishes and may change: always confirm with the official source. A procedure being listed here does not mean we handle it: message us and we will tell you whether we can and what our service costs, on top of the official cost. On the free online procedures marked \"With us\", our fee is fixed: it is the only thing you pay, plus ITBIS tax.",
+      "Nous sommes une agence indépendante et ne faisons pas partie de l'État. Cette liste repose sur ce que publie gob.do et peut changer : confirmez toujours auprès de la source officielle. Qu'une démarche figure ici ne signifie pas que nous la traitons : écrivez-nous et nous vous dirons si nous le pouvons et combien coûte notre service, en plus du coût officiel. Pour les démarches gratuites et en ligne marquées « Avec nous », nos honoraires sont fixes : c'est la seule chose que vous payez, plus l'ITBIS."
+    ],
+    "dir.cta.t": [
+      "¿No encuentras tu trámite o no sabes por dónde empezar?",
+      "Can't find your procedure or don't know where to start?",
+      "Vous ne trouvez pas votre démarche ou ne savez pas par où commencer ?"
+    ],
+    "dir.cta.d": [
+      "Cuéntanos qué necesitas. Te decimos si lo gestionamos, qué documentos hacen falta y cuánto cuesta, antes de empezar.",
+      "Tell us what you need. We tell you whether we handle it, which documents are needed and what it costs, before we start.",
+      "Dites-nous ce dont vous avez besoin. Nous vous indiquons si nous le traitons, quels documents sont nécessaires et combien cela coûte, avant de commencer."
+    ],
+    "dir.cta.b": [
+      "Escribir por WhatsApp",
+      "Message us on WhatsApp",
+      "Écrire sur WhatsApp"
+    ],
+    "cat.directorio": [
+      "Ver el directorio de trámites del Estado",
+      "Browse the government procedures directory",
+      "Voir l'annuaire des démarches de l'État"
+    ],
+    "meta.directorio.title": [
+      "Directorio de trámites del Estado dominicano: costo oficial y cómo hacerlos",
+      "Directory of Dominican government procedures: official cost and how to do them",
+      "Annuaire des démarches de l'État dominicain : coût officiel et comment les faire"
+    ],
+    "meta.directorio.desc": [
+      "Busca cualquier trámite del Estado dominicano: costo oficial, si se hace en línea, por teléfono o presencial, y si podemos gestionarlo por ti desde el exterior. Consulta gratis por WhatsApp.",
+      "Look up any Dominican government procedure: official cost, whether it is done online, by phone or in person, and whether we can handle it for you from abroad. Free WhatsApp consultation.",
+      "Trouvez n'importe quelle démarche de l'État dominicain : coût officiel, en ligne, par téléphone ou sur place, et si nous pouvons nous en occuper depuis l'étranger. Consultation gratuite sur WhatsApp."
+    ],
+    "dir.varias": [
+      "Varias tarifas",
+      "Several rates",
+      "Plusieurs tarifs"
+    ],
+    "dir.logestionamos": [
+      "Lo gestionamos nosotros",
+      "We handle this for you",
+      "Nous nous en occupons"
+    ],
+    "dir.f.hacemos": [
+      "Los que gestionamos",
+      "We handle",
+      "Ceux que nous gérons"
+    ],
+    "dir.nos": [
+      "Con nosotros",
+      "With us",
+      "Avec nous"
+    ],
+    "dir.nos.mas": [
+      "+ ITBIS",
+      "+ ITBIS tax",
+      "+ ITBIS (taxe)"
+    ],
+    "dir.pedir": [
+      "Pídenos que lo hagamos",
+      "Have us do it",
+      "Confiez-le-nous"
+    ],
+    "dir.wa.fijo": [
+      "Quiero que ustedes hagan este trámite del Estado por mí: {tramite} ({inst}). Vi que su honorario es {hon} + ITBIS. ¿Qué necesitan para empezar?",
+      "I would like you to handle this government procedure for me: {tramite} ({inst}). I saw your fee is {hon} + ITBIS tax. What do you need to get started?",
+      "Je voudrais que vous fassiez cette démarche de l'État pour moi : {tramite} ({inst}). J'ai vu que vos honoraires sont de {hon} + ITBIS. De quoi avez-vous besoin pour commencer ?"
     ]
   },
   "contenido": {
@@ -4001,6 +4246,62 @@
         "vehiculo_retorno": [
           "Vehicle Duty Exemption (Permanent Return)",
           "For Dominicans moving back to the DR who want to bring their vehicle with the partial tax exemption from Customs."
+        ],
+        "nss_seguridad_social": [
+          "Social Security Number (NSS)",
+          "Application for your Social Security Number (NSS) with the DIDA, even if you live outside the DR."
+        ],
+        "revalida_titulo_exterior": [
+          "Foreign Degree Revalidation and Homologation (UASD)",
+          "Equivalence at the UASD of your university degree earned abroad, with the file and legalizations ready."
+        ],
+        "licencia_construccion_mived": [
+          "Building Permit for New Construction (MIVED)",
+          "Filing of the building permit file for a new construction with the MIVED, working with your architect or engineer."
+        ],
+        "compraventa_inmueble_abogado": [
+          "Property Sale: Contract and Transfer",
+          "The sale contract and the transfer of the property to your name, with a partner lawyer."
+        ],
+        "cuentas_seguros_fallecido_abogado": [
+          "Bank Accounts and Insurance of a Deceased Person",
+          "A partner lawyer guides you and files the claim with the bank or the insurer."
+        ],
+        "correccion_datos_seguridad_social": [
+          "Correction of Social Security Data (DIDA)",
+          "Correction of errors in your name, date of birth or other Social Security data, even if you live outside the DR."
+        ],
+        "traslado_restos_mirex": [
+          "Transfer of Remains of a Dominican Who Died Abroad (MIREX)",
+          "We prepare and file the request for MIREX assistance to transfer the remains of a relative who died abroad."
+        ],
+        "inversion_extranjera_prodominicana": [
+          "Foreign Investment Registration (ProDominicana)",
+          "Registration with ProDominicana of the contributions you make from abroad to your company's capital in the DR."
+        ],
+        "matricula_registro_mercantil": [
+          "Commercial Registry Enrollment (Chamber of Commerce)",
+          "Enrollment of your company or business in the Chamber of Commerce's Commercial Registry and delivery of your certificate."
+        ],
+        "rotulo_emblema_lema_onapi": [
+          "Registration of Sign, Emblem and Slogan (ONAPI)",
+          "Protect your shop sign, your emblem or your brand slogan with ONAPI, without traveling to the DR."
+        ],
+        "diploma_bachiller_minerd": [
+          "High School Diploma and School Certificates (MINERD)",
+          "Diploma or duplicate, accreditation of older high school studies, data corrections and legalization of school documents from MINERD."
+        ],
+        "reclamacion_proconsumidor": [
+          "Complaint Before Pro Consumidor",
+          "We prepare and file your complaint with Pro Consumidor when a business or provider in the DR did not deliver."
+        ],
+        "pension_sobrevivencia_dgjp": [
+          "Survivor's Pension of a State Pensioner (DGJP)",
+          "If a state pensioner has died, we help with the death notice and the survivor's pension at the DGJP."
+        ],
+        "pension_antiguedad_dgjp": [
+          "Length-of-Service Pension (DGJP)",
+          "We help you apply to the DGJP for your length-of-service pension as a state employee, even if you live outside the DR."
         ]
       },
       "checklists": {
@@ -4390,6 +4691,30 @@
         "tse": [
           "Superior Electoral Tribunal",
           "Judicial rectification of civil registry records."
+        ],
+        "dida": [
+          "Directorate of Information and Defense of Social Security Members",
+          "Social Security Number (NSS) and defense of the system's members."
+        ],
+        "uasd": [
+          "Autonomous University of Santo Domingo",
+          "Revalidation and homologation of foreign degrees, transcripts and certifications."
+        ],
+        "mived": [
+          "Ministry of Housing, Habitat and Buildings",
+          "Building permits for new construction."
+        ],
+        "dgjp": [
+          "General Directorate of Pensions and Retirements Paid by the State",
+          "State pensions: length of service, survivor's pensions and pensioner data."
+        ],
+        "prodominicana": [
+          "Dominican Export and Investment Center",
+          "Foreign investment registration and export promotion."
+        ],
+        "proconsumidor": [
+          "National Institute for the Protection of Consumer Rights",
+          "Complaints and conciliation between consumers and providers."
         ]
       },
       "faq": [
@@ -4942,6 +5267,62 @@
         "vehiculo_retorno": [
           "Exonération du véhicule (retour définitif)",
           "Pour les Dominicains qui reviennent vivre en RD et veulent apporter leur véhicule avec l'exonération partielle des taxes des Douanes."
+        ],
+        "nss_seguridad_social": [
+          "Numéro de sécurité sociale (NSS)",
+          "Demande de votre numéro de sécurité sociale (NSS) auprès de la DIDA, même si vous vivez hors de la RD."
+        ],
+        "revalida_titulo_exterior": [
+          "Reconnaissance et homologation d'un diplôme étranger (UASD)",
+          "Équivalence à l'UASD de votre diplôme universitaire obtenu à l'étranger, avec le dossier et les légalisations prêts."
+        ],
+        "licencia_construccion_mived": [
+          "Permis de construire pour une construction neuve (MIVED)",
+          "Dépôt du dossier de permis de construire d'une construction neuve auprès du MIVED, avec votre architecte ou ingénieur."
+        ],
+        "compraventa_inmueble_abogado": [
+          "Vente d'un bien immobilier : contrat et transfert",
+          "Le contrat de vente et le transfert du bien à votre nom, avec un avocat partenaire."
+        ],
+        "cuentas_seguros_fallecido_abogado": [
+          "Comptes bancaires et assurances d'une personne décédée",
+          "Un avocat partenaire vous guide et dépose la réclamation auprès de la banque ou de l'assureur."
+        ],
+        "correccion_datos_seguridad_social": [
+          "Correction des données de sécurité sociale (DIDA)",
+          "Correction d'erreurs dans votre nom, votre date de naissance ou d'autres données de sécurité sociale, même si vous vivez hors de la RD."
+        ],
+        "traslado_restos_mirex": [
+          "Rapatriement de la dépouille d'un Dominicain décédé à l'étranger (MIREX)",
+          "Nous préparons et déposons la demande d'assistance auprès du MIREX pour le rapatriement de la dépouille d'un proche décédé à l'étranger."
+        ],
+        "inversion_extranjera_prodominicana": [
+          "Enregistrement d'investissement étranger (ProDominicana)",
+          "Enregistrement auprès de ProDominicana des apports que vous faites depuis l'étranger au capital de votre entreprise en RD."
+        ],
+        "matricula_registro_mercantil": [
+          "Immatriculation au registre du commerce (Chambre de commerce)",
+          "Immatriculation de votre entreprise ou activité au registre du commerce de la Chambre de commerce et remise de votre certificat."
+        ],
+        "rotulo_emblema_lema_onapi": [
+          "Enregistrement d'enseigne, d'emblème et de slogan (ONAPI)",
+          "Protégez l'enseigne de votre local, votre emblème ou le slogan de votre marque auprès de l'ONAPI, sans vous rendre en RD."
+        ],
+        "diploma_bachiller_minerd": [
+          "Diplôme du baccalauréat et certificats scolaires (MINERD)",
+          "Diplôme ou duplicata, accréditation d'anciennes études secondaires, corrections de données et légalisation de documents scolaires du MINERD."
+        ],
+        "reclamacion_proconsumidor": [
+          "Réclamation auprès de Pro Consumidor",
+          "Nous préparons et déposons votre réclamation auprès de Pro Consumidor lorsqu'un commerce ou un prestataire en RD n'a pas respecté ses engagements."
+        ],
+        "pension_sobrevivencia_dgjp": [
+          "Pension de réversion d'un retraité de l'État (DGJP)",
+          "Si un retraité de l'État est décédé, nous vous aidons avec l'avis de décès et la pension de réversion auprès de la DGJP."
+        ],
+        "pension_antiguedad_dgjp": [
+          "Pension pour ancienneté de service (DGJP)",
+          "Nous vous aidons à demander à la DGJP votre pension pour ancienneté en tant qu'agent de l'État, même si vous vivez hors de la RD."
         ]
       },
       "checklists": {
@@ -5331,6 +5712,30 @@
         "tse": [
           "Tribunal supérieur électoral",
           "Rectification judiciaire des actes d'état civil."
+        ],
+        "dida": [
+          "Direction de l'information et de la défense des affiliés à la sécurité sociale",
+          "Numéro de sécurité sociale (NSS) et défense des affiliés au système."
+        ],
+        "uasd": [
+          "Université autonome de Saint-Domingue",
+          "Reconnaissance et homologation de diplômes étrangers, relevés de notes et certifications."
+        ],
+        "mived": [
+          "Ministère du Logement, de l'Habitat et des Bâtiments",
+          "Permis de construire pour les constructions neuves."
+        ],
+        "dgjp": [
+          "Direction générale des retraites et pensions à la charge de l'État",
+          "Pensions de l'État : ancienneté, réversion et données du retraité."
+        ],
+        "prodominicana": [
+          "Centre dominicain d'exportation et d'investissement",
+          "Enregistrement des investissements étrangers et promotion des exportations."
+        ],
+        "proconsumidor": [
+          "Institut national de protection des droits du consommateur",
+          "Réclamations et conciliation entre consommateurs et prestataires."
         ]
       },
       "faq": [
