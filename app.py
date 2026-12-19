@@ -3395,7 +3395,7 @@ _MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 _dir_cache: dict = {"mtime": 0, "datos": None}
 
 
-def _directorio_datos() -> dict:
+def _directorio_datos_crudos() -> dict:
     ruta = BASE_DIR / "data" / "directorio_estado.json"
     if not ruta.exists():
         return {"actualizado": "", "servicios": []}
@@ -3403,6 +3403,20 @@ def _directorio_datos() -> dict:
     if _dir_cache["mtime"] != mtime:
         _dir_cache.update(mtime=mtime, datos=json.loads(ruta.read_text(encoding="utf-8")))
     return _dir_cache["datos"]
+
+
+_dir_vis_cache: dict = {"clave": None, "datos": {}}
+
+
+def _directorio_datos() -> dict:
+    """Lista que se muestra en /directorio: los trámites del Estado SIN los que ya ofrecemos en nuestro catálogo
+    (pasaportes, apostillas, residencias…): esos viven en /servicios y no se repiten aquí."""
+    crudo = _directorio_datos_crudos()
+    propios = _directorio_enlaces()
+    clave = (_dir_cache["mtime"], _dir_enl_cache["mtime"], id(crudo))
+    if _dir_vis_cache["clave"] != clave:
+        _dir_vis_cache.update(clave=clave, datos={**crudo, "servicios": [f for f in crudo.get("servicios", []) if f["slug"] not in propios]})
+    return _dir_vis_cache["datos"]
 
 
 _dir_enl_cache: dict = {"mtime": 0, "datos": {}}
@@ -3444,22 +3458,19 @@ def _dir_costo(f: dict) -> str:
     return f'<b><span data-i18n="dir.desde">Desde</span> {_dop(mn)}</b>'
 
 
-def _dir_item(f: dict, enlaces: dict | None = None, honorario: int = 0, itbis: float = 0) -> str:
+def _dir_item(f: dict, honorario: int = 0, itbis: float = 0) -> str:
     canales = "".join(letra for letra, clave in (("w", "w"), ("t", "t"), ("p", "p")) if f.get(clave))
     gratis = f.get("max") == 0
     etiquetas = {"w": "En línea", "t": "Teléfono", "p": "Presencial"}
     pills = "".join(f'<em class="dir-c" data-i18n="dir.c.{c}">{etiquetas[c]}</em>' for c in canales)
     diy = '<em class="dir-diy" data-i18n="dir.diy">Puedes hacerlo tú mismo en línea</em>' if gratis and "w" in canales else ""
-    ficha = (enlaces or {}).get(f["slug"])
-    lo_hacemos = (f'<a class="dir-lo" href="{_atr(ficha)}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> '
-                  f'<span data-i18n="dir.logestionamos">Lo gestionamos nosotros</span></a>') if ficha else ""
     # precio final (honorario + ITBIS, igual que el cotizador) y debajo cómo se compone
     hon = (f'<small class="dir-nos-t" data-i18n="dir.nos">Con nosotros</small><b class="dir-nos">{_dop(honorario + round(honorario * itbis))}</b>'
            f'<span class="dir-nos-d">{_dop(honorario)} <span data-i18n="dir.nos.mas">+ ITBIS</span></span>'
            if honorario else "")
-    return (f'<li class="dir-it" data-c="{canales}" data-g="{int(gratis)}" data-h="{int(bool(ficha))}"'
+    return (f'<li class="dir-it" data-c="{canales}" data-g="{int(gratis)}"'
             f'{f" data-hon={chr(34)}{_dop(honorario)}{chr(34)}" if honorario else ""}><div class="dir-main">'
-            f'<strong class="dir-n"><a href="/directorio/{_atr(f["slug"])}">{_atr(f["n"])}</a></strong><span class="dir-sub"><abbr class="dir-i">{_atr(f["i"])}</abbr>{pills}{diy}{lo_hacemos}</span>'
+            f'<strong class="dir-n"><a href="/directorio/{_atr(f["slug"])}">{_atr(f["n"])}</a></strong><span class="dir-sub"><abbr class="dir-i">{_atr(f["i"])}</abbr>{pills}{diy}</span>'
             f'<a class="dir-mas" href="/directorio/{_atr(f["slug"])}" data-i18n="dir.mas">Requisitos y más información ›</a></div>'
             f'<div class="dir-costo"><small data-i18n="dir.costo">Costo oficial</small>{_dir_costo(f)}{hon}</div>'
             f'<div class="dir-acc"><a class="dir-gob" href="https://www.gob.do/servicios/{_atr(f["slug"])}" target="_blank" '
@@ -3467,7 +3478,6 @@ def _dir_item(f: dict, enlaces: dict | None = None, honorario: int = 0, itbis: f
 
 
 def _directorio_estatico(datos: dict) -> str:
-    enlaces = _directorio_enlaces()
     fijos = _directorio_honorario()
     cfg = catalogo().get("config", {})
     monto, itbis = int(cfg.get("honorario_en_linea", 0) or 0), cfg.get("itbis", 0)
@@ -3478,7 +3488,7 @@ def _directorio_estatico(datos: dict) -> str:
     return "".join(
         f'<details class="dir-sec" data-n="{_atr(n)}"><summary><span class="dir-sec-n">{_atr(n)}</span>'
         f'<span class="dir-sec-c" data-total="{len(sectores[n])}">{len(sectores[n])}</span></summary>'
-        f'<ul class="dir-ul">{"".join(_dir_item(f, enlaces, monto if f["slug"] in fijos and f.get("max") == 0 else 0, itbis) for f in sectores[n])}</ul></details>' for n in orden)
+        f'<ul class="dir-ul">{"".join(_dir_item(f, monto if f["slug"] in fijos and f.get("max") == 0 else 0, itbis) for f in sectores[n])}</ul></details>' for n in orden)
 
 
 def _directorio_pagina(html: str) -> str:
@@ -3664,8 +3674,6 @@ def _directorio_ficha(slug: str):
     sitio = cfg.get("sitio", "").rstrip("/")
     ruta = f"/directorio/{slug}"
     url = sitio + ruta
-    enlaces = _directorio_enlaces()
-    ficha_nuestra = enlaces.get(slug)
     monto, itbis = int(cfg.get("honorario_en_linea", 0) or 0), cfg.get("itbis", 0)
     fijo = slug in _directorio_honorario() and f.get("max") == 0
     hon_base = _dop(monto) if fijo else ""
@@ -3684,8 +3692,6 @@ def _directorio_ficha(slug: str):
                 f'<span data-i18n="dir.consultar">Consultar por WhatsApp</span></a>')
 
     pills = "".join(f'<em class="dir-c" data-i18n="dir.c.{c}">{n}</em>' for c, n in (("w", "En línea"), ("t", "Teléfono"), ("p", "Presencial")) if f.get(c))
-    nuestro = (f'<a class="dir-lo" href="{_atr(ficha_nuestra)}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> '
-               f'<span data-i18n="dir.logestionamos">Lo gestionamos nosotros</span></a>') if ficha_nuestra else ""
     gratis_en_linea = f.get("max") == 0 and f.get("w")
     diy = '<em class="dir-diy" data-i18n="dir.diy">Puedes hacerlo tú mismo en línea</em>' if gratis_en_linea else ""
 
@@ -3769,7 +3775,6 @@ def _directorio_ficha(slug: str):
     cta = (f'<section class="dt-cta" id="hacemos"><div class="dt-cta-t"><h2 data-i18n="dt.cta.t">¿Quieres que lo hagamos nosotros?</h2>'
            f'<p data-i18n="dt.cta.d">Consúltanos por WhatsApp. Te decimos si lo gestionamos, qué documentos hacen falta y cuánto cuesta nuestro servicio, antes de empezar.</p>'
            f'<p class="dt-dias"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <b data-i18n="dt.cta.dias">Trabajamos todos los días</b></p>'
-           + (f'<p class="dt-cta-lo"><a href="{_atr(ficha_nuestra)}" data-i18n="dt.cta.ver">Ver cómo lo gestionamos</a></p>' if ficha_nuestra else "")
            + f'</div>{boton_wa()}</section>')
 
     # --- preguntas
@@ -3800,7 +3805,7 @@ def _directorio_ficha(slug: str):
             <nav class="breadcrumb" aria-label="breadcrumb"><a href="/" data-i18n="foot.inicio">Inicio</a><span>›</span><a href="/directorio" data-i18n="nav.directorio">Trámites del Estado</a><span>›</span><span>{_atr(sigla)}</span></nav>
             <h1 class="dt-h1">{_atr(nombre)}</h1>
             <p class="dt-sub">{_atr(institucion)}</p>
-            <p class="dt-etiquetas"><abbr class="dir-i">{_atr(sigla)}</abbr>{pills}{diy}{nuestro}</p>
+            <p class="dt-etiquetas"><abbr class="dir-i">{_atr(sigla)}</abbr>{pills}{diy}</p>
         </div>
     </section>
     <section class="dt-main">
@@ -4070,6 +4075,9 @@ def pagina_directorio_tramite(slug: str):
     """Ficha informativa de un trámite del Estado: /directorio/solicitud-de-contrato-de-agua-potable-y-alcantarillado."""
     resp = _directorio_ficha(slug)
     if resp is None:
+        propia = _directorio_enlaces().get(slug)   # un trámite que ya ofrecemos: va a nuestra página, no a una ficha del Estado
+        if propia:
+            return redirect(propia, 301)
         abort(404)
     return resp
 

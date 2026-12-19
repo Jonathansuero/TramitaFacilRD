@@ -6,7 +6,7 @@
     const TF = window.TF; if (!TF) return;
     const { $, $$, esc, t, waLink, saludo, normal } = TF;
 
-    const ui = { q: '', sector: '', canal: '', gratis: false, hacemos: false };
+    const ui = { q: '', sector: '', canal: '', gratis: false };
     let items = [], secciones = [], timer = null;
 
     const CANALES = ['w', 't', 'p'];
@@ -19,7 +19,7 @@
             $$('.dir-it', sec.el).forEach(el => {
                 const nombre = el.querySelector('.dir-n').textContent, inst = el.querySelector('.dir-i').textContent;
                 el.querySelector('.dir-acc').insertAdjacentHTML('beforeend', '<a class="dir-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span></span></a>');
-                items.push({ el, sec, nombre, inst, q: normal(nombre + ' ' + inst), c: el.dataset.c, g: el.dataset.g === '1', h: el.dataset.h === '1', hon: el.dataset.hon || '', wa: el.querySelector('.dir-wa') });
+                items.push({ el, sec, nombre, inst, q: normal(nombre + ' ' + inst), c: el.dataset.c, g: el.dataset.g === '1', hon: el.dataset.hon || '', wa: el.querySelector('.dir-wa') });
             });
         });
         $('dLinea').textContent = items.filter(i => i.c.includes('w')).length;
@@ -36,9 +36,8 @@
             const b = e.target.closest('[data-f]'); if (!b) return;
             const f = b.dataset.f;
             if (f === 'gratis') ui.gratis = !ui.gratis;
-            else if (f === 'hacemos') ui.hacemos = !ui.hacemos;
             else ui.canal = f === 'todos' ? '' : f;
-            if (f === 'todos') ui.gratis = ui.hacemos = false;
+            if (f === 'todos') ui.gratis = false;
             pintarControles(); filtrar();
         });
 
@@ -65,9 +64,8 @@
             secciones.map(s => `<option value="${esc(s.nombre)}">${esc(s.nombre)} (${s.total})</option>`).join('');
         sel.value = actual;
         const chip = (f, txt, on) => `<button type="button" class="chip ${on ? 'is-active' : ''}" data-f="${f}" aria-pressed="${on}">${esc(txt)}</button>`;
-        $('dChips').innerHTML = chip('todos', t('dir.f.todos'), !ui.canal && !ui.gratis && !ui.hacemos) +
-            CANALES.map(c => chip(c, etiquetaCanal(c), ui.canal === c)).join('') + chip('gratis', t('dir.f.gratis'), ui.gratis) +
-            chip('hacemos', t('dir.f.hacemos'), ui.hacemos);
+        $('dChips').innerHTML = chip('todos', t('dir.f.todos'), !ui.canal && !ui.gratis) +
+            CANALES.map(c => chip(c, etiquetaCanal(c), ui.canal === c)).join('') + chip('gratis', t('dir.f.gratis'), ui.gratis);
     }
 
     function refrescarWa() {
@@ -84,11 +82,11 @@
 
     function filtrar() {
         const tokens = normal(ui.q.trim()).split(/\s+/).filter(Boolean);
-        const filtrando = !!(tokens.length || ui.canal || ui.gratis || ui.hacemos || ui.sector);
+        const filtrando = !!(tokens.length || ui.canal || ui.gratis || ui.sector);
         const porSector = new Map(secciones.map(s => [s, 0]));
         visibles = 0;
         items.forEach(i => {
-            const ok = (!ui.sector || i.sec.nombre === ui.sector) && (!ui.canal || i.c.includes(ui.canal)) && (!ui.gratis || i.g) && (!ui.hacemos || i.h) &&
+            const ok = (!ui.sector || i.sec.nombre === ui.sector) && (!ui.canal || i.c.includes(ui.canal)) && (!ui.gratis || i.g) &&
                 tokens.every(tk => i.q.includes(tk));
             i.el.hidden = !ok;
             if (ok) { visibles++; porSector.set(i.sec, porSector.get(i.sec) + 1); }

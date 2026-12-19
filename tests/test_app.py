@@ -1826,9 +1826,10 @@ def test_directorio_de_tramites_del_estado(client):
     assert r.status_code == 200
     h = r.get_data(as_text=True)
     assert 'rel="canonical" href="https://tramitafacilrd.com/directorio"' in h
-    assert h.count('class="dir-it"') == len(datos["servicios"]) >= 600
+    propios = len(_json.loads((Path(__file__).resolve().parent.parent / "data" / "directorio_enlaces.json").read_text(encoding="utf-8"))["enlaces"])
+    assert h.count('class="dir-it"') == len(datos["servicios"]) - propios >= 600     # sin los que ya ofrecemos en /servicios
     # cada trámite enlaza a su fuente oficial, sin copiar la descripción del portal
-    assert h.count('href="https://www.gob.do/servicios/') == len(datos["servicios"])
+    assert h.count('href="https://www.gob.do/servicios/') == len(datos["servicios"]) - propios
     assert "Gratis" in h and "Costo oficial" in h and "Ver en gob.do" in h
     # lo que no ofrecemos no aparece (armas de fuego, visas diplomáticas)
     assert "Armas de Fuego" not in h and "DIPLOMÁTICAS" not in h
@@ -1840,19 +1841,27 @@ def test_directorio_de_tramites_del_estado(client):
     assert "/directorio)" in client.get("/llms.txt").get_data(as_text=True)
 
 
-def test_directorio_marca_los_tramites_que_gestionamos(client):
-    """Los trámites del Estado que TramitaFácil gestiona llevan «Lo gestionamos nosotros» y enlazan a su ficha; sin enlaces rotos."""
+def test_directorio_no_repite_los_tramites_que_ya_ofrecemos(client):
+    """Los trámites del Estado que coinciden con un servicio nuestro no salen en /directorio (viven en /servicios):
+    ni en la lista, ni en el sitemap, y su vieja ficha redirige a nuestra página. Sin enlaces rotos."""
     import json
-    mapa = json.loads((Path(__file__).resolve().parents[1] / "data" / "directorio_enlaces.json").read_text(encoding="utf-8"))["enlaces"]
-    directorio = {f["slug"] for f in json.loads((Path(__file__).resolve().parents[1] / "data" / "directorio_estado.json").read_text(encoding="utf-8"))["servicios"]}
+    raiz = Path(__file__).resolve().parents[1]
+    mapa = json.loads((raiz / "data" / "directorio_enlaces.json").read_text(encoding="utf-8"))["enlaces"]
+    directorio = {f["slug"] for f in json.loads((raiz / "data" / "directorio_estado.json").read_text(encoding="utf-8"))["servicios"]}
     assert len(mapa) >= 40
     for gob, sid in mapa.items():
         assert gob in directorio, gob            # el trámite sigue existiendo en gob.do
         assert sid in CAT["servicios"], sid       # y apunta a un servicio real
     cuerpo = client.get("/directorio").get_data(as_text=True)
-    assert cuerpo.count('class="dir-lo"') == len(mapa) and "Lo gestionamos nosotros" in cuerpo
-    assert f'href="/servicios/{CAT["servicios"]["pension_sobrevivencia_dgjp"]["slug"]}"' in cuerpo
-    assert 'data-f="hacemos"' not in cuerpo       # el filtro lo pinta el JavaScript, la lista ya viene escrita
+    sitemap = (raiz / "sitemap.xml").read_text(encoding="utf-8")
+    assert cuerpo.count('class="dir-it"') == len(directorio) - len(mapa)
+    assert "Lo gestionamos nosotros" not in cuerpo and 'data-f="hacemos"' not in cuerpo
+    for gob, sid in mapa.items():
+        assert f'href="https://www.gob.do/servicios/{gob}"' not in cuerpo and f'href="/directorio/{gob}"' not in cuerpo, gob
+        assert f"/directorio/{gob}</loc>" not in sitemap, gob
+        r = client.get(f"/directorio/{gob}")
+        assert r.status_code == 301 and r.headers["Location"] == f'/servicios/{CAT["servicios"][sid]["slug"]}', gob
+    assert 'href="/servicios"' in cuerpo and "catálogo de servicios" in cuerpo   # y la lista avisa dónde están
 
 
 def test_honorario_fijo_en_tramites_gratis_y_en_linea(client):
@@ -1886,7 +1895,8 @@ def _directorio_slugs():
     import json
     from pathlib import Path
     raiz = Path(__file__).resolve().parent.parent / "data"
-    return [f["slug"] for f in json.loads((raiz / "directorio_estado.json").read_text(encoding="utf-8"))["servicios"]]
+    propios = set(json.loads((raiz / "directorio_enlaces.json").read_text(encoding="utf-8"))["enlaces"])   # esos están en /servicios
+    return [f["slug"] for f in json.loads((raiz / "directorio_estado.json").read_text(encoding="utf-8"))["servicios"] if f["slug"] not in propios]
 
 
 def test_ficha_de_tramite_del_estado(client):

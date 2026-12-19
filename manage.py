@@ -85,10 +85,8 @@ def cmd_sitemap(_args):
     urls += [("/guias", "0.8")] + [(f"/guias/{g}", "0.8") for g in GUIAS]
     urls += [(f"/servicios/{s['slug']}", "0.6") for s in cat["servicios"].values()]
     # una ficha informativa por cada trámite del Estado (/directorio/<trámite>)
-    ruta_dir = calculos.BASE_DIR / "data" / "directorio_estado.json"
-    if ruta_dir.exists():
-        import json as _json
-        urls += [(f"/directorio/{f['slug']}", "0.5") for f in _json.loads(ruta_dir.read_text(encoding="utf-8")).get("servicios", [])]
+    from app import _directorio_datos   # sin los que ya ofrecemos en el catálogo
+    urls += [(f"/directorio/{f['slug']}", "0.5") for f in _directorio_datos().get("servicios", [])]
     from datetime import date
     hoy = date.today().isoformat()
     cuerpo = "\n".join(f"  <url><loc>{sitio}{u.replace('&', '&amp;')}</loc><lastmod>{hoy}</lastmod><priority>{p}</priority></url>" for u, p in urls)
