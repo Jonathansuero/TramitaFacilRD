@@ -3116,7 +3116,7 @@ GUIAS = {
 }
 
 PAGINAS = {"promo", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas", "calculadora",
-           "nosotros", "privacidad", "terminos", "offline", "admin", "guias"} | {f"guia-{g}" for g in GUIAS}
+           "nosotros", "privacidad", "terminos", "offline", "admin", "guias", "datos-legales"} | {f"guia-{g}" for g in GUIAS}
 # 33200d87b13a122cdb2087cad4e581ff.txt: clave de IndexNow (Bing, Yandex…) para avisar a los buscadores de páginas nuevas
 INDEXNOW_KEY = "33200d87b13a122cdb2087cad4e581ff"
 ARCHIVOS_RAIZ = {"sw.js", "robots.txt", "sitemap.xml", "BingSiteAuth.xml", "site.webmanifest", f"{INDEXNOW_KEY}.txt", "9d50825e306b4b0487bb2751161266d3.txt"}
@@ -3131,7 +3131,7 @@ def _con_busqueda(destino: str) -> str:
 # Cada página sale del servidor con su dirección oficial (canonical) y su vista previa para
 # WhatsApp/Facebook/Google (Open Graph). La página de cada servicio lleva su propio título y descripción.
 SEO_PAGINAS = {"index", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas",
-               "calculadora", "nosotros", "privacidad", "terminos"} | {f"diaspora-{c}" for c in
+               "calculadora", "nosotros", "privacidad", "terminos", "datos-legales"} | {f"diaspora-{c}" for c in
                ("nueva-york", "madrid", "miami", "boston", "barcelona")} | {"guias"} | {f"guia-{g}" for g in GUIAS}
 _html_cache: dict = {}
 
@@ -3291,7 +3291,8 @@ def _org_completa(cfg: dict, sitio: str) -> dict:
             "areaServed": [{"@type": "Country", "name": "República Dominicana"}, {"@type": "Country", "name": "Estados Unidos"},
                            {"@type": "Country", "name": "España"}, {"@type": "Continent", "name": "Europa"}],
             "knowsLanguage": ["es", "en", "fr"], "contactPoint": contacto,
-            "sameAs": [f"https://www.instagram.com/{cfg.get('instagram', '')}"]}
+            **({"taxID": cfg["rnc"]} if cfg.get("rnc") else {}),
+            "sameAs": [f"https://www.instagram.com/{cfg.get('instagram', '')}"] + [u for u in (cfg.get("redes") or {}).values() if u]}
 
 
 def _datos_servicio(serv: dict, sid: str, cat_: dict, sitio: str) -> str:
@@ -3857,6 +3858,36 @@ def _directorio_ficha(slug: str):
     return Response(html, mimetype="text/html")
 
 
+_REDES_ICONO = {"facebook": "fa-brands fa-facebook", "tiktok": "fa-brands fa-tiktok", "youtube": "fa-brands fa-youtube",
+                "linkedin": "fa-brands fa-linkedin", "x": "fa-brands fa-x-twitter", "threads": "fa-brands fa-threads"}
+
+
+def _datos_legales_pagina(html: str, cfg: dict) -> str:
+    """/datos-legales: RNC, nombre comercial, canales oficiales y enlaces para verificarlos (DGII y ONAPI).
+    Todo sale de data/catalogo.json → config (rnc, nombre_comercial, dgii_url, onapi_url, whatsapp, email, instagram, redes)."""
+    sitio = cfg.get("sitio", "").rstrip("/")
+    wa = cfg.get("whatsapp", "")
+    wa_txt = f"+{wa[0]} ({wa[1:4]}) {wa[4:7]}-{wa[7:]}" if len(wa) == 11 else f"+{wa}"
+    ig = cfg.get("instagram", "")
+    boton = lambda dato: (f'<button type="button" class="lg-copiar" data-copiar="{_atr(dato)}"><i class="fa-regular fa-copy" aria-hidden="true"></i> '
+                          f'<span data-i18n="lg.copiar">Copiar</span></button>')
+    filas = [f'<li><div><small>Instagram</small><b>@{_atr(ig)}</b></div><a class="lg-ir" href="https://www.instagram.com/{_atr(ig)}/" '
+             f'target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{boton("@" + ig)}</li>'] if ig else []
+    for nombre, url in (cfg.get("redes") or {}).items():
+        if url:
+            filas.append(f'<li><div><small>{_atr(nombre.capitalize())}</small><b>{_atr(url.replace("https://", "").rstrip("/"))}</b></div>'
+                         f'<a class="lg-ir" href="{_atr(url)}" target="_blank" rel="noopener" aria-label="{_atr(nombre)}">'
+                         f'<i class="{_REDES_ICONO.get(nombre.lower(), "fa-solid fa-link")}" aria-hidden="true"></i></a>{boton(url)}</li>')
+    wa_link = f"https://api.whatsapp.com/send?phone={wa}&text={quote('Quiero confirmar un dato legal de TramitaFácil RD.')}"
+    cambios = {"@@NOMBRE@@": cfg.get("nombre_comercial", "Tramita Fácil RD"), "@@RNC@@": cfg.get("rnc", ""),
+               "@@DGII@@": cfg.get("dgii_url", ""), "@@ONAPI@@": cfg.get("onapi_url", ""), "@@WA@@": wa_txt, "@@WALINK@@": wa_link,
+               "@@EMAIL@@": cfg.get("email", ""), "@@SITIO@@": sitio + "/", "@@SITIO_TXT@@": sitio.replace("https://", ""),
+               "@@REDES@@": "".join(filas)}
+    for marca, valor in cambios.items():
+        html = html.replace(marca, valor if marca == "@@REDES@@" else _atr(valor))
+    return html
+
+
 def _imagen_servicio(serv: dict | None, sitio: str) -> str:
     """Foto del trámite para la vista previa al compartir; si no tiene, la imagen general de la marca."""
     if serv and serv.get("slug") and (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
@@ -3933,6 +3964,8 @@ def pagina(nombre: str, sid: str = ""):
         html = _rellenar(html, "iGrid", _instituciones_estaticas(cat))
     elif nombre == "directorio":
         html = _directorio_pagina(html)
+    elif nombre == "datos-legales":
+        html = _datos_legales_pagina(html, cat["config"])
     url = sitio + ruta
     imagen = f"{sitio}/assets/img/og-tramitafacil.png"
     if nombre == "servicio" and serv and serv.get("slug") and \
@@ -3970,7 +4003,7 @@ def pagina(nombre: str, sid: str = ""):
                      "url": url, "inLanguage": "es-DO",
                      "isPartOf": {"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD", "url": sitio + "/"}}
         grafo_pag = [pagina_ld, {"@type": "BreadcrumbList", "itemListElement": migas}]
-        if nombre == "nosotros":   # la página sobre la empresa: aquí va su ficha completa
+        if nombre in ("nosotros", "datos-legales"):   # las páginas sobre la empresa: aquí va su ficha completa (con el RNC)
             pagina_ld["about"] = {"@id": sitio + "/#organizacion"}
             grafo_pag.append(_org_completa(cat["config"], sitio))
         if nombre == "preguntas" and cat.get("faq"):   # las mismas preguntas que se ven escritas en la página
@@ -3993,7 +4026,7 @@ def pagina(nombre: str, sid: str = ""):
 # Páginas públicas que llevan migas de pan y WebPage (las fichas y las guías ya tienen sus propios datos)
 PAGINAS_CON_MIGAS = {"calculadora", "casos", "diaspora", "directorio", "diaspora-nueva-york", "diaspora-madrid", "diaspora-miami",
                      "diaspora-boston", "diaspora-barcelona", "guias", "instituciones", "nosotros", "preguntas",
-                     "privacidad", "rastreo", "servicios", "terminos"}
+                     "privacidad", "rastreo", "servicios", "terminos", "datos-legales"}
 
 
 @app.before_request
@@ -4225,6 +4258,8 @@ def llms_txt():
         f"- WhatsApp: +{cfg.get('whatsapp', '')} (único número oficial)",
         f"- Correo: {cfg.get('email', '')}",
         f"- Instagram: https://www.instagram.com/{cfg.get('instagram', '')}",
+        *([f"- RNC (DGII): {cfg['rnc']}; nombre comercial «{cfg.get('nombre_comercial', 'Tramita Fácil RD')}». "
+           f"Datos legales y cómo verificarlos en la DGII y la ONAPI: {sitio}/datos-legales"] if cfg.get("rnc") else []),
     ]
     if h.get("lun_vie") and h.get("sabado"):
         L.append(f"- Horario de atención (hora de República Dominicana): lunes a viernes de {h['lun_vie'][0]}:00 a {h['lun_vie'][1]}:00; "

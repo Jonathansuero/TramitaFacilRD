@@ -30,7 +30,11 @@
       "en",
       "fr"
     ],
-    "honorario_en_linea": 990
+    "honorario_en_linea": 990,
+    "rnc": "133878151",
+    "nombre_comercial": "Tramita Fácil RD",
+    "dgii_url": "https://dgii.gov.do/herramientas/consultas/Paginas/RNC.aspx",
+    "onapi_url": "https://www.onapi.gov.do/index.php/busqueda-de-signos-nombres-y-marcas"
   },
   "paises": {
     "rd": {
