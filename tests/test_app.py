@@ -1944,3 +1944,46 @@ def test_directorio_enlaza_cada_tramite_a_su_ficha(client):
     h = client.get("/directorio").get_data(as_text=True)
     for slug in _directorio_slugs()[:25]:
         assert f'href="/directorio/{slug}"' in h
+
+
+# ---------------- Datos legales (RNC y verificación) ----------------
+
+def test_datos_legales_muestra_el_rnc_y_los_enlaces_para_verificarlo(client):
+    r = client.get("/datos-legales")
+    assert r.status_code == 200
+    h = r.get_data(as_text=True)
+    assert "@@" not in h
+    # RNC y nombre comercial listos para copiar
+    assert 'data-copiar="133878151"' in h and 'data-copiar="Tramita Fácil RD"' in h
+    # enlaces oficiales: DGII (consulta de RNC) y ONAPI (búsqueda de signos, nombres y marcas)
+    assert 'href="https://dgii.gov.do/herramientas/consultas/Paginas/RNC.aspx"' in h
+    assert 'href="https://www.onapi.gov.do/index.php/busqueda-de-signos-nombres-y-marcas"' in h
+    # canales oficiales
+    assert "tramitafacilrd@gmail.com" in h.lower() and "instagram.com/TramitaFacilRD" in h
+    assert 'rel="canonical" href="https://tramitafacilrd.com/datos-legales"' in h
+    assert "/terminos" in h and "/privacidad" in h
+
+
+def test_datos_legales_declara_el_rnc_en_los_datos_estructurados(client):
+    import json
+    import re
+    h = client.get("/datos-legales").get_data(as_text=True)
+    bloques = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)]
+    planos = [n for b in bloques for n in (b.get("@graph") if isinstance(b, dict) and "@graph" in b else [b])]
+    assert any(n.get("taxID") == "133878151" for n in planos if isinstance(n, dict))
+
+
+def test_datos_legales_esta_en_sitemap_llms_y_se_pide_sin_html(client):
+    assert "/datos-legales</loc>" in client.get("/sitemap.xml").get_data(as_text=True)
+    llms = client.get("/llms.txt").get_data(as_text=True)
+    assert "133878151" in llms and "/datos-legales" in llms
+    assert client.get("/datos-legales.html").status_code == 301
+
+
+def test_el_rnc_sale_en_la_configuracion_y_no_se_inventa_nada_mas(client):
+    import json
+    cfg = json.loads((Path(__file__).resolve().parent.parent / "data" / "catalogo.json").read_text(encoding="utf-8"))["config"]
+    assert cfg["rnc"] == "133878151" and cfg["nombre_comercial"] == "Tramita Fácil RD"
+    h = client.get("/datos-legales").get_data(as_text=True)
+    # sin datos que no nos dieron: razón social, registro mercantil o dirección exacta
+    assert "registro mercantil" not in h.lower() and "razón social" not in h.lower()

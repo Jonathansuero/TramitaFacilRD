@@ -3835,6 +3835,226 @@
       "Ver el catálogo de servicios",
       "See the service catalog",
       "Voir le catalogue de services"
+    ],
+    "lg.bc": [
+      "Datos legales",
+      "Legal information",
+      "Informations légales"
+    ],
+    "lg.t": [
+      "Datos legales de TramitaFácil RD",
+      "TramitaFácil RD legal information",
+      "Informations légales de TramitaFácil RD"
+    ],
+    "lg.sub": [
+      "Aquí tienes lo necesario para comprobar que somos una empresa real: copia nuestros datos, pégalos en las páginas oficiales y míralos tú mismo.",
+      "Everything you need to check that we are a real company: copy our details, paste them into the official sites and see for yourself.",
+      "Tout ce qu'il faut pour vérifier que nous sommes une vraie entreprise : copiez nos données, collez-les sur les sites officiels et vérifiez par vous-même."
+    ],
+    "lg.datos.t": [
+      "Nuestros datos",
+      "Our details",
+      "Nos informations"
+    ],
+    "lg.nombre": [
+      "Nombre comercial",
+      "Trade name",
+      "Nom commercial"
+    ],
+    "lg.rnc": [
+      "RNC (Registro Nacional del Contribuyente)",
+      "RNC (National Taxpayer Registry number)",
+      "RNC (numéro du Registre national des contribuables)"
+    ],
+    "lg.sede": [
+      "Sede",
+      "Headquarters",
+      "Siège"
+    ],
+    "lg.sede.v": [
+      "Santo Domingo, República Dominicana",
+      "Santo Domingo, Dominican Republic",
+      "Saint-Domingue, République dominicaine"
+    ],
+    "lg.tipo": [
+      "Tipo de empresa",
+      "Type of company",
+      "Type d'entreprise"
+    ],
+    "lg.tipo.v": [
+      "Empresa privada de gestoría legal y administrativa, sin afiliación gubernamental directa",
+      "Private legal and administrative agency with no direct government affiliation",
+      "Agence privée de démarches juridiques et administratives, sans affiliation gouvernementale directe"
+    ],
+    "lg.copiar": [
+      "Copiar",
+      "Copy",
+      "Copier"
+    ],
+    "lg.copiado": [
+      "¡Copiado!",
+      "Copied!",
+      "Copié !"
+    ],
+    "lg.toast": [
+      "Copiado: {dato} 📋",
+      "Copied: {dato} 📋",
+      "Copié : {dato} 📋"
+    ],
+    "lg.ver.t": [
+      "Cómo verificarnos en 2 minutos",
+      "How to verify us in 2 minutes",
+      "Comment nous vérifier en 2 minutes"
+    ],
+    "lg.ver.d": [
+      "No tienes que creernos: compruébalo en las páginas del Estado. Copia el dato, ábrela y pégalo.",
+      "You do not have to take our word for it: check the government sites. Copy the detail, open the site and paste it.",
+      "Vous n'avez pas à nous croire sur parole : vérifiez sur les sites de l'État. Copiez la donnée, ouvrez le site et collez-la."
+    ],
+    "lg.dgii.t": [
+      "Verifica nuestro RNC en la DGII",
+      "Check our RNC at the DGII",
+      "Vérifiez notre RNC auprès de la DGII"
+    ],
+    "lg.dgii.1": [
+      "Copia nuestro RNC:",
+      "Copy our RNC:",
+      "Copiez notre RNC :"
+    ],
+    "lg.dgii.2": [
+      "Abre la consulta de RNC de la DGII (el botón de abajo).",
+      "Open the DGII RNC lookup (the button below).",
+      "Ouvrez la consultation du RNC de la DGII (le bouton ci-dessous)."
+    ],
+    "lg.dgii.3": [
+      "Pégalo en el campo de RNC y consulta: la DGII te muestra el nombre, el estado y la actividad registrados.",
+      "Paste it in the RNC field and search: the DGII shows the registered name, status and activity.",
+      "Collez-le dans le champ RNC et lancez la recherche : la DGII affiche le nom, le statut et l'activité enregistrés."
+    ],
+    "lg.dgii.b": [
+      "Abrir la consulta de la DGII",
+      "Open the DGII lookup",
+      "Ouvrir la consultation de la DGII"
+    ],
+    "lg.onapi.t": [
+      "Verifica nuestro nombre en la ONAPI",
+      "Check our name at the ONAPI",
+      "Vérifiez notre nom auprès de l'ONAPI"
+    ],
+    "lg.onapi.1": [
+      "Copia nuestro nombre:",
+      "Copy our name:",
+      "Copiez notre nom :"
+    ],
+    "lg.onapi.2": [
+      "Abre el buscador de signos, nombres y marcas de la ONAPI (el botón de abajo).",
+      "Open the ONAPI search for signs, names and trademarks (the button below).",
+      "Ouvrez la recherche de signes, noms et marques de l'ONAPI (le bouton ci-dessous)."
+    ],
+    "lg.onapi.3": [
+      "Pégalo en el buscador y revisa el resultado.",
+      "Paste it in the search box and review the result.",
+      "Collez-le dans le moteur de recherche et consultez le résultat."
+    ],
+    "lg.onapi.b": [
+      "Abrir el buscador de la ONAPI",
+      "Open the ONAPI search",
+      "Ouvrir la recherche de l'ONAPI"
+    ],
+    "lg.ver.nota": [
+      "DGII: Dirección General de Impuestos Internos. ONAPI: Oficina Nacional de la Propiedad Industrial. Son páginas oficiales del Estado dominicano; si no cargan, inténtalo de nuevo más tarde.",
+      "DGII: Dominican tax authority (Dirección General de Impuestos Internos). ONAPI: National Industrial Property Office. They are official Dominican government sites; if they do not load, try again later.",
+      "DGII : administration fiscale dominicaine. ONAPI : Office national de la propriété industrielle. Ce sont des sites officiels de l'État dominicain ; s'ils ne se chargent pas, réessayez plus tard."
+    ],
+    "lg.canales.t": [
+      "Nuestros canales oficiales y redes",
+      "Our official channels and social media",
+      "Nos canaux officiels et réseaux sociaux"
+    ],
+    "lg.correo": [
+      "Correo",
+      "Email",
+      "E-mail"
+    ],
+    "lg.web": [
+      "Sitio web",
+      "Website",
+      "Site web"
+    ],
+    "lg.somos.t": [
+      "Lo que somos y lo que no somos",
+      "What we are and what we are not",
+      "Ce que nous sommes et ce que nous ne sommes pas"
+    ],
+    "lg.somos.1": [
+      "Somos una empresa privada de gestoría legal y administrativa.",
+      "We are a private legal and administrative agency.",
+      "Nous sommes une agence privée de démarches juridiques et administratives."
+    ],
+    "lg.somos.2": [
+      "No tenemos afiliación gubernamental directa: los nombres de las instituciones se usan solo de forma descriptiva.",
+      "We have no direct government affiliation: institution names are used descriptively only.",
+      "Nous n'avons pas d'affiliation gouvernementale directe : les noms des institutions sont utilisés à titre descriptif."
+    ],
+    "lg.somos.3": [
+      "El contenido del sitio es informativo y no sustituye la asesoría de un abogado.",
+      "The content of this site is informational and does not replace a lawyer's advice.",
+      "Le contenu du site est informatif et ne remplace pas les conseils d'un avocat."
+    ],
+    "lg.somos.4": [
+      "Los servicios legales con abogado los atiende un abogado aliado, y te lo decimos antes de empezar.",
+      "Legal services with a lawyer are handled by a partner lawyer, and we tell you before we start.",
+      "Les services juridiques avec avocat sont assurés par un avocat partenaire, et nous vous le disons avant de commencer."
+    ],
+    "lg.somos.5": [
+      "Las tasas oficiales y los requisitos cambian: confírmalos antes de pagar.",
+      "Official fees and requirements change: confirm them before you pay.",
+      "Les frais officiels et les exigences changent : confirmez-les avant de payer."
+    ],
+    "lg.terminos": [
+      "Términos y condiciones",
+      "Terms and conditions",
+      "Conditions générales"
+    ],
+    "lg.privacidad": [
+      "Política de privacidad",
+      "Privacy policy",
+      "Politique de confidentialité"
+    ],
+    "lg.nosotros": [
+      "Quiénes somos",
+      "About us",
+      "Qui sommes-nous"
+    ],
+    "lg.cta.t": [
+      "¿Algo no coincide o quieres confirmar otro dato?",
+      "Something does not match, or want to confirm another detail?",
+      "Quelque chose ne correspond pas, ou vous voulez confirmer une autre information ?"
+    ],
+    "lg.cta.d": [
+      "Escríbenos por WhatsApp y te respondemos. Antes de pagar a cualquier gestor, pídele su RNC y compruébalo en la DGII, igual que aquí.",
+      "Message us on WhatsApp and we will answer. Before paying any agent, ask for their RNC and check it at the DGII, just like here.",
+      "Écrivez-nous sur WhatsApp et nous vous répondrons. Avant de payer un gestionnaire, demandez son RNC et vérifiez-le auprès de la DGII, comme ici."
+    ],
+    "lg.wa": [
+      "Quiero confirmar un dato legal de TramitaFácil RD.",
+      "I would like to confirm a legal detail about TramitaFácil RD.",
+      "Je voudrais confirmer une information légale sur TramitaFácil RD."
+    ],
+    "foot.datoslegales": [
+      "Datos legales",
+      "Legal information",
+      "Informations légales"
+    ],
+    "meta.datos-legales.title": [
+      "Datos legales de TramitaFácil RD: RNC y cómo verificarnos",
+      "TramitaFácil RD legal information: RNC and how to verify us",
+      "Informations légales de TramitaFácil RD : RNC et comment nous vérifier"
+    ],
+    "meta.datos-legales.desc": [
+      "RNC 133878151 y nombre comercial de TramitaFácil RD. Copia y pega nuestros datos en la DGII y la ONAPI para comprobar que somos una empresa legal.",
+      "TramitaFácil RD RNC 133878151 and trade name. Copy and paste our details into the DGII and ONAPI to check that we are a legal company.",
+      "RNC 133878151 et nom commercial de TramitaFácil RD. Copiez et collez nos données sur la DGII et l'ONAPI pour vérifier que nous sommes une entreprise légale."
     ]
   },
   "contenido": {
