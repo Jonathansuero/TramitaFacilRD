@@ -3879,7 +3879,8 @@ def _datos_legales_pagina(html: str, cfg: dict) -> str:
                          f'<a class="lg-ir" href="{_atr(url)}" target="_blank" rel="noopener" aria-label="{_atr(nombre)}">'
                          f'<i class="{_REDES_ICONO.get(nombre.lower(), "fa-solid fa-link")}" aria-hidden="true"></i></a>{boton(url)}</li>')
     wa_link = f"https://api.whatsapp.com/send?phone={wa}&text={quote('Quiero confirmar un dato legal de TramitaFácil RD.')}"
-    cambios = {"@@NOMBRE@@": cfg.get("nombre_comercial", "Tramita Fácil RD"), "@@RNC@@": cfg.get("rnc", ""),
+    wa_link2 = f"https://api.whatsapp.com/send?phone={wa}&text={quote('Quiero consultar un servicio para mi caso o mi empresa.')}"
+    cambios = {"@@NOMBRE@@": cfg.get("nombre_comercial", "Tramita Fácil RD"), "@@RNC@@": cfg.get("rnc", ""), "@@WALINK2@@": wa_link2,
                "@@DGII@@": cfg.get("dgii_url", ""), "@@ONAPI@@": cfg.get("onapi_url", ""), "@@WA@@": wa_txt, "@@WALINK@@": wa_link,
                "@@EMAIL@@": cfg.get("email", ""), "@@SITIO@@": sitio + "/", "@@SITIO_TXT@@": sitio.replace("https://", ""),
                "@@REDES@@": "".join(filas)}
@@ -4255,6 +4256,8 @@ def llms_txt():
         f"- Sitio: {sitio}",
         "- Oficina: Santo Domingo, República Dominicana",
         "- Atendemos clientes en Estados Unidos, España, el resto de Europa y cualquier otro país",
+        "- Servimos a personas (B2C), empresas (B2B) e instituciones del Estado (B2G), y hacemos cualquier gestión o negocio que sea "
+        "legalmente posible; antes de empezar confirmamos si podemos hacerlo y cómo",
         f"- WhatsApp: +{cfg.get('whatsapp', '')} (único número oficial)",
         f"- Correo: {cfg.get('email', '')}",
         f"- Instagram: https://www.instagram.com/{cfg.get('instagram', '')}",

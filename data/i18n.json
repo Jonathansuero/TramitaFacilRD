@@ -4055,6 +4055,76 @@
       "RNC 133878151 y nombre comercial de TramitaFácil RD. Copia y pega nuestros datos en la DGII y la ONAPI para comprobar que somos una empresa legal.",
       "TramitaFácil RD RNC 133878151 and trade name. Copy and paste our details into the DGII and ONAPI to check that we are a legal company.",
       "RNC 133878151 et nom commercial de TramitaFácil RD. Copiez et collez nos données sur la DGII et l'ONAPI pour vérifier que nous sommes une entreprise légale."
+    ],
+    "lg.aten": [
+      "Atendemos",
+      "We serve",
+      "Nous servons"
+    ],
+    "lg.aten.v": [
+      "Personas (B2C), empresas (B2B) e instituciones del Estado (B2G)",
+      "Individuals (B2C), businesses (B2B) and government institutions (B2G)",
+      "Particuliers (B2C), entreprises (B2B) et institutions publiques (B2G)"
+    ],
+    "lg.para.t": [
+      "Para quién trabajamos",
+      "Who we work for",
+      "Pour qui nous travaillons"
+    ],
+    "lg.para.d": [
+      "Ofrecemos nuestros servicios a personas, a empresas y a instituciones del Estado.",
+      "We offer our services to individuals, businesses and government institutions.",
+      "Nous proposons nos services aux particuliers, aux entreprises et aux institutions publiques."
+    ],
+    "lg.b2c.t": [
+      "Personas (B2C)",
+      "Individuals (B2C)",
+      "Particuliers (B2C)"
+    ],
+    "lg.b2c.d": [
+      "Dominicanos en el país y en el exterior, residentes y extranjeros que necesitan hacer un trámite.",
+      "Dominicans at home and abroad, residents and foreigners who need to get a procedure done.",
+      "Dominicains au pays et à l'étranger, résidents et étrangers qui ont besoin d'effectuer une démarche."
+    ],
+    "lg.b2b.t": [
+      "Empresas (B2B)",
+      "Businesses (B2B)",
+      "Entreprises (B2B)"
+    ],
+    "lg.b2b.d": [
+      "Negocios y emprendedores que necesitan gestionar los trámites y documentos de su empresa.",
+      "Businesses and entrepreneurs who need to handle their company's procedures and paperwork.",
+      "Entreprises et entrepreneurs qui doivent gérer les démarches et les documents de leur société."
+    ],
+    "lg.b2g.t": [
+      "Estado (B2G)",
+      "Government (B2G)",
+      "Secteur public (B2G)"
+    ],
+    "lg.b2g.d": [
+      "Instituciones del Estado y quienes gestionan o contratan con ellas.",
+      "Government institutions and those who deal or contract with them.",
+      "Institutions publiques et ceux qui effectuent des démarches ou contractent avec elles."
+    ],
+    "lg.cualquiera": [
+      "¿Tu caso no está en el catálogo? Hacemos cualquier gestión o negocio que sea legalmente posible: cuéntanos qué necesitas y te confirmamos, antes de empezar, si podemos hacerlo y cómo.",
+      "Is your case not in the catalog? We take on any procedure or business that is legally possible: tell us what you need and, before we start, we confirm whether we can do it and how.",
+      "Votre cas n'est pas dans le catalogue ? Nous réalisons toute démarche ou toute opération légalement possible : dites-nous ce dont vous avez besoin et, avant de commencer, nous vous confirmons si nous pouvons le faire et comment."
+    ],
+    "lg.wa2.b": [
+      "Consultar mi caso por WhatsApp",
+      "Ask about my case on WhatsApp",
+      "Exposer mon cas sur WhatsApp"
+    ],
+    "lg.wa2": [
+      "Quiero consultar un servicio para mi caso o mi empresa.",
+      "I would like to ask about a service for my case or my company.",
+      "Je voudrais me renseigner sur un service pour mon cas ou mon entreprise."
+    ],
+    "nos.b2b": [
+      "Trabajamos con personas (B2C), empresas (B2B) e instituciones del Estado (B2G), y con cualquier gestión o negocio que sea legalmente posible.",
+      "We work with individuals (B2C), businesses (B2B) and government institutions (B2G), and with any procedure or business that is legally possible.",
+      "Nous travaillons avec des particuliers (B2C), des entreprises (B2B) et des institutions publiques (B2G), et pour toute démarche ou opération légalement possible."
     ]
   },
   "contenido": {
