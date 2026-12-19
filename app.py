@@ -85,6 +85,7 @@ import sqlite3
 import threading
 import time
 import urllib.request
+from urllib.parse import quote
 from collections import defaultdict, deque
 from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
@@ -3458,9 +3459,10 @@ def _dir_item(f: dict, enlaces: dict | None = None, honorario: int = 0, itbis: f
            if honorario else "")
     return (f'<li class="dir-it" data-c="{canales}" data-g="{int(gratis)}" data-h="{int(bool(ficha))}"'
             f'{f" data-hon={chr(34)}{_dop(honorario)}{chr(34)}" if honorario else ""}><div class="dir-main">'
-            f'<strong class="dir-n">{_atr(f["n"])}</strong><span class="dir-sub"><abbr class="dir-i">{_atr(f["i"])}</abbr>{pills}{diy}</span></div>'
+            f'<strong class="dir-n"><a href="/directorio/{_atr(f["slug"])}">{_atr(f["n"])}</a></strong><span class="dir-sub"><abbr class="dir-i">{_atr(f["i"])}</abbr>{pills}{diy}{lo_hacemos}</span>'
+            f'<a class="dir-mas" href="/directorio/{_atr(f["slug"])}" data-i18n="dir.mas">Requisitos y más información ›</a></div>'
             f'<div class="dir-costo"><small data-i18n="dir.costo">Costo oficial</small>{_dir_costo(f)}{hon}</div>'
-            f'<div class="dir-acc">{lo_hacemos}<a class="dir-gob" href="https://www.gob.do/servicios/{_atr(f["slug"])}" target="_blank" '
+            f'<div class="dir-acc"><a class="dir-gob" href="https://www.gob.do/servicios/{_atr(f["slug"])}" target="_blank" '
             f'rel="noopener nofollow" data-i18n="dir.vergob">Ver en gob.do</a></div></li>')
 
 
@@ -3494,6 +3496,360 @@ def _directorio_pagina(html: str) -> str:
     html = _rellenar(html, "dGratis", str(sum(1 for f in lista if f.get("max") == 0)))
     html = _rellenar(html, "dFuente", f"Fuente: portal del Estado (gob.do). Información verificada el {fecha_txt}.")
     return html.replace('id="dFuente"', f'id="dFuente" data-fecha="{_atr(fecha)}"', 1)
+
+
+# ---------------------------------------------------------------- Ficha de cada trámite del Estado (/directorio/<trámite>)
+# Una página informativa por trámite (requisitos, costo, dónde se hace, quién lo atiende) para que quien busque en Google
+# lo encuentre, aunque no lo haga con nosotros. Los datos salen de data/directorio_detalle.json (tools/directorio_detalle.py).
+# El texto lo armamos nosotros con esos datos: no se copian las descripciones ni el paso a paso del portal.
+_dir_det_cache: dict = {"mtime": 0, "datos": {}}
+_dir_idx_cache: dict = {"id": None, "slug": {}, "inst": {}, "sector": {}}
+_HORA12 = re.compile(r"^(\d{1,2}):(\d{2})$")
+
+
+def _directorio_detalle() -> dict:
+    ruta = BASE_DIR / "data" / "directorio_detalle.json"
+    if not ruta.exists():
+        return {}
+    mtime = ruta.stat().st_mtime
+    if _dir_det_cache["mtime"] != mtime:
+        _dir_det_cache.update(mtime=mtime, datos=json.loads(ruta.read_text(encoding="utf-8")).get("tramites", {}))
+    return _dir_det_cache["datos"]
+
+
+def _directorio_indice() -> dict:
+    datos = _directorio_datos()
+    if _dir_idx_cache["id"] is not datos:
+        lista = datos.get("servicios", [])
+        por_inst: dict = {}
+        por_sector: dict = {}
+        for f in sorted(lista, key=lambda f: (-(f.get("v") or 0), f["n"])):
+            por_inst.setdefault(f["i"], []).append(f)
+            por_sector.setdefault(f["s"], []).append(f)
+        _dir_idx_cache.update(id=datos, slug={f["slug"]: f for f in lista}, inst=por_inst, sector=por_sector)
+    return _dir_idx_cache
+
+
+def _lista_es(partes: list) -> str:
+    partes = [p for p in partes if p]
+    return partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + " y " + partes[-1] if partes else ""
+
+
+def _hora12(h: str) -> str:
+    m = _HORA12.match(h or "")
+    if not m:
+        return h
+    n, mi = int(m.group(1)), m.group(2)
+    return f"{(n % 12) or 12}:{mi} {'a. m.' if n < 12 else 'p. m.'}"
+
+
+def _dir_canales(f: dict) -> list:
+    return [txt for clave, txt in (("w", "en línea"), ("t", "por teléfono"), ("p", "de forma presencial")) if f.get(clave)]
+
+
+def _dir_costo_oracion(f: dict) -> str:
+    """El costo oficial, como frase completa (sin el nombre del trámite): «Es gratis…», «Es de RD$ 500.»…"""
+    mn, mx = f.get("min"), f.get("max")
+    if mn is None or mx is None:
+        return "No se muestra un costo claro: confírmalo con la institución o consúltanos."
+    if mx == 0:
+        return "Es gratis: el Estado no cobra por este trámite."
+    if f.get("m"):
+        return "Depende de la opción o tarifa que elijas."
+    if mn == 0:
+        return "Varía según el caso."
+    return f"Es de {_dop(mn)}." if mn == mx else f"Empieza en {_dop(mn)}, según la opción que elijas."
+
+
+def _dir_costo_corto(f: dict) -> str:
+    mn, mx = f.get("min"), f.get("max")
+    if mn is None or mx is None:
+        return "Por confirmar"
+    if mx == 0:
+        return "Gratis"
+    if f.get("m"):
+        return "Varias tarifas"
+    if mn == 0:
+        return "Según el caso"
+    return _dop(mn) if mn == mx else f"Desde {_dop(mn)}"
+
+
+def _dir_requisitos(det: dict) -> list:
+    return det.get("r", [])
+
+
+def _dir_objetivo(det: dict) -> list:
+    return [o for o in det.get("o", []) if not o.endswith("…") and len(o) <= 80 and not o.startswith("A ")]
+
+
+def _dir_tipo_frase(det: dict) -> str:
+    return {"Informativo": "El portal lo clasifica como un servicio informativo: sirve para consultar o recibir información de la institución.",
+            "Transaccional": "El portal lo clasifica como un servicio transaccional: se presenta una solicitud a la institución.",
+            "Interactivo": "El portal lo clasifica como un servicio interactivo: implica intercambiar datos o documentos con la institución."
+            }.get(det.get("ti", ""), "")
+
+
+def _dir_wa_url(cfg: dict, texto: str) -> str:
+    return f"https://api.whatsapp.com/send?phone={cfg.get('whatsapp', '')}&text={quote(texto)}"
+
+
+def _dir_titulo_ficha(f: dict, det: dict) -> tuple[str, str]:
+    """(título, descripción) pensados para Google: nombre del trámite + lo que se busca (requisitos, costo) + nuestra oferta."""
+    sigla = det.get("ac") or f["i"]
+    nombre = f["n"]
+    sufijo = ": requisitos y costo"
+    corto = nombre if len(nombre) + len(sufijo) <= 70 else nombre[:70 - len(sufijo) - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    base = f"{corto}{sufijo}"
+    titulo = f"{base} ({sigla})" if len(base) + len(sigla) + 3 <= 62 else base
+    if len(titulo) + 18 <= 68:
+        titulo += " | TramitaFácil RD"
+    costo = _dir_costo_corto(f).lower()
+    canales = _lista_es(_dir_canales(f))
+    cierre = "¿Lo hacemos por ti? Consúltanos por WhatsApp, "
+    variantes = (
+        f"{nombre} ({sigla}): costo oficial {costo}" + (f", se hace {canales}" if canales else "") + f". Requisitos y dónde solicitarlo. {cierre}atendemos todos los días.",
+        f"{nombre}: costo oficial {costo}, requisitos y dónde se hace. {cierre}atendemos todos los días.",
+        f"{nombre}: costo {costo}, requisitos y dónde se hace. {cierre}todos los días.",
+        f"{nombre}: requisitos y costo. {cierre}todos los días.")
+    resto = f": requisitos y costo. {cierre}todos los días."
+    recortado = nombre if len(nombre) + len(resto) <= 160 else nombre[:160 - len(resto) - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    desc = next((v for v in variantes if len(v) <= 160), f"{recortado}{resto}")
+    return titulo, desc
+
+
+def _dir_faq(f: dict, det: dict, hon_total: str, hon_base: str) -> list:
+    """Cuatro preguntas con respuesta propia de cada trámite (las mismas que se leen en la página)."""
+    n = f["n"]
+    sigla = det.get("ac") or f["i"]
+    tarifas = det.get("t", []) if f.get("min") is not None else []
+    r1 = f"Costo oficial de «{n}», según el portal del Estado: {_dir_costo_oracion(f)}"
+    if tarifas and not (f.get("min") == f.get("max") and len(tarifas) == 1):
+        r1 += " Tarifas publicadas: " + "; ".join(f"{t[0]} ({_dop(t[1])})" for t in tarifas[:4]) + "."
+    r1 += (f" Si quieres que lo hagamos nosotros, nuestro honorario es {hon_base} + ITBIS ({hon_total} en total)."
+           if hon_total else " El costo de nuestro servicio, si quieres que lo hagamos nosotros, te lo confirmamos por WhatsApp antes de empezar.")
+    canales = _lista_es(_dir_canales(f))
+    r2 = f"Lo gestiona {det.get('in') or sigla}" + (f" y se hace {canales}." if canales else ".")
+    if f.get("p") or f.get("t"):
+        r2 += " " + " ".join(x for x in (
+            f"Oficina: {det['di']}." if det.get("di") else "",
+            f"Teléfono: {_dir_tel(det['te'])}." if det.get("te") else "") if x)
+    r2 += " Los datos salen del portal del Estado y pueden cambiar: confírmalos con la institución."
+    reqs = _dir_requisitos(det)
+    if reqs:
+        r3 = (f"El portal del Estado publica {len(reqs)} requisito{'s' if len(reqs) != 1 else ''} para «{n}» (los ves completos en esta página). "
+              f"Por ejemplo: {reqs[0].rstrip('.')}. Antes de empezar, confirma en la institución si piden algo más en tu caso.")
+    else:
+        r3 = (f"El portal del Estado no publica una lista de requisitos para «{n}». Pregunta en {sigla} qué piden en tu caso o "
+              "consúltanos por WhatsApp y te ayudamos a averiguarlo.")
+    r4 = (f"Sí, si lo prefieres. Consúltanos por WhatsApp sobre «{n}»: te decimos si lo gestionamos, qué documentos hacen falta y cuánto "
+          "cuesta nuestro servicio, antes de empezar. Atendemos todos los días. Somos gestores independientes y no somos parte del Estado.")
+    return [(f"¿Cuánto cuesta «{n}»?", r1), (f"¿Dónde y cómo se solicita «{n}»?", r2),
+            (f"¿Qué necesito para «{n}»?", r3), (f"¿Pueden hacer «{n}» por mí?", r4)]
+
+
+def _dir_tel(t: str) -> str:
+    return f"{t[:3]}-{t[3:6]}-{t[6:]}" if len(t) == 10 else t
+
+
+def _directorio_ficha(slug: str):
+    """Página /directorio/<trámite>. None si el trámite no existe."""
+    idx = _directorio_indice()
+    f = idx["slug"].get(slug)
+    if not f:
+        return None
+    det = _directorio_detalle().get(slug, {})
+    datos = _directorio_datos()
+    cat = catalogo_publico()
+    cfg = cat["config"]
+    sitio = cfg.get("sitio", "").rstrip("/")
+    ruta = f"/directorio/{slug}"
+    url = sitio + ruta
+    enlaces = _directorio_enlaces()
+    ficha_nuestra = enlaces.get(slug)
+    monto, itbis = int(cfg.get("honorario_en_linea", 0) or 0), cfg.get("itbis", 0)
+    fijo = slug in _directorio_honorario() and f.get("max") == 0
+    hon_base = _dop(monto) if fijo else ""
+    hon_total = _dop(monto + round(monto * itbis)) if fijo else ""
+    nombre, sigla = f["n"], det.get("ac") or f["i"]
+    institucion = det.get("in") or sigla
+    canales = _dir_canales(f)
+    titulo, desc = _dir_titulo_ficha(f, det)
+    wa_txt = (f"Quiero que ustedes hagan este trámite del Estado por mí: {nombre} ({sigla}). Vi que su honorario es {hon_base} + ITBIS. ¿Qué necesitan para empezar?"
+              if fijo else f"Quisiera consultar este trámite del Estado: {nombre} ({sigla}). ¿Pueden gestionarlo y cuánto cuesta su servicio?")
+    wa_attrs = (f'data-wa data-n="{_atr(nombre)}" data-i="{_atr(sigla)}"' + (f' data-hon="{_atr(hon_base)}"' if fijo else "") +
+                f' href="{_atr(_dir_wa_url(cfg, wa_txt))}" target="_blank" rel="noopener"')
+
+    def boton_wa(clase: str = "dir-btn-wa") -> str:
+        return (f'<a class="{clase}" {wa_attrs}><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> '
+                f'<span data-i18n="dir.consultar">Consultar por WhatsApp</span></a>')
+
+    pills = "".join(f'<em class="dir-c" data-i18n="dir.c.{c}">{n}</em>' for c, n in (("w", "En línea"), ("t", "Teléfono"), ("p", "Presencial")) if f.get(c))
+    nuestro = (f'<a class="dir-lo" href="{_atr(ficha_nuestra)}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> '
+               f'<span data-i18n="dir.logestionamos">Lo gestionamos nosotros</span></a>') if ficha_nuestra else ""
+    gratis_en_linea = f.get("max") == 0 and f.get("w")
+    diy = '<em class="dir-diy" data-i18n="dir.diy">Puedes hacerlo tú mismo en línea</em>' if gratis_en_linea else ""
+
+    # --- datos rápidos
+    costo_html = f'<b>{_atr(_dir_costo_corto(f))}</b>'
+    if fijo:
+        costo_html += (f'<small class="dt-nos"><span data-i18n="dir.nos">Con nosotros</span>: <b>{hon_total}</b> '
+                       f'<span class="dt-nos-d">({hon_base} <span data-i18n="dir.nos.mas">+ ITBIS</span>)</span></small>')
+    rapidos = (
+        f'<div class="dt-q"><small data-i18n="dir.costo">Costo oficial</small>{costo_html}</div>'
+        f'<div class="dt-q"><small data-i18n="dt.q.donde">Se hace</small><b>{_atr(_lista_es([c.capitalize() if i == 0 else c for i, c in enumerate(canales)]) or "Consulta la institución")}</b></div>'
+        f'<div class="dt-q"><small data-i18n="dt.q.inst">Institución</small><b>{_atr(sigla)}</b></div>'
+        f'<div class="dt-q dt-q-wa"><small data-i18n="dt.q.atencion">Nuestra atención</small><b data-i18n="dt.q.dias">Todos los días</b></div>')
+
+    # --- qué es
+    partes = [f"«{_atr(nombre)}» es un trámite del sector {_atr(f['s'])} que gestiona {_atr(institucion)}."]
+    if canales:
+        partes.append(f"Según el portal del Estado, se hace {_atr(_lista_es(canales))}.")
+    obj = _dir_objetivo(det)
+    if obj:
+        partes.append("Está dirigido a: " + _atr(_lista_es(obj)) + ".")
+    tipo = _dir_tipo_frase(det)
+    if tipo:
+        partes.append(_atr(tipo))
+    if f.get("w"):
+        exterior = ("Como se puede iniciar en línea, puedes empezarlo desde donde estés, incluso fuera del país. "
+                    "Si prefieres no hacerlo tú mismo, consúltanos por WhatsApp y te decimos si lo gestionamos por ti.")
+    else:
+        medio = _lista_es([c for c in canales]) or "con la institución"
+        exterior = (f"Este trámite se hace {_atr(medio)}. Si vives en el exterior, consúltanos por WhatsApp: te decimos si podemos "
+                    "gestionarlo por ti y qué necesitarías enviarnos.")
+    que_es = f'<p>{" ".join(partes)}</p><p class="dt-ext"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> {exterior}</p>'
+
+    # --- requisitos
+    reqs = _dir_requisitos(det)
+    if reqs:
+        bloque_req = '<ul class="dt-lista">' + "".join(f"<li>{_atr(r)}</li>" for r in reqs) + "</ul>"
+        nota_req = '<p class="dt-nota" data-i18n="dt.req.nota">Lista publicada por la institución en el portal del Estado. Pueden pedirte algo más según tu caso: confírmalo antes de empezar.</p>'
+    else:
+        bloque_req = (f'<p>El portal del Estado no publica una lista de requisitos para este trámite. Pregunta en {_atr(sigla)} qué piden en tu caso, '
+                      f'o consúltanos por WhatsApp y te ayudamos a averiguarlo.</p>')
+        nota_req = ""
+
+    # --- costo
+    tarifas = det.get("t", []) if f.get("min") is not None else []
+    filas = "".join(f"<li><span>{_atr(t[0])}</span><b>{_dop(t[1])}</b></li>" for t in tarifas)
+    bloque_costo = f'<p>Costo oficial de «{_atr(nombre)}», según el portal del Estado: {_atr(_dir_costo_oracion(f))}</p>'
+    if filas and not (f.get("min") == f.get("max") and len(tarifas) == 1):
+        bloque_costo += f'<ul class="dt-tarifas">{filas}</ul>'
+    if det.get("p"):
+        bloque_costo += f'<p class="dt-nota"><span data-i18n="dt.pago">Formas de pago publicadas</span>: {_atr(_lista_es([p.lower() for p in det["p"]]))}.</p>'
+    if fijo:
+        bloque_costo += (f'<p class="dt-nos-caja"><span data-i18n="dt.nuestro.hon">Si quieres que lo hagamos nosotros</span>: '
+                         f'<b>{hon_total}</b> ({hon_base} <span data-i18n="dir.nos.mas">+ ITBIS</span>).</p>')
+
+    # --- dónde y cómo
+    filas_d = []
+    if det.get("in"):
+        filas_d.append(f'<li><i class="fa-solid fa-building-columns" aria-hidden="true"></i><span>{_atr(det["in"])}</span></li>')
+    if det.get("di"):
+        filas_d.append(f'<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{_atr(det["di"])}</span></li>')
+    if det.get("te"):
+        tel = det["te"]
+        filas_d.append(f'<li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+1{_atr(tel)}">{_atr(_dir_tel(tel))}</a></li>' if len(tel) == 10
+                       else f'<li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>{_atr(tel)}</span></li>')
+    if det.get("we"):
+        filas_d.append(f'<li><i class="fa-solid fa-globe" aria-hidden="true"></i><a href="https://{_atr(det["we"])}" target="_blank" rel="noopener nofollow">{_atr(det["we"])}</a></li>')
+    if det.get("ho"):
+        a, b = det["ho"][0]
+        filas_d.append(f'<li><i class="fa-regular fa-clock" aria-hidden="true"></i><span><span data-i18n="dt.horario">Horario publicado</span>: {_hora12(a)} – {_hora12(b)}</span></li>')
+    enlace_directo = det.get("en", "")
+    directo = ""
+    if enlace_directo and "gob.do/servicios" not in enlace_directo:
+        directo = (f'<a class="dt-enlace" href="{_atr(enlace_directo)}" target="_blank" rel="noopener nofollow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> '
+                   f'<span data-i18n="dt.directo">Ir al servicio de la institución</span></a>')
+    bloque_donde = (f'<ul class="dt-datos">{"".join(filas_d)}</ul>' if filas_d else "") + (
+        f'<div class="dt-enlaces"><a class="dt-enlace" href="https://www.gob.do/servicios/{_atr(slug)}" target="_blank" rel="noopener nofollow">'
+        f'<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> <span data-i18n="dir.vergob">Ver en gob.do</span></a>{directo}</div>')
+
+    # --- nuestra oferta
+    cta = (f'<section class="dt-cta" id="hacemos"><div class="dt-cta-t"><h2 data-i18n="dt.cta.t">¿Quieres que lo hagamos nosotros?</h2>'
+           f'<p data-i18n="dt.cta.d">Consúltanos por WhatsApp. Te decimos si lo gestionamos, qué documentos hacen falta y cuánto cuesta nuestro servicio, antes de empezar.</p>'
+           f'<p class="dt-dias"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <b data-i18n="dt.cta.dias">Trabajamos todos los días</b></p>'
+           + (f'<p class="dt-cta-lo"><a href="{_atr(ficha_nuestra)}" data-i18n="dt.cta.ver">Ver cómo lo gestionamos</a></p>' if ficha_nuestra else "")
+           + f'</div>{boton_wa()}</section>')
+
+    # --- preguntas
+    faq = _dir_faq(f, det, hon_total, hon_base)
+    bloque_faq = "".join(f'<details class="dt-faq"><summary>{_atr(q)}</summary><p>{_atr(a)}</p></details>' for q, a in faq)
+
+    # --- relacionados
+    rel, vistos = [], {slug}
+    for grupo in (idx["inst"].get(f["i"], []), idx["sector"].get(f["s"], [])):
+        for g in grupo:
+            if g["slug"] not in vistos and len(rel) < 6:
+                vistos.add(g["slug"])
+                rel.append(g)
+    bloque_rel = ('<ul class="dt-rel">' + "".join(
+        f'<li><a href="/directorio/{_atr(g["slug"])}"><b>{_atr(g["n"])}</b><span>{_atr(g["i"])} · {_atr(_dir_costo_corto(g))}</span></a></li>' for g in rel) + "</ul>") if rel else ""
+
+    fecha = datos.get("actualizado", "")
+    try:
+        a_, m_, d_ = (int(x) for x in fecha.split("-"))
+        fecha_txt = f"{d_} de {_MESES[m_ - 1]} de {a_}"
+    except (ValueError, IndexError):
+        fecha_txt = fecha
+
+    main = f"""
+    <section class="bg-gradient-to-b from-slate-900 via-domBlue to-slate-900 text-white py-10 md:py-14 relative overflow-hidden">
+        <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative">
+            <nav class="breadcrumb" aria-label="breadcrumb"><a href="/" data-i18n="foot.inicio">Inicio</a><span>›</span><a href="/directorio" data-i18n="nav.directorio">Trámites del Estado</a><span>›</span><span>{_atr(sigla)}</span></nav>
+            <h1 class="dt-h1">{_atr(nombre)}</h1>
+            <p class="dt-sub">{_atr(institucion)}</p>
+            <p class="dt-etiquetas"><abbr class="dir-i">{_atr(sigla)}</abbr>{pills}{diy}{nuestro}</p>
+        </div>
+    </section>
+    <section class="dt-main">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="dt-rapidos">{rapidos}</div>
+            <div class="dt-cuerpo">
+                <article class="dt-sec"><h2 data-i18n="dt.que">¿Qué es y para quién es?</h2>{que_es}</article>
+                <article class="dt-sec" id="requisitos"><h2 data-i18n="dt.req">Requisitos</h2>{bloque_req}{nota_req}</article>
+                <article class="dt-sec" id="costo"><h2 data-i18n="dt.cuesta">¿Cuánto cuesta?</h2>{bloque_costo}</article>
+                <article class="dt-sec" id="donde"><h2 data-i18n="dt.donde">Dónde y cómo se hace</h2>{bloque_donde}</article>
+            </div>
+            {cta}
+            <section class="dt-sec dt-faqs"><h2 data-i18n="dt.faq">Preguntas frecuentes</h2>{bloque_faq}</section>
+            {f'<section class="dt-sec"><h2 data-i18n="dt.rel">Otros trámites que te pueden interesar</h2>{bloque_rel}</section>' if bloque_rel else ""}
+            <p class="dt-pie" id="dtFuente" data-fecha="{_atr(fecha)}">Fuente: portal del Estado (gob.do). Información verificada el {_atr(fecha_txt)}.</p>
+            <p class="dt-pie" data-i18n="dir.nombres">Los nombres de los trámites se muestran como los publica el Estado, en español.</p>
+            <p class="dt-pie" data-i18n="dir.aviso">Somos gestores independientes y no somos parte del Estado. Esta lista se basa en lo publicado en gob.do y puede cambiar: confirma siempre en la fuente oficial. Que un trámite aparezca aquí no significa que lo gestionemos: escríbenos y te lo confirmamos.</p>
+        </div>
+    </section>"""
+
+    migas = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": sitio + "/"},
+             {"@type": "ListItem", "position": 2, "name": "Trámites del Estado", "item": sitio + "/directorio"},
+             {"@type": "ListItem", "position": 3, "name": nombre, "item": url}]
+    grafo = [{"@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-DO",
+              "isPartOf": {"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD", "url": sitio + "/"},
+              **({"dateModified": fecha} if fecha else {})},
+             {"@type": "BreadcrumbList", "itemListElement": migas},
+             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    og_titulo = titulo if "TramitaFácil RD" in titulo else f"{titulo} | TramitaFácil RD"
+    imagen = f"{sitio}/assets/img/og-tramitafacil.png"
+    etiquetas = f"""
+    <link rel="canonical" href="{_atr(url)}">
+    <meta property="og:site_name" content="TramitaFácil RD">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_DO">
+    <meta property="og:url" content="{_atr(url)}">
+    <meta property="og:title" content="{_atr(og_titulo)}">
+    <meta property="og:description" content="{_atr(desc)}">
+    <meta property="og:image" content="{imagen}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="TramitaFácil RD · Todos tus trámites en un solo lugar">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{imagen}">
+    <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/")}</script>"""
+    html = _leer_html("directorio-tramite")
+    html = html.replace("@@TITULO@@", _atr(titulo), 1).replace("@@DESC@@", _atr(desc), 1)
+    html = html.replace("</title>", "</title>" + etiquetas, 1).replace("@@MAIN@@", main, 1)
+    return Response(html, mimetype="text/html")
 
 
 def _imagen_servicio(serv: dict | None, sitio: str) -> str:
@@ -3709,6 +4065,15 @@ def pagina_servicio(slug: str):
     return redirect("/servicios", 301)
 
 
+@app.get("/directorio/<slug>")
+def pagina_directorio_tramite(slug: str):
+    """Ficha informativa de un trámite del Estado: /directorio/solicitud-de-contrato-de-agua-potable-y-alcantarillado."""
+    resp = _directorio_ficha(slug)
+    if resp is None:
+        abort(404)
+    return resp
+
+
 @app.get("/cotizar/<slug>")
 def pagina_cotizar(slug: str):
     """Cotización de un trámite: precio detallado y datos del cliente. Página de uso, no de búsqueda (noindex)."""
@@ -3879,7 +4244,7 @@ def llms_txt():
         f"- [Guía para la diáspora]({sitio}/diaspora)",
         f"- [Preguntas frecuentes]({sitio}/preguntas)",
         f"- [Instituciones donde gestionamos]({sitio}/instituciones)",
-        f"- [Directorio de trámites del Estado (costo oficial y canales)]({sitio}/directorio)",
+        f"- [Directorio de trámites del Estado (costo oficial y canales)]({sitio}/directorio): cada trámite tiene su ficha en {sitio}/directorio/<trámite> con requisitos, costo y dónde se hace",
         f"- [Calculadoras (IPI, traspaso, costo de un trámite)]({sitio}/calculadora)",
         f"- [Casos reales]({sitio}/casos)",
         f"- [Rastrear una solicitud]({sitio}/rastreo)",

@@ -18,7 +18,7 @@
         secciones.forEach(sec => {
             $$('.dir-it', sec.el).forEach(el => {
                 const nombre = el.querySelector('.dir-n').textContent, inst = el.querySelector('.dir-i').textContent;
-                el.querySelector('.dir-acc').insertAdjacentHTML('afterbegin', '<a class="dir-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span></span></a>');
+                el.querySelector('.dir-acc').insertAdjacentHTML('beforeend', '<a class="dir-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span></span></a>');
                 items.push({ el, sec, nombre, inst, q: normal(nombre + ' ' + inst), c: el.dataset.c, g: el.dataset.g === '1', h: el.dataset.h === '1', hon: el.dataset.hon || '', wa: el.querySelector('.dir-wa') });
             });
         });
@@ -73,7 +73,7 @@
     function refrescarWa() {
         items.forEach(i => {
             i.wa.href = waLink(saludo(i.hon ? t('dir.wa.fijo', { tramite: i.nombre, inst: i.inst, hon: i.hon }) : t('dir.wa', { tramite: i.nombre, inst: i.inst })));
-            i.wa.lastElementChild.textContent = i.hon ? t('dir.pedir') : t('dir.consultar');
+            i.wa.lastElementChild.textContent = t('dir.consultar');
         });
     }
 
