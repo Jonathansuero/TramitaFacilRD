@@ -423,6 +423,7 @@
       <div><h4 class="foot-h" data-i18n="foot.paginas"></h4><ul class="foot-ul">
         <li><a href="/" data-i18n="foot.inicio"></a></li>
         <li><a href="/instituciones" data-i18n="nav.instituciones"></a></li>
+        <li><a href="/directorio" data-i18n="nav.directorio"></a></li>
         <li><a href="/calculadora" data-i18n="nav.calculadoras"></a></li>
         <li><a href="/diaspora" data-i18n="nav.diaspora"></a></li>
         <li><a href="/guias" data-i18n="nav.guias"></a></li>

@@ -3114,7 +3114,7 @@ GUIAS = {
                                                         "poderes_especiales"]},
 }
 
-PAGINAS = {"promo", "servicios", "servicio", "casos", "instituciones", "diaspora", "rastreo", "preguntas", "calculadora",
+PAGINAS = {"promo", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas", "calculadora",
            "nosotros", "privacidad", "terminos", "offline", "admin", "guias"} | {f"guia-{g}" for g in GUIAS}
 # 33200d87b13a122cdb2087cad4e581ff.txt: clave de IndexNow (Bing, Yandex…) para avisar a los buscadores de páginas nuevas
 INDEXNOW_KEY = "33200d87b13a122cdb2087cad4e581ff"
@@ -3129,7 +3129,7 @@ def _con_busqueda(destino: str) -> str:
 # ---------------------------------------------------------------- SEO
 # Cada página sale del servidor con su dirección oficial (canonical) y su vista previa para
 # WhatsApp/Facebook/Google (Open Graph). La página de cada servicio lleva su propio título y descripción.
-SEO_PAGINAS = {"index", "servicios", "servicio", "casos", "instituciones", "diaspora", "rastreo", "preguntas",
+SEO_PAGINAS = {"index", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas",
                "calculadora", "nosotros", "privacidad", "terminos"} | {f"diaspora-{c}" for c in
                ("nueva-york", "madrid", "miami", "boston", "barcelona")} | {"guias"} | {f"guia-{g}" for g in GUIAS}
 _html_cache: dict = {}
@@ -3383,6 +3383,119 @@ def _instituciones_estaticas(cat_: dict) -> str:
                    for i in cat_.get("instituciones", {}).values())
 
 
+# ---------------------------------------------------------------- Directorio de trámites del Estado
+# data/directorio_estado.json sale de tools/directorio_gobdo.py (lista pública de gob.do: solo nombre, institución, sector,
+# canales y costo oficial). Se escribe en el HTML para que Google y los asistentes de IA lo lean sin ejecutar JavaScript.
+_DIR_PRIORIDAD = ("Relaciones Exteriores", "Interior y Policía", "Hacienda", "Educación Superior, Ciencia y Tecnología",
+                  "Justicia", "Trabajo", "Vivienda, Hábitat y Edificaciones", "Obras Públicas y Comunicaciones",
+                  "Salud", "Educación", "Turismo")
+_MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+          "noviembre", "diciembre")
+_dir_cache: dict = {"mtime": 0, "datos": None}
+
+
+def _directorio_datos() -> dict:
+    ruta = BASE_DIR / "data" / "directorio_estado.json"
+    if not ruta.exists():
+        return {"actualizado": "", "servicios": []}
+    mtime = ruta.stat().st_mtime
+    if _dir_cache["mtime"] != mtime:
+        _dir_cache.update(mtime=mtime, datos=json.loads(ruta.read_text(encoding="utf-8")))
+    return _dir_cache["datos"]
+
+
+_dir_enl_cache: dict = {"mtime": 0, "datos": {}}
+
+
+def _directorio_enlaces() -> dict:
+    """Trámites de gob.do que nosotros gestionamos: {slug de gob.do: dirección de nuestra ficha}. Sale de data/directorio_enlaces.json."""
+    ruta = BASE_DIR / "data" / "directorio_enlaces.json"
+    if not ruta.exists():
+        return {}
+    mtime = max(ruta.stat().st_mtime, (BASE_DIR / "data" / "catalogo.json").stat().st_mtime)
+    if _dir_enl_cache["mtime"] != mtime:
+        servicios = catalogo().get("servicios", {})
+        mapa = json.loads(ruta.read_text(encoding="utf-8")).get("enlaces", {})
+        _dir_enl_cache.update(mtime=mtime, datos={g: f"/servicios/{servicios[sid]['slug']}" for g, sid in mapa.items() if sid in servicios})
+    return _dir_enl_cache["datos"]
+
+
+def _directorio_honorario() -> set:
+    """Trámites gratis y en línea donde cobramos un honorario fijo (lista revisada a mano: data/directorio_honorario.json)."""
+    ruta = BASE_DIR / "data" / "directorio_honorario.json"
+    if not ruta.exists():
+        return set()
+    return set(json.loads(ruta.read_text(encoding="utf-8")).get("tramites", []))
+
+
+def _dir_costo(f: dict) -> str:
+    mn, mx = f.get("min"), f.get("max")
+    if mn is None or mx is None:
+        return '<b class="dir-nd" data-i18n="dir.confirmar">Por confirmar</b>'
+    if mx == 0:
+        return '<b class="dir-gratis" data-i18n="dir.gratis">Gratis</b>'
+    if f.get("m"):   # varias tarifas (regular/expreso, foto, por documento…): sin un solo monto que mostrar
+        return '<b class="dir-nd" data-i18n="dir.varias">Varias tarifas</b>'
+    if mn == 0:
+        return '<b data-i18n="dir.varia">Según el caso</b>'
+    if mn == mx:
+        return f"<b>{_dop(mn)}</b>"
+    return f'<b><span data-i18n="dir.desde">Desde</span> {_dop(mn)}</b>'
+
+
+def _dir_item(f: dict, enlaces: dict | None = None, honorario: int = 0, itbis: float = 0) -> str:
+    canales = "".join(letra for letra, clave in (("w", "w"), ("t", "t"), ("p", "p")) if f.get(clave))
+    gratis = f.get("max") == 0
+    etiquetas = {"w": "En línea", "t": "Teléfono", "p": "Presencial"}
+    pills = "".join(f'<em class="dir-c" data-i18n="dir.c.{c}">{etiquetas[c]}</em>' for c in canales)
+    diy = '<em class="dir-diy" data-i18n="dir.diy">Puedes hacerlo tú mismo en línea</em>' if gratis and "w" in canales else ""
+    ficha = (enlaces or {}).get(f["slug"])
+    lo_hacemos = (f'<a class="dir-lo" href="{_atr(ficha)}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> '
+                  f'<span data-i18n="dir.logestionamos">Lo gestionamos nosotros</span></a>') if ficha else ""
+    # precio final (honorario + ITBIS, igual que el cotizador) y debajo cómo se compone
+    hon = (f'<small class="dir-nos-t" data-i18n="dir.nos">Con nosotros</small><b class="dir-nos">{_dop(honorario + round(honorario * itbis))}</b>'
+           f'<span class="dir-nos-d">{_dop(honorario)} <span data-i18n="dir.nos.mas">+ ITBIS</span></span>'
+           if honorario else "")
+    return (f'<li class="dir-it" data-c="{canales}" data-g="{int(gratis)}" data-h="{int(bool(ficha))}"'
+            f'{f" data-hon={chr(34)}{_dop(honorario)}{chr(34)}" if honorario else ""}><div class="dir-main">'
+            f'<strong class="dir-n">{_atr(f["n"])}</strong><span class="dir-sub"><abbr class="dir-i">{_atr(f["i"])}</abbr>{pills}{diy}</span></div>'
+            f'<div class="dir-costo"><small data-i18n="dir.costo">Costo oficial</small>{_dir_costo(f)}{hon}</div>'
+            f'<div class="dir-acc">{lo_hacemos}<a class="dir-gob" href="https://www.gob.do/servicios/{_atr(f["slug"])}" target="_blank" '
+            f'rel="noopener nofollow" data-i18n="dir.vergob">Ver en gob.do</a></div></li>')
+
+
+def _directorio_estatico(datos: dict) -> str:
+    enlaces = _directorio_enlaces()
+    fijos = _directorio_honorario()
+    cfg = catalogo().get("config", {})
+    monto, itbis = int(cfg.get("honorario_en_linea", 0) or 0), cfg.get("itbis", 0)
+    sectores: dict[str, list] = {}
+    for f in datos.get("servicios", []):
+        sectores.setdefault(f["s"], []).append(f)
+    orden = sorted(sectores, key=lambda n: (_DIR_PRIORIDAD.index(n) if n in _DIR_PRIORIDAD else len(_DIR_PRIORIDAD), -len(sectores[n]), n))
+    return "".join(
+        f'<details class="dir-sec" data-n="{_atr(n)}"><summary><span class="dir-sec-n">{_atr(n)}</span>'
+        f'<span class="dir-sec-c" data-total="{len(sectores[n])}">{len(sectores[n])}</span></summary>'
+        f'<ul class="dir-ul">{"".join(_dir_item(f, enlaces, monto if f["slug"] in fijos and f.get("max") == 0 else 0, itbis) for f in sectores[n])}</ul></details>' for n in orden)
+
+
+def _directorio_pagina(html: str) -> str:
+    datos = _directorio_datos()
+    lista = datos.get("servicios", [])
+    fecha = datos.get("actualizado", "")
+    try:
+        a, m, d = (int(x) for x in fecha.split("-"))
+        fecha_txt = f"{d} de {_MESES[m - 1]} de {a}"
+    except (ValueError, IndexError):
+        fecha_txt = fecha
+    html = _rellenar(html, "dirLista", _directorio_estatico(datos))
+    html = _rellenar(html, "dTot", str(len(lista)))
+    html = _rellenar(html, "dLinea", str(sum(1 for f in lista if f.get("w"))))
+    html = _rellenar(html, "dGratis", str(sum(1 for f in lista if f.get("max") == 0)))
+    html = _rellenar(html, "dFuente", f"Fuente: portal del Estado (gob.do). Información verificada el {fecha_txt}.")
+    return html.replace('id="dFuente"', f'id="dFuente" data-fecha="{_atr(fecha)}"', 1)
+
+
 def _imagen_servicio(serv: dict | None, sitio: str) -> str:
     """Foto del trámite para la vista previa al compartir; si no tiene, la imagen general de la marca."""
     if serv and serv.get("slug") and (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
@@ -3457,6 +3570,8 @@ def pagina(nombre: str, sid: str = ""):
         html = _rellenar(html, "faqContainer", _preguntas_estaticas(cat))
     elif nombre == "instituciones":
         html = _rellenar(html, "iGrid", _instituciones_estaticas(cat))
+    elif nombre == "directorio":
+        html = _directorio_pagina(html)
     url = sitio + ruta
     imagen = f"{sitio}/assets/img/og-tramitafacil.png"
     if nombre == "servicio" and serv and serv.get("slug") and \
@@ -3515,7 +3630,7 @@ def pagina(nombre: str, sid: str = ""):
 
 
 # Páginas públicas que llevan migas de pan y WebPage (las fichas y las guías ya tienen sus propios datos)
-PAGINAS_CON_MIGAS = {"calculadora", "casos", "diaspora", "diaspora-nueva-york", "diaspora-madrid", "diaspora-miami",
+PAGINAS_CON_MIGAS = {"calculadora", "casos", "diaspora", "directorio", "diaspora-nueva-york", "diaspora-madrid", "diaspora-miami",
                      "diaspora-boston", "diaspora-barcelona", "guias", "instituciones", "nosotros", "preguntas",
                      "privacidad", "rastreo", "servicios", "terminos"}
 
@@ -3764,6 +3879,7 @@ def llms_txt():
         f"- [Guía para la diáspora]({sitio}/diaspora)",
         f"- [Preguntas frecuentes]({sitio}/preguntas)",
         f"- [Instituciones donde gestionamos]({sitio}/instituciones)",
+        f"- [Directorio de trámites del Estado (costo oficial y canales)]({sitio}/directorio)",
         f"- [Calculadoras (IPI, traspaso, costo de un trámite)]({sitio}/calculadora)",
         f"- [Casos reales]({sitio}/casos)",
         f"- [Rastrear una solicitud]({sitio}/rastreo)",

@@ -6,16 +6,16 @@
    - /api/ nunca se guarda (solicitudes y rastreo siempre en vivo).
    VERSION la actualiza `python manage.py build`; al cambiar, los teléfonos reciben la nueva versión.
    ========================================================== */
-const VERSION = 'dbf7b96e1c';
+const VERSION = '3612a7dc26';
 const CACHE = `tramitafacil-${VERSION}`;
 const CACHE_EXT = 'tramitafacil-externos';
 
 const PRECACHE = [
-    './', './servicios', './casos', './instituciones', './diaspora',
+    './', './servicios', './casos', './instituciones', './directorio', './diaspora',
     './rastreo', './preguntas', './calculadora', './offline', './site.webmanifest',
     './assets/css/tailwind.css', './assets/css/styles.css',
     './assets/js/data.js', './assets/js/core.js', './assets/js/imagen.js', './assets/js/cotizador.js', './assets/js/script.js', './assets/js/mapa-data.js', './assets/js/mapa.js',
-    './assets/js/servicio.js', './assets/js/servicios.js', './assets/js/catalogo.js', './assets/js/casos.js', './assets/js/carrusel.js', './assets/js/instituciones.js', './assets/js/diaspora.js',
+    './assets/js/servicio.js', './assets/js/servicios.js', './assets/js/catalogo.js', './assets/js/casos.js', './assets/js/carrusel.js', './assets/js/instituciones.js', './assets/js/directorio.js', './assets/js/diaspora.js',
     './assets/js/rastreo.js', './assets/js/preguntas.js', './assets/js/calculadora.js',
     './assets/img/favicon.svg', './assets/img/favicon-32.png',
     './assets/img/app/icon-192.png', './assets/img/app/icon-512.png', './assets/img/app/apple-touch-icon.png'

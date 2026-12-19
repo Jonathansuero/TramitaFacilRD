@@ -11,9 +11,9 @@
         const n = tipo => ids.filter(i => D.instituciones[i].tipo === tipo).length;
         $('cPub').textContent = n('publica'); $('cPriv').textContent = n('privada'); $('cInt').textContent = n('internacional');
         $('iFiltros').innerHTML = ['todas', 'publica', 'privada', 'internacional'].map(k => `<button class="chip ${ui.tipo === k ? 'is-active' : ''}" data-tipo="${k}">${esc(t('instp.f.' + k))}</button>`).join('');
-        const q = normal(ui.q.trim());
+        const palabras = normal(ui.q.trim()).split(/\s+/).filter(Boolean);
         const list = ids.filter(i => { const it = D.instituciones[i], tr = tc('instituciones', i);
-            return (ui.tipo === 'todas' || it.tipo === ui.tipo) && (!q || normal(`${it.sigla} ${it.nombre} ${tr.nombre} ${tr.desc}`).includes(q)); });
+            return (ui.tipo === 'todas' || it.tipo === ui.tipo) && (!palabras.length || (txt => palabras.every(w => txt.includes(w)))(normal(`${it.sigla} ${it.nombre} ${tr.nombre} ${tr.desc}`))); });
         $('iGrid').innerHTML = list.length ? list.map((i, n) => { const tr = tc('instituciones', i), cnt = servDe(i).length;
             return `<button class="inst-row" data-inst="${i}" id="card-${i}" style="animation-delay:${n * 25}ms">
                 ${TF.instBadge(i)}

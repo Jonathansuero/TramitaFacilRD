@@ -1507,7 +1507,7 @@ def _por_whatsapp():
 def test_tramites_legales_con_abogado_en_el_catalogo():
     por_wa = _por_whatsapp()
     legales = {k: v for k, v in por_wa.items() if v["category"] == "legal_abogado"}
-    assert len(legales) == 25
+    assert len(legales) == 27
     assert CAT["categorias"]["legal_abogado"]["label"] == "Legal con abogado"
     for sid, s in por_wa.items():
         assert s["tax"] == 0 and s["fee"] == 0, sid   # sin precio publicado
@@ -1522,13 +1522,17 @@ def test_tramites_legales_con_abogado_en_el_catalogo():
 
 
 GESTORIA_POR_WHATSAPP = ["antecedentes_penales", "acta_matrimonio", "acta_defuncion",
-                         "declaracion_tardia_nacimiento", "menaje_casa_retorno", "vehiculo_retorno"]
+                         "declaracion_tardia_nacimiento", "menaje_casa_retorno", "vehiculo_retorno",
+                         "revalida_titulo_exterior", "licencia_construccion_mived",
+                         "correccion_datos_seguridad_social", "traslado_restos_mirex", "inversion_extranjera_prodominicana",
+                         "matricula_registro_mercantil", "rotulo_emblema_lema_onapi", "diploma_bachiller_minerd",
+                         "reclamacion_proconsumidor", "pension_sobrevivencia_dgjp", "pension_antiguedad_dgjp"]
 
 
 def test_tramites_de_gestoria_a_determinar_por_whatsapp(client):
     """Antecedentes penales, actas y retorno definitivo: sin precio publicado, pero sin el aviso de «abogado aliado»."""
     from calculos import con_abogado
-    assert len(_por_whatsapp()) == 25 + len(GESTORIA_POR_WHATSAPP)
+    assert len(_por_whatsapp()) == 27 + len(GESTORIA_POR_WHATSAPP)
     assert CAT["instituciones"]["dga"]["sigla"] == "DGA"
     for sid in GESTORIA_POR_WHATSAPP:
         s = CAT["servicios"][sid]
@@ -1811,3 +1815,67 @@ def test_una_sola_ficha_de_empresa_y_un_solo_faqpage_por_pagina(client):
         assert len(ids) == len(set(ids)), ruta                                   # ningún nodo repetido
         assert sum(n["@type"] == "FAQPage" for n in nodos) <= 1, ruta
         assert sum(n["@type"] == "ProfessionalService" for n in nodos) <= 1, ruta
+
+
+# ------------------------------------------------ directorio de trámites del Estado (/directorio)
+def test_directorio_de_tramites_del_estado(client):
+    """La lista de gob.do sale escrita en el HTML (Google y los asistentes de IA no ejecutan JavaScript)."""
+    import json as _json
+    datos = _json.loads((Path(__file__).resolve().parent.parent / "data" / "directorio_estado.json").read_text(encoding="utf-8"))
+    r = client.get("/directorio")
+    assert r.status_code == 200
+    h = r.get_data(as_text=True)
+    assert 'rel="canonical" href="https://tramitafacilrd.com/directorio"' in h
+    assert h.count('class="dir-it"') == len(datos["servicios"]) >= 600
+    # cada trámite enlaza a su fuente oficial, sin copiar la descripción del portal
+    assert h.count('href="https://www.gob.do/servicios/') == len(datos["servicios"])
+    assert "Gratis" in h and "Costo oficial" in h and "Ver en gob.do" in h
+    # lo que no ofrecemos no aparece (armas de fuego, visas diplomáticas)
+    assert "Armas de Fuego" not in h and "DIPLOMÁTICAS" not in h
+    # el aviso deja claro que no somos el Estado
+    assert "no somos parte del Estado" in h
+    assert client.get("/directorio.html").status_code == 301
+    # aparece en el mapa del sitio, en llms.txt y en el pie de página
+    assert "/directorio</loc>" in (Path(__file__).resolve().parent.parent / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/directorio)" in client.get("/llms.txt").get_data(as_text=True)
+
+
+def test_directorio_marca_los_tramites_que_gestionamos(client):
+    """Los trámites del Estado que TramitaFácil gestiona llevan «Lo gestionamos nosotros» y enlazan a su ficha; sin enlaces rotos."""
+    import json
+    mapa = json.loads((Path(__file__).resolve().parents[1] / "data" / "directorio_enlaces.json").read_text(encoding="utf-8"))["enlaces"]
+    directorio = {f["slug"] for f in json.loads((Path(__file__).resolve().parents[1] / "data" / "directorio_estado.json").read_text(encoding="utf-8"))["servicios"]}
+    assert len(mapa) >= 40
+    for gob, sid in mapa.items():
+        assert gob in directorio, gob            # el trámite sigue existiendo en gob.do
+        assert sid in CAT["servicios"], sid       # y apunta a un servicio real
+    cuerpo = client.get("/directorio").get_data(as_text=True)
+    assert cuerpo.count('class="dir-lo"') == len(mapa) and "Lo gestionamos nosotros" in cuerpo
+    assert f'href="/servicios/{CAT["servicios"]["pension_sobrevivencia_dgjp"]["slug"]}"' in cuerpo
+    assert 'data-f="hacemos"' not in cuerpo       # el filtro lo pinta el JavaScript, la lista ya viene escrita
+
+
+def test_honorario_fijo_en_tramites_gratis_y_en_linea(client):
+    """Trámites gratis del Estado que se hacen en línea: honorario fijo (config.honorario_en_linea) + ITBIS, en el directorio y en el NSS."""
+    import json
+    raiz = Path(__file__).resolve().parents[1] / "data"
+    lista = json.loads((raiz / "directorio_honorario.json").read_text(encoding="utf-8"))["tramites"]
+    directorio = {f["slug"]: f for f in json.loads((raiz / "directorio_estado.json").read_text(encoding="utf-8"))["servicios"]}
+    assert CAT["config"]["honorario_en_linea"] == 990 and len(lista) >= 10
+    for slug in lista:   # solo trámites que el portal marca gratis y en línea
+        assert slug in directorio and directorio[slug]["max"] == 0 and directorio[slug]["w"], slug
+    cuerpo = client.get("/directorio").get_data(as_text=True)
+    assert cuerpo.count('data-hon="RD$ 990"') == len(lista) and cuerpo.count('class="dir-nos"') == len(lista)
+    assert cuerpo.count('<b class="dir-nos">RD$ 1,168</b>') == len(lista) and "RD$ 990 <span" in cuerpo   # 990 + 18 % de ITBIS
+    assert "+ ITBIS" in cuerpo and "Con nosotros" in cuerpo
+    # el NSS (gratis y en línea) tiene precio fijo: 990 + 18 % de ITBIS (178)
+    nss = CAT["servicios"]["nss_seguridad_social"]
+    assert nss["fee"] == 990 and nss["tax"] == 0 and not nss.get("por_whatsapp")
+    r = client.post("/api/cotizar", json={"servicio": "nss_seguridad_social", "moneda": "DOP"})
+    assert r.status_code == 200 and r.json["total_dop"] == 1168 and r.json["itbis"] == 178 and r.json["honorarios"] == 990
+
+
+def test_directorio_sin_datos_no_falla(client, monkeypatch):
+    import app as _app
+    monkeypatch.setattr(_app, "_directorio_datos", lambda: {"actualizado": "", "servicios": []})
+    assert client.get("/directorio").status_code == 200

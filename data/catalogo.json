@@ -29,7 +29,8 @@
       "es",
       "en",
       "fr"
-    ]
+    ],
+    "honorario_en_linea": 990
   },
   "paises": {
     "rd": {
@@ -6069,6 +6070,825 @@
         "traspaso_vehicular",
         "duplicado_matricula"
       ]
+    },
+    "nss_seguridad_social": {
+      "title": "Número de Seguridad Social (NSS)",
+      "slug": "numero-de-seguridad-social-nss",
+      "tax": 0,
+      "fee": 990,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Solicitud del Número de Seguridad Social (NSS) ante la DIDA, aunque vivas fuera de RD.",
+      "incluye": [
+        "Revisión de tu nombre y de tu cédula antes de solicitarlo, para evitar rechazos",
+        "Solicitud del NSS ante la DIDA",
+        "Si no puedes ir a RD, te orientamos con el poder de autorización que pide el Estado (el poder se cotiza aparte)",
+        "Te enviamos por WhatsApp el NSS asignado",
+        "El Estado no cobra este trámite: pagas solo nuestro honorario más ITBIS, y lo ves antes de confirmar",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "dida"
+      ],
+      "seo_titulo": "Número de Seguridad Social (NSS) desde el exterior",
+      "seo": "Pedimos tu Número de Seguridad Social (NSS) ante la DIDA, aunque vivas fuera de RD, con poder de autorización si hace falta. Honorario fijo.",
+      "intro": "El Número de Seguridad Social (NSS) es el número con el que una persona queda inscrita en la base de datos del Sistema Dominicano de Seguridad Social (SDSS). Si vas a regresar a vivir o a trabajar en República Dominicana, o si un familiar lo necesita, conviene tenerlo en regla. Pedirlo desde el exterior suele ser complicado, y por eso lo gestionamos por ti.",
+      "como": [
+        "Nos escribes por WhatsApp con tu nombre completo y una foto de tu cédula.",
+        "Revisamos tus datos. Si estás fuera del país, te decimos cómo preparar el poder de autorización que permite que otra persona lo solicite por ti.",
+        "Lo solicitamos ante la DIDA y te avisamos por WhatsApp cuando tengamos el número."
+      ],
+      "entrega": "Te enviamos por WhatsApp el NSS asignado y te avisamos de cualquier observación de la DIDA.",
+      "faq": [
+        {
+          "q": "¿Qué es el NSS?",
+          "a": "Es el número con el que una persona queda inscrita en la base de datos del Sistema Dominicano de Seguridad Social (SDSS)."
+        },
+        {
+          "q": "¿Quién puede pedirlo?",
+          "a": "Según el portal del Estado, los dominicanos y los residentes legales. Si se trata de un menor u otro caso especial, escríbenos y te decimos qué corresponde."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Según el portal del Estado, solicitar el NSS no tiene costo oficial, así que pagas solo nuestro honorario más ITBIS. Lo ves completo en el cotizador antes de confirmar. El poder, si hace falta, se cotiza aparte."
+        },
+        {
+          "q": "¿Puedo pedirlo si vivo fuera de RD?",
+          "a": "Sí. Según los requisitos publicados por el Estado, si lo solicita otra persona hace falta un poder de autorización o representación y la copia de tu cédula. Te orientamos con el poder, que se cotiza aparte."
+        }
+      ],
+      "relacionados": [
+        "poderes_especiales",
+        "acta_nacimiento",
+        "declaracion_jurada"
+      ]
+    },
+    "revalida_titulo_exterior": {
+      "title": "Reválida y Homologación de Título del Exterior (UASD)",
+      "slug": "revalida-de-titulo-del-exterior",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "academicos",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Equivalencia en la UASD de tu título universitario obtenido en el exterior, con el expediente y las legalizaciones listos.",
+      "incluye": [
+        "Lista de los documentos que pide la UASD, revisada contigo según tu caso",
+        "Orientación sobre las legalizaciones de cada documento: en el país donde estudiaste, en el consulado dominicano, en la Cancillería (MIREX) y en el MESCYT",
+        "Armado del expediente completo antes de presentarlo",
+        "Presentación de la solicitud y seguimiento ante la UASD",
+        "Si algún documento no está en español, te orientamos con la traducción oficial (se cotiza aparte)",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "uasd",
+        "mescyt",
+        "mirex",
+        "consulados_rd"
+      ],
+      "seo_titulo": "Reválida de título del exterior en la UASD",
+      "seo": "Preparamos tu expediente de reválida de título del exterior y lo presentamos ante la UASD, con las legalizaciones listas. Cotizamos por WhatsApp.",
+      "intro": "Si estudiaste una carrera fuera de República Dominicana y quieres que tu título se reconozca en el país, la UASD ofrece la reválida y la homologación. El expediente pide muchos documentos legalizados: en el país donde estudiaste, en el consulado dominicano, en la Cancillería y en el MESCYT. Te ayudamos a armarlo completo para que no tengas que repetir pasos.",
+      "como": [
+        "Nos cuentas por WhatsApp qué título tienes, de qué universidad y de qué país, y qué documentos ya tienes.",
+        "Revisamos qué falta, te decimos cómo legalizar cada documento y armamos el expediente.",
+        "Lo presentamos en la UASD y te avisamos por WhatsApp de cada paso, incluidos los exámenes si la universidad los pide."
+      ],
+      "entrega": "Te mantenemos informado por WhatsApp hasta que la UASD responda tu solicitud, y te avisamos si te piden exámenes u otros documentos.",
+      "faq": [
+        {
+          "q": "¿La reválida y la homologación son lo mismo?",
+          "a": "Para la UASD, ambas son la equivalencia entre un título del exterior y el título dominicano que le corresponde, previa aprobación de los exámenes requeridos."
+        },
+        {
+          "q": "¿Me garantizan que reconozcan mi título?",
+          "a": "No. La decisión es de la universidad y puede incluir exámenes. Nosotros preparamos y presentamos tu expediente completo y te acompañamos en el proceso."
+        },
+        {
+          "q": "¿Qué documentos piden?",
+          "a": "Entre otros: carta de solicitud, cédula o pasaporte, récord de notas y copia del título legalizados, pénsum y programas de las materias sellados por tu universidad, acta de nacimiento y certificación de no antecedentes judiciales legalizadas, fotos y el formulario con el pago del trámite. La lista exacta la confirmamos en tu caso."
+        },
+        {
+          "q": "¿Esto me permite ejercer mi profesión en RD?",
+          "a": "Para ejercer algunas profesiones hay otros requisitos, como el exequátur. Te orientamos sobre cuál aplica a tu carrera."
+        }
+      ],
+      "relacionados": [
+        "legalizacion_mescyt",
+        "apostilla_documentos",
+        "traduccion_documentos"
+      ]
+    },
+    "licencia_construccion_mived": {
+      "title": "Licencia de Construcción para Obra Nueva (MIVED)",
+      "slug": "licencia-de-construccion-para-obra-nueva",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "inmobiliario",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Presentación del expediente de la licencia de construcción de una obra nueva ante el MIVED, en coordinación con tu arquitecto o ingeniero.",
+      "incluye": [
+        "Revisión de que el expediente tenga lo que pide el MIVED: título, plano catastral, no objeción de uso de suelo del ayuntamiento, planos y estudios",
+        "Orientación sobre los permisos adicionales que pueden aplicar (Turismo y Medio Ambiente)",
+        "Presentación de la solicitud y seguimiento ante el MIVED",
+        "Coordinación con tu arquitecto o ingeniero (los planos y estudios los prepara el profesional, no TramitaFácil RD)",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "mived"
+      ],
+      "seo_titulo": "Licencia de construcción para obra nueva (MIVED)",
+      "seo": "Presentamos tu expediente de licencia de construcción para obra nueva ante el MIVED, en coordinación con tu arquitecto o ingeniero. Te cotizamos por WhatsApp.",
+      "intro": "Si vas a construir en República Dominicana, la licencia de construcción valida que tu proyecto cumple las normas del país. El expediente lleva documentos del terreno, planos aprobados por el ayuntamiento y estudios técnicos. Desde el exterior es difícil darle seguimiento, y por eso lo presentamos y lo seguimos por ti, junto con tu arquitecto o ingeniero.",
+      "como": [
+        "Nos cuentas del proyecto por WhatsApp: dónde está el terreno, qué vas a construir y qué documentos tienes.",
+        "Revisamos qué falta del expediente y lo coordinamos con tu arquitecto o ingeniero.",
+        "Presentamos la solicitud ante el MIVED y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp el estado de tu solicitud y cualquier observación del MIVED.",
+      "faq": [
+        {
+          "q": "¿Ustedes hacen los planos?",
+          "a": "No. Los planos y los estudios técnicos los prepara un arquitecto o ingeniero. Si todavía no tienes uno, cuéntanoslo y vemos cómo ayudarte."
+        },
+        {
+          "q": "¿Qué documentos piden?",
+          "a": "Según el portal del Estado: copia del título de propiedad y del plano catastral, la no objeción de uso de suelo del ayuntamiento, planos arquitectónicos aprobados por el ayuntamiento, planos técnicos (estructurales, hidrosanitarios y eléctricos), estudio geotécnico y memorias de cálculo. Según el proyecto, también pueden pedir la no objeción de Turismo o la autorización ambiental."
+        },
+        {
+          "q": "¿Garantizan que aprueben la licencia?",
+          "a": "No. El MIVED evalúa si el proyecto cumple las normas. Nosotros revisamos que el expediente esté completo antes de presentarlo."
+        },
+        {
+          "q": "¿Puedo hacerlo viviendo fuera de RD?",
+          "a": "Muchos pasos se pueden coordinar a distancia. Por WhatsApp te decimos cuáles, según tu caso."
+        }
+      ],
+      "relacionados": [
+        "estado_juridico_inmueble",
+        "compra_segura_inmueble",
+        "poderes_especiales"
+      ]
+    },
+    "compraventa_inmueble_abogado": {
+      "title": "Compraventa de Inmueble: Contrato y Transferencia",
+      "slug": "compraventa-de-inmueble-contrato-y-transferencia",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Contrato de compraventa y transferencia del inmueble a tu nombre, con un abogado aliado.",
+      "incluye": [
+        "Revisión del estado jurídico del inmueble antes de firmar",
+        "Redacción o revisión del contrato de compraventa por un abogado aliado",
+        "Firma del contrato ante notario",
+        "Pago de los impuestos de la transferencia y depósito del expediente en el Registro de Títulos",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "notarios",
+        "ji",
+        "dgii"
+      ],
+      "seo_titulo": "Compraventa de inmueble en RD desde el exterior",
+      "seo": "Un abogado aliado prepara el contrato de compraventa y la transferencia del inmueble, aunque vivas fuera de RD. Te cotizamos por WhatsApp.",
+      "intro": "Comprar o vender un inmueble en República Dominicana exige un contrato bien hecho, impuestos pagados y la transferencia inscrita en el Registro de Títulos. Si vives fuera, depender de terceros para cada paso es un riesgo. Un abogado aliado revisa y prepara el contrato, y nosotros coordinamos los pasos y te avisamos por WhatsApp.",
+      "como": [
+        "Nos escribes por WhatsApp con los datos del inmueble, de la otra parte y del precio acordado.",
+        "El abogado aliado revisa el estado jurídico del inmueble, prepara o revisa el contrato y te explica los pasos y los impuestos que corresponden.",
+        "Si decides seguir, firmas (tú o quien autorices con un poder) y presentamos el expediente de la transferencia. Cada paso se cotiza antes de empezar."
+      ],
+      "entrega": "Recibes por WhatsApp copia de los documentos firmados y el avance de cada paso de la transferencia.",
+      "faq": [
+        {
+          "q": "¿Es lo mismo que la compra segura?",
+          "a": "No. La compra segura revisa el negocio antes de que pagues. Este servicio prepara el contrato y la transferencia. Se pueden pedir juntos."
+        },
+        {
+          "q": "¿Puedo hacerlo viviendo fuera?",
+          "a": "Sí. Con un poder especial puedes autorizar a alguien para firmar y gestionar por ti. Te orientamos con el poder, que se cotiza aparte."
+        },
+        {
+          "q": "¿Qué impuestos se pagan?",
+          "a": "Depende de cada caso y de los valores del inmueble. El abogado te explica los impuestos y las tasas antes de empezar, y los cotizamos por separado."
+        },
+        {
+          "q": "¿Me garantizan la transferencia?",
+          "a": "No prometemos plazos ni resultados: dependen del Registro de Títulos y de que los documentos estén en orden. Nos encargamos de depositar el expediente y darle seguimiento."
+        }
+      ],
+      "relacionados": [
+        "compra_segura_inmueble",
+        "estado_juridico_inmueble",
+        "poderes_especiales"
+      ]
+    },
+    "cuentas_seguros_fallecido_abogado": {
+      "title": "Cuentas Bancarias y Seguros de una Persona Fallecida",
+      "slug": "cuentas-bancarias-y-seguros-de-una-persona-fallecida",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Un abogado aliado te orienta y presenta la reclamación ante el banco o la aseguradora.",
+      "incluye": [
+        "Orientación de un abogado aliado sobre qué documentos piden el banco o la aseguradora en tu caso",
+        "Preparación y presentación de la reclamación",
+        "Si hace falta determinar herederos, te lo explicamos y se cotiza aparte",
+        "El acta de defunción y otros documentos que se necesiten se cotizan aparte",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "bancos",
+        "jce"
+      ],
+      "seo_titulo": "Cobrar cuentas y seguros de un fallecido en RD",
+      "seo": "Un abogado aliado te orienta y presenta la reclamación de cuentas y seguros de un familiar fallecido en RD, aunque vivas fuera. Cotiza por WhatsApp.",
+      "intro": "Cuando fallece un familiar, las cuentas bancarias y los seguros no se liberan solos: cada entidad pide sus propios documentos. Si vives fuera de República Dominicana, es difícil saber qué piden y dónde presentarlos. Un abogado aliado revisa tu caso y nosotros coordinamos la reclamación y te avisamos por WhatsApp.",
+      "como": [
+        "Nos escribes por WhatsApp con lo que sabes: el nombre de la persona fallecida, el banco o la aseguradora y quién eres respecto a ella.",
+        "El abogado aliado revisa tu caso y te dice qué documentos hacen falta y si conviene determinar herederos primero.",
+        "Preparamos y presentamos la reclamación y te avisamos por WhatsApp de cada paso. Cada paso se cotiza antes de empezar."
+      ],
+      "entrega": "Recibes por WhatsApp la respuesta de la entidad y los pasos que siguen.",
+      "faq": [
+        {
+          "q": "¿Qué documentos piden normalmente?",
+          "a": "Depende del banco o de la aseguradora. Con frecuencia piden el acta de defunción y documentos que prueben que eres heredero o beneficiario. El abogado te dice la lista exacta de tu caso."
+        },
+        {
+          "q": "¿Necesito declarar herederos primero?",
+          "a": "A veces sí, según la entidad y el monto. El abogado lo evalúa en tu caso y, si hace falta, te lo cotizamos aparte."
+        },
+        {
+          "q": "¿Me garantizan que voy a cobrar?",
+          "a": "No. La decisión es del banco o de la aseguradora y depende de los documentos y de tu derecho a reclamar. Nosotros preparamos y presentamos tu reclamación."
+        },
+        {
+          "q": "¿Puedo hacerlo viviendo fuera?",
+          "a": "Sí. En los pasos que lo requieran, puedes autorizar a alguien con un poder. Te orientamos y el poder se cotiza aparte."
+        }
+      ],
+      "relacionados": [
+        "acta_defuncion",
+        "determinacion_herederos",
+        "sucesion_impuesto"
+      ]
+    },
+    "correccion_datos_seguridad_social": {
+      "title": "Corrección de Datos en la Seguridad Social (DIDA)",
+      "slug": "correccion-de-datos-en-la-seguridad-social-dida",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Corrección de errores en tu nombre, fecha de nacimiento u otros datos de la Seguridad Social, aunque vivas fuera de RD.",
+      "incluye": [
+        "Revisión de qué datos están mal en tu registro de la Seguridad Social: nombre, apellidos, fecha de nacimiento, sexo u otros",
+        "Preparación de la solicitud de corrección ante la DIDA",
+        "Si no puedes ir a RD, te orientamos con el poder de representación que pide la DIDA (el poder se cotiza aparte)",
+        "Seguimiento hasta que la DIDA responda",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "dida"
+      ],
+      "seo_titulo": "Corregir datos en la Seguridad Social (DIDA)",
+      "seo": "Corregimos errores en tu nombre, fecha de nacimiento u otros datos de la Seguridad Social ante la DIDA, aunque vivas fuera de RD. Cotiza por WhatsApp.",
+      "intro": "Un error en tu nombre, tus apellidos o tu fecha de nacimiento en la base del Sistema Dominicano de Seguridad Social (SDSS) puede darte problemas al afiliarte, al cobrar un beneficio o al hacer otros trámites. La DIDA gestiona la corrección de esos datos. Si vives fuera de RD, nos encargamos de prepararla y de darle seguimiento.",
+      "como": [
+        "Nos escribes por WhatsApp con una foto de tu cédula y nos dices qué dato está mal.",
+        "Revisamos tu caso y preparamos la solicitud. Si estás fuera del país, te decimos cómo preparar el poder de representación.",
+        "La presentamos ante la DIDA y te avisamos por WhatsApp cuando responda."
+      ],
+      "entrega": "Te avisamos por WhatsApp cuando la DIDA responda a tu solicitud y te decimos qué sigue.",
+      "faq": [
+        {
+          "q": "¿Qué datos se pueden corregir?",
+          "a": "Según el portal del Estado, errores, incongruencias o cambios en datos generales, como el nombre, los apellidos, la fecha de nacimiento y el sexo."
+        },
+        {
+          "q": "¿Qué documentos piden?",
+          "a": "Copia de tu cédula y, si lo gestiona otra persona, un poder de representación. Si en tu caso hace falta algo más, te lo decimos antes de empezar."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "La DIDA no cobra por corregir tus datos, según el portal del Estado. Nuestro honorario por prepararlo y darle seguimiento te lo decimos por WhatsApp antes de empezar."
+        },
+        {
+          "q": "¿Y si el error viene de mi acta de nacimiento?",
+          "a": "A veces el error viene del acta. En ese caso puede hacer falta rectificarla primero. Te orientamos según tu caso."
+        }
+      ],
+      "relacionados": [
+        "nss_seguridad_social",
+        "rectificacion_actas_jce",
+        "poderes_especiales"
+      ]
+    },
+    "traslado_restos_mirex": {
+      "title": "Traslado de Restos de un Dominicano Fallecido en el Exterior (MIREX)",
+      "slug": "traslado-de-restos-desde-el-exterior-mirex",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Preparamos y presentamos la solicitud de asistencia al MIREX para el traslado de los restos de un familiar fallecido en el exterior.",
+      "incluye": [
+        "Redacción de la comunicación dirigida al Ministro de Relaciones Exteriores",
+        "Revisión de los documentos que pide el MIREX: cédula, acta de nacimiento y pasaporte u otro documento que sustente la petición",
+        "Presentación de la solicitud y seguimiento ante el MIREX",
+        "Coordinación con los familiares en RD y en el exterior para que nadie repita pasos",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "mirex",
+        "consulados_rd"
+      ],
+      "seo_titulo": "Traslado de restos desde el exterior a RD (MIREX)",
+      "seo": "Preparamos y presentamos al MIREX la solicitud para el traslado de los restos de un dominicano fallecido en el exterior. Te cotizamos por WhatsApp.",
+      "intro": "Perder a un familiar lejos de casa es muy duro, y los trámites no deberían sumar más peso. Cuando un dominicano fallece en el extranjero, su familia puede pedir al Ministerio de Relaciones Exteriores (MIREX) asistencia para tramitar y agilizar el traslado de los restos al país. Preparamos la solicitud y los documentos, y les damos seguimiento.",
+      "como": [
+        "Nos escribes por WhatsApp con los datos de la persona fallecida, el país donde ocurrió y quién hace la solicitud.",
+        "Preparamos la carta dirigida al Ministro y reunimos los documentos: copia de la cédula, del acta de nacimiento y del pasaporte u otro documento que sustente la petición.",
+        "Presentamos la solicitud ante el MIREX y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp la respuesta del MIREX y los pasos que siguen. Si nos autorizas, coordinamos con los familiares en RD.",
+      "faq": [
+        {
+          "q": "¿Qué hace el MIREX en un traslado de restos?",
+          "a": "Según el portal del Estado, asiste a la familia en el trámite y en la agilización del traslado al país de los restos de un dominicano fallecido en el extranjero."
+        },
+        {
+          "q": "¿Qué documentos piden?",
+          "a": "Una comunicación dirigida al Ministro de Relaciones Exteriores, copia de la cédula, copia del acta de nacimiento y copia del pasaporte o de otro documento que sustente la petición."
+        },
+        {
+          "q": "¿Ustedes se encargan de la funeraria y del transporte?",
+          "a": "No. Preparamos y damos seguimiento a la solicitud ante el MIREX. La funeraria y el transporte se contratan y se coordinan aparte."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "El portal del Estado no indica un costo oficial por la asistencia del MIREX. Nuestro honorario por preparar la solicitud y darle seguimiento te lo decimos por WhatsApp antes de empezar. La funeraria y el transporte se cotizan aparte."
+        }
+      ],
+      "relacionados": [
+        "acta_defuncion",
+        "apostilla_documentos",
+        "poderes_especiales"
+      ]
+    },
+    "inversion_extranjera_prodominicana": {
+      "title": "Registro de Inversión Extranjera (ProDominicana)",
+      "slug": "registro-de-inversion-extranjera-prodominicana",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "empresas",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Registro ante ProDominicana de los aportes que haces desde el exterior al capital de tu empresa en RD.",
+      "incluye": [
+        "Revisión de tu caso: quién aporta, cuánto y a qué empresa en RD",
+        "Lista de los documentos que pide ProDominicana según tu caso",
+        "Preparación y presentación de la solicitud de registro",
+        "Seguimiento hasta que ProDominicana responda",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "prodominicana"
+      ],
+      "seo_titulo": "Registro de inversión extranjera en RD (ProDominicana)",
+      "seo": "Registramos ante ProDominicana tus aportes desde el exterior al capital de tu empresa en RD, seas extranjero o dominicano residente fuera.",
+      "intro": "Si inviertes desde el exterior en una empresa que opera en República Dominicana, esos aportes se pueden registrar oficialmente ante ProDominicana, según la Ley de Inversión Extranjera 16-95. El registro aplica a extranjeros y también a dominicanos que viven en el exterior. Te ayudamos a preparar la solicitud y a darle seguimiento.",
+      "como": [
+        "Nos escribes por WhatsApp contándonos quién aporta, de qué país viene el dinero y a qué empresa en RD va.",
+        "Revisamos tu caso, te damos la lista de documentos y preparamos la solicitud.",
+        "La presentamos ante ProDominicana y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp cuando ProDominicana responda a tu solicitud.",
+      "faq": [
+        {
+          "q": "¿Qué es el registro de inversión extranjera?",
+          "a": "Es el registro oficial de los aportes que vienen del exterior y pasan a formar parte del capital de una empresa que opera en RD, según la Ley 16-95 y su reglamento."
+        },
+        {
+          "q": "¿Los dominicanos que viven fuera pueden registrarlo?",
+          "a": "Sí. Según el portal del Estado, también aplica a dominicanos residentes en el exterior que aportan capital a una empresa en el país."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Según el portal del Estado, ProDominicana no cobra por registrar la inversión. Nuestro honorario por armar y presentar la solicitud te lo decimos por WhatsApp antes de empezar."
+        },
+        {
+          "q": "¿Esto me da beneficios fiscales?",
+          "a": "No lo prometemos. Registrar la inversión es un trámite; los beneficios dependen de la ley y de tu caso, y te conviene confirmarlos con tu contador o tu abogado."
+        }
+      ],
+      "relacionados": [
+        "constitucion_empresas",
+        "registro_empresa_onapi",
+        "apostilla_documentos"
+      ]
+    },
+    "matricula_registro_mercantil": {
+      "title": "Matrícula en el Registro Mercantil (Cámara de Comercio)",
+      "slug": "matricula-en-el-registro-mercantil",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "empresas",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Inscripción de tu empresa o negocio en el Registro Mercantil de la Cámara de Comercio y entrega de tu certificado.",
+      "incluye": [
+        "Revisión de que tengas lo que pide la Cámara: formulario, documentos de identidad, certificados de ONAPI y de la DGII, y domicilio en su jurisdicción",
+        "Preparación del acto y de los documentos que se depositan",
+        "Presentación del expediente y seguimiento ante la Cámara",
+        "Entrega de tu certificado del Registro Mercantil",
+        "La cotización te llega por WhatsApp antes de empezar: la tarifa de la Cámara (que depende del capital), los certificados y nuestro honorario, por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "camara",
+        "onapi",
+        "dgii"
+      ],
+      "seo_titulo": "Matrícula en el Registro Mercantil (Cámara de Comercio)",
+      "seo": "Armamos y presentamos tu expediente de matrícula en el Registro Mercantil de la Cámara de Comercio, aunque vivas fuera de RD. Cotiza por WhatsApp.",
+      "intro": "La matrícula en el Registro Mercantil es la inscripción, por primera vez, de una persona física o de una sociedad en la Cámara de Comercio; con ella recibes tu certificado del Registro Mercantil. El expediente pide varios documentos y sellos, y la tarifa depende del capital. Te ayudamos a armarlo completo para evitar devoluciones.",
+      "como": [
+        "Nos escribes por WhatsApp con los datos de tu negocio o sociedad y su capital.",
+        "Revisamos qué falta, te damos la lista de documentos y preparamos el expediente.",
+        "Lo depositamos en la Cámara y te avisamos por WhatsApp hasta la entrega de tu certificado."
+      ],
+      "entrega": "Te entregamos tu certificado del Registro Mercantil o te avisamos por WhatsApp de cualquier observación de la Cámara.",
+      "faq": [
+        {
+          "q": "¿Qué es la matrícula mercantil?",
+          "a": "Según el portal del Estado, es la inscripción por primera vez de una persona física o de una sociedad en el Registro Mercantil, con entrega del certificado."
+        },
+        {
+          "q": "¿Qué documentos piden?",
+          "a": "Entre otros: formulario de solicitud, documentos de identidad de los dueños y administradores, certificados de ONAPI y de la DGII, domicilio en la cámara donde te matriculas, comprobante de pago, un acto auténtico o bajo firma privada y el sello del Colegio Dominicano de Abogados en cada documento que se registra. Confirmamos la lista exacta de tu caso."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "La tarifa de la Cámara depende del capital de la empresa. Te la cotizamos por WhatsApp antes de empezar, junto con los certificados y nuestro honorario por separado."
+        },
+        {
+          "q": "¿Puedo hacerlo desde el exterior?",
+          "a": "Muchos pasos se coordinan a distancia, pero se necesita domicilio en la cámara donde te matriculas y, si hace falta, un poder. Te decimos qué aplica."
+        }
+      ],
+      "relacionados": [
+        "constitucion_empresas",
+        "registro_empresa_onapi",
+        "poderes_especiales"
+      ]
+    },
+    "rotulo_emblema_lema_onapi": {
+      "title": "Registro de Rótulo, Emblema y Lema Comercial (ONAPI)",
+      "slug": "registro-de-rotulo-emblema-y-lema-comercial",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "empresas",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Protege el rótulo de tu local, tu emblema o el lema de tu marca ante ONAPI, sin viajar a RD.",
+      "incluye": [
+        "Revisión de lo que necesitas registrar: rótulo, emblema o lema comercial",
+        "Preparación del formulario y de los anexos que pide ONAPI: cédula o pasaporte, RNC si aplica y reproducciones a color si reivindicas colores",
+        "Presentación de la solicitud y seguimiento ante ONAPI",
+        "La cotización te llega por WhatsApp antes de empezar: la tasa de ONAPI (que depende del tipo de signo) y nuestro honorario, por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "onapi"
+      ],
+      "seo_titulo": "Registro de rótulo, emblema y lema comercial (ONAPI)",
+      "seo": "Registramos ante ONAPI el rótulo de tu local, tu emblema o el lema de tu marca, sin que viajes a RD. Te cotizamos por WhatsApp antes de empezar.",
+      "intro": "ONAPI registra distintos signos de tu negocio: el rótulo que identifica tu local, el emblema que identifica a tu empresa y el lema comercial que acompaña tu marca. Cada uno tiene su formulario, sus anexos y su tasa. Te ayudamos a elegir el que necesitas y a presentarlo bien.",
+      "como": [
+        "Nos escribes por WhatsApp con el nombre o la frase que quieres proteger y para qué negocio.",
+        "Revisamos qué tipo de registro corresponde y preparamos el formulario y los anexos.",
+        "Presentamos la solicitud ante ONAPI y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp cuando ONAPI responda y te decimos qué sigue.",
+      "faq": [
+        {
+          "q": "¿Cuál es la diferencia entre rótulo, emblema y lema?",
+          "a": "Según ONAPI, el rótulo identifica un local comercial, el emblema es un signo figurativo que identifica a una empresa, y el lema comercial es la frase o palabra que publicita una marca."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "La tasa de ONAPI depende del tipo de signo. Te la cotizamos por WhatsApp antes de empezar, con nuestro honorario por separado."
+        },
+        {
+          "q": "¿Qué pasa con el lema si no tengo la marca registrada?",
+          "a": "La vigencia del registro de un lema comercial depende de la vigencia del registro del signo distintivo al que está asociado. Te orientamos sobre cómo ordenarlo."
+        },
+        {
+          "q": "¿Garantizan que lo registren?",
+          "a": "No. ONAPI decide si procede el registro. Nosotros preparamos y presentamos tu solicitud."
+        }
+      ],
+      "relacionados": [
+        "registro_empresa_onapi",
+        "nombre_comercial_persona_fisica_onapi",
+        "constitucion_empresas"
+      ]
+    },
+    "diploma_bachiller_minerd": {
+      "title": "Diploma de Bachiller y Certificados Escolares (MINERD)",
+      "slug": "diploma-de-bachiller-y-certificados-escolares",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "academicos",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Diploma o duplicado, acreditación de bachiller de años anteriores, corrección de datos y legalización de documentos escolares del MINERD.",
+      "incluye": [
+        "Revisión de qué documento necesitas según el año en que estudiaste, antes o después de las Pruebas Nacionales",
+        "Lista de los documentos que pide el MINERD en tu caso y cómo conseguir los de tu antiguo centro y del distrito educativo",
+        "Presentación de la solicitud y seguimiento ante el MINERD",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "minerd"
+      ],
+      "seo_titulo": "Diploma de bachiller y certificados escolares (MINERD)",
+      "seo": "Te ayudamos con tu diploma de bachiller, acreditación, correcciones y legalización de documentos escolares del MINERD, desde el exterior.",
+      "intro": "Si terminaste el bachillerato en RD y ahora necesitas tu diploma, validar tus estudios fuera del país o corregir un dato, el MINERD tiene trámites distintos según el año en que estudiaste. Muchos piden documentos firmados y sellados por tu antiguo centro y por el distrito educativo, algo difícil de hacer desde el exterior. Nos encargamos de coordinarlo.",
+      "como": [
+        "Nos escribes por WhatsApp con el año en que terminaste, el centro donde estudiaste y lo que necesitas.",
+        "Te decimos qué trámite corresponde y qué documentos hacen falta, y coordinamos los del centro y el distrito.",
+        "Presentamos la solicitud ante el MINERD y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp cuando el MINERD responda y te enviamos tu documento cuando esté listo.",
+      "faq": [
+        {
+          "q": "¿Qué trámites cubre?",
+          "a": "Diplomas y duplicados, acreditación de estudios de bachiller de años anteriores a 1993-1994, correcciones menores en certificados o diplomas de Pruebas Nacionales y legalización de documentos escolares anteriores a las Pruebas Nacionales."
+        },
+        {
+          "q": "¿Qué piden para acreditar un bachillerato antiguo?",
+          "a": "Según el MINERD: comunicación del centro donde estudiaste, enviada por el distrito educativo y la regional; acta de nacimiento original; copia de las actas de examen de 1.º a 4.º de secundaria; certificados oficiales de suficiencia de los estudios primarios o intermedios y de los secundarios; certificado de labor social; y copia de la resolución si convalidaste grados."
+        },
+        {
+          "q": "¿Qué se puede corregir?",
+          "a": "Según el MINERD, correcciones menores: un dato de la fecha de nacimiento o una letra que no cambie el género ni cambie de forma significativa los nombres y apellidos. Otros cambios pueden necesitar otro procedimiento y te orientamos."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Según el portal del Estado, el costo oficial es bajo o no existe, según el trámite. Nuestro honorario por gestionarlo te lo decimos por WhatsApp antes de empezar."
+        }
+      ],
+      "relacionados": [
+        "record_notas_minerd_mescyt",
+        "certificacion_estudios",
+        "apostilla_documentos"
+      ]
+    },
+    "reclamacion_proconsumidor": {
+      "title": "Reclamación ante Pro Consumidor",
+      "slug": "reclamacion-ante-pro-consumidor",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Preparamos y presentamos tu reclamación ante Pro Consumidor cuando un comercio o proveedor en RD no te cumplió.",
+      "incluye": [
+        "Revisión de tu caso: qué compraste o contrataste, qué pasó y qué pruebas tienes",
+        "Redacción de la descripción de los hechos y de lo que pides",
+        "Reunión de los soportes: identificación, facturas, contratos y mensajes",
+        "Presentación de la reclamación como tu representante autorizado y seguimiento",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "proconsumidor"
+      ],
+      "seo_titulo": "Reclamación ante Pro Consumidor desde el exterior",
+      "seo": "Preparamos y presentamos tu reclamación ante Pro Consumidor si un comercio o proveedor en RD no te cumplió, aunque vivas fuera. Cotiza por WhatsApp.",
+      "intro": "Pro Consumidor ayuda a resolver conflictos entre consumidores y proveedores mediante conciliación, según la Ley 358-05. Si compraste o contrataste algo en RD y no te cumplieron, puedes presentar una reclamación. Desde el exterior es difícil llevarla, y por eso la preparamos y le damos seguimiento por ti.",
+      "como": [
+        "Nos escribes por WhatsApp contándonos qué compraste o contrataste, qué pasó y qué quieres que pase.",
+        "Reunimos tus pruebas, redactamos la reclamación y, si no puedes ir, te decimos cómo autorizarnos como representante.",
+        "La presentamos ante Pro Consumidor y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp cada avance de tu reclamación y la respuesta de Pro Consumidor.",
+      "faq": [
+        {
+          "q": "¿Qué es una reclamación ante Pro Consumidor?",
+          "a": "Es un procedimiento administrativo para promover una solución entre consumidor y proveedor, conforme a la Ley 358-05 y al reglamento de conciliación y arbitraje de consumo."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Según el portal del Estado, la atención a reclamaciones no tiene costo oficial. Nuestro honorario por prepararla y darle seguimiento te lo decimos por WhatsApp antes de empezar."
+        },
+        {
+          "q": "¿Me garantizan que recupero mi dinero?",
+          "a": "No. Pro Consumidor busca un acuerdo entre las partes y no se puede prometer el resultado. Nosotros preparamos y presentamos tu reclamación y le damos seguimiento."
+        },
+        {
+          "q": "¿Sirve para un problema con una constructora o con un inmueble?",
+          "a": "Esos casos suelen necesitar un abogado. Si es el tuyo, te orientamos al servicio con abogado aliado."
+        }
+      ],
+      "relacionados": [
+        "reclamo_constructora_vendedor",
+        "revision_contratos_abogado",
+        "poderes_especiales"
+      ]
+    },
+    "pension_sobrevivencia_dgjp": {
+      "title": "Pensión de Sobrevivencia de un Pensionado del Estado (DGJP)",
+      "slug": "pension-de-sobrevivencia-dgjp",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Si falleció un pensionado del Estado, te ayudamos con el aviso de fallecimiento y con la pensión de sobrevivencia ante la DGJP.",
+      "incluye": [
+        "Revisión de tu caso: quién falleció, qué pensión recibía y quién la solicita (cónyuge, hijos, padres o compañero de vida)",
+        "Aviso de fallecimiento a la DGJP y solicitud de la constancia que se usa para liberar los fondos depositados en la cuenta del pensionado",
+        "Preparación y presentación de la solicitud de pensión de sobrevivencia",
+        "Seguimiento ante la DGJP",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "dgjp"
+      ],
+      "seo_titulo": "Pensión de sobrevivencia de un pensionado del Estado",
+      "seo": "Te ayudamos con el aviso de fallecimiento y la pensión de sobrevivencia de un pensionado del Estado ante la DGJP, aunque vivas fuera de RD.",
+      "intro": "Cuando fallece una persona que cobraba una pensión del Estado, su familia debe avisar a la Dirección General de Jubilaciones y Pensiones (DGJP) y, si corresponde, pedir la pensión de sobrevivencia. Con la Ley 379-81, puede recibirla el cónyuge, los hijos menores de 18 años, los padres que dependían del pensionado o su compañero de vida. Si vives fuera, te ayudamos a hacerlo.",
+      "como": [
+        "Nos escribes por WhatsApp con los datos del pensionado fallecido y quién hace la solicitud.",
+        "Revisamos tu caso, te damos la lista de documentos y preparamos el aviso de fallecimiento y la solicitud.",
+        "Los presentamos ante la DGJP y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp la respuesta de la DGJP y los pasos que siguen.",
+      "faq": [
+        {
+          "q": "¿Quién puede recibir la pensión de sobrevivencia?",
+          "a": "Según el portal del Estado: el cónyuge sobreviviente, los hijos menores de 18 años, los padres que demuestren que dependían económicamente del pensionado, o su compañero de vida. En todos los casos, el pensionado debe haber autorizado antes el descuento del 2 % de su pensión."
+        },
+        {
+          "q": "¿Qué es el aviso de fallecimiento?",
+          "a": "Es la notificación a la DGJP de que el pensionado falleció. Los herederos pueden pedir una constancia de que quedó registrado, que se usa para liberar los fondos depositados en su cuenta."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Según el portal del Estado, pedir esta pensión ante la DGJP no tiene costo oficial. Nuestro honorario por preparar tu solicitud y darle seguimiento te lo decimos por WhatsApp antes de empezar."
+        },
+        {
+          "q": "¿Me garantizan que me otorguen la pensión?",
+          "a": "No. La decide la DGJP según la ley y tus documentos. Nosotros preparamos y presentamos la solicitud y le damos seguimiento."
+        }
+      ],
+      "relacionados": [
+        "acta_defuncion",
+        "determinacion_herederos",
+        "poderes_especiales"
+      ]
+    },
+    "pension_antiguedad_dgjp": {
+      "title": "Pensión por Antigüedad en el Servicio (DGJP)",
+      "slug": "pension-por-antiguedad-dgjp",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Te ayudamos a pedir ante la DGJP tu pensión por antigüedad como empleado del Estado, aunque vivas fuera de RD.",
+      "incluye": [
+        "Revisión de tu caso: años de servicio en el Estado, edad e instituciones donde trabajaste",
+        "Lista de los documentos que pide la DGJP y cómo conseguirlos desde el exterior",
+        "Preparación y presentación de la solicitud",
+        "Seguimiento ante la DGJP",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "dgjp"
+      ],
+      "seo_titulo": "Pensión por antigüedad como empleado del Estado (DGJP)",
+      "seo": "Revisamos tu caso y presentamos ante la DGJP tu pensión por antigüedad como empleado del Estado, aunque vivas fuera de RD. Cotiza por WhatsApp.",
+      "intro": "Si trabajaste 20 años o más para el Estado dominicano y ya cumpliste 60 años, la Ley 379-81 te da derecho a pedir tu pensión por antigüedad ante la DGJP. Muchos servidores públicos viven hoy fuera de RD y no saben por dónde empezar. Revisamos tu caso, preparamos el expediente y le damos seguimiento.",
+      "como": [
+        "Nos escribes por WhatsApp con tus años de servicio, tu edad y las instituciones donde trabajaste.",
+        "Revisamos si cumples los requisitos, te damos la lista de documentos y preparamos el expediente.",
+        "Lo presentamos ante la DGJP y te avisamos por WhatsApp de cada paso."
+      ],
+      "entrega": "Te avisamos por WhatsApp la respuesta de la DGJP y los pasos que siguen.",
+      "faq": [
+        {
+          "q": "¿Quién puede pedir la pensión por antigüedad?",
+          "a": "Según el portal del Estado, todo afiliado al Sistema de Reparto que haya prestado servicios al Estado durante 20 años o más y tenga 60 años cumplidos, según el artículo 1 de la Ley 379-81."
+        },
+        {
+          "q": "¿Puedo hacerlo viviendo fuera de RD?",
+          "a": "En muchos pasos sí, con un poder si hace falta. Te decimos qué aplica a tu caso. El poder se cotiza aparte."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Según el portal del Estado, solicitar la pensión ante la DGJP no tiene costo oficial. Nuestro honorario por revisar tu caso, armar el expediente y darle seguimiento te lo decimos por WhatsApp antes de empezar."
+        },
+        {
+          "q": "¿Me garantizan que me otorguen la pensión?",
+          "a": "No. La decide la DGJP según la ley y tu historial. Nosotros revisamos tu caso, preparamos y presentamos la solicitud y le damos seguimiento."
+        }
+      ],
+      "relacionados": [
+        "poderes_especiales",
+        "declaracion_jurada",
+        "legalizacion_documentos"
+      ]
     }
   },
   "checklists": {
@@ -6622,6 +7442,42 @@
       "tipo": "publica",
       "nombre": "Tribunal Superior Electoral",
       "desc": "Rectificación judicial de actas del estado civil."
+    },
+    "dida": {
+      "sigla": "DIDA",
+      "tipo": "publica",
+      "nombre": "Dirección de Información y Defensa de los Afiliados a la Seguridad Social",
+      "desc": "Número de Seguridad Social (NSS) y defensa de los afiliados al sistema."
+    },
+    "uasd": {
+      "sigla": "UASD",
+      "tipo": "publica",
+      "nombre": "Universidad Autónoma de Santo Domingo",
+      "desc": "Reválida y homologación de títulos del exterior, récord de notas y certificaciones."
+    },
+    "mived": {
+      "sigla": "MIVED",
+      "tipo": "publica",
+      "nombre": "Ministerio de la Vivienda, Hábitat y Edificaciones",
+      "desc": "Licencias de construcción para obras nuevas."
+    },
+    "dgjp": {
+      "sigla": "DGJP",
+      "tipo": "publica",
+      "nombre": "Dirección General de Jubilaciones y Pensiones a Cargo del Estado",
+      "desc": "Pensiones del Estado: por antigüedad, de sobrevivencia y datos del pensionado."
+    },
+    "prodominicana": {
+      "sigla": "ProDominicana",
+      "tipo": "publica",
+      "nombre": "Centro de Exportación e Inversión de la República Dominicana",
+      "desc": "Registro de inversión extranjera y promoción de exportaciones."
+    },
+    "proconsumidor": {
+      "sigla": "Pro Consumidor",
+      "tipo": "publica",
+      "nombre": "Instituto Nacional de Protección de los Derechos del Consumidor",
+      "desc": "Reclamaciones y conciliación entre consumidores y proveedores."
     }
   },
   "paises_mundo": [
