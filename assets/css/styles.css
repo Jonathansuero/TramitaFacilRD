@@ -1567,3 +1567,11 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
     .lg-filas li > div { flex-basis: 100%; }
     .lg-filas li .lg-ir, .lg-filas li .lg-copiar { margin-top: .1rem; }
 }
+
+.lg-clientes { display: grid; gap: .8rem; margin-bottom: 1rem; }
+@media (min-width: 768px) { .lg-clientes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lg-cliente { border: 1px solid var(--borde); border-radius: 1.1rem; padding: 1rem 1.1rem; background: #f8fafc; display: flex; flex-direction: column; gap: .4rem; }
+.lg-sigla { align-self: flex-start; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: .8rem; letter-spacing: .06em; color: #fff; background: var(--azul); border-radius: .6rem; padding: .2rem .6rem; }
+.lg-cliente h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: var(--azul); }
+.lg-cliente p { font-size: .86rem; line-height: 1.55; color: #475569; }
+.lg-cualquiera { font-size: .92rem; line-height: 1.6; color: #334155; margin-bottom: .9rem; }

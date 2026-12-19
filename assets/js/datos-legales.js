@@ -30,6 +30,7 @@
     function textos() {
         const o = $('lgOficial'); if (o) o.innerHTML = avisoOficial();
         const w = $('lgWa'); if (w) w.href = waLink(saludo(t('lg.wa')));
+        const w2 = $('lgWa2'); if (w2) w2.href = waLink(saludo(t('lg.wa2')));
         $$('[data-copiar] span').forEach(s => { if (!s.closest('[data-copiar]')._t) s.textContent = t('lg.copiar'); });
     }
     document.addEventListener('DOMContentLoaded', () => { textos(); TF.on('lang', textos); TF.on('pais', textos); });

@@ -1987,3 +1987,16 @@ def test_el_rnc_sale_en_la_configuracion_y_no_se_inventa_nada_mas(client):
     h = client.get("/datos-legales").get_data(as_text=True)
     # sin datos que no nos dieron: razón social, registro mercantil o dirección exacta
     assert "registro mercantil" not in h.lower() and "razón social" not in h.lower()
+
+
+def test_datos_legales_dice_a_quien_servimos_b2c_b2b_b2g(client):
+    h = client.get("/datos-legales").get_data(as_text=True)
+    assert "@@" not in h
+    for sigla in ("B2C", "B2B", "B2G"):
+        assert f'<span class="lg-sigla">{sigla}</span>' in h
+    # sin prometer lo imposible: se confirma antes de empezar
+    assert "legalmente posible" in h and "antes de empezar" in h
+    assert "api.whatsapp.com/send?phone=18492431206" in h and 'id="lgWa2"' in h
+    assert "B2B" in client.get("/nosotros").get_data(as_text=True)
+    llms = client.get("/llms.txt").get_data(as_text=True)
+    assert "B2B" in llms and "B2G" in llms and "B2C" in llms
