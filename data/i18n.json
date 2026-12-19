@@ -4125,6 +4125,26 @@
       "Trabajamos con personas (B2C), empresas (B2B) e instituciones del Estado (B2G), y con cualquier gestión o negocio que sea legalmente posible.",
       "We work with individuals (B2C), businesses (B2B) and government institutions (B2G), and with any procedure or business that is legally possible.",
       "Nous travaillons avec des particuliers (B2C), des entreprises (B2B) et des institutions publiques (B2G), et pour toute démarche ou opération légalement possible."
+    ],
+    "nos.ver.k": [
+      "Verifica",
+      "Verify",
+      "Vérifiez"
+    ],
+    "nos.ver.t": [
+      "Compruébalo tú mismo: somos una empresa real",
+      "Check it yourself: we are a real company",
+      "Vérifiez par vous-même : nous sommes une vraie entreprise"
+    ],
+    "nos.ver.d": [
+      "Copia nuestro RNC y nuestro nombre y compruébalos en las páginas oficiales del Estado, sin pedirnos nada.",
+      "Copy our RNC and our name and check them on the official government sites, without asking us for anything.",
+      "Copiez notre RNC et notre nom et vérifiez-les sur les sites officiels de l'État, sans rien nous demander."
+    ],
+    "nos.ver.todo": [
+      "Ver todos nuestros datos legales",
+      "See all our legal information",
+      "Voir toutes nos informations légales"
     ]
   },
   "contenido": {

@@ -208,7 +208,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </section>
 
-    <section class="nos-sec nos-gris nos-ultima">
+    <section class="nos-sec nos-gris" id="verificanos">
+        <div class="nos-wrap">
+            <div class="nos-head">
+                <span class="eyebrow bg-green-100 text-green-700" data-i18n="nos.ver.k">Verifica</span>
+                <h2 class="section-title" data-i18n="nos.ver.t">Compruébalo tú mismo: somos una empresa real</h2>
+                <p class="nos-sub" data-i18n="nos.ver.d">Copia nuestro RNC y nuestro nombre y compruébalos en las páginas oficiales del Estado, sin pedirnos nada.</p>
+            </div>
+            <div class="nos-grid nos-g2 lg-nos">
+                    <div class="lg-paso">
+                        <h3><span class="lg-num">1</span> <span data-i18n="lg.dgii.t">Verifica nuestro RNC en la DGII</span></h3>
+                        <ol>
+                            <li><span data-i18n="lg.dgii.1">Copia nuestro RNC:</span> <b>@@RNC@@</b> <button type="button" class="lg-copiar" data-copiar="@@RNC@@"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="lg.copiar">Copiar</span></button></li>
+                            <li data-i18n="lg.dgii.2">Abre la consulta de RNC de la DGII (el botón de abajo).</li>
+                            <li data-i18n="lg.dgii.3">Pégalo en el campo de RNC y consulta: la DGII te muestra el nombre, el estado y la actividad registrados.</li>
+                        </ol>
+                        <a class="dir-btn-wa lg-abrir" href="@@DGII@@" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> <span data-i18n="lg.dgii.b">Abrir la consulta de la DGII</span></a>
+                    </div>
+                    <div class="lg-paso">
+                        <h3><span class="lg-num">2</span> <span data-i18n="lg.onapi.t">Verifica nuestro nombre en la ONAPI</span></h3>
+                        <ol>
+                            <li><span data-i18n="lg.onapi.1">Copia nuestro nombre:</span> <b>@@NOMBRE@@</b> <button type="button" class="lg-copiar" data-copiar="@@NOMBRE@@"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="lg.copiar">Copiar</span></button></li>
+                            <li data-i18n="lg.onapi.2">Abre el buscador de signos, nombres y marcas de la ONAPI (el botón de abajo).</li>
+                            <li data-i18n="lg.onapi.3">Pégalo en el buscador y revisa el resultado.</li>
+                        </ol>
+                        <a class="dir-btn-wa lg-abrir" href="@@ONAPI@@" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> <span data-i18n="lg.onapi.b">Abrir el buscador de la ONAPI</span></a>
+                    </div>
+                </div>
+            <div class="nos-btns">
+                <a class="btn-legal btn-legal-borde" href="/datos-legales" data-i18n="nos.ver.todo">Ver todos nuestros datos legales</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="nos-sec nos-blanco nos-ultima">
         <div class="nos-wrap">
             <div class="nos-head">
                 <span class="eyebrow bg-blue-100 text-domBlue">Contacto</span>
@@ -250,6 +283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/core.js"></script>
 <script src="/assets/js/asistente.js"></script>
+<script src="/assets/js/datos-legales.js"></script>
 <script>window.addEventListener('load',function(){try{var n=TF_DATA.config.whatsapp;if(n)document.getElementById('digWa').href='https://wa.me/'+n+'?text='+encodeURIComponent('Hola, quiero que me tramiten un documento.');document.getElementById('nosWa').href='https://wa.me/'+n}catch(e){}});</script>
 </body>
 </html>

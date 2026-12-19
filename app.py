@@ -3965,7 +3965,7 @@ def pagina(nombre: str, sid: str = ""):
         html = _rellenar(html, "iGrid", _instituciones_estaticas(cat))
     elif nombre == "directorio":
         html = _directorio_pagina(html)
-    elif nombre == "datos-legales":
+    elif nombre in ("datos-legales", "nosotros"):   # RNC, nombre y enlaces de la DGII y la ONAPI
         html = _datos_legales_pagina(html, cat["config"])
     url = sitio + ruta
     imagen = f"{sitio}/assets/img/og-tramitafacil.png"
