@@ -1879,3 +1879,58 @@ def test_directorio_sin_datos_no_falla(client, monkeypatch):
     import app as _app
     monkeypatch.setattr(_app, "_directorio_datos", lambda: {"actualizado": "", "servicios": []})
     assert client.get("/directorio").status_code == 200
+
+
+# ------------------------------------------------ ficha de cada trámite del Estado (/directorio/<trámite>)
+def _directorio_slugs():
+    import json
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parent.parent / "data"
+    return [f["slug"] for f in json.loads((raiz / "directorio_estado.json").read_text(encoding="utf-8"))["servicios"]]
+
+
+def test_ficha_de_tramite_del_estado(client):
+    import json
+    import re
+    r = client.get("/directorio/solicitud-de-contrato-de-agua-potable-y-alcantarillado")
+    assert r.status_code == 200
+    h = r.get_data(as_text=True)
+    assert 'rel="canonical" href="https://tramitafacilrd.com/directorio/solicitud-de-contrato-de-agua-potable-y-alcantarillado"' in h
+    assert "<h1" in h and "Solicitud de Contrato de Agua Potable y Alcantarillado" in h
+    assert "Requisitos" in h and "Título de propiedad" in h            # requisitos del portal, escritos en el HTML
+    assert "Trabajamos todos los días" in h                              # dejamos claro cuándo atendemos
+    assert "Consultar por WhatsApp" in h and "api.whatsapp.com/send?phone=" in h
+    assert "RD$ 1,168" in h and "RD$ 990" in h                           # trámite gratis y en línea: honorario fijo + ITBIS
+    assert "no somos parte del Estado" in h
+    assert "@@" not in h
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1).replace("<\\/", "</"))
+    tipos = {x["@type"] for x in ld["@graph"]}
+    assert {"WebPage", "BreadcrumbList", "FAQPage"} <= tipos
+    assert len([x for x in ld["@graph"] if x["@type"] == "FAQPage"][0]["mainEntity"]) == 4
+
+
+def test_ficha_de_tramite_inexistente_da_404(client):
+    assert client.get("/directorio/este-tramite-no-existe").status_code == 404
+
+
+def test_todas_las_fichas_del_estado_salen_bien_y_en_el_sitemap(client):
+    import re
+    from pathlib import Path
+    sitemap = (Path(__file__).resolve().parent.parent / "sitemap.xml").read_text(encoding="utf-8")
+    slugs = _directorio_slugs()
+    assert len(slugs) > 600
+    for slug in slugs:
+        r = client.get(f"/directorio/{slug}")
+        assert r.status_code == 200, slug
+        h = r.get_data(as_text=True)
+        assert "Consultar por WhatsApp" in h and "todos los días" in h and "@@" not in h, slug
+        desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+        assert 60 <= len(desc) <= 165, (slug, len(desc))
+        assert len(re.search(r"<title>(.*?)</title>", h, re.S).group(1)) <= 75, slug
+        assert f"/directorio/{slug}</loc>" in sitemap, slug
+
+
+def test_directorio_enlaza_cada_tramite_a_su_ficha(client):
+    h = client.get("/directorio").get_data(as_text=True)
+    for slug in _directorio_slugs()[:25]:
+        assert f'href="/directorio/{slug}"' in h

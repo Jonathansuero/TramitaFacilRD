@@ -3507,9 +3507,9 @@
       "Annuaire des démarches de l'État dominicain"
     ],
     "dir.sub": [
-      "Busca cualquier trámite del Estado: cuánto cuesta oficialmente y si se hace en línea, por teléfono o presencial. Si quieres que lo gestionemos por ti, te cotizamos por WhatsApp.",
-      "Look up any government procedure: its official cost and whether it is done online, by phone or in person. If you want us to handle it for you, we quote it on WhatsApp.",
-      "Trouvez n'importe quelle démarche de l'État : son coût officiel et si elle se fait en ligne, par téléphone ou sur place. Si vous voulez que nous nous en occupions, nous vous envoyons un devis sur WhatsApp."
+      "Busca cualquier trámite del Estado: cuánto cuesta oficialmente y si se hace en línea, por teléfono o presencial. Si quieres que lo hagamos nosotros, solo consúltanos por WhatsApp.",
+      "Look up any government procedure: its official cost and whether it is done online, by phone or in person. If you want us to do it for you, just ask us on WhatsApp.",
+      "Trouvez n'importe quelle démarche de l'État : son coût officiel et si elle se fait en ligne, par téléphone ou sur place. Si vous voulez que nous la fassions pour vous, consultez-nous simplement sur WhatsApp."
     ],
     "dir.stat.total": [
       "trámites",
@@ -3547,14 +3547,14 @@
       "Nous affichons ce que facture l'État et par quel canal la démarche se fait."
     ],
     "dir.p3.t": [
-      "3. Escríbenos",
-      "3. Message us",
-      "3. Écrivez-nous"
+      "3. Consúltanos por WhatsApp",
+      "3. Ask us on WhatsApp",
+      "3. Consultez-nous sur WhatsApp"
     ],
     "dir.p3.d": [
-      "Te decimos si podemos gestionarlo por ti y cuánto cuesta nuestro servicio, antes de empezar.",
-      "We tell you whether we can handle it for you and what our service costs, before we start.",
-      "Nous vous disons si nous pouvons nous en occuper et combien coûte notre service, avant de commencer."
+      "Toca «Consultar por WhatsApp» en tu trámite. Te decimos si lo hacemos nosotros, qué necesitas y cuánto cuesta nuestro servicio, antes de empezar.",
+      "Tap \"Ask on WhatsApp\" on your procedure. We tell you whether we do it, what you need and what our service costs, before we start.",
+      "Touchez « Consulter sur WhatsApp » sur votre démarche. Nous vous disons si nous la faisons, ce qu'il vous faut et combien coûte notre service, avant de commencer."
     ],
     "dir.ph": [
       "🔍 Buscar trámite: licencia, pasaporte, marca…",
@@ -3642,9 +3642,9 @@
       "Vous pouvez le faire vous-même en ligne"
     ],
     "dir.consultar": [
-      "Consultar",
-      "Ask us",
-      "Nous consulter"
+      "Consultar por WhatsApp",
+      "Ask on WhatsApp",
+      "Consulter sur WhatsApp"
     ],
     "dir.vergob": [
       "Ver en gob.do",
@@ -3731,15 +3731,115 @@
       "+ ITBIS tax",
       "+ ITBIS (taxe)"
     ],
-    "dir.pedir": [
-      "Pídenos que lo hagamos",
-      "Have us do it",
-      "Confiez-le-nous"
-    ],
     "dir.wa.fijo": [
       "Quiero que ustedes hagan este trámite del Estado por mí: {tramite} ({inst}). Vi que su honorario es {hon} + ITBIS. ¿Qué necesitan para empezar?",
       "I would like you to handle this government procedure for me: {tramite} ({inst}). I saw your fee is {hon} + ITBIS tax. What do you need to get started?",
       "Je voudrais que vous fassiez cette démarche de l'État pour moi : {tramite} ({inst}). J'ai vu que vos honoraires sont de {hon} + ITBIS. De quoi avez-vous besoin pour commencer ?"
+    ],
+    "dir.llamada": [
+      "¿Quieres que lo hagamos nosotros? Solo toca «Consultar por WhatsApp» en el trámite que necesitas. Te respondemos con lo que hace falta y el costo de nuestro servicio.",
+      "Want us to do it for you? Just tap \"Ask on WhatsApp\" on the procedure you need. We reply with what is required and what our service costs.",
+      "Vous voulez que nous le fassions ? Touchez simplement « Consulter sur WhatsApp » sur la démarche voulue. Nous vous répondons avec ce qu'il faut et le coût de notre service."
+    ],
+    "dt.que": [
+      "¿Qué es y para quién es?",
+      "What is it and who is it for?",
+      "De quoi s'agit-il et à qui s'adresse-t-il ?"
+    ],
+    "dt.q.donde": [
+      "Se hace",
+      "How it is done",
+      "Comment ça se fait"
+    ],
+    "dt.q.inst": [
+      "Institución",
+      "Institution",
+      "Institution"
+    ],
+    "dt.q.atencion": [
+      "Nuestra atención",
+      "Our service",
+      "Notre service"
+    ],
+    "dt.q.dias": [
+      "Todos los días",
+      "Every day",
+      "Tous les jours"
+    ],
+    "dt.req": [
+      "Requisitos",
+      "Requirements",
+      "Conditions requises"
+    ],
+    "dt.req.nota": [
+      "Lista publicada por la institución en el portal del Estado. Pueden pedirte algo más según tu caso: confírmalo antes de empezar.",
+      "List published by the institution on the government portal. They may ask for more depending on your case: confirm before you start.",
+      "Liste publiée par l'institution sur le portail de l'État. Il se peut qu'on vous demande davantage selon votre cas : confirmez avant de commencer."
+    ],
+    "dt.cuesta": [
+      "¿Cuánto cuesta?",
+      "How much does it cost?",
+      "Combien ça coûte ?"
+    ],
+    "dt.pago": [
+      "Formas de pago publicadas",
+      "Payment methods published",
+      "Modes de paiement publiés"
+    ],
+    "dt.nuestro.hon": [
+      "Si quieres que lo hagamos nosotros",
+      "If you want us to do it",
+      "Si vous voulez que nous le fassions"
+    ],
+    "dt.donde": [
+      "Dónde y cómo se hace",
+      "Where and how it is done",
+      "Où et comment le faire"
+    ],
+    "dt.horario": [
+      "Horario publicado",
+      "Published hours",
+      "Horaires publiés"
+    ],
+    "dt.directo": [
+      "Ir al servicio de la institución",
+      "Go to the institution's service",
+      "Aller au service de l'institution"
+    ],
+    "dt.cta.t": [
+      "¿Quieres que lo hagamos nosotros?",
+      "Want us to do it for you?",
+      "Vous voulez que nous le fassions ?"
+    ],
+    "dt.cta.d": [
+      "Consúltanos por WhatsApp. Te decimos si lo gestionamos, qué documentos hacen falta y cuánto cuesta nuestro servicio, antes de empezar.",
+      "Ask us on WhatsApp. We tell you whether we handle it, which documents are needed and what our service costs, before we start.",
+      "Consultez-nous sur WhatsApp. Nous vous disons si nous le traitons, quels documents sont nécessaires et combien coûte notre service, avant de commencer."
+    ],
+    "dt.cta.dias": [
+      "Trabajamos todos los días",
+      "We work every day",
+      "Nous travaillons tous les jours"
+    ],
+    "dt.cta.ver": [
+      "Ver cómo lo gestionamos",
+      "See how we handle it",
+      "Voir comment nous le traitons"
+    ],
+    "dt.faq": [
+      "Preguntas frecuentes",
+      "Frequently asked questions",
+      "Questions fréquentes"
+    ],
+    "dt.rel": [
+      "Otros trámites que te pueden interesar",
+      "Other procedures that may interest you",
+      "Autres démarches qui peuvent vous intéresser"
+    ],
+    "dir.mas": [
+      "Requisitos y más información ›",
+      "Requirements and details ›",
+      "Conditions et détails ›"
     ]
   },
   "contenido": {

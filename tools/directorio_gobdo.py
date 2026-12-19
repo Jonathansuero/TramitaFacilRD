@@ -6,6 +6,7 @@ canales y costo oficial): no se copian las descripciones. Se usa la misma API p�
 gob.do/servicios. Para actualizarla:
 
     python3 tools/directorio_gobdo.py
+    python3 tools/directorio_detalle.py     # requisitos, tarifas y oficina de cada ficha /directorio/<trámite>
     python3 manage.py build
 
 Se dejan fuera los trámites que TramitaFácil RD no ofrece (armas de fuego, visas diplomáticas).
