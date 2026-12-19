@@ -1575,3 +1575,6 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .lg-cliente h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: var(--azul); }
 .lg-cliente p { font-size: .86rem; line-height: 1.55; color: #475569; }
 .lg-cualquiera { font-size: .92rem; line-height: 1.6; color: #334155; margin-bottom: .9rem; }
+
+@media (min-width: 720px) { .nos-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lg-nos { margin-bottom: 0; }

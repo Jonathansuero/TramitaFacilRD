@@ -2000,3 +2000,12 @@ def test_datos_legales_dice_a_quien_servimos_b2c_b2b_b2g(client):
     assert "B2B" in client.get("/nosotros").get_data(as_text=True)
     llms = client.get("/llms.txt").get_data(as_text=True)
     assert "B2B" in llms and "B2G" in llms and "B2C" in llms
+
+
+def test_nosotros_tambien_permite_verificar_el_rnc_y_el_nombre(client):
+    h = client.get("/nosotros").get_data(as_text=True)
+    assert "@@" not in h
+    assert 'data-copiar="133878151"' in h and 'data-copiar="Tramita Fácil RD"' in h
+    assert 'href="https://dgii.gov.do/herramientas/consultas/Paginas/RNC.aspx"' in h
+    assert 'href="https://www.onapi.gov.do/index.php/busqueda-de-signos-nombres-y-marcas"' in h
+    assert 'href="/datos-legales"' in h and "/assets/js/datos-legales.js" in h
