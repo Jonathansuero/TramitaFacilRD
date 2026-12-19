@@ -608,7 +608,7 @@
     "permiso_menores": {
       "title": "Permiso de Salida de Menores (DGM)",
       "slug": "permiso-de-salida-de-menores",
-      "tax": 3000,
+      "tax": 6300,
       "fee": 2750,
       "category": "viajes",
       "paises": [
@@ -619,7 +619,7 @@
       ],
       "desc": "Certificación oficial de salida de niños/adolescentes que viajan con un solo padre o tutor.",
       "incluye": [
-        "Pago de la tasa de la DGM",
+        "Modalidad 100 % digital (cuando aplica): un solo pago que incluye el permiso, el poder notarial electrónico, la legalización y la certificación filial",
         "Revisión de qué firmas hacen falta",
         "Redacción de la autorización notarial",
         "Depósito en Migración y seguimiento",
