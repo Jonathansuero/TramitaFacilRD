@@ -3557,9 +3557,9 @@
       "Touchez « Consulter sur WhatsApp » sur votre démarche. Nous vous disons si nous la faisons, ce qu'il vous faut et combien coûte notre service, avant de commencer."
     ],
     "dir.ph": [
-      "🔍 Buscar trámite: licencia, pasaporte, marca…",
-      "🔍 Search a procedure: license, passport, trademark…",
-      "🔍 Rechercher une démarche : permis, passeport, marque…"
+      "🔍 Buscar trámite: licencia, marca, permiso…",
+      "🔍 Search a procedure: license, trademark, permit…",
+      "🔍 Rechercher une démarche : permis, marque, autorisation…"
     ],
     "dir.sector.todos": [
       "Todos los sectores",
@@ -3711,16 +3711,6 @@
       "Several rates",
       "Plusieurs tarifs"
     ],
-    "dir.logestionamos": [
-      "Lo gestionamos nosotros",
-      "We handle this for you",
-      "Nous nous en occupons"
-    ],
-    "dir.f.hacemos": [
-      "Los que gestionamos",
-      "We handle",
-      "Ceux que nous gérons"
-    ],
     "dir.nos": [
       "Con nosotros",
       "With us",
@@ -3821,11 +3811,6 @@
       "We work every day",
       "Nous travaillons tous les jours"
     ],
-    "dt.cta.ver": [
-      "Ver cómo lo gestionamos",
-      "See how we handle it",
-      "Voir comment nous le traitons"
-    ],
     "dt.faq": [
       "Preguntas frecuentes",
       "Frequently asked questions",
@@ -3840,6 +3825,16 @@
       "Requisitos y más información ›",
       "Requirements and details ›",
       "Conditions et détails ›"
+    ],
+    "dir.catalogo": [
+      "¿Buscas pasaporte, apostilla, residencia, licencia de conducir, pensión, permiso de salida de menores u otro trámite que ya gestionamos? Esos no están en esta lista: los encuentras en nuestro catálogo de servicios.",
+      "Looking for a passport, apostille, residency, driver's license, pension, minor travel permit or another procedure we already handle? Those are not in this list: you will find them in our service catalog.",
+      "Vous cherchez un passeport, une apostille, une résidence, un permis de conduire, une pension, une autorisation de sortie de mineur ou une autre démarche que nous gérons déjà ? Elles ne figurent pas dans cette liste : vous les trouverez dans notre catalogue de services."
+    ],
+    "dir.catalogo.a": [
+      "Ver el catálogo de servicios",
+      "See the service catalog",
+      "Voir le catalogue de services"
     ]
   },
   "contenido": {

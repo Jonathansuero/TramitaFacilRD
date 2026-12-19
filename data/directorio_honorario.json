@@ -2,7 +2,6 @@
   "_nota": "Trámites gratis del Estado, 100 % en línea y que el cliente puede hacer solo, donde TramitaFácil RD cobra un honorario fijo (monto en catalogo.json → config.honorario_en_linea, más ITBIS). Lista revisada a mano: al renovar el directorio, los trámites nuevos NO entran solos.",
   "tramites": [
     "pasantia-medica-de-ley-146-67",
-    "solicitud-de-asignacion-de-nss-a-mayores-de-edad",
     "certificacion-de-ingresos-para-el-maestro",
     "solicitud-de-contrato-de-agua-potable-y-alcantarillado",
     "permiso-de-permanencia-corto-plazo",
