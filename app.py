@@ -74,6 +74,7 @@ Usuarios: cada persona entra con usuario y clave; los permisos (PERMISOS) decide
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import html as html_lib
 import json
@@ -4336,14 +4337,22 @@ def assets_data():
                   " O.forEach(function (k) { delete S[k]; }); })(window.TF_DATA && window.TF_DATA.servicios, "
                   + json.dumps(precios) + ", " + json.dumps(ocultos) + ", " + json.dumps(incluye, ensure_ascii=False) + ");\n")
     resp = Response(texto, mimetype="text/javascript")
-    resp.headers["Cache-Control"] = "public, max-age=60"   # un cambio del panel llega en un minuto como mucho
-    return resp
+    # 1 min de frescura (un cambio del panel llega enseguida) + ETag: si no cambió, el
+    # navegador revalida con un 304 sin volver a descargar los ~120 KB del catálogo
+    resp.headers["Cache-Control"] = "public, max-age=60, stale-while-revalidate=86400"
+    resp.set_etag(hashlib.sha256(texto.encode("utf-8")).hexdigest())
+    return resp.make_conditional(request)
 
 
 @app.get("/assets/<path:ruta>")
 def assets(ruta: str):
-    # 10 min en caché del navegador: cambiar de página no vuelve a pedir estilos ni scripts
-    return send_from_directory(BASE_DIR / "assets", ruta, max_age=600)
+    # Caché larga: los CSS/JS se piden con ?v= (al cambiar el contenido se sube la
+    # versión en el HTML y la URL nueva no choca con la guardada); el resto, 30 días.
+    if request.args.get("v"):
+        resp = send_from_directory(BASE_DIR / "assets", ruta, max_age=31536000)
+        resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return resp
+    return send_from_directory(BASE_DIR / "assets", ruta, max_age=2592000)
 
 
 @app.get("/.well-known/assetlinks.json")

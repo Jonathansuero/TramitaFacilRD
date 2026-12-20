@@ -108,13 +108,13 @@
     function cargarMapa() {
         if (cargarMapa.hecho) return; cargarMapa.hecho = true;
         const add = src => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = ok; document.body.appendChild(s); });
-        add('/assets/js/mapa-data.js').then(() => add('/assets/js/mapa.js')).then(() => { if (window.TF_MAPA_UI) window.TF_MAPA_UI.mostrar(state.pais); });
+        add('/assets/js/mapa-data.js?v=20261220a').then(() => add('/assets/js/mapa.js?v=20261220a')).then(() => { if (window.TF_MAPA_UI) window.TF_MAPA_UI.mostrar(state.pais); });
     }
     function initMapaDiferido() {
         const zona = $('presencia');
         if (!zona || !('IntersectionObserver' in window)) return cargarMapa();
-        new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); cargarMapa(); } }, { rootMargin: '900px 0px' }).observe(zona);
-        (window.requestIdleCallback || (f => setTimeout(f, 4000)))(cargarMapa, { timeout: 6000 });
+        new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); cargarMapa(); } }, { rootMargin: '200px 0px' }).observe(zona);
+        /* sin precarga en idle: el mapa solo se descarga al acercarse a la sección */
     }
 
     function initPresencia() {
@@ -256,7 +256,7 @@
     function updateChecklistProgress() {
         const boxes = $$('#checklistItemsContainer .check-item'), checked = boxes.filter(c => c.checked).length, total = boxes.length;
         const pct = total ? Math.round(checked / total * 100) : 0;
-        $('checklistBar').style.width = pct + '%';
+        $('checklistBar').style.transform = 'scaleX(' + (pct / 100) + ')';
         $('checklistPercentage').textContent = t('req.listo', { pct });
         const all = TF.store.get(CK_STORE, {}); all[ui.checklistKey] = boxes.map(c => c.checked); TF.store.set(CK_STORE, all);
         const done = $('checklistDone');
