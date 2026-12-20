@@ -1,7 +1,8 @@
 """
 manage.py — Herramientas de administración de TramitaFácil RD.
 
-    python manage.py build                       Genera assets/js/data.js (catálogo + traducciones), sitemap.xml y la versión de la app (sw.js)
+    python manage.py build                       Genera assets/js/data.js (catálogo + traducciones), sitemap.xml, las versiones ?v= de CSS/JS y la versión de la app (sw.js)
+    python manage.py versiones                   Pone en cada enlace a un CSS o JS su versión (?v=) según el contenido del archivo (lo hace también `build`)
     python manage.py i18n                        Verifica que todo esté traducido en español, inglés y francés
     python manage.py solicitudes                 Lista las últimas solicitudes recibidas
     python manage.py exportar solicitudes.csv    Exporta todas las solicitudes a CSV (Excel)
@@ -17,7 +18,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
+import re
 import sqlite3
 import sys
 
@@ -61,6 +64,7 @@ def cmd_build(_args):
     print(f"✓ {DATA_JS.relative_to(calculos.BASE_DIR)} generado ({len(cat['servicios'])} servicios, "
           f"{len(cat['instituciones'])} instituciones, {len(datos['i18n']['ui'])} textos × 3 idiomas).")
     cmd_sitemap(_args)
+    cmd_versiones(_args)   # antes de cmd_app: la versión de la app incluye las páginas ya con sus ?v=
     cmd_app(_args)
 
 
@@ -94,6 +98,68 @@ def cmd_sitemap(_args):
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{cuerpo}\n</urlset>\n',
         encoding="utf-8")
     print(f"✓ sitemap.xml ({len(urls)} páginas)")
+
+
+# Enlaces a los CSS y JS propios: /assets/css/x.css o /assets/js/x.js, con o sin ?v=...
+_ENLACE_ASSET = re.compile(r"(/assets/(?:css|js)/[A-Za-z0-9_./-]+\.(?:css|js))(\?v=[A-Za-z0-9]*)?")
+# data.js lo sirve app.py con su propia frescura (1 minuto + ETag) y cambia en cada build: no lleva huella
+_SIN_VERSION = {"assets/js/data.js"}
+
+
+def _archivos_con_enlaces() -> list:
+    """Los archivos que enlazan a CSS/JS: las páginas .html de la raíz y los scripts que cargan otros scripts."""
+    base = calculos.BASE_DIR
+    js = [f for f in sorted((base / "assets" / "js").glob("*.js")) if f.relative_to(base).as_posix() not in _SIN_VERSION]
+    return sorted(base.glob("*.html")) + js
+
+
+def _huella_asset(ruta_rel: str) -> str:
+    return hashlib.sha256((calculos.BASE_DIR / ruta_rel).read_bytes()).hexdigest()[:8]
+
+
+def _poner_versiones(texto: str) -> str:
+    def cambiar(m):
+        ruta = m.group(1)[1:]
+        if ruta in _SIN_VERSION or not (calculos.BASE_DIR / ruta).is_file():
+            return m.group(0)
+        return f"{m.group(1)}?v={_huella_asset(ruta)}"
+    return _ENLACE_ASSET.sub(cambiar, texto)
+
+
+def versiones_pendientes() -> list:
+    """Enlaces cuya versión (?v=) no corresponde al contenido actual del archivo. Vacío = todo al día."""
+    malos = []
+    for f in _archivos_con_enlaces():
+        t = f.read_bytes().decode("utf-8")
+        if _poner_versiones(t) != t:
+            malos.append(f.relative_to(calculos.BASE_DIR).as_posix())
+    return malos
+
+
+def cmd_versiones(_args):
+    """El servidor guarda los CSS/JS con `?v=` un año (immutable). Para que un cambio llegue a todos, la versión
+    tiene que cambiar cuando cambia el archivo: aquí se calcula con su contenido (8 letras de su huella SHA-256).
+    Se repite hasta que se estabiliza, porque unos scripts cargan otros (core.js → chat.js, script.js → mapa.js)
+    y la huella del que carga incluye la versión del cargado."""
+    base = calculos.BASE_DIR
+    cambiados = set()
+    for _ in range(8):
+        hubo = False
+        for f in _archivos_con_enlaces():
+            antes = f.read_bytes().decode("utf-8")
+            despues = _poner_versiones(antes)
+            if despues != antes:
+                f.write_bytes(despues.encode("utf-8"))
+                cambiados.add(f.relative_to(base).as_posix())
+                hubo = True
+        if not hubo:
+            break
+    else:
+        sys.exit("Error: las versiones ?v= no se estabilizan (¿dos scripts que se cargan el uno al otro?)")
+    if cambiados:
+        print(f"✓ Versiones ?v= de CSS y JS actualizadas en {len(cambiados)} archivos.")
+    else:
+        print("✓ Versiones ?v= de CSS y JS al día.")
 
 
 def cmd_app(_args):
@@ -217,6 +283,7 @@ def main():
     sub.add_parser("build").set_defaults(fn=cmd_build)
     sub.add_parser("i18n").set_defaults(fn=cmd_i18n)
     sub.add_parser("sitemap").set_defaults(fn=cmd_sitemap)
+    sub.add_parser("versiones").set_defaults(fn=cmd_versiones)
     sub.add_parser("app").set_defaults(fn=cmd_app)
     s = sub.add_parser("solicitudes"); s.add_argument("--limite", type=int, default=20); s.set_defaults(fn=cmd_solicitudes)
     s = sub.add_parser("exportar"); s.add_argument("archivo", nargs="?", default="solicitudes.csv"); s.set_defaults(fn=cmd_exportar)
