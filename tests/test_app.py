@@ -2009,3 +2009,33 @@ def test_nosotros_tambien_permite_verificar_el_rnc_y_el_nombre(client):
     assert 'href="https://dgii.gov.do/herramientas/consultas/Paginas/RNC.aspx"' in h
     assert 'href="https://www.onapi.gov.do/index.php/busqueda-de-signos-nombres-y-marcas"' in h
     assert 'href="/datos-legales"' in h and "/assets/js/datos-legales.js" in h
+
+
+# ---------------- Versiones (?v=) de CSS y JS ----------------
+
+def test_las_versiones_de_css_y_js_corresponden_al_contenido_de_cada_archivo():
+    """El servidor guarda los CSS/JS con ?v= un año: si un archivo cambia y su ?v= no, los visitantes verían la versión vieja.
+    Si falla: corre `python3 manage.py build` (pone las versiones solas)."""
+    import manage
+    assert manage.versiones_pendientes() == [], "Hay CSS/JS cambiados sin versión nueva: corre `python3 manage.py build`"
+
+
+def test_todo_enlace_a_css_o_js_propio_lleva_version():
+    import re
+    import manage
+    base = Path(__file__).resolve().parent.parent
+    sin = []
+    for f in manage._archivos_con_enlaces():
+        for m in manage._ENLACE_ASSET.finditer(f.read_text(encoding="utf-8")):
+            if m.group(1)[1:] not in manage._SIN_VERSION and not m.group(2):
+                sin.append(f"{f.name}: {m.group(1)}")
+    assert not sin, f"Enlaces sin ?v= (se guardarían 30 días): {sin[:5]}"
+
+
+def test_assets_con_version_se_guardan_un_ano_y_sin_version_30_dias(client):
+    r = client.get("/assets/css/styles.css?v=cualquiera")
+    assert r.status_code == 200 and "immutable" in r.headers["Cache-Control"] and "31536000" in r.headers["Cache-Control"]
+    r = client.get("/assets/css/styles.css")
+    assert r.status_code == 200 and "immutable" not in r.headers["Cache-Control"]
+    # el catálogo con precios del panel sigue renovándose cada minuto, lleve o no ?v=
+    assert "max-age=60" in client.get("/assets/js/data.js?v=20261220a").headers["Cache-Control"]
