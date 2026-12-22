@@ -215,3 +215,33 @@ def test_el_script_del_servidor_es_valido_y_hace_lo_que_dice():
     assert 'SUB="abogados.$DOMINIO"' in t and "certbot --nginx" in t and "tramitafacil-abogados" in t
     assert "server_name $SUB;" in t and "proxy_pass http://127.0.0.1:8000;" in t
     assert 'tramitafacil <<' not in t                              # no toca la configuración del dominio principal
+
+
+def test_en_el_subdominio_pasan_la_clave_de_indexnow_y_la_verificacion_de_bing(client):
+    # Cada «host» necesita su propia clave en la raíz: si se redirigiera al principal, Bing no podría verificar el aviso
+    import app as app_module
+    clave = app_module.INDEXNOW_KEY
+    r = client.get(f"/{clave}.txt", base_url=f"https://{SUB}")
+    assert r.status_code == 200 and r.get_data(as_text=True).strip() == clave
+    assert client.get("/BingSiteAuth.xml", base_url=f"https://{SUB}").status_code == 200
+    assert client.get("/otra-cosa.txt", base_url=f"https://{SUB}").status_code == 301
+
+
+def test_el_instalador_docker_sirve_el_subdominio_solo_si_existe_en_el_dns():
+    import re, subprocess
+    t = (RAIZ / "tools" / "instalar_docker.sh").read_text(encoding="utf-8")
+    assert subprocess.run(["bash", "-n", str(RAIZ / "tools" / "instalar_docker.sh")], capture_output=True).returncode == 0
+    # los dos nombres que usa nginx-proxy (dominio y certificado) salen de la misma lista
+    assert 'VIRTUAL_HOST="$N"' in t and 'LETSENCRYPT_HOST="$N"' in t
+    assert '[ -n "$(getent ahostsv4 "abogados.$DOMINIO" 2>/dev/null)" ] && n="$n,abogados.$DOMINIO"' in t
+    # el comando «tramita» que se genera es un script válido
+    tramita = re.search(r"cat > /usr/local/bin/tramita <<'EOF'\n(.*?)\nEOF\n", t, re.S).group(1)
+    assert subprocess.run(["bash", "-n"], input=tramita.encode(), capture_output=True).returncode == 0
+    # el aviso a Bing (IndexNow) también cubre el site de abogados, con su propia dirección de clave
+    assert 'keyLocation\\":\\"https://$sub/33200d87b13a122cdb2087cad4e581ff.txt' in t
+
+
+def test_el_script_nginx_avisa_si_el_servidor_usa_docker():
+    t = (RAIZ / "tools" / "activar_abogados.sh").read_text(encoding="utf-8")
+    assert "/etc/tramitafacil-docker.conf" in t and "tramita actualizar" in t
+    assert t.index("/etc/tramitafacil-docker.conf") < t.index(". /etc/tramitafacil.conf")

@@ -4513,7 +4513,8 @@ def pausa():
 # Mismo servidor y misma aplicación, pero esa dirección muestra SOLO la página de abogados (su portada es "/").
 # Todo lo demás de la gestoría vive en el dominio principal: esa dirección lo redirige allá (así Google no ve páginas duplicadas).
 _ABOGADOS_PERMITIDO = ("/assets/", "/api/")
-_ABOGADOS_ARCHIVOS = {"/favicon.ico", "/apple-touch-icon.png"}
+# Además de los iconos: la clave de IndexNow y la verificación de Bing, que cada «host» necesita en su propia raíz
+_ABOGADOS_ARCHIVOS = {"/favicon.ico", "/apple-touch-icon.png", f"/{INDEXNOW_KEY}.txt", "/BingSiteAuth.xml"}
 
 
 def _robots_abogados(sitio: str) -> str:

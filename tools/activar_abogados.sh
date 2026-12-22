@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Activa en el servidor el site aparte abogados.<tu-dominio> (por ejemplo abogados.tramitafacilrd.com).
+# Solo para servidores con Nginx propio (instalar_vps.sh). Con Docker (instalar_docker.sh) basta con: tramita actualizar
 #
 # Antes de correrlo:
 #   1) En el DNS del dominio, crea un registro  A  llamado  abogados  que apunte a la IP del servidor
@@ -11,6 +12,14 @@
 set -euo pipefail
 
 [ "$(id -u)" -eq 0 ] || { echo "Corre este script como root (o con sudo)."; exit 1; }
+# Servidor con Docker + nginx-proxy (instalar_docker.sh): no hay Nginx propio que configurar.
+# El comando «tramita» ya añade abogados.<dominio> a la página y nginx-proxy saca el HTTPS solo.
+if [ -f /etc/tramitafacil-docker.conf ]; then
+  echo "Este servidor usa Docker (nginx-proxy): no hace falta este script."
+  echo "Corre:  tramita actualizar"
+  echo "Después espera 1-3 minutos a que aparezca el candado https en abogados.$(. /etc/tramitafacil-docker.conf; echo "$DOMINIO")"
+  exit 0
+fi
 . /etc/tramitafacil.conf          # trae $DOMINIO, $CORREO y $APP, igual que el comando "tramita"
 SUB="abogados.$DOMINIO"
 CONF=/etc/nginx/sites-available/tramitafacil-abogados

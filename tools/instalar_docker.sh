@@ -74,22 +74,37 @@ cat > /usr/local/bin/tramita <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 . /etc/tramitafacil-docker.conf
+# Nombres que atiende la página. El site de abogados (abogados.<dominio>) es la misma aplicación:
+# se añade solo si ya existe en el DNS, porque si no el certificado de todos los nombres fallaría.
+nombres() {
+  local n="$DOMINIO,www.$DOMINIO"
+  [ -n "$(getent ahostsv4 "abogados.$DOMINIO" 2>/dev/null)" ] && n="$n,abogados.$DOMINIO"
+  echo "$n"
+}
 arrancar() {
+  local N; N="$(nombres)"
   docker rm -f "$NOMBRE" >/dev/null 2>&1 || true
   docker run -d --name "$NOMBRE" --restart unless-stopped --network "$RED" \
     --env-file "$ENVF" -v "$DATOS:/datos" \
-    -e VIRTUAL_HOST="$DOMINIO,www.$DOMINIO" -e VIRTUAL_PORT=8000 \
-    -e LETSENCRYPT_HOST="$DOMINIO,www.$DOMINIO" -e LETSENCRYPT_EMAIL="$CORREO" \
+    -e VIRTUAL_HOST="$N" -e VIRTUAL_PORT=8000 \
+    -e LETSENCRYPT_HOST="$N" -e LETSENCRYPT_EMAIL="$CORREO" \
     tramitafacil:latest >/dev/null
 }
 m() { docker exec -it "$NOMBRE" python manage.py "$@"; }
 avisar_buscadores() {
   # IndexNow: avisa a Bing, Yandex, Seznam y Naver de todas las páginas del sitemap (Google se avisa con Search Console)
-  local urls
+  local urls sub="abogados.$DOMINIO" r
   urls="$(grep -o '<loc>[^<]*</loc>' "$APP/sitemap.xml" | sed 's/<[^>]*>//g' | sed 's/&amp;/\&/g' | awk '{printf "%s\"%s\"", (NR>1?",":""), $0}')"
-  curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.indexnow.org/IndexNow \
+  r="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.indexnow.org/IndexNow \
     -H 'Content-Type: application/json; charset=utf-8' \
-    -d "{\"host\":\"$DOMINIO\",\"key\":\"33200d87b13a122cdb2087cad4e581ff\",\"keyLocation\":\"https://$DOMINIO/33200d87b13a122cdb2087cad4e581ff.txt\",\"urlList\":[$urls]}" || echo "sin conexión"
+    -d "{\"host\":\"$DOMINIO\",\"key\":\"33200d87b13a122cdb2087cad4e581ff\",\"keyLocation\":\"https://$DOMINIO/33200d87b13a122cdb2087cad4e581ff.txt\",\"urlList\":[$urls]}" || echo "sin conexión")"
+  # El site de abogados es otro «host» para los buscadores: se avisa aparte (solo si ya existe en el DNS)
+  if [ -n "$(getent ahostsv4 "$sub" 2>/dev/null)" ]; then
+    r="$r · abogados: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.indexnow.org/IndexNow \
+      -H 'Content-Type: application/json; charset=utf-8' \
+      -d "{\"host\":\"$sub\",\"key\":\"33200d87b13a122cdb2087cad4e581ff\",\"keyLocation\":\"https://$sub/33200d87b13a122cdb2087cad4e581ff.txt\",\"urlList\":[\"https://$sub/\"]}" || echo "sin conexión")"
+  fi
+  echo "$r"
 }
 
 case "${1:-ayuda}" in
