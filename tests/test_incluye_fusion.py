@@ -92,11 +92,14 @@ def test_cuando_un_texto_habla_de_apostillar_aclara_que_se_cotiza_aparte():
     for sid, s in CAT["servicios"].items():
         if sid in ajenos:
             continue
-        for campo in ("entrega", "como", "incluye"):
+        for campo in ("entrega", "como"):
             valor = s.get(campo, [])
             for linea in ([valor] if isinstance(valor, str) else valor):
                 if re.search(r"apostillamos|apostillad", linea, re.I):
                     assert "aparte" in linea.lower(), (sid, campo, linea)
+        # …pero «Este precio incluye» solo cuenta lo que SÍ va en el precio: la apostilla no se menciona como «aparte» ahí
+        for linea in s.get("incluye", []):
+            assert not (re.search(r"apostill", linea, re.I) and "aparte" in linea.lower()), (sid, linea)
 
 
 def test_donde_se_habla_de_como_recibes_el_courier_siempre_dice_que_se_cotiza_aparte():
