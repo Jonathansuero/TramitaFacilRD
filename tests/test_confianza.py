@@ -5,6 +5,7 @@ las garantías sigan dentro del acordeón y que las claves i18n de la sección
 existan en data/i18n.json Y en el bundle servido assets/js/data.js (para que
 no se repita el error de mostrar claves crudas por no regenerar el bundle).
 """
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -45,3 +46,14 @@ def test_claves_i18n_en_fuente_y_en_bundle():
     for clave in claves:
         assert clave in ui and len(ui[clave]) == 3 and all(ui[clave]), clave
         assert bundle.get(clave) == ui[clave], f"{clave} falta o difiere en data.js: corre python manage.py build"
+
+
+def test_huellas_data_y_core_al_dia_en_la_portada():
+    # Una ?v= vieja deja al navegador con data.js/core.js cacheados (immutable):
+    # sin las claves cnf.* nuevas y sin la defensa de core.js se ven claves crudas.
+    for asset in ("assets/js/data.js", "assets/js/core.js"):
+        huella = hashlib.sha256((RAIZ / asset).read_bytes()).hexdigest()[:8]
+        assert f"/{asset}?v={huella}" in INDEX, f"huella vieja de {asset}: corre python manage.py build"
+    # y en ninguna página raíz puede quedar la huella histórica de data.js
+    for pagina in RAIZ.glob("*.html"):
+        assert "data.js?v=20261220a" not in pagina.read_text(encoding="utf-8"), pagina.name
