@@ -83,8 +83,16 @@
         cart = g.flatMap(([k, n]) => Array(n).fill(k));
     }
     const aviso = msg => { $('calcAddMsg').textContent = msg || ''; $('calcAddMsg').classList.toggle('hidden', !msg); };
+    /** Trámite de la cesta que la próxima elección va a reemplazar (botón «Cambiar»); null = la elección agrega. */
+    let cambiando = null;
     function agregar(k) {
         if (!SERV[k] || cart.includes(k)) return;
+        if (cambiando) {   // «Cambiar»: el trámite elegido ocupa el lugar del otro, con sus mismas personas
+            cart = cart.map(x => x === cambiando ? k : x); cambiando = null; aviso(''); ordenar();
+            $('calcServiceSearch').value = ''; buildServiceSelect('');
+            restart($('quoteSummary'), 'flash-ring');
+            return;
+        }
         if (grupos().length >= TF.MAX_TIPOS) { aviso(t('cart.max', { n: TF.MAX_TIPOS })); buildServiceSelect($('calcServiceSearch').value); return; }
         if (cart.length >= TF.MAX_CESTA) { aviso(t('cart.maxtotal', { n: TF.MAX_CESTA })); buildServiceSelect($('calcServiceSearch').value); return; }
         aviso(''); cart.push(k); ordenar();
@@ -102,22 +110,25 @@
         aviso(''); ordenar(); calcular();
     }
     function quitar(k) {
-        cart = cart.filter(x => x !== k); aviso('');
+        cart = cart.filter(x => x !== k); aviso(''); if (cambiando === k) cambiando = null;
         buildServiceSelect($('calcServiceSearch').value);
     }
     function renderCesta() {
         const g = grupos(), box = $('calcCesta');
+        if (cambiando && !cart.includes(cambiando)) cambiando = null;
         if (!g.length) { box.innerHTML = `<p class="cesta-vacia">${esc(t('cart.vacio'))}</p>`; return; }
         const iCert = g.findIndex(([k]) => esCert(k));
         box.innerHTML = `<span class="form-label">${esc(t('cart.titulo'))}</span>` + g.map(([k, n], i) => {
             const mismoDoc = k === 'apostilla_documentos' && iCert > -1 && iCert < i;
-            return `<div class="cesta-item"><span class="cesta-n">${i + 1}</span><div class="cesta-t"><b>${esc(tc('servicios', k).title)}</b>
+            return `<div class="cesta-item${k === cambiando ? ' is-cambiando' : ''}"><span class="cesta-n">${i + 1}</span><div class="cesta-t"><b>${esc(tc('servicios', k).title)}</b>
                 ${mismoDoc ? `<span class="cesta-doc"><i class="fa-solid fa-check" aria-hidden="true"></i> ${esc(t('cart.mismoDoc', { n: iCert + 1 }))}</span>` : ''}
                 <div class="cesta-pers"><span>${esc(t('cart.personas'))}</span>
                     <button type="button" data-menos="${k}" aria-label="${esc(t('cart.menos'))}"${n < 2 ? ' disabled' : ''}>−</button><b>${n}</b>
                     <button type="button" data-mas="${k}" aria-label="${esc(t('cart.mas'))}">+</button></div>
                 ${n > 1 ? `<span class="cesta-doc"><i class="fa-solid fa-users" aria-hidden="true"></i> ${esc(t('cart.separado'))}</span>` : ''}
-                <button type="button" class="cesta-quitar" data-quitar="${k}">${esc(t('cart.quitar'))}</button></div>
+                ${k === cambiando ? `<span class="cesta-doc es-aviso"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> ${esc(t('cart.eligeArriba'))}</span>` : ''}
+                <div class="cesta-acc"><button type="button" class="cesta-cambiar" data-cambiar="${k}" aria-pressed="${k === cambiando}">${esc(t('cart.cambiaritem'))}</button>
+                    <button type="button" class="cesta-quitar" data-quitar="${k}">${esc(t('cart.quitar'))}</button></div></div>
                 <span class="cesta-precio">${money(TF.precio(SERV[k], false, false).total * n)}</span></div>`;
         }).join('') + `<p class="cesta-ayuda">${esc(t('cart.ayuda'))}</p>`;
     }
@@ -214,7 +225,7 @@
     /** Elige un servicio en la calculadora (desde el catálogo, el asistente o un enlace). */
     function seleccionar(k) {
         if (!montado() || !SERV[k] || TF.porWa(k)) return;   // los de «a determinar por WhatsApp» no se calculan
-        cart = [k]; aviso('');
+        cart = [k]; aviso(''); cambiando = null;
         $('calcServiceSearch').value = '';
         buildServiceSelect('');
         restart($('quoteSummary'), 'flash-ring');
@@ -235,8 +246,11 @@
         $('calcPais').addEventListener('click', e => { const b = e.target.closest('[data-pais]'); if (b) TF.setPais(b.dataset.pais, { animate: false }); });
         $('monedaToggle').addEventListener('click', e => { const b = e.target.closest('[data-moneda]'); if (b) TF.setMoneda(b.dataset.moneda); });
         $('calcCesta').addEventListener('click', e => {
-            const q = e.target.closest('[data-quitar]'), mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]');
-            if (q) quitar(q.dataset.quitar); else if (mas) personas(mas.dataset.mas, 1); else if (menos) personas(menos.dataset.menos, -1);
+            const q = e.target.closest('[data-quitar]'), mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]'), ch = e.target.closest('[data-cambiar]');
+            if (ch) {
+                cambiando = cambiando === ch.dataset.cambiar ? null : ch.dataset.cambiar; renderCesta();
+                if (cambiando) { $('calcServiceSearch').scrollIntoView({ block: 'center', behavior: 'smooth' }); $('calcServiceSearch').focus({ preventScroll: true }); }
+            } else if (q) quitar(q.dataset.quitar); else if (mas) personas(mas.dataset.mas, 1); else if (menos) personas(menos.dataset.menos, -1);
         });
         $('quoteFormBtn').addEventListener('click', () => {
             const lista = ids(), k = lista[0];
@@ -266,7 +280,7 @@
         if (!montado()) return;
         const v = []; lista.filter(k => SERV[k] && !TF.porWa(k)).forEach(k => { if (v.length < TF.MAX_CESTA && v.filter(x => x === k).length < TF.MAX_PERSONAS && (v.includes(k) || new Set(v).size < TF.MAX_TIPOS)) v.push(k); });
         if (!v.length) return;
-        cart = v; ordenar(); aviso('');
+        cart = v; ordenar(); aviso(''); cambiando = null;
         $('calcServiceSearch').value = ''; buildServiceSelect('');
     }
     TF.cotizador = { mount, seleccionar, opciones, fijar, ids, cargarCesta, onCambio: f => cambios.push(f) };
