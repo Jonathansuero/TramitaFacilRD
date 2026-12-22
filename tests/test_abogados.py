@@ -57,11 +57,13 @@ def test_la_paleta_es_la_del_sitio_con_crema_y_amarillo():
     assert "#002D62" in css and "#CE1126" in css                                        # azul y rojo de la marca
     assert "#0b2545" not in css.lower() and "#c9a24b" not in css.lower()                # ya no la paleta de la primera versión
     assert 'class="ab-crema' in HTML and "ab-fin" in HTML                               # secciones en crema y cierre en amarillo
-    # la tarjeta «¿No sabes cuál es tu caso?» va en crema con texto oscuro: legible siempre,
-    # nunca texto blanco o gris claro sobre fondo claro
-    assert ".ab-area-cta { background: linear-gradient(160deg, #FFF3CB, #FFE9A6)" in css
-    assert ".ab-area-cta h3 { color: #002D62; }" in css and ".ab-area-cta > p { color: #475569; }" in css
-    assert ".ab-area-cta h3 { color: #fff; }" not in css and ".ab-area-cta > p { color: #cbd5e1; }" not in css
+    # la tarjeta «¿No sabes cuál es tu caso?» va en azul como antes, con texto claro legible sobre el azul;
+    # selector reforzado y color de respaldo para que el fondo azul se pinte siempre
+    # y nunca quede texto blanco o gris claro sobre la crema de la sección
+    assert ".ab .ab-area.ab-area-cta { background-color: #002D62; background-image: linear-gradient(160deg, #0f172a, #002D62)" in css
+    assert ".ab-area-cta h3 { color: #fff; }" in css and ".ab-area-cta > p { color: #cbd5e1; }" in css
+    assert ".ab-area-cta .ab-lista a { color: var(--amarillo2); }" in css
+    assert "linear-gradient(160deg, #FFF3CB, #FFE9A6)" not in css
 
 
 def test_cada_area_lista_solo_tramites_que_existen_en_el_catalogo(client):
