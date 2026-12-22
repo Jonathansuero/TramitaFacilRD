@@ -4152,9 +4152,9 @@
       "Avocats pour les Dominicains en RD et à l'étranger | TramitaFácil RD"
     ],
     "meta.abogados.desc": [
-      "Divorcios, herencias, pensiones, inmuebles y más. Vivas en RD o en el exterior, cuéntanos tu caso por WhatsApp y un abogado aliado lo revisa.",
-      "Divorce, inheritance, child support, property and more. In the DR or abroad, tell us your case on WhatsApp and an allied lawyer reviews it.",
-      "Divorce, héritage, pension, immobilier et plus. En RD ou à l'étranger, racontez votre cas sur WhatsApp : un avocat partenaire l'examine."
+      "¿Buscas un abogado en República Dominicana desde Estados Unidos, España o RD? Divorcio, herencia, pensión e inmuebles: cotización por WhatsApp antes de empezar.",
+      "Looking for a lawyer in the Dominican Republic from the US, Spain or the DR? Divorce, inheritance, child support, property: quote on WhatsApp before we start.",
+      "Un avocat en République dominicaine depuis les États-Unis, l'Espagne ou la RD ? Divorce, héritage, pension, immobilier : devis sur WhatsApp."
     ],
     "ab.cta.wa": [
       "Hablar por WhatsApp",
@@ -4455,6 +4455,106 @@
       "La usamos solo para atender tu caso. Puedes leer los detalles en nuestra página de privacidad.",
       "We use it only to handle your case. You can read the details on our privacy page.",
       "Nous l'utilisons uniquement pour traiter votre dossier. Vous trouverez les détails sur notre page de confidentialité."
+    ],
+    "ab.antes.eyebrow": [
+      "Antes de empezar",
+      "Before you start",
+      "Avant de commencer"
+    ],
+    "ab.antes.h2": [
+      "Qué hace cada quien, y cómo se cotiza",
+      "Who does what, and how the quote is built",
+      "Qui fait quoi, et comment le devis est construit"
+    ],
+    "ab.antes.p": [
+      "Sin letra pequeña: esto es lo que hace la gestoría, lo que firma el profesional y lo que decide el tribunal.",
+      "No small print: this is what the agency does, what the professional signs and what the court decides.",
+      "Sans petites lignes : voici ce que fait l'agence, ce que signe le professionnel et ce que décide le tribunal."
+    ],
+    "ab.antes.1.t": [
+      "La gestoría (nosotros)",
+      "The agency (us)",
+      "L'agence (nous)"
+    ],
+    "ab.antes.1.d": [
+      "Te orientamos con información general, reunimos y gestionamos tus documentos (actas, apostillas, traducciones) y coordinamos el caso contigo por WhatsApp, con seguimiento de cada avance.",
+      "We guide you with general information, gather and process your documents (civil records, apostilles, translations) and coordinate the case with you on WhatsApp, with updates at every step.",
+      "Nous vous orientons avec des informations générales, réunissons et traitons vos documents (actes, apostilles, traductions) et coordonnons le dossier avec vous sur WhatsApp, avec un suivi à chaque étape."
+    ],
+    "ab.antes.2.t": [
+      "El abogado o notario aliado",
+      "The allied lawyer or notary",
+      "L'avocat ou le notaire partenaire"
+    ],
+    "ab.antes.2.d": [
+      "La asesoría y la representación legal las ejerce un abogado aliado; los actos que exigen fe pública los firma un notario. Te decimos quién lleva tu caso antes de empezar.",
+      "Legal advice and representation are provided by an allied lawyer; acts that require public faith are signed by a notary. We tell you who handles your case before we start.",
+      "Le conseil et la représentation juridique sont assurés par un avocat partenaire ; les actes qui exigent la foi publique sont signés par un notaire. Nous vous disons qui traite votre dossier avant de commencer."
+    ],
+    "ab.antes.3.t": [
+      "El tribunal o la institución",
+      "The court or institution",
+      "Le tribunal ou l'institution"
+    ],
+    "ab.antes.3.d": [
+      "El resultado y los plazos los decide el tribunal o la institución que conoce el caso. Por eso no prometemos resultados ni fechas: te explicamos el camino y los escenarios posibles.",
+      "The outcome and timing are decided by the court or institution hearing the case. That is why we do not promise outcomes or dates: we explain the path and the possible scenarios.",
+      "Le résultat et les délais sont décidés par le tribunal ou l'institution qui connaît du dossier. C'est pourquoi nous ne promettons ni résultat ni date : nous expliquons le chemin et les scénarios possibles."
+    ],
+    "ab.antes.costos": [
+      "Cómo se forma el costo: la tasa oficial o judicial, la gestión documental y los honorarios del profesional se cotizan por separado, según la complejidad, los documentos y si hay contraparte. Recibes la cotización por escrito en WhatsApp antes de empezar, en RD$, US$ o € (desde España y Europa, en euros), y el pago es 50 % al iniciar y 50 % al terminar, con código de seguimiento.",
+      "How the cost is built: the official or court fee, the document processing and the professional's fees are quoted separately, depending on complexity, documents and whether there is an opposing party. You receive the quote in writing on WhatsApp before we start, in RD$, US$ or € (from Spain and Europe, in euros), and payment is 50% at the start and 50% at the end, with a tracking code.",
+      "Comment le coût se compose : les frais officiels ou judiciaires, le traitement des documents et les honoraires du professionnel sont chiffrés séparément, selon la complexité, les documents et l'existence d'une partie adverse. Vous recevez le devis par écrit sur WhatsApp avant de commencer, en RD$, US$ ou € (depuis l'Espagne et l'Europe, en euros), et le paiement se fait 50 % au début et 50 % à la fin, avec un code de suivi."
+    ],
+    "ab.antes.poder": [
+      "Si vives fuera, muchos casos se llevan con un poder: en el consulado dominicano queda listo para usarse en RD; ante un notario de tu país hay que apostillarlo después. Te decimos cuál vía te conviene según tu caso.",
+      "If you live abroad, many cases are handled with a power of attorney: at the Dominican consulate it is ready to use in the DR; before a notary in your country it must be apostilled afterwards. We tell you which route suits your case.",
+      "Si vous vivez à l'étranger, beaucoup de dossiers se traitent avec une procuration : au consulat dominicain, elle est prête à être utilisée en RD ; devant un notaire de votre pays, il faut ensuite l'apostiller. Nous vous disons quelle voie convient à votre cas."
+    ],
+    "ab.antes.poder.link": [
+      "Guía del poder notarial desde el exterior",
+      "Guide to a power of attorney from abroad",
+      "Guide de la procuration depuis l'étranger"
+    ],
+    "ab.q7": [
+      "¿Puedo divorciarme en RD si vivo en Estados Unidos o España?",
+      "Can I get divorced in the DR if I live in the United States or Spain?",
+      "Puis-je divorcer en RD si je vis aux États-Unis ou en Espagne ?"
+    ],
+    "ab.r7": [
+      "En muchos casos sí, sin viajar: el abogado aliado actúa en República Dominicana y tú firmas un poder desde tu país. Si hay acuerdo con tu pareja el camino suele ser más simple que si no lo hay; al revisar tu caso te decimos cuál aplica y qué documentos reunir.",
+      "In many cases yes, without travelling: the allied lawyer acts in the Dominican Republic and you sign a power of attorney from your country. If you and your spouse agree, the path is usually simpler than if you do not; when we review your case we tell you which applies and which documents to gather.",
+      "Dans beaucoup de cas oui, sans voyager : l'avocat partenaire agit en République dominicaine et vous signez une procuration depuis votre pays. Si vous êtes d'accord avec votre conjoint, le chemin est en général plus simple que dans le cas contraire ; à l'examen de votre dossier, nous vous disons lequel s'applique et quels documents réunir."
+    ],
+    "ab.q8": [
+      "Me divorcié fuera de RD, ¿ese divorcio vale en República Dominicana?",
+      "I got divorced outside the DR — is that divorce valid in the Dominican Republic?",
+      "J'ai divorcé hors de RD, ce divorce vaut-il en République dominicaine ?"
+    ],
+    "ab.r8": [
+      "No automáticamente: una sentencia extranjera se reconoce en RD mediante el exequátur, un proceso ante un tribunal dominicano. Con la sentencia apostillada y traducida si hace falta, el abogado aliado puede llevar ese reconocimiento.",
+      "Not automatically: a foreign judgment is recognised in the DR through exequatur, a process before a Dominican court. With the judgment apostilled and translated if needed, the allied lawyer can handle that recognition.",
+      "Pas automatiquement : un jugement étranger est reconnu en RD par l'exequatur, une procédure devant un tribunal dominicain. Avec le jugement apostillé et traduit si nécessaire, l'avocat partenaire peut mener cette reconnaissance."
+    ],
+    "ab.q9": [
+      "¿Cómo sé que el abogado está colegiado?",
+      "How do I know the lawyer is licensed?",
+      "Comment savoir si l'avocat est inscrit au barreau ?"
+    ],
+    "ab.r9": [
+      "Antes de empezar te decimos quién lleva tu caso, y puedes verificar su colegiación en el Colegio de Abogados de la República Dominicana (CARD). Si algo no te convence, no empiezas: la cotización es sin compromiso.",
+      "Before we start we tell you who handles your case, and you can check their licence with the Dominican Bar Association (CARD). If anything does not convince you, you do not start: the quote carries no obligation.",
+      "Avant de commencer, nous vous disons qui traite votre dossier, et vous pouvez vérifier son inscription auprès du Barreau de la République dominicaine (CARD). Si quelque chose ne vous convainc pas, vous ne commencez pas : le devis est sans engagement."
+    ],
+    "ab.q10": [
+      "¿Qué documentos necesito y cómo sigo mi caso?",
+      "What documents do I need and how do I follow my case?",
+      "Quels documents me faut-il et comment suivre mon dossier ?"
+    ],
+    "ab.r10": [
+      "Depende del caso: casi siempre tu cédula o pasaporte y el documento central (acta de matrimonio, título de propiedad, sentencia). Te pedimos solo lo necesario, lo envías por WhatsApp y sigues el avance con tu código de seguimiento.",
+      "It depends on the case: almost always your ID card or passport and the central document (marriage certificate, property title, judgment). We ask only for what is needed, you send it on WhatsApp and you follow progress with your tracking code.",
+      "Cela dépend du dossier : presque toujours votre carte d'identité ou passeport et le document central (acte de mariage, titre de propriété, jugement). Nous ne demandons que le nécessaire, vous l'envoyez sur WhatsApp et vous suivez l'avancement avec votre code de suivi."
     ],
     "ab.fin.h2": [
       "Cuéntanos tu caso hoy",

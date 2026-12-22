@@ -154,7 +154,14 @@ def _en_sub(client, ruta, **kw):
     return client.get(ruta, base_url=f"https://{SUB}", **kw)
 
 
-def test_el_site_aparte_muestra_solo_la_pagina_de_abogados(client):
+def _activar_site_aparte(monkeypatch):
+    """El mecanismo del subdominio está dormido (abogados_activo=false); sus tests lo encienden a propósito."""
+    import app as app_module
+    monkeypatch.setitem(app_module.catalogo()["config"], "abogados_activo", True)
+
+
+def test_el_site_aparte_muestra_solo_la_pagina_de_abogados(client, monkeypatch):
+    _activar_site_aparte(monkeypatch)
     assert CAT["config"]["abogados_host"] == SUB and isinstance(CAT["config"]["abogados_activo"], bool)
     r = _en_sub(client, "/")
     assert r.status_code == 200
@@ -172,7 +179,8 @@ def test_el_site_aparte_muestra_solo_la_pagina_de_abogados(client):
     assert "site.webmanifest" not in h and "data-sin-app" in h
 
 
-def test_en_el_site_aparte_lo_demas_se_va_al_sitio_principal(client):
+def test_en_el_site_aparte_lo_demas_se_va_al_sitio_principal(client, monkeypatch):
+    _activar_site_aparte(monkeypatch)
     for ruta in ("/servicios", "/nosotros", "/preguntas", "/servicios/divorcio-por-incompatibilidad-de-caracteres", "/admin"):
         r = _en_sub(client, ruta)
         assert r.status_code == 301 and r.headers["Location"] == PRINCIPAL + ruta, ruta
@@ -185,7 +193,8 @@ def test_en_el_site_aparte_lo_demas_se_va_al_sitio_principal(client):
     assert _en_sub(client, "/api/salud").status_code == 200
 
 
-def test_el_site_aparte_tiene_su_propio_robots_y_mapa(client):
+def test_el_site_aparte_tiene_su_propio_robots_y_mapa(client, monkeypatch):
+    _activar_site_aparte(monkeypatch)
     robots = _en_sub(client, "/robots.txt").get_data(as_text=True)
     assert f"Sitemap: https://{SUB}/sitemap.xml" in robots and "tramitafacilrd.com/sitemap.xml" not in robots.replace(SUB, "")
     assert "Disallow: /api/" in robots
@@ -227,7 +236,8 @@ def test_el_script_del_servidor_es_valido_y_hace_lo_que_dice():
     assert 'tramitafacil <<' not in t                              # no toca la configuración del dominio principal
 
 
-def test_en_el_subdominio_pasan_la_clave_de_indexnow_y_la_verificacion_de_bing(client):
+def test_en_el_subdominio_pasan_la_clave_de_indexnow_y_la_verificacion_de_bing(client, monkeypatch):
+    _activar_site_aparte(monkeypatch)
     # Cada «host» necesita su propia clave en la raíz: si se redirigiera al principal, Bing no podría verificar el aviso
     import app as app_module
     clave = app_module.INDEXNOW_KEY
@@ -263,3 +273,47 @@ def test_core_corrige_los_enlaces_en_el_site_aparte():
     assert "const ABOGADOS_URL = EN_SITIO_ABOGADOS ? '/' :" in core                    # «Abogados» vuelve a la portada de este site
     assert "function enlacesAlPrincipal()" in core and "a.dataset.i18n === 'nav.abogados'" in core
     assert "new MutationObserver(enlacesAlPrincipal)" in core                          # también los enlaces que se dibujan después (país, idioma)
+
+
+# ---------------------------------------------------------------- mejoras SEO/GEO (sin activar el subdominio)
+def test_las_preguntas_van_tambien_para_google_y_la_pagina_en_llms(client):
+    h = client.get("/abogados").get_data(as_text=True)
+    assert '"@type": "FAQPage"' in h
+    # las 10 preguntas visibles (clase serv-faq) son las que salen en los datos estructurados
+    assert HTML.count('<details class="serv-faq">') == 10
+    for pregunta in ("¿TramitaFácil RD es un despacho de abogados?",
+                     "¿Puedo divorciarme en RD si vivo en Estados Unidos o España?",
+                     "¿Cómo sé que el abogado está colegiado?"):
+        assert pregunta in h
+    llms = client.get("/llms.txt").get_data(as_text=True)
+    assert "[Abogado en República Dominicana desde el exterior](https://tramitafacilrd.com/abogados)" in llms
+    assert "no un despacho" in llms.split("/abogados)")[1].split("\n")[0]
+
+
+def test_whatsapp_funciona_sin_javascript():
+    assert "https://wa.me/" not in HTML   # sin JavaScript el botón ya lleva al número oficial con su mensaje
+    assert HTML.count("https://api.whatsapp.com/send?phone=18492431206&text=") >= 3
+
+
+def test_enlaces_internos_estaticos_hacia_abogados():
+    for archivo in ("guia-poder-notarial-desde-el-exterior.html", "guia-error-en-acta-de-nacimiento.html",
+                    "guia-ipi-propiedad-desde-el-exterior.html", "poder-notarial-dominicano-desde-el-exterior.html"):
+        assert '<a href="/abogados">' in (RAIZ / archivo).read_text(encoding="utf-8"), archivo
+    # y desde /abogados, a la guía del poder (con data-main para el site aparte)
+    assert '<a data-main href="/guias/poder-notarial-desde-el-exterior"' in HTML
+
+
+def test_un_solo_sitio_de_abogados_en_el_dominio_principal(client, monkeypatch):
+    """Decisión de Jonathan (2026-12-22): solo tramitafacilrd.com/abogados; el subdominio no sirve nada."""
+    import app as app_module
+    cfg = app_module.catalogo()["config"]
+    assert cfg["abogados_activo"] is False
+    monkeypatch.setitem(cfg, "abogados_activo", False)
+    for ruta in ("/", "/abogados", "/robots.txt", "/sitemap.xml"):
+        assert _en_sub(client, ruta).status_code == 404, ruta
+    r = client.get("/abogados")
+    assert r.status_code == 200
+    h = r.get_data(as_text=True)
+    assert f'<link rel="canonical" href="{PRINCIPAL}/abogados">' in h
+    assert f"https://{SUB}" not in h
+    assert f"({PRINCIPAL}/abogados)" in client.get("/llms.txt").get_data(as_text=True)

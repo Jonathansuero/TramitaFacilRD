@@ -4078,8 +4078,8 @@ def pagina(nombre: str, sid: str = ""):
         if nombre in ("nosotros", "datos-legales"):   # las páginas sobre la empresa: aquí va su ficha completa (con el RNC)
             pagina_ld["about"] = {"@id": sitio + "/#organizacion"}
             grafo_pag.append(_org_completa(cat["config"], sitio))
-        if nombre in LANDINGS:   # las preguntas escritas en la página, también para Google
-            preguntas = re.findall(r'<details class="serv-faq"><summary>(.*?)</summary><p>(.*?)</p></details>', html, re.S)
+        if nombre in LANDINGS or nombre == "abogados":   # las preguntas escritas en la página, también para Google
+            preguntas = re.findall(r'<details class="serv-faq"><summary[^>]*>(.*?)</summary><p[^>]*>(.*?)</p></details>', html, re.S)
             if preguntas:
                 limpio = lambda x: html_lib.unescape(re.sub(r"<[^>]+>", "", x)).strip()
                 grafo_pag.append({"@type": "FAQPage", "mainEntity": [
@@ -4373,6 +4373,7 @@ def llms_txt():
         "",
         "## Páginas principales",
         f"- [Todos los trámites]({sitio}/servicios)",
+        f"- [Abogado en República Dominicana desde el exterior]({sitio}/abogados): para quien busca un abogado en RD viviendo en RD, Estados Unidos, España o Europa (divorcio, herencia, pensión, inmuebles). TramitaFácil RD es una gestoría, no un despacho: orienta, gestiona los documentos y coordina con un abogado aliado, que ejerce la representación legal. Cotización por WhatsApp antes de empezar, en RD$, US$ o €; sin promesa de resultado ni de plazo.",
         f"- [Guía para la diáspora]({sitio}/diaspora)",
         f"- [Preguntas frecuentes]({sitio}/preguntas)",
         f"- [Instituciones donde gestionamos]({sitio}/instituciones)",
@@ -4507,9 +4508,10 @@ def pausa():
     return resp
 
 
-# ---------------------------------------------------------------- site aparte: abogados.tramitafacilrd.com
-# Mismo servidor y misma aplicación, pero esa dirección muestra SOLO la página de abogados (su portada es "/").
-# Todo lo demás de la gestoría vive en el dominio principal: esa dirección lo redirige allá (así Google no ve páginas duplicadas).
+# ---------------------------------------------------------------- site aparte: abogados.tramitafacilrd.com (APAGADO)
+# Decisión de Jonathan (2026-12-22): el único sitio de abogados es tramitafacilrd.com/abogados.
+# Mientras config.abogados_activo sea false, el subdominio no sirve nada (404): ni página duplicada ni redirección.
+# El mecanismo queda dormido por si algún día se decide activarlo; activarlo exigiría poner el interruptor en true.
 _ABOGADOS_PERMITIDO = ("/assets/", "/api/")
 # Además de los iconos: la clave de IndexNow y la verificación de Bing, que cada «host» necesita en su propia raíz
 _ABOGADOS_ARCHIVOS = {"/favicon.ico", "/apple-touch-icon.png", f"/{INDEXNOW_KEY}.txt", "/BingSiteAuth.xml"}
@@ -4529,6 +4531,8 @@ def sitio_abogados():
     if not host or request.method not in ("GET", "HEAD"):
         return None
     ruta = request.path
+    if _en_sitio_abogados(cfg) and not cfg.get("abogados_activo"):
+        abort(404)   # site aparte apagado: el único sitio de abogados es tramitafacilrd.com/abogados
     if not _en_sitio_abogados(cfg):
         # En el dominio principal: cuando el site aparte ya funciona (config.abogados_activo), /abogados se va allá
         if ruta in ("/abogados", "/abogados.html") and cfg.get("abogados_activo"):
