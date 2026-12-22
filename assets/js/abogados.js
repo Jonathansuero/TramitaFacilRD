@@ -1,5 +1,6 @@
-/* /abogados — sitio exclusivo para quien busca un abogado.
-   Esta página trae su propio encabezado y pie; core.js se encarga de los idiomas y de los textos (data-i18n). */
+/* /abogados — sitio para quien busca un abogado.
+   El encabezado y el pie son los del sitio principal (core.js); aquí se pintan las listas de trámites,
+   la opción «¿dónde vives?» y los enlaces de WhatsApp. core.js se encarga de los idiomas y de los textos (data-i18n). */
 (function () {
     'use strict';
     const TF = window.TF;
@@ -45,6 +46,7 @@
     }
 
     function pintarWhatsApp() {
+        ['navWa', 'floatWa'].forEach(id => { const a = $(id); if (a) a.dataset.wa = 'ab.wa.general'; });   // botones del encabezado y flotante
         $$('[data-wa]').forEach(a => { a.href = waLink(mensajeWa(a.dataset.wa)); });
         $$('[data-wa-display]').forEach(a => { a.textContent = waTexto(); });   // el número, como en el pie del sitio principal
     }
@@ -52,11 +54,8 @@
     /** Los textos que cambian según dónde vive (data-ab="clave" → «clave.rd» o «clave.fuera») y el selector. */
     function pintarDonde() {
         $$('[data-ab]').forEach(el => { el.textContent = t(`${el.dataset.ab}.${donde}`); });
-        $$('[data-donde]').forEach(b => b.setAttribute('aria-pressed', b.dataset.donde === donde));
+        $$('[data-donde]').forEach(b => { const on = b.dataset.donde === donde; b.setAttribute('aria-pressed', on); b.classList.toggle('is-active', on); });
     }
-
-    // Los enlaces al sitio principal (pie y «Ir al sitio principal»), por si el servidor no los dejó ya completos
-    if (ENLACE_PRINCIPAL) $$('a[data-main]').forEach(a => { const h = a.getAttribute('href'); if (h && h.startsWith('/')) a.href = ENLACE_PRINCIPAL + h; });
 
     function pintar() { pintarListas(); pintarDonde(); pintarWhatsApp(); }
     pintar();
@@ -67,19 +66,4 @@
         TF.store.set('tf_ab_donde', donde);
         pintarDonde(); pintarWhatsApp();
     }));
-
-    // Menú del celular
-    const btn = $('abMenuBtn'), menu = $('abMenu');
-    if (btn && menu) {
-        const poner = abierto => {
-            menu.classList.toggle('is-open', abierto);
-            btn.setAttribute('aria-expanded', abierto);
-            btn.innerHTML = `<i class="fa-solid ${abierto ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
-        };
-        btn.addEventListener('click', () => poner(!menu.classList.contains('is-open')));
-        menu.addEventListener('click', e => { if (e.target.closest('a')) poner(false); });
-    }
-
-    const anio = $('abAnio');
-    if (anio) anio.textContent = new Date().getFullYear();
 })();

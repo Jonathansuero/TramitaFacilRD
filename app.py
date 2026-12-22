@@ -3411,16 +3411,14 @@ def _en_sitio_abogados(cfg: dict) -> bool:
 def _abogados_pagina(html: str, cat_: dict, base: str = "") -> str:
     """/abogados: en cada tarjeta de área, los trámites (enlaces con texto real) que ese bloque lista en data-servs.
     Los que se ocultan desde el panel no salen; el JavaScript vuelve a pintar la lista igual, ya traducida.
-    En el site aparte (`base` = https://tramitafacilrd.com) los trámites y los enlaces `data-main` apuntan al sitio principal."""
+    En el site aparte (`base` = https://tramitafacilrd.com) los trámites apuntan al sitio principal
+    (el encabezado y el pie, que dibuja core.js, ya corrigen sus propios enlaces)."""
     def lista(m):
         ids = [i.strip() for i in m.group(2).split(",") if i.strip() in cat_["servicios"]]
         lis = "".join(f'<li><a data-serv="{i}" href="{base}{ruta_servicio(i, cat_["servicios"][i])}">{_atr(cat_["servicios"][i]["title"])}</a></li>'
                       for i in ids)
         return m.group(1) + lis + "</ul>"
     html = re.sub(r'(<ul class="ab-lista" data-servs="([^"]*)">)</ul>', lista, html)
-    if base:
-        html = re.sub(r'(<a data-main href=")(/[^"]*)"', lambda m: f'{m.group(1)}{base}{m.group(2)}"', html)
-        html = html.replace('class="ab-logo" href="/abogados"', 'class="ab-logo" href="/"')   # el logo vuelve a su propia portada
     return html
 
 
