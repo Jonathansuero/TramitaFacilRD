@@ -3089,18 +3089,18 @@ def no_encontrado(_e):
 # Guías: /guias/<slug> lo sirve guia-<slug>.html. Añadir una guía = crear el archivo y una línea aquí.
 GUIAS = {
     # slug → fecha de la última revisión (sitemap y datos de Google) y los trámites que resuelven lo que cuenta
-    "pasaporte-dominicano": {"fecha": "2026-11-11",
+    "pasaporte-dominicano": {"fecha": "2026-12-22",
                              "servicios": ["pasaporte_electronico", "pasaporte_vip", "rectificacion_actas_jce"]},
-    "apostilla-de-documentos": {"fecha": "2026-11-11",
+    "apostilla-de-documentos": {"fecha": "2026-12-22",
                                 "servicios": ["apostilla_documentos", "legalizacion_documentos",
                                               "traduccion_documentos", "legalizacion_mescyt"]},
-    "poder-notarial-desde-el-exterior": {"fecha": "2026-11-11",
+    "poder-notarial-desde-el-exterior": {"fecha": "2026-12-22",
                                          "servicios": ["poderes_especiales", "declaracion_jurada",
                                                        "apostilla_documentos", "contrato_notarial"]},
     "error-en-acta-de-nacimiento": {"fecha": "2026-11-11",
                                     "servicios": ["rectificacion_actas_jce", "acta_nacimiento", "apostilla_documentos",
                                                   "certificacion_solteria"]},
-    "acta-de-nacimiento-desde-el-exterior": {"fecha": "2026-11-26",
+    "acta-de-nacimiento-desde-el-exterior": {"fecha": "2026-12-22",
                                              "servicios": ["acta_nacimiento", "apostilla_documentos",
                                                            "rectificacion_actas_jce"]},
     "licencia-de-conducir-desde-el-exterior": {"fecha": "2026-11-26",
@@ -3118,7 +3118,29 @@ GUIAS = {
                                                         "poderes_especiales"]},
 }
 
-PAGINAS = {"promo", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas", "calculadora",
+
+# Páginas de servicio por país (P2) y en inglés indexables (P1), del análisis de competencia 2026-12-22.
+# archivo .html (sin extensión) -> dirección pública, idioma y versiones en el otro idioma (hreflang)
+LANDINGS = {
+    "acta-de-nacimiento-dominicana-desde-espana": ("/acta-de-nacimiento-dominicana-desde-espana", "es",
+        {"es": "/acta-de-nacimiento-dominicana-desde-espana", "en": "/en/dominican-birth-certificate"}),
+    "acta-de-nacimiento-dominicana-desde-estados-unidos": ("/acta-de-nacimiento-dominicana-desde-estados-unidos", "es",
+        {"es": "/acta-de-nacimiento-dominicana-desde-estados-unidos", "en": "/en/dominican-birth-certificate"}),
+    "apostilla-documentos-dominicanos-desde-espana": ("/apostilla-documentos-dominicanos-desde-espana", "es",
+        {"es": "/apostilla-documentos-dominicanos-desde-espana", "en": "/en/dominican-documents-apostille-service"}),
+    "apostilla-documentos-dominicanos-desde-estados-unidos": ("/apostilla-documentos-dominicanos-desde-estados-unidos", "es",
+        {"es": "/apostilla-documentos-dominicanos-desde-estados-unidos", "en": "/en/dominican-documents-apostille-service"}),
+    "poder-notarial-dominicano-desde-el-exterior": ("/poder-notarial-dominicano-desde-el-exterior", "es",
+        {"es": "/poder-notarial-dominicano-desde-el-exterior", "en": "/en/dominican-power-of-attorney"}),
+    "en-dominican-birth-certificate": ("/en/dominican-birth-certificate", "en",
+        {"en": "/en/dominican-birth-certificate", "es": "/acta-de-nacimiento-dominicana-desde-estados-unidos"}),
+    "en-dominican-documents-apostille": ("/en/dominican-documents-apostille-service", "en",
+        {"en": "/en/dominican-documents-apostille-service", "es": "/apostilla-documentos-dominicanos-desde-estados-unidos"}),
+    "en-dominican-power-of-attorney": ("/en/dominican-power-of-attorney", "en",
+        {"en": "/en/dominican-power-of-attorney", "es": "/poder-notarial-dominicano-desde-el-exterior"}),
+}
+
+PAGINAS = set(LANDINGS) | {"promo", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas", "calculadora",
            "nosotros", "privacidad", "terminos", "offline", "admin", "guias", "datos-legales"} | {f"guia-{g}" for g in GUIAS}
 # 33200d87b13a122cdb2087cad4e581ff.txt: clave de IndexNow (Bing, Yandex…) para avisar a los buscadores de páginas nuevas
 INDEXNOW_KEY = "33200d87b13a122cdb2087cad4e581ff"
@@ -3133,7 +3155,7 @@ def _con_busqueda(destino: str) -> str:
 # ---------------------------------------------------------------- SEO
 # Cada página sale del servidor con su dirección oficial (canonical) y su vista previa para
 # WhatsApp/Facebook/Google (Open Graph). La página de cada servicio lleva su propio título y descripción.
-SEO_PAGINAS = {"index", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas",
+SEO_PAGINAS = set(LANDINGS) | {"index", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas",
                "calculadora", "nosotros", "privacidad", "terminos", "datos-legales"} | {f"diaspora-{c}" for c in
                ("nueva-york", "madrid", "miami", "boston", "barcelona")} | {"guias"} | {f"guia-{g}" for g in GUIAS}
 _html_cache: dict = {}
@@ -3922,7 +3944,7 @@ def pagina(nombre: str, sid: str = ""):
         return Response(html, mimetype="text/html")
     cat = catalogo_publico()
     sitio = cat["config"].get("sitio", "").rstrip("/")
-    ruta = "/" if nombre == "index" else (
+    ruta = LANDINGS[nombre][0] if nombre in LANDINGS else "/" if nombre == "index" else (
         "/diaspora/" + nombre[len("diaspora-"):] if nombre.startswith("diaspora-")
         else "/guias/" + nombre[len("guia-"):] if nombre.startswith("guia-") else f"/{nombre}")
     titulo = re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip()
@@ -3992,6 +4014,14 @@ def pagina(nombre: str, sid: str = ""):
     <meta property="og:image:alt" content="TramitaFácil RD · Todos tus trámites en un solo lugar">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{imagen}">"""
+    if nombre in LANDINGS:
+        # hreflang ES/EN: Google sirve cada versión a quien busca en ese idioma
+        for lang, alt in LANDINGS[nombre][2].items():
+            etiquetas += f'\n    <link rel="alternate" hreflang="{lang}" href="{sitio}{alt}">'
+        etiquetas += f'\n    <link rel="alternate" hreflang="x-default" href="{sitio}{LANDINGS[nombre][2].get("es", ruta)}">'
+        if LANDINGS[nombre][1] == "en":
+            etiquetas = etiquetas.replace('property="og:locale" content="es_DO"',
+                                          'property="og:locale" content="en_US"')
     if nombre.startswith("guia-"):
         html = _rellenar(html, "gServicios", _servicios_guia(nombre[len("guia-"):], cat))
         html = html.replace("</title>", "</title>" + _datos_guia(nombre[len("guia-"):], titulo, desc, url, sitio, html), 1)
@@ -4003,12 +4033,19 @@ def pagina(nombre: str, sid: str = ""):
             migas.append({"@type": "ListItem", "position": 2, "name": "Diáspora", "item": sitio + "/diaspora"})
         migas.append({"@type": "ListItem", "position": len(migas) + 1, "name": nombre_pag, "item": url})
         pagina_ld = {"@type": "AboutPage" if nombre == "nosotros" else "WebPage", "name": titulo, "description": desc,
-                     "url": url, "inLanguage": "es-DO",
+                     "url": url, "inLanguage": "en" if LANDINGS.get(nombre, ("", "es"))[1] == "en" else "es-DO",
                      "isPartOf": {"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD", "url": sitio + "/"}}
         grafo_pag = [pagina_ld, {"@type": "BreadcrumbList", "itemListElement": migas}]
         if nombre in ("nosotros", "datos-legales"):   # las páginas sobre la empresa: aquí va su ficha completa (con el RNC)
             pagina_ld["about"] = {"@id": sitio + "/#organizacion"}
             grafo_pag.append(_org_completa(cat["config"], sitio))
+        if nombre in LANDINGS:   # las preguntas escritas en la página, también para Google
+            preguntas = re.findall(r'<details class="serv-faq"><summary>(.*?)</summary><p>(.*?)</p></details>', html, re.S)
+            if preguntas:
+                limpio = lambda x: html_lib.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+                grafo_pag.append({"@type": "FAQPage", "mainEntity": [
+                    {"@type": "Question", "name": limpio(q),
+                     "acceptedAnswer": {"@type": "Answer", "text": limpio(r)}} for q, r in preguntas]})
         if nombre == "preguntas" and cat.get("faq"):   # las mismas preguntas que se ven escritas en la página
             grafo_pag.append({"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
@@ -4027,7 +4064,7 @@ def pagina(nombre: str, sid: str = ""):
 
 
 # Páginas públicas que llevan migas de pan y WebPage (las fichas y las guías ya tienen sus propios datos)
-PAGINAS_CON_MIGAS = {"calculadora", "casos", "diaspora", "directorio", "diaspora-nueva-york", "diaspora-madrid", "diaspora-miami",
+PAGINAS_CON_MIGAS = set(LANDINGS) | {"calculadora", "casos", "diaspora", "directorio", "diaspora-nueva-york", "diaspora-madrid", "diaspora-miami",
                      "diaspora-boston", "diaspora-barcelona", "guias", "instituciones", "nosotros", "preguntas",
                      "privacidad", "rastreo", "servicios", "terminos", "datos-legales"}
 
@@ -4092,6 +4129,15 @@ def pagina_ciudad(ciudad: str):
     if ciudad not in CIUDADES:
         return redirect("/diaspora", 301)
     return pagina(f"diaspora-{ciudad}")
+
+
+@app.get("/en/<slug>")
+def pagina_en(slug: str):
+    """Páginas en inglés indexables: /en/dominican-birth-certificate (no solo el selector de idioma)."""
+    for nombre, (ruta, lang, _alt) in LANDINGS.items():
+        if lang == "en" and ruta == f"/en/{slug}":
+            return pagina(nombre)
+    return redirect("/servicios", 301)
 
 
 @app.get("/servicios/<slug>")
@@ -4249,8 +4295,9 @@ def llms_txt():
         "licenses, property tax (IPI), visa support and more. It is a private service, not a government office, and "
         "not a law firm: legal acts are signed by allied lawyers and notaries. Quotes are free, show the official fee "
         "and the service fee separately, and are given in DOP, USD or EUR. The main contact channel is WhatsApp. "
-        "The website interface is available in Spanish, English and French; the detailed service pages and guides "
-        "are written in Spanish.",
+        "The website interface is available in Spanish, English and French. Key services also have indexable "
+        "English pages: /en/dominican-birth-certificate, /en/dominican-documents-apostille-service and "
+        "/en/dominican-power-of-attorney. The detailed service pages and guides are written in Spanish.",
         "",
         "## Datos del negocio",
         f"- Sitio: {sitio}",
@@ -4294,6 +4341,14 @@ def llms_txt():
         f"- [Calculadoras (IPI, traspaso, costo de un trámite)]({sitio}/calculadora)",
         f"- [Casos reales]({sitio}/casos)",
         f"- [Rastrear una solicitud]({sitio}/rastreo)",
+        f"- [Acta de nacimiento dominicana desde España]({sitio}/acta-de-nacimiento-dominicana-desde-espana)",
+        f"- [Acta de nacimiento dominicana desde Estados Unidos]({sitio}/acta-de-nacimiento-dominicana-desde-estados-unidos)",
+        f"- [Apostilla de documentos dominicanos desde España]({sitio}/apostilla-documentos-dominicanos-desde-espana)",
+        f"- [Apostilla de documentos dominicanos desde Estados Unidos]({sitio}/apostilla-documentos-dominicanos-desde-estados-unidos)",
+        f"- [Poder notarial dominicano desde el exterior]({sitio}/poder-notarial-dominicano-desde-el-exterior)",
+        f"- [Dominican birth certificate (English)]({sitio}/en/dominican-birth-certificate)",
+        f"- [Dominican documents apostille service (English)]({sitio}/en/dominican-documents-apostille-service)",
+        f"- [Dominican power of attorney (English)]({sitio}/en/dominican-power-of-attorney)",
         f"- [Quiénes somos]({sitio}/nosotros)",
         "",
         "## Guías",
