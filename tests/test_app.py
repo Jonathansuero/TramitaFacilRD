@@ -1604,7 +1604,7 @@ def test_tramites_legales_con_abogado_en_el_catalogo():
     assert all(s["tax"] + s["fee"] > 0 for k, s in CAT["servicios"].items() if k not in por_wa)
 
 
-GESTORIA_POR_WHATSAPP = ["antecedentes_penales", "acta_matrimonio", "acta_defuncion",
+GESTORIA_POR_WHATSAPP = ["antecedentes_penales", "acta_matrimonio", "acta_defuncion", "acta_divorcio",
                          "declaracion_tardia_nacimiento", "menaje_casa_retorno", "vehiculo_retorno",
                          "revalida_titulo_exterior", "licencia_construccion_mived",
                          "correccion_datos_seguridad_social", "traslado_restos_mirex", "inversion_extranjera_prodominicana",
