@@ -801,6 +801,8 @@ def api_cotizar():
                                {k: tasas[k] for k in ("USD", "EUR")})
     except ValueError as exc:
         return error(str(exc))
+    for parte in ("tasas_oficiales", "honorarios", "itbis"):
+        res.pop(parte, None)   # lo que cuesta cada parte lo ve solo el panel: al público, el total
     return jsonify({"ok": True, **res})
 
 
@@ -3179,9 +3181,8 @@ def _resumen_servicio(serv: dict, cat_: dict) -> str:
                       "nuestros honorarios por separado.")
     else:
         p = calculos.precio(serv, cat_["config"])
-        desglose = [f"{nombre} {_dop(p[k])}" for nombre, k in
-                    (("tasa oficial", "tax"), ("honorarios", "fee"), ("ITBIS", "itbis")) if p[k]]
-        precio = f"Desde {_dop(p['final'])} ({', '.join(desglose)}). También se cotiza en US$ y en €."
+        # solo el total: lo que cuesta cada parte (tasa, honorarios, ITBIS) queda en el panel
+        precio = f"Desde {_dop(p['final'])}, todo incluido. También se cotiza en US$ y en €."
         precio += (" Es un servicio digital: no lleva entrega Express ni courier." if serv.get("digital")
                    else " Si pides entrega Express o envío por courier, se suman aparte.")
     filas.append(("Precio", f"<p>{_atr(precio)}</p>"))
@@ -4180,11 +4181,11 @@ def cotizacion_pdf_ruta():
         s_ = cat["servicios"][x]
         n = ids.count(x)
         p1 = calculos.precio(s_, cfg, False, False)
-        unit = p1["tax"] + p1["fee"]
+        unit = p1["final"]   # el total del trámite (tasa + honorarios + ITBIS): el desglose no sale en la cotización, solo en el panel
         tiempo = (cat.get("tiempos", {}).get(x) or {}).get("es")
-        items.append({"titulo": s_["title"], "personas": n, "desc": s_.get("desc", ""), "incluye": s_.get("incluye", []),
+        items.append({"id": x, "titulo": s_["title"], "personas": n, "desc": s_.get("desc", ""), "incluye": s_.get("incluye", []),
                       "inst": ", ".join(f'{cat["instituciones"][i]["sigla"]} · {cat["instituciones"][i]["nombre"]}' for i in s_.get("inst", []) if i in cat["instituciones"]),
-                      "tiempo": tiempo, "tasa": p1["tax"], "honorarios": p1["fee"], "unitario": unit, "importe": unit * n})
+                      "tiempo": tiempo, "con_tasa": bool(p1["tax"]), "unitario": unit, "importe": unit * n})
     sitio = cfg.get("sitio", "https://tramitafacilrd.com").rstrip("/")
     primero = cat["servicios"][ids[0]]
     ref = cotizacion_pdf.referencia(ahora_, ",".join(ids) + str(express) + str(envio))
@@ -4192,8 +4193,6 @@ def cotizacion_pdf_ruta():
         "fecha": ahora_, "vence": ahora_ + timedelta(hours=48), "ref": ref, "moneda": moneda, "items": items,
         "fmt": lambda v: en(v, moneda),
         "otras": lambda v: "  ·  ".join(en(v, m) for m in calculos.MONEDAS if m != moneda),
-        "subtotal": sum(p["tax"] + p["fee"] for p in precios),
-        "itbis": sum(p["itbis"] for p in precios), "itbis_rotulo": f"ITBIS ({round(cfg.get('itbis', 0) * 100)} %)",
         "express": sum(p["express"] for p in precios), "envio": sum(p["envio"] for p in precios),
         "total": total, "hoy": hoy, "fin": total - hoy,
         "pasos": [(ui[f"pago.{i}.t"][0], ui[f"pago.{i}.d"][0]) for i in range(1, 5)],

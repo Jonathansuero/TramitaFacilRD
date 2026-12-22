@@ -947,6 +947,8 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .serv-incluye li::after { content: ''; position: absolute; left: .34rem; top: .38rem; width: .45rem; height: .26rem; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 .serv-destacado { margin-top: .8rem; display: inline-flex; align-items: center; gap: .45rem; background: #D4AF37; color: #0F172A; font-weight: 800; font-size: 13px; padding: .45rem .8rem; border-radius: .7rem; }
 .serv-incluye ul + .serv-destacado { margin-top: .85rem; }
+.serv-incluye-g { margin-top: .9rem; padding-top: .75rem; border-top: 1px solid rgba(255,255,255,.12); }
+.serv-incluye-gt { font-size: 12px; font-weight: 800; color: #bae6fd; margin-bottom: .45rem; line-height: 1.3; }
 
 /* ---------- Guías: foto junto al resumen, rejilla de consulados ---------- */
 .guia-dos { display: grid; gap: 1.25rem; }
@@ -1000,6 +1002,8 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .res-tr .h { font-size: 13px; font-weight: 700; color: #bae6fd; }
 .res-tr .l { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 12.5px; color: #cbd5e1; }
 .res-tr .l span:last-child { color: #fff; font-weight: 700; white-space: nowrap; }
+.res-tr .l.t { margin-top: 0; font-size: 13px; }
+.res-tr .l.t span:first-child { color: #bae6fd; font-weight: 700; }
 .cesta-form { padding: 14px; border-radius: 16px; background: #f1f5f9; border: 1px solid #e2e8f0; }
 .cesta-form ol { margin: 8px 0 0; padding-left: 22px; list-style: decimal; font-size: 14px; font-weight: 600; color: #0f172a; display: grid; gap: 4px; }
 .cesta-form small { display: block; margin-top: 8px; color: #64748b; font-size: 12px; }

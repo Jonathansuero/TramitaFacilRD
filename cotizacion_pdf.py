@@ -8,6 +8,8 @@ poder ajustar las líneas sin necesitar ninguna librería.
 from __future__ import annotations
 
 import hashlib
+import re
+import unicodedata
 import zlib
 from datetime import datetime
 
@@ -150,6 +152,68 @@ def _escribir(paginas: list[Pagina], titulo: str) -> bytes:
     return bytes(salida)
 
 
+_ASESOR = "Un asesor dedicado a tu caso, de principio a fin"
+_AVISOS = "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+_RE_PAGO = re.compile(r"^Pago de las? tasas? (?:oficial(?:es)? )?(de la|del|de) ([A-ZÁÉÍÓÚÑ]{2,})$")
+
+
+def _norm(x: str) -> str:
+    sin = "".join(c for c in unicodedata.normalize("NFD", str(x).lower()) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", sin).strip()
+
+
+_EQUIVALE = {_norm("Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"): [_ASESOR, _AVISOS]}
+
+
+def fusionar_incluye(por_tramite: list[dict]) -> dict:
+    """Une «lo que incluye» de varios trámites en una sola lista: cada cosa una sola vez, y lo que es de todos, aparte.
+    La misma lógica está en assets/js/core.js (fusionarIncluye); tests/test_incluye_fusion.py comprueba que dan lo mismo.
+    por_tramite: [{id, lineas}] -> {tasas: ['de la JCE', ...], grupos: [{ids, lineas}], todos: [texto, ...]}"""
+    ids = [p["id"] for p in por_tramite]
+    tasas: list[str] = []
+    vistas: dict[str, dict] = {}
+    orden: list[str] = []
+    for idx, p in enumerate(por_tramite):
+        propias: set[str] = set()
+        for x in p.get("lineas") or []:
+            m = _RE_PAGO.match(str(x).strip())
+            if m:
+                cola = f"{m.group(1)} {m.group(2)}"
+                if cola not in tasas:
+                    tasas.append(cola)
+                continue
+            for linea in _EQUIVALE.get(_norm(x), [x]):
+                k = _norm(linea)
+                if not k or k in propias:
+                    continue
+                propias.add(k)
+                if k not in vistas:
+                    vistas[k] = {"texto": linea, "idx": set()}
+                    orden.append(k)
+                vistas[k]["idx"].add(idx)
+    todos: list[str] = []
+    por_grupo: dict[tuple, dict] = {}
+    for k in orden:
+        v = vistas[k]
+        if len(v["idx"]) == len(ids):
+            todos.append(v["texto"])
+            continue
+        pos = tuple(sorted(v["idx"]))
+        g = por_grupo.setdefault(pos, {"ids": [ids[i] for i in pos], "lineas": [], "pos": pos})
+        g["lineas"].append(v["texto"])
+    grupos = [{"ids": g["ids"], "lineas": g["lineas"]} for g in sorted(por_grupo.values(), key=lambda g: (g["pos"][0], len(g["pos"]), g["pos"]))]
+    return {"tasas": tasas, "grupos": grupos, "todos": todos}
+
+
+def linea_tasas(tasas: list[str]) -> str:
+    """«Pago de la tasa de la JCE» / «Pago de las tasas de la JCE y del MIREX»."""
+    if not tasas:
+        return ""
+    if len(tasas) == 1:
+        return f"Pago de la tasa {tasas[0]}"
+    return f"Pago de las tasas {', '.join(tasas[:-1])} y {tasas[-1]}"
+
+
 def fecha_larga(d: datetime) -> str:
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
@@ -162,8 +226,8 @@ def hora_texto(d: datetime) -> str:
 def generar(datos: dict) -> bytes:
     """datos:
         fecha (datetime), vence (datetime), ref, moneda, fmt (DOP->texto en la moneda), otras (DOP->texto de las otras monedas),
-        items: [{titulo, personas, inst, desc, incluye, tiempo, unitario, importe, tasa, honorarios}],
-        subtotal, itbis, itbis_rotulo, express, envio, total, hoy, fin, pasos: [(titulo, detalle)],
+        items: [{id, titulo, personas, inst, desc, incluye, tiempo, unitario, importe, con_tasa}]  (unitario e importe: el total del trámite),
+        express, envio, total, hoy, fin, pasos: [(titulo, detalle)],
         contacto: {whatsapp, email, sitio}, url
     """
     paginas: list[Pagina] = []
@@ -239,8 +303,7 @@ def generar(datos: dict) -> bytes:
     y = cabecera_tabla(y)
     for n, it in enumerate(datos["items"], 1):
         lineas_t = ajustar(it["titulo"], "F2", 10, cx[3] - cx[1] - 14)
-        sub = f"Tasa oficial {fmt(it['tasa'])} + honorarios {fmt(it['honorarios'])}"
-        alto = 8 + len(lineas_t) * 12.5 + 12 + 8
+        alto = 8 + len(lineas_t) * 12.5 + 6 + 8
         if y + alto > H - 62:
             y = cabecera_tabla(nueva_pagina())
         if n % 2 == 0:
@@ -249,7 +312,6 @@ def generar(datos: dict) -> bytes:
         pg.texto(cx[0] + 9, yy, str(n), "F1", 9.5, GRIS)
         for i, l in enumerate(lineas_t):
             pg.texto(cx[1] + 4, yy + i * 12.5, l, "F2", 10, TINTA)
-        pg.texto(cx[1] + 4, yy + len(lineas_t) * 12.5 - 1, sub, "F1", 8, GRIS)
         pg.texto(cx[3] - 6, yy, str(it["personas"]), "F1", 9.5, TINTA, "d")
         pg.texto(der_unit, yy, fmt(it["unitario"]), "F1", 9.5, TINTA, "d")
         pg.texto(der_imp, yy, fmt(it["importe"]), "F2", 9.5, TINTA, "d")
@@ -258,14 +320,17 @@ def generar(datos: dict) -> bytes:
     y += 14
 
     # ---- totales (derecha) y condiciones de pago (izquierda)
-    filas = [("Subtotal (tasas oficiales + honorarios)", datos["subtotal"]), (datos["itbis_rotulo"], datos["itbis"])]
+    # el precio de cada trámite ya es su total; solo Express y el courier (cargos fijos) se muestran aparte
+    filas = []
+    if datos.get("express") or datos.get("envio"):
+        filas.append(("Trámites cotizados", sum(it["importe"] for it in datos["items"])))
     if datos.get("express"):
         filas.append(("Servicio Express", datos["express"]))
     if datos.get("envio"):
         filas.append(("Envío por mensajería (courier)", datos["envio"]))
     ancho_tot = 262.0
     xt = MARGEN + ancho_util - ancho_tot
-    alto_tot = 12 + len(filas) * 17 + 8 + 38 + 16
+    alto_tot = max(12 + len(filas) * 17 + 8 + 38 + 16, 104)
     y = asegurar(alto_tot + 8, y)
     yy = y + 6
     for rot, val in filas:
@@ -285,47 +350,97 @@ def generar(datos: dict) -> bytes:
     pg.texto(MARGEN + ancho_cond - 12, y + 40, fmt(datos["hoy"]), "F2", 10, TINTA, "d")
     pg.texto(MARGEN + 12, y + 58, "Pago final (al entregar)", "F1", 8.5, GRIS)
     pg.texto(MARGEN + ancho_cond - 12, y + 58, fmt(datos["fin"]), "F2", 10, TINTA, "d")
-    for j, l in enumerate(ajustar("El pago inicial cubre la tasa oficial para que la gestión arranque sin esperas.", "F3", 8, ancho_cond - 24)):
+    for j, l in enumerate(ajustar("El pago inicial permite que la gestión arranque sin esperas.", "F3", 8, ancho_cond - 24)):
         pg.texto(MARGEN + 12, y + 76 + j * 10, l, "F3", 8, GRIS)
     y += alto_tot + 18
 
-    # ---- detalle de lo que incluye cada trámite
-    y = asegurar(60, y)
-    pg.texto(MARGEN, y, "DETALLE DE LO QUE INCLUYE CADA TRÁMITE", "F2", 9, AZUL)
-    y += 12
-    for n, it in enumerate(datos["items"], 1):
-        sangria = 16.0
-        interior = ancho_util - 2 * sangria
-        lineas_t = ajustar(it["titulo"], "F2", 11, interior - 36)
+    # ---- detalle de lo que incluye: un trámite = su tarjeta; varios = UNA tarjeta con lo propio de cada uno y lo común una sola vez
+    sangria = 16.0
+    interior = ancho_util - 2 * sangria
+
+    def seccion(numero, titulo, inst="", desc="", incluye=None, tiempo=None, rotulo="") -> dict:
+        """Una parte de la tarjeta: encabezado (con número o sin él) y sus líneas ya partidas al ancho."""
+        desplazo = 30 if numero else 0
+        lineas_t = ajustar(titulo, "F2", 11, interior - desplazo - 6)
         bloques: list[tuple] = []   # (texto, fuente, tam, color, espacio antes, punto, sangría)
-        if it.get("inst"):
-            bloques += [(l, "F1", 8.5, GRIS, 3, False, 0) for l in ajustar("Se gestiona en: " + it["inst"], "F1", 8.5, interior - 24)]
-        if it.get("desc"):
-            bloques += [(l, "F1", 9.5, TINTA, 7 if i == 0 else 1.5, False, 0) for i, l in enumerate(ajustar(it["desc"], "F1", 9.5, interior - 24))]
-        if it.get("incluye"):
-            bloques.append(("QUÉ INCLUYE", "F2", 7.5, AZUL, 10, False, 0))
-            for x in it["incluye"]:
+        if inst:
+            bloques += [(l, "F1", 8.5, GRIS, 3, False, 0) for l in ajustar("Se gestiona en: " + inst, "F1", 8.5, interior - 24)]
+        if desc:
+            bloques += [(l, "F1", 9.5, TINTA, 7 if i == 0 else 1.5, False, 0) for i, l in enumerate(ajustar(desc, "F1", 9.5, interior - 24))]
+        if incluye:
+            if rotulo:
+                bloques.append((rotulo, "F2", 7.5, AZUL, 10, False, 0))
+            for k, x in enumerate(incluye):
                 for i, l in enumerate(ajustar(x, "F1", 9.5, interior - 44)):
-                    bloques.append((l, "F1", 9.5, TINTA, 3.5 if i == 0 else 1, i == 0, 14))
-        if it.get("tiempo"):
-            bloques += [(l, "F1", 9, GRIS, 9 if i == 0 else 1.5, False, 0) for i, l in enumerate(ajustar("Tiempo estimado: " + it["tiempo"], "F1", 9, interior - 24))]
-        alto = 16 + len(lineas_t) * 14 + sum(b[4] + b[2] * 1.2 for b in bloques) + 14
-        y = asegurar(alto + 10, y)
-        pg.rect(MARGEN, y, ancho_util, alto, relleno=BLANCO, borde=BORDE, radio=10)
-        pg.rect(MARGEN, y + 14, 4, 20, relleno=ROJO)
-        yy = y + 16 + 11
-        pg.rect(MARGEN + sangria, y + 12, 20, 20, relleno=AZUL, radio=5)
-        pg.texto(MARGEN + sangria + 10, y + 26, str(n), "F2", 10.5, BLANCO, "c")
-        for i, l in enumerate(lineas_t):
-            pg.texto(MARGEN + sangria + 30, yy + i * 14, l, "F2", 11, AZUL)
-        yy += (len(lineas_t) - 1) * 14 + 4
-        for (txt, f, tam, col, antes, punto, extra) in bloques:
+                    bloques.append((l, "F1", 9.5, TINTA, (9 if k == 0 and (inst or desc) and not rotulo else 3.5) if i == 0 else 1, i == 0, 14))
+        if tiempo:
+            bloques += [(l, "F1", 9, GRIS, 9 if i == 0 else 1.5, False, 0) for i, l in enumerate(ajustar("Tiempo estimado: " + tiempo, "F1", 9, interior - 24))]
+        alto = 12 + len(lineas_t) * 14 + sum(b[4] + b[2] * 1.2 for b in bloques) + 12
+        return {"numero": numero, "titulo": lineas_t, "desplazo": desplazo, "bloques": bloques, "alto": alto}
+
+    def pintar_seccion(sec: dict, y0: float, primera: bool) -> None:
+        if not primera:
+            pg.linea(MARGEN + sangria, y0, MARGEN + ancho_util - sangria, y0, BORDE, 0.8)
+        yy = y0 + 12 + 11
+        if sec["numero"]:
+            pg.rect(MARGEN + sangria, y0 + 8, 20, 20, relleno=AZUL, radio=5)
+            pg.texto(MARGEN + sangria + 10, y0 + 22, str(sec["numero"]), "F2", 10.5, BLANCO, "c")
+        for i, l in enumerate(sec["titulo"]):
+            pg.texto(MARGEN + sangria + sec["desplazo"], yy + i * 14, l, "F2", 11, AZUL)
+        yy += (len(sec["titulo"]) - 1) * 14 + 4
+        for (txt, f, tam, col, antes, punto, extra) in sec["bloques"]:
             yy += antes + tam * 0.95
             if punto:
                 pg.rect(MARGEN + sangria + 26, yy - tam * 0.5, 3.4, 3.4, relleno=ROJO, radio=1.7)
             pg.texto(MARGEN + sangria + 24 + extra, yy, txt, f, tam, col)
             yy += tam * 0.25
-        y += alto + 10
+
+    def tarjeta(y: float, secciones: list[dict]) -> float:
+        """Dibuja las secciones dentro de una tarjeta; si no caben en la página, sigue en otra tarjeta en la página siguiente."""
+        i = 0
+        while i < len(secciones):
+            y = asegurar(secciones[i]["alto"] + 10, y)
+            libre = H - 62 - y - 10
+            j, usado = i, 0.0
+            while j < len(secciones) and (j == i or usado + secciones[j]["alto"] <= libre):
+                usado += secciones[j]["alto"]
+                j += 1
+            pg.rect(MARGEN, y, ancho_util, usado, relleno=BLANCO, borde=BORDE, radio=10)
+            pg.rect(MARGEN, y + 14, 4, 20, relleno=ROJO)
+            yy = y
+            for k in range(i, j):
+                pintar_seccion(secciones[k], yy, k == i)
+                yy += secciones[k]["alto"]
+            y += usado + 10
+            i = j
+            if i < len(secciones):
+                y = nueva_pagina()
+        return y
+
+    items = datos["items"]
+    y = asegurar(60, y)
+    if len(items) == 1:
+        it = items[0]
+        pg.texto(MARGEN, y, "DETALLE DE LO QUE INCLUYE EL TRÁMITE", "F2", 9, AZUL)
+        y = tarjeta(y + 12, [seccion(1, it["titulo"], it.get("inst"), it.get("desc"), it.get("incluye"), it.get("tiempo"), rotulo="QUÉ INCLUYE")])
+    else:
+        f = fusionar_incluye([{"id": i, "lineas": it.get("incluye")} for i, it in enumerate(items)])
+        if f["tasas"]:
+            pago = linea_tasas(f["tasas"]) + ", más los honorarios de TramitaFácil"
+        else:
+            pago = "Tasa oficial y honorarios de TramitaFácil" if any(it.get("con_tasa") for it in items) else "Honorarios de TramitaFácil"
+        pg.texto(MARGEN, y, "LO QUE INCLUYE TU COTIZACIÓN", "F2", 9, AZUL)
+        secs = [seccion(None, "Pago de tus trámites", incluye=[pago])]
+        for n, it in enumerate(items, 1):
+            propias = next((g["lineas"] for g in f["grupos"] if g["ids"] == [n - 1]), [])
+            secs.append(seccion(n, it["titulo"], it.get("inst"), it.get("desc"), propias, it.get("tiempo")))
+        for g in f["grupos"]:
+            if len(g["ids"]) > 1:   # algo que incluyen varios (no todos) de los trámites
+                nums = [str(i + 1) for i in g["ids"]]
+                secs.append(seccion(None, "En los trámites " + ", ".join(nums[:-1]) + " y " + nums[-1], incluye=g["lineas"]))
+        if f["todos"]:
+            secs.append(seccion(None, "En todos tus trámites", incluye=f["todos"]))
+        y = tarjeta(y + 12, secs)
 
     # nota breve bajo el último bloque
     y = asegurar(30, y + 4)

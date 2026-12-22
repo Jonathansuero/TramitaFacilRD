@@ -472,9 +472,9 @@
       "Devis dans votre devise"
     ],
     "como.p2.d": [
-      "Precio desglosado en RD$, US$ o € — sin sorpresas.",
-      "Itemized price in RD$, US$ or € — no surprises.",
-      "Prix détaillé en RD$, US$ ou € — sans surprise."
+      "Precio total en RD$, US$ o € — sin sorpresas.",
+      "Total price in RD$, US$ or € — no surprises.",
+      "Prix total en RD$, US$ ou € — sans surprise."
     ],
     "como.p2.a": [
       "Cotizar →",
@@ -667,14 +667,14 @@
       "Transparence garantie"
     ],
     "calc.t": [
-      "Calculadora desglosada de costos",
-      "Itemized cost calculator",
-      "Calculateur de coûts détaillé"
+      "Calculadora de costos",
+      "Cost calculator",
+      "Calculateur de coûts"
     ],
     "calc.sub": [
-      "Tasas oficiales separadas de nuestros honorarios, en la moneda de tu país.",
-      "Government fees shown apart from our fees, in your currency.",
-      "Frais officiels séparés de nos honoraires, dans votre devise."
+      "Tu precio total, en la moneda de tu país.",
+      "Your total price, in your country's currency.",
+      "Votre prix total, dans la devise de votre pays."
     ],
     "calc.l1": [
       "1. Servicio a cotizar",
@@ -731,35 +731,10 @@
       "Currency",
       "Devise"
     ],
-    "calc.tasas": [
-      "Tasas oficiales / consulares",
-      "Government / consular fees",
-      "Frais officiels / consulaires"
-    ],
-    "calc.hon": [
-      "Honorarios de gestoría",
-      "Agency fees",
-      "Honoraires de l'agence"
-    ],
     "calc.recargos": [
       "Recargos (Express/Envío)",
       "Extras (Express/Delivery)",
       "Suppléments (Express/Envoi)"
-    ],
-    "op.solo.t": [
-      "Hazlo por tu cuenta",
-      "Do it yourself",
-      "Faites-le vous-même"
-    ],
-    "op.solo.p": [
-      "solo la tasa oficial",
-      "official fee only",
-      "taxe officielle seulement"
-    ],
-    "op.solo.d": [
-      "Puedes hacer el trámite tú mismo: pagas solo la tasa oficial, y te encargas de reunir los documentos, pedir la cita y dar seguimiento.",
-      "You can do the procedure yourself: you pay only the official fee, and you handle the documents, the appointment and the follow-up.",
-      "Vous pouvez faire la démarche vous-même : vous ne payez que la taxe officielle et vous gérez les documents, le rendez-vous et le suivi."
     ],
     "op.con.t": [
       "Hazlo con TramitaFácil RD",
@@ -772,9 +747,9 @@
       "tout inclus"
     ],
     "op.con.d": [
-      "Nos encargamos por ti. Pagas la tasa oficial más nuestros honorarios e ITBIS, y esto es lo que recibes:",
-      "We take care of it for you. You pay the official fee plus our service fee and ITBIS, and this is what you get:",
-      "Nous nous en occupons pour vous. Vous payez la taxe officielle plus nos honoraires et l'ITBIS, et voici ce que vous recevez :"
+      "Nos encargamos por ti, de principio a fin. Esto es lo que recibes:",
+      "We take care of it for you, from start to finish. Here is what you get:",
+      "Nous nous en occupons pour vous, du début à la fin. Voici ce que vous recevez :"
     ],
     "cnf.s1": [
       "Marca registrada en ONAPI",
@@ -782,9 +757,9 @@
       "Marque déposée auprès de l'ONAPI"
     ],
     "cnf.s2": [
-      "Tasas oficiales y honorarios, siempre por separado",
-      "Official fees and our fee, always itemized",
-      "Taxes officielles et honoraires, toujours séparés"
+      "Un solo precio total, con todo incluido",
+      "One total price, everything included",
+      "Un seul prix total, tout inclus"
     ],
     "cnf.s3": [
       "Código de seguimiento para ver tu trámite en todo momento",
@@ -902,9 +877,9 @@
       "Paiement clair et équitable"
     ],
     "cnf.pago.1": [
-      "Las tasas oficiales van separadas de nuestros honorarios",
-      "Official fees are shown apart from our fee",
-      "Les taxes officielles sont séparées de nos honoraires"
+      "Ves el precio total antes de pagar",
+      "You see the total price before you pay",
+      "Vous voyez le prix total avant de payer"
     ],
     "cnf.pago.2": [
       "Pagas en dos partes: al iniciar y al entregar",
@@ -2452,9 +2427,9 @@
       "Le reste à la remise"
     ],
     "pago.nota": [
-      "Para empezar pagas lo que cubre la tasa oficial; el resto, al recibir tu trámite terminado.",
-      "To start you pay what covers the official fee; the rest when you receive your finished procedure.",
-      "Pour commencer, vous payez ce qui couvre la taxe officielle ; le reste à la remise de votre démarche terminée."
+      "Pagas una parte para empezar y el resto al recibir tu trámite terminado.",
+      "You pay part to get started and the rest when you receive your finished procedure.",
+      "Vous payez une partie pour commencer et le reste à la remise de votre démarche terminée."
     ],
     "wa.cot.pago": [
       "Pago: {inicio} al iniciar y {entrega} al entregar",
@@ -3047,9 +3022,9 @@
       "Vous obtenez un devis gratuit"
     ],
     "pago.1.d": [
-      "Ves el total antes de decidir, separado en tasa oficial y honorarios.",
-      "You see the total before deciding, split into official fee and our fee.",
-      "Vous voyez le total avant de décider, séparé en taxe officielle et honoraires."
+      "Ves el total antes de decidir, con todo incluido.",
+      "You see the total before deciding, everything included.",
+      "Vous voyez le total avant de décider, tout inclus."
     ],
     "pago.2.t": [
       "Haces el pago inicial para empezar",
@@ -3091,11 +3066,6 @@
       "On delivery",
       "À la remise"
     ],
-    "calc.itbis": [
-      "ITBIS (18%)",
-      "ITBIS tax (18%)",
-      "ITBIS (18 %)"
-    ],
     "cart.titulo": [
       "Tus trámites",
       "Your services",
@@ -3115,11 +3085,6 @@
       "Usamos el documento del trámite {n}: no tienes que subirlo dos veces",
       "We use the document from service {n}: you do not have to upload it twice",
       "Nous utilisons le document de la démarche {n} : inutile de l'envoyer deux fois"
-    ],
-    "cart.itbis": [
-      "ITBIS (18%) · total de los trámites",
-      "ITBIS (18%) · total for all services",
-      "ITBIS (18 %) · total des démarches"
     ],
     "cart.unaVez": [
       "Se cobra una sola vez para todos tus trámites",
@@ -3150,16 +3115,6 @@
       "Un solo pago inicial y un solo código de seguimiento para tus trámites.",
       "One initial payment and one tracking code for all your services.",
       "Un seul paiement initial et un seul code de suivi pour toutes vos démarches."
-    ],
-    "cart.tasa": [
-      "Tasa oficial",
-      "Official fee",
-      "Taxe officielle"
-    ],
-    "cart.hon": [
-      "Honorarios de gestoría",
-      "Service fee",
-      "Honoraires de gestion"
     ],
     "cart.formulario": [
       "Tu solicitud incluye",
@@ -3367,9 +3322,9 @@
       "À partir de"
     ],
     "serv.desde.nota": [
-      "Precio total estimado, con tasa oficial, honorarios e ITBIS. Lo confirmas en la cotización.",
-      "Estimated total price, including government fee, our fees and ITBIS. You confirm it in the quote.",
-      "Prix total estimé, taxe officielle, honoraires et ITBIS compris. Vous le confirmez dans le devis."
+      "Precio total estimado, todo incluido. Lo confirmas en la cotización.",
+      "Estimated total price, everything included. You confirm it in the quote.",
+      "Prix total estimé, tout inclus. Vous le confirmez dans le devis."
     ],
     "cot.pdf": [
       "Descargar cotización en PDF",
@@ -4145,6 +4100,16 @@
       "Ver todos nuestros datos legales",
       "See all our legal information",
       "Voir toutes nos informations légales"
+    ],
+    "inc.y_hon_varios": [
+      ", más los honorarios de TramitaFácil",
+      ", plus TramitaFácil service fees",
+      ", plus les honoraires de TramitaFácil"
+    ],
+    "inc.todos": [
+      "En todos tus trámites",
+      "In all your services",
+      "Dans toutes vos démarches"
     ]
   },
   "contenido": {

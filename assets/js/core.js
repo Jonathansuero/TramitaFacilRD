@@ -125,6 +125,67 @@
         if (!x) return `<div class="tiempo-est ${variante}"><i class="fa-regular fa-clock" aria-hidden="true"></i><div><div class="tiempo-t">${esc(t('tiempo.entrega'))}</div><div class="tiempo-v">${esc(t('tiempo.inst'))}</div></div></div>`;
         return `<div class="tiempo-est ${variante}"><i class="fa-regular fa-clock" aria-hidden="true"></i><div><div class="tiempo-t">${esc(t('tiempo.t'))}</div><div class="tiempo-v">${esc(x.txt)}</div><div class="tiempo-f">${esc(t('tiempo.fuente', { fuente: x.fuente }))}</div></div></div>`;
     };
+    // <incluye-fusion>
+    /** Une «lo que incluye» de varios trámites en una sola lista: cada cosa una sola vez, y lo que es de todos los trámites, aparte.
+     *  La misma lógica está en cotizacion_pdf.py (fusionar_incluye); tests/test_incluye_fusion.py comprueba que dan lo mismo.
+     *  porTramite: [{ id, lineas: [texto, …] }] → { tasas: ['de la JCE', …], grupos: [{ ids, lineas }], todos: [texto, …] } */
+    function fusionarIncluye(porTramite) {
+        const ASESOR = 'Un asesor dedicado a tu caso, de principio a fin';
+        const AVISOS = 'Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando';
+        const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+        const rePago = /^Pago de las? tasas? (?:oficial(?:es)? )?(de la|del|de) ([A-ZÁÉÍÓÚÑ]{2,})$/;
+        // una línea que junta dos promesas ya existentes se cuenta como esas dos
+        const equivale = { [norm('Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso')]: [ASESOR, AVISOS] };
+        const ids = porTramite.map(p => p.id), tasas = [], vistas = new Map(), orden = [];
+        porTramite.forEach((p, idx) => {
+            const propias = new Set();
+            (p.lineas || []).forEach(x => {
+                const m = rePago.exec(String(x).trim());
+                if (m) { const tail = `${m[1]} ${m[2]}`; if (!tasas.includes(tail)) tasas.push(tail); return; }
+                (equivale[norm(x)] || [x]).forEach(l => {
+                    const k = norm(l); if (!k || propias.has(k)) return;
+                    propias.add(k);
+                    if (!vistas.has(k)) { vistas.set(k, { texto: l, idx: new Set() }); orden.push(k); }
+                    vistas.get(k).idx.add(idx);
+                });
+            });
+        });
+        const todos = [], porGrupo = new Map();
+        orden.forEach(k => {
+            const v = vistas.get(k);
+            if (v.idx.size === ids.length) { todos.push(v.texto); return; }
+            const clave = [...v.idx].sort((a, b) => a - b).join(',');
+            if (!porGrupo.has(clave)) porGrupo.set(clave, { ids: [...v.idx].sort((a, b) => a - b).map(i => ids[i]), lineas: [], pos: [...v.idx].sort((a, b) => a - b) });
+            porGrupo.get(clave).lineas.push(v.texto);
+        });
+        const grupos = [...porGrupo.values()]
+            .sort((a, b) => a.pos[0] - b.pos[0] || a.pos.length - b.pos.length || a.pos.reduce((d, v, i) => d || v - b.pos[i], 0))
+            .map(g => ({ ids: g.ids, lineas: g.lineas }));
+        return { tasas, grupos, todos };
+    }
+    /** «Pago de la tasa de la JCE» / «Pago de las tasas de la JCE y del MIREX» a partir de las instituciones. */
+    function lineaTasas(tasas) {
+        if (!tasas.length) return '';
+        if (tasas.length === 1) return `Pago de la tasa ${tasas[0]}`;
+        return `Pago de las tasas ${tasas.slice(0, -1).join(', ')} y ${tasas[tasas.length - 1]}`;
+    }
+    // </incluye-fusion>
+    /** «Este precio incluye» de varios trámites a la vez, sin repetir lo que se repite entre ellos (tarjetas oscuras). */
+    const incluyeVariosHtml = ids => {
+        const unicos = [...new Set(ids)].filter(k => SERV[k]);
+        if (unicos.length < 2) return unicos.length ? incluyeHtml(unicos[0]) : '';
+        const f = fusionarIncluye(unicos.map(k => ({ id: k, lineas: SERV[k].incluye || [] })));
+        const conTasa = unicos.some(k => precio(SERV[k], false, false).tax > 0);
+        const primera = f.tasas.length ? `${esc(lineaTasas(f.tasas))}${esc(t(f.tasas.length > 1 ? 'inc.y_hon_varios' : 'inc.y_hon'))}`
+            : esc(t(conTasa ? 'inc.tasa_hon' : 'inc.honorarios'));
+        const lista = ls => `<ul>${ls.map(x => `<li>${x}</li>`).join('')}</ul>`;
+        const grupo = (titulo, ls) => ls.length ? `<div class="serv-incluye-g"><div class="serv-incluye-gt">${esc(titulo)}</div>${lista(ls.map(esc))}</div>` : '';
+        const destacados = [...new Set(unicos.map(k => SERV[k].destacado).filter(Boolean))];
+        return `<div class="serv-incluye"><div class="serv-incluye-t">${esc(t('inc.t'))}</div>${lista([primera])}`
+            + f.grupos.map(g => grupo(g.ids.map(k => tc('servicios', k).title).join(' + '), g.lineas)).join('')
+            + grupo(t('inc.todos'), f.todos)
+            + destacados.map(d => `<div class="serv-destacado"><i class="fa-solid fa-bolt" aria-hidden="true"></i> ${esc(d)}</div>`).join('') + '</div>';
+    };
     /** «Este precio incluye» + destacado de un trámite (catálogo o panel), para tarjetas oscuras. */
     const incluyeHtml = id => {
         const s = SERV[id] || {}, resto = s.incluye || [];
@@ -734,7 +795,7 @@ ${ES_APP ? renderTabbar() : ''}`;
         otrasDivisas, evento, enlaceCliente, enlaceCesta, leerEnlace, cesta, MAX_CESTA, MAX_TIPOS, MAX_PERSONAS,
         D, C, PAISES, SERV, SYM, LANGS, RD_TZ, PAGE, IS_HOME, state, servUrl,
         $, $$, esc, store, restart, normal, goTo, homeLink, flagOf, countryName,
-        t, tc, applyI18n, money, waLink, waTexto, avisoOficial, igUrl, tiempo, tiempoHtml, incluyeHtml, saludo, lugar, toast, api, apiLista, contacto,
+        t, tc, applyI18n, money, waLink, waTexto, avisoOficial, igUrl, tiempo, tiempoHtml, incluyeHtml, incluyeVariosHtml, saludo, lugar, toast, api, apiLista, contacto,
         setLang, setPais, setCountry, setMoneda, on, emit,
         fmtHora, offsetMin, abierto, observe, reveal, instBadge, ES_APP, instalar
     };

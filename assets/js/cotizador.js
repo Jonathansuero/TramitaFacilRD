@@ -43,9 +43,6 @@
         <p id="resTitulo" class="text-sm font-semibold text-sky-200 mb-3"></p>
         <div class="space-y-3 text-sm">
             <div id="resMulti" class="hidden"></div>
-            <div id="resTaxRow" class="flex justify-between gap-3 text-slate-300"><span data-i18n="calc.tasas">Tasas oficiales / consulares</span><span id="resTax" class="font-bold text-white whitespace-nowrap">—</span></div>
-            <div id="resFeeRow" class="flex justify-between gap-3 text-slate-300"><span data-i18n="calc.hon">Honorarios de gestoría</span><span id="resFee" class="font-bold text-white whitespace-nowrap">—</span></div>
-            <div id="resItbisRow" class="flex justify-between gap-3 text-slate-300"><span id="resItbisLbl">ITBIS (18%)</span><span id="resItbis" class="font-bold text-white whitespace-nowrap">—</span></div>
             <div id="resExtrasRow" class="hidden flex justify-between gap-3 text-sky-300"><span data-i18n="calc.recargos">Recargos (Express/Envío)</span><span id="resExtras" class="font-bold whitespace-nowrap">—</span></div>
         </div>
         <div class="mt-6 pt-4 border-t border-white/20">
@@ -58,7 +55,7 @@
             <div id="pagoT" class="pago-t"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="pago.t">Cómo pagas y qué pasa después</span></div>
             <div class="pago-fila"><span><b>1</b><span data-i18n="pago.inicio">Pago inicial para empezar</span></span><strong id="pagoInicio" class="tabular-nums">—</strong></div>
             <div class="pago-fila"><span><b>2</b><span data-i18n="pago.entrega">El resto cuando te entregamos</span></span><strong id="pagoEntrega" class="tabular-nums">—</strong></div>
-            <p id="pagoNota" class="pago-nota" data-i18n="pago.nota">Para empezar pagas lo que cubre la tasa oficial; el resto, al recibir tu trámite terminado.</p>
+            <p id="pagoNota" class="pago-nota" data-i18n="pago.nota">Pagas una parte para empezar y el resto al recibir tu trámite terminado.</p>
         </div>
         <div id="resIncluye"></div>
         <div id="resTiempo"></div>
@@ -154,7 +151,7 @@
             ['calcPrioridad', 'calcEntrega'].forEach(x => $(x).classList.add('hidden'));
             $('resH3').textContent = t('calc.resumen');
             $('resTitulo').textContent = t('cart.vacio');
-            ['resTaxRow', 'resFeeRow', 'resItbisRow', 'resExtrasRow', 'resMulti', 'resIncluye', 'resTiempo', 'quotePageLink', 'calcUnaVez'].forEach(x => $(x).classList.add('hidden'));
+            ['resExtrasRow', 'resMulti', 'resIncluye', 'resTiempo', 'quotePageLink', 'calcUnaVez'].forEach(x => $(x).classList.add('hidden'));
             ['resTotal', 'pagoInicio', 'pagoEntrega'].forEach(x => $(x).textContent = '—');
             $('rateNote').textContent = '';
             ['quoteFormBtn', 'quoteCopyBtn'].forEach(x => { $(x).disabled = true; $(x).classList.add('opacity-50', 'cursor-not-allowed'); });
@@ -162,7 +159,6 @@
             renderCesta(); cambios.forEach(f => f()); return;
         }
         ['quoteFormBtn', 'quoteCopyBtn'].forEach(x => { $(x).disabled = false; $(x).classList.remove('opacity-50', 'cursor-not-allowed'); });
-        $('resItbisRow').classList.remove('hidden');
         const m = lista.length > 1, n = lista.length;
         const { express, envio } = opciones(), c = TF.cesta(lista, express, envio);
         // Trámite 100 % digital: no hay prioridad Express ni entrega física.
@@ -173,17 +169,13 @@
         $$('[data-delivery-fee]').forEach(el => el.textContent = money(C.delivery_fee));
         $('resH3').textContent = m ? t('cart.resumen', { n }) : t('calc.resumen');
         $('resTitulo').textContent = m ? t('cart.titulos', { n }) : tc('servicios', k).title;
-        ['resTaxRow', 'resFeeRow', 'resIncluye', 'resTiempo', 'quotePageLink'].forEach(x => $(x).classList.toggle('hidden', m));
+        ['resTiempo', 'quotePageLink'].forEach(x => $(x).classList.toggle('hidden', m));
+        $('resIncluye').classList.remove('hidden');
         $('resMulti').classList.toggle('hidden', !m);
-        const gf = [...c.filas.reduce((mp, f) => { const a = mp.get(f.k) || { n: 0, tax: 0, fee: 0 }; a.n++; a.tax += f.pr.tax; a.fee += f.pr.fee; return mp.set(f.k, a); }, new Map())];
-        $('resMulti').innerHTML = m ? gf.map(([fk, a], i) => `<div class="res-tr"><div class="h">${i + 1} · ${esc(tc('servicios', fk).title)}${a.n > 1 ? ` × ${esc(t('cart.xn', { n: a.n }))}` : ''}</div>
-            <div class="l"><span>${esc(t('cart.tasa'))}</span><span>${money(a.tax)}</span></div>
-            <div class="l"><span>${esc(t('cart.hon'))}</span><span>${money(a.fee)}</span></div></div>`).join('') : '';
-        if (!m) { $('resIncluye').innerHTML = TF.incluyeHtml(k); $('resTiempo').innerHTML = TF.tiempoHtml(k, 'tiempo-oscuro'); }
-        $('resTax').textContent = money(c.tax);
-        $('resFee').textContent = money(c.fee);
-        $('resItbisLbl').textContent = m ? t('cart.itbis') : t('calc.itbis');
-        $('resItbis').textContent = money(c.itbis);
+        const gf = [...c.filas.reduce((mp, f) => { const a = mp.get(f.k) || { n: 0, total: 0 }; a.n++; a.total += f.pr.final; return mp.set(f.k, a); }, new Map())];
+        $('resMulti').innerHTML = m ? gf.map(([fk, a], i) => `<div class="res-tr"><div class="l t"><span>${i + 1} · ${esc(tc('servicios', fk).title)}${a.n > 1 ? ` × ${esc(t('cart.xn', { n: a.n }))}` : ''}</span><span>${money(a.total)}</span></div></div>`).join('') : '';
+        $('resIncluye').innerHTML = m ? TF.incluyeVariosHtml(lista) : TF.incluyeHtml(k);
+        if (!m) $('resTiempo').innerHTML = TF.tiempoHtml(k, 'tiempo-oscuro');
         $('resExtrasRow').classList.toggle('hidden', c.extras === 0);
         $('resExtras').textContent = money(c.extras);
         $('resTotal').textContent = money(c.total);

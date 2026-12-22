@@ -26,7 +26,6 @@
         // Trámite 100 % digital: sin Express, courier ni poder
         const dig = todosDigitales();
         ['pExpRow', 'pEnvRow', 'sExterior'].forEach(x => $(x).classList.toggle('hidden', dig));
-        $('pTax').parentElement.classList.toggle('hidden', dig && !lista.some(k => SERV[k].tax));
         if (dig) { $('pExp').checked = false; $('pEnv').checked = false; }
         $('sTiempo').innerHTML = varios ? '' : TF.tiempoHtml(id, 'tiempo-oscuro');
         $('bcCat').textContent = cat.label;
@@ -169,7 +168,7 @@
     /** Lo que incluye el precio (catálogo o panel), debajo del total. */
     function incluye() {
         const box = $('sIncluye'); if (!box) return;
-        const html = lista.length > 1 ? '' : TF.incluyeHtml(id);
+        const html = lista.length > 1 ? TF.incluyeVariosHtml(lista) : TF.incluyeHtml(id);
         box.hidden = !html; box.innerHTML = html ? html.replace(/^<div class="serv-incluye">|<\/div>$/g, '') : '';
     }
 
@@ -178,12 +177,9 @@
         const dig = todosDigitales(), exp = !dig && $('pExp').checked, env = !dig && $('pEnv').checked;
         $$('#monedaToggle button').forEach(b => b.classList.toggle('is-active', b.dataset.moneda === state.moneda));
         const c = TF.cesta(lista, exp, env), unico = TF.precio(SERV[lista.find(k => !SERV[k].digital) || lista[0]], true, false);
-        $('pTax').textContent = money(c.tax); $('pFee').textContent = money(c.fee); $('pItbis').textContent = money(c.itbis);
         $('pExpV').textContent = '+ ' + money(unico.express); $('pEnvV').textContent = '+ ' + money(C.delivery_fee);
         $('pTotal').textContent = money(c.total);
-        // comparativa: lo que cuesta la tasa oficial haciéndolo por tu cuenta frente al total con nosotros (sin Express ni envío)
-        const base = TF.cesta(lista, false, false), solo = $('opSolo');
-        if (solo) { solo.hidden = !(base.tax > 0); $('cmpSolo').textContent = money(base.tax); $('cmpCon').textContent = money(base.total); }
+        $('cmpCon').textContent = money(TF.cesta(lista, false, false).total);   // el total con nosotros, sin Express ni envío
         $('pOtras').innerHTML = TF.otrasDivisas(c.total);
         // pago en dos partes: la mitad (o la tasa oficial, si es más) al iniciar y el resto al entregar, igual que en el panel
         $('pHoy').textContent = money(c.hoy); $('pFin').textContent = money(c.fin);
