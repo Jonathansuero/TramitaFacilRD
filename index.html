@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
+    <link rel="stylesheet" href="/assets/css/confianza.css?v=a22c465c">
 </head>
 <body data-page="home" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen selection:bg-domBlue selection:text-white">
 <!-- Google Tag Manager (noscript) -->
@@ -174,46 +175,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h2 class="section-title" data-i18n="cnf.t">Por qué puedes confiar en nosotros</h2>
             <p class="text-slate-600 mt-2" data-i18n="cnf.sub">Reglas claras y escritas, antes de que pagues un solo peso.</p>
         </div>
-        <ul class="cnf-franja" aria-label="Por qué confiar en TramitaFácil RD">
-            <li><i class="fa-solid fa-stamp" aria-hidden="true"></i><span data-i18n="cnf.s1">Marca registrada en ONAPI</span></li>
-            <li><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span data-i18n="cnf.s2">Un solo precio total, con todo incluido</span></li>
-            <li><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i><span data-i18n="cnf.s3">Código de seguimiento para ver tu trámite en todo momento</span></li>
-            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span data-i18n="cnf.s4">Si el error es nuestro, repetimos sin cobrar honorarios</span></li>
-        </ul>
-        <div class="cnf-grid">
-            <article class="cnf-card"><h3><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="cnf.docs.t">Tus documentos, bien cuidados</span></h3>
-                <ul class="cnf-lista">
-<li class=""><span data-i18n="cnf.docs.1">Solo los usamos para el trámite que nos encargaste</span></li>
-<li class=""><span data-i18n="cnf.docs.2">No los vendemos ni los compartimos para publicidad</span></li>
-<li class=""><span data-i18n="cnf.docs.3">Conexión cifrada (HTTPS) y panel con usuario y contraseña</span></li>
-<li class=""><span data-i18n="cnf.docs.4">Si pides borrarlos, se eliminan a los 7 días</span></li>
-<li class=""><span data-i18n="cnf.docs.5">No guardamos números de tarjeta</span></li>
-                </ul>
-                <a href="/privacidad" class="cnf-link" data-i18n="cnf.priv">Política de privacidad</a></article>
-            <article class="cnf-card"><h3><i class="fa-solid fa-route" aria-hidden="true"></i> <span data-i18n="cnf.paso.t">Qué pasa después de que pagas</span></h3>
-                <ol class="cnf-pasos">
-<li class=""><span data-i18n="cnf.paso.1">Recibido: confirmamos tu pago y tu solicitud</span></li>
-<li class=""><span data-i18n="cnf.paso.2">Verificado: revisamos tus documentos y datos</span></li>
-<li class=""><span data-i18n="cnf.paso.3">En la institución: depositamos y damos seguimiento</span></li>
-<li class=""><span data-i18n="cnf.paso.4">Listo: te lo entregamos en digital o en físico</span></li>
-                </ol>
-                <p class="cnf-nota" data-i18n="cnf.paso.n">Te avisamos por WhatsApp en cada paso.</p></article>
-            <article class="cnf-card"><h3><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span data-i18n="cnf.si.t">Lo que sí y lo que no hacemos</span></h3>
-                <ul class="cnf-lista">
-<li class=""><span data-i18n="cnf.si.1">Sí: tu expediente llega completo, bien preparado y a tiempo</span></li>
-<li class=""><span data-i18n="cnf.si.2">Sí: si tu caso no se puede resolver, te lo decimos</span></li>
-<li class="cnf-no"><span data-i18n="cnf.no.1">No garantizamos aprobaciones: eso lo deciden el consulado o la institución</span></li>
-<li class="cnf-no"><span data-i18n="cnf.no.2">No tramitamos nada por vías irregulares</span></li>
-                </ul></article>
-            <article class="cnf-card"><h3><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i> <span data-i18n="cnf.pago.t">Pago claro y justo</span></h3>
-                <ul class="cnf-lista">
-<li class=""><span data-i18n="cnf.pago.1">Ves el precio total antes de pagar</span></li>
-<li class=""><span data-i18n="cnf.pago.2">Pagas en dos partes: al iniciar y al entregar</span></li>
-<li class=""><span data-i18n="cnf.pago.3">Si cancelas antes de empezar, te devolvemos lo pagado</span></li>
-<li class=""><span data-i18n="cnf.pago.4">Si el error es nuestro, repetimos el trámite sin cobrar honorarios</span></li>
-<li class=""><span data-i18n="cnf.pago.5">Antes de enviar dinero, confirma que escribes a nuestro único WhatsApp oficial: +1 (849) 243-1206</span></li>
-                </ul>
-                <a href="/terminos" class="cnf-link" data-i18n="cnf.leer">Leer los términos completos</a></article>
+        <div class="cnf-ac-wrap">
+            <ul class="cnf-pills" aria-label="Por qué confiar en TramitaFácil RD">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="cnf.s1">Marca registrada en ONAPI</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="cnf.s3">Código de seguimiento para ver tu trámite en todo momento</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="cnf.s4">Si el error es nuestro, repetimos sin cobrar honorarios</span></li>
+            </ul>
+            <div class="cnf-ac-item">
+                <h3><button type="button" class="cnf-ac-btn" id="cnf-btn-docs" aria-expanded="false" aria-controls="cnf-panel-docs">
+                    <span class="cnf-ac-ico"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+                    <span class="cnf-ac-txt"><span class="cnf-ac-t" data-i18n="cnf.docs.t">Tus documentos, bien cuidados</span><span class="cnf-ac-r" data-i18n="cnf.docs.r">Solo para tu trámite, nunca se venden.</span></span>
+                    <span class="cnf-ac-plus" aria-hidden="true">+</span>
+                </button></h3>
+                <div class="cnf-ac-panel" id="cnf-panel-docs" role="region" aria-labelledby="cnf-btn-docs" hidden>
+                    <ul class="cnf-lista">
+                    <li><span data-i18n="cnf.docs.1">Solo los usamos para el trámite que nos encargaste</span></li>
+                    <li><span data-i18n="cnf.docs.2">No los vendemos ni los compartimos para publicidad</span></li>
+                    <li><span data-i18n="cnf.docs.3">Conexión cifrada (HTTPS) y panel con usuario y contraseña</span></li>
+                    <li><span data-i18n="cnf.docs.4">Si pides borrarlos, se eliminan a los 7 días</span></li>
+                    <li><span data-i18n="cnf.docs.5">No guardamos números de tarjeta</span></li>
+                    </ul>
+                    <a href="/privacidad" class="cnf-link" data-i18n="cnf.priv">Política de privacidad</a>
+                </div>
+            </div>
+            <div class="cnf-ac-item">
+                <h3><button type="button" class="cnf-ac-btn" id="cnf-btn-paso" aria-expanded="false" aria-controls="cnf-panel-paso">
+                    <span class="cnf-ac-ico"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
+                    <span class="cnf-ac-txt"><span class="cnf-ac-t" data-i18n="cnf.paso.t">Qué pasa después de que pagas</span><span class="cnf-ac-r" data-i18n="cnf.paso.r">4 pasos claros, con avisos por WhatsApp.</span></span>
+                    <span class="cnf-ac-plus" aria-hidden="true">+</span>
+                </button></h3>
+                <div class="cnf-ac-panel" id="cnf-panel-paso" role="region" aria-labelledby="cnf-btn-paso" hidden>
+                    <ol class="cnf-pasos">
+                    <li><span data-i18n="cnf.paso.1">Recibido: confirmamos tu pago y tu solicitud</span></li>
+                    <li><span data-i18n="cnf.paso.2">Verificado: revisamos tus documentos y datos</span></li>
+                    <li><span data-i18n="cnf.paso.3">En la institución: depositamos y damos seguimiento</span></li>
+                    <li><span data-i18n="cnf.paso.4">Listo: te lo entregamos en digital o en físico</span></li>
+                    </ol>
+                    <p class="cnf-nota" data-i18n="cnf.paso.n">Te avisamos por WhatsApp en cada paso.</p>
+                </div>
+            </div>
+            <div class="cnf-ac-item">
+                <h3><button type="button" class="cnf-ac-btn" id="cnf-btn-si" aria-expanded="false" aria-controls="cnf-panel-si">
+                    <span class="cnf-ac-ico"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                    <span class="cnf-ac-txt"><span class="cnf-ac-t" data-i18n="cnf.si.t">Lo que sí y lo que no hacemos</span><span class="cnf-ac-r" data-i18n="cnf.si.r">Sin promesas falsas ni vías irregulares.</span></span>
+                    <span class="cnf-ac-plus" aria-hidden="true">+</span>
+                </button></h3>
+                <div class="cnf-ac-panel" id="cnf-panel-si" role="region" aria-labelledby="cnf-btn-si" hidden>
+                    <ul class="cnf-lista">
+                    <li><span data-i18n="cnf.si.1">Sí: tu expediente llega completo, bien preparado y a tiempo</span></li>
+                    <li><span data-i18n="cnf.si.2">Sí: si tu caso no se puede resolver, te lo decimos</span></li>
+                    <li class="cnf-no"><span data-i18n="cnf.no.1">No garantizamos aprobaciones: eso lo deciden el consulado o la institución</span></li>
+                    <li class="cnf-no"><span data-i18n="cnf.no.2">No tramitamos nada por vías irregulares</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cnf-ac-item">
+                <h3><button type="button" class="cnf-ac-btn" id="cnf-btn-pago" aria-expanded="false" aria-controls="cnf-panel-pago">
+                    <span class="cnf-ac-ico"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
+                    <span class="cnf-ac-txt"><span class="cnf-ac-t" data-i18n="cnf.pago.t">Pago claro y justo</span><span class="cnf-ac-r" data-i18n="cnf.pago.r">Precio total cerrado, pagas 50/50.</span></span>
+                    <span class="cnf-ac-plus" aria-hidden="true">+</span>
+                </button></h3>
+                <div class="cnf-ac-panel" id="cnf-panel-pago" role="region" aria-labelledby="cnf-btn-pago" hidden>
+                    <ul class="cnf-lista">
+                    <li><span data-i18n="cnf.pago.1">Ves el precio total antes de pagar</span></li>
+                    <li><span data-i18n="cnf.pago.2">Pagas en dos partes: al iniciar y al entregar</span></li>
+                    <li><span data-i18n="cnf.pago.3">Si cancelas antes de empezar, te devolvemos lo pagado</span></li>
+                    <li><span data-i18n="cnf.pago.4">Si el error es nuestro, repetimos el trámite sin cobrar honorarios</span></li>
+                    <li><span data-i18n="cnf.pago.5">Antes de enviar dinero, confirma que escribes a nuestro único WhatsApp oficial: +1 (849) 243-1206</span></li>
+                    </ul>
+                    <a href="/terminos" class="cnf-link" data-i18n="cnf.leer">Leer los términos completos</a>
+                </div>
+            </div>
+            <noscript><style>.cnf-ac-panel[hidden]{display:block}.cnf-ac-plus{display:none}</style></noscript>
+            <div class="cnf-ac-foot">
+                <span><span data-i18n="cnf.wa">WhatsApp oficial único</span>: <a class="cnf-ac-wa" href="https://wa.me/18492431206" target="_blank" rel="noopener">+1 (849) 243-1206</a></span>
+                <a href="/privacidad" data-i18n="cnf.priv">Política de privacidad</a>
+                <a href="/terminos" data-i18n="cnf.leer">Leer los términos completos</a>
+            </div>
         </div>
     </div>
 </section>
@@ -360,8 +398,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="tf-footer"></div>
 <script src="/assets/js/data.js?v=20261220a" defer></script>
-<script src="/assets/js/core.js?v=9ac6337c" defer></script>
+<script src="/assets/js/core.js?v=d34ace6f" defer></script>
 <script src="/assets/js/cotizador.js?v=23a29767" defer></script>
-<script src="/assets/js/script.js?v=2d7f3389" defer></script>
+<script src="/assets/js/script.js?v=fa3891b0" defer></script>
 </body>
 </html>

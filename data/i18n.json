@@ -911,6 +911,31 @@
       "Privacy policy",
       "Politique de confidentialité"
     ],
+    "cnf.docs.r": [
+      "Solo para tu trámite, nunca se venden.",
+      "Only for your request, never sold.",
+      "Uniquement pour votre démarche, jamais vendus."
+    ],
+    "cnf.paso.r": [
+      "4 pasos claros, con avisos por WhatsApp.",
+      "4 clear steps, with WhatsApp updates.",
+      "4 étapes claires, avec notifications WhatsApp."
+    ],
+    "cnf.si.r": [
+      "Sin promesas falsas ni vías irregulares.",
+      "No false promises or irregular channels.",
+      "Sans fausses promesses ni voies irrégulières."
+    ],
+    "cnf.pago.r": [
+      "Precio total cerrado, pagas 50/50.",
+      "One fixed total price, you pay 50/50.",
+      "Prix total fixe, paiement 50/50."
+    ],
+    "cnf.wa": [
+      "WhatsApp oficial único",
+      "Our only official WhatsApp",
+      "Notre seul WhatsApp officiel"
+    ],
     "calc.total": [
       "Total estimado",
       "Estimated total",
