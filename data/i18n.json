@@ -747,9 +747,9 @@
       "tout inclus"
     ],
     "op.con.d": [
-      "Nos encargamos por ti, de principio a fin. Esto es lo que recibes:",
-      "We take care of it for you, from start to finish. Here is what you get:",
-      "Nous nous en occupons pour vous, du début à la fin. Voici ce que vous recevez :"
+      "Nos encargamos de todo el proceso por ti, de principio a fin, sin que pagues nada adicional. Solo se suma lo que tú elijas aparte, como Express o el envío por courier.",
+      "We take care of the whole process for you, from start to finish, with nothing extra to pay. Only what you choose separately is added, like Express or courier delivery.",
+      "Nous nous occupons de tout le processus pour vous, du début à la fin, sans rien payer de plus. Seul s'ajoute ce que vous choisissez à part, comme l'Express ou l'envoi par coursier."
     ],
     "cnf.s1": [
       "Marca registrada en ONAPI",
@@ -927,19 +927,19 @@
       "Taxe officielle"
     ],
     "inc.y_hon": [
-      " y honorarios de TramitaFácil",
-      " and TramitaFácil service fee",
-      " et honoraires de TramitaFácil"
+      ", honorarios de TramitaFácil, ITBIS e impuestos externos relacionados con el trámite",
+      ", TramitaFácil service fee, ITBIS (sales tax) and any external taxes related to the process",
+      ", honoraires de TramitaFácil, ITBIS et taxes externes liées à la démarche"
     ],
     "inc.tasa_hon": [
-      "Tasa oficial y honorarios",
-      "Official fee and service fee",
-      "Taxe officielle et honoraires"
+      "Tasa oficial, honorarios de TramitaFácil, ITBIS e impuestos externos relacionados con el trámite",
+      "Official fee, TramitaFácil service fee, ITBIS (sales tax) and any external taxes related to the process",
+      "Taxe officielle, honoraires de TramitaFácil, ITBIS et taxes externes liées à la démarche"
     ],
     "inc.honorarios": [
-      "Honorarios de TramitaFácil",
-      "TramitaFácil service fee",
-      "Honoraires de TramitaFácil"
+      "Honorarios de TramitaFácil e ITBIS",
+      "TramitaFácil service fee and ITBIS (sales tax)",
+      "Honoraires de TramitaFácil et ITBIS"
     ],
     "calc.nota": [
       "*Montos estimados sujetos a confirmación. Cotización disponible durante 48 horas.",
@@ -4102,9 +4102,9 @@
       "Voir toutes nos informations légales"
     ],
     "inc.y_hon_varios": [
-      ", más los honorarios de TramitaFácil",
-      ", plus TramitaFácil service fees",
-      ", plus les honoraires de TramitaFácil"
+      ", más los honorarios de TramitaFácil, el ITBIS y los impuestos externos relacionados con los trámites",
+      ", plus TramitaFácil service fees, ITBIS (sales tax) and any external taxes related to the processes",
+      ", plus les honoraires de TramitaFácil, l'ITBIS et les taxes externes liées aux démarches"
     ],
     "inc.todos": [
       "En todos tus trámites",

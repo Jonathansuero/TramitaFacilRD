@@ -1506,15 +1506,18 @@ def test_cotizacion_pdf_solo_con_el_total_de_cada_tramite(client):
         total += p["final"]
     extra = cfg["express_fee"]
     assert f"RD$ {total + extra:,.0f}" in texto and "Servicio Express" in texto   # total = trámites + Express
-    for palabra in ("ITBIS", "Subtotal", "Tasa oficial RD$", "honorarios RD$"):
+    for palabra in ("Subtotal", "Tasa oficial RD$", "honorarios RD$"):
         assert palabra not in texto, palabra
+    import re as _re
+    assert not _re.search(r"ITBIS[^.\n]{0,25}RD\$", texto)   # el ITBIS se dice como incluido, pero no se desglosa con monto
+    assert "ITBIS e impuestos externos relacionados con" in texto or "el ITBIS y los impuestos externos" in texto
 
 
 def test_cotizacion_pdf_con_varios_tramites_une_lo_que_incluyen(client):
     """Con 2 trámites, lo que incluyen sale en una sola información: lo común, una sola vez; el pago de tasas, en una sola línea."""
     texto = _texto_pdf(client.get("/cotizacion.pdf?servicios=acta_nacimiento,apostilla_documentos").data)
     assert "LO QUE INCLUYE TU COTIZACIÓN" in texto and "En todos tus trámites" in texto
-    assert "Pago de las tasas de la JCE y del MIREX, más los honorarios de TramitaFácil" in texto
+    assert "Pago de las tasas de la JCE y del MIREX, más los honorarios de TramitaFácil, el ITBIS y los impuestos externos relacionados con los trámites" in texto
     assert "Pago de la tasa de la JCE" not in texto and "Pago de la tasa del MIREX" not in texto
     for repetida in ("Un asesor dedicado a tu caso", "Asesoría para tus futuros trámites", "Te avisamos por WhatsApp en cada paso"):
         assert texto.count(repetida) == 1, repetida
@@ -1524,7 +1527,7 @@ def test_cotizacion_pdf_con_varios_tramites_une_lo_que_incluyen(client):
     assert "courier" not in texto.lower()
     # un solo trámite conserva su detalle de siempre
     uno = _texto_pdf(client.get("/cotizacion.pdf?servicios=apostilla_documentos").data)
-    assert "DETALLE DE LO QUE INCLUYE EL TRÁMITE" in uno and "QUÉ INCLUYE" in uno and "Pago de la tasa del MIREX" in uno and "ITBIS" not in uno
+    assert "DETALLE DE LO QUE INCLUYE EL TRÁMITE" in uno and "QUÉ INCLUYE" in uno and "Pago de la tasa del MIREX, honorarios de TramitaFácil, ITBIS e impuestos externos relacionados con el trámite" in uno and "ITBIS RD$" not in uno
 
 
 def test_la_pagina_de_cotizar_no_muestra_el_desglose_ni_la_tarjeta_de_hacerlo_por_tu_cuenta(client):
