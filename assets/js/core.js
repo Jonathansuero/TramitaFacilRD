@@ -15,6 +15,9 @@
     const SYM = { DOP: 'RD$', USD: 'US$', EUR: '€' };
     const PAGE = document.body.dataset.page || 'home';
     const IS_HOME = PAGE === 'home';
+    const SIN_APP = document.body.hasAttribute('data-sin-app');   // páginas que no son la app (p. ej. el site de abogados): ni aviso de instalar ni service worker
+    /** Dirección del site de abogados: la página /abogados, o su propia dirección cuando ya está funcionando (config.abogados_activo). */
+    const ABOGADOS_URL = C.abogados_activo && C.abogados_host ? `https://${C.abogados_host}/` : '/abogados';
 
     // ---------------- utilidades
     const $ = id => document.getElementById(id);
@@ -397,6 +400,7 @@
         { href: '/calculadora', key: 'nav.calculadoras', page: 'calculadora' },
         { href: '/rastreo', key: 'nav.rastrear', page: 'rastreo' },
         { href: '/preguntas', key: 'nav.faq', page: 'preguntas' },
+        { href: ABOGADOS_URL, key: 'nav.abogados', page: 'abogados' },
         { href: '/nosotros', key: 'nav.nosotros', page: 'nosotros' }
     ];
     /** Ciudades con guía propia: salen en la columna «Ciudades» del pie. */
@@ -461,6 +465,7 @@
     ${mobileLink('/calculadora', 'fa-calculator', 'nav.calculadoras', ` ml-page${PAGE === 'calculadora' ? ' nav-active' : ''}`)}
     ${mobileLink('/rastreo', 'fa-location-crosshairs', 'm.rastreo', ` ml-page${PAGE === 'rastreo' ? ' nav-active' : ''}`)}
     ${mobileLink('/preguntas', 'fa-circle-question', 'm.faq', ` ml-page${PAGE === 'preguntas' ? ' nav-active' : ''}`)}
+    ${mobileLink(ABOGADOS_URL, 'fa-scale-balanced', 'nav.abogados', ` ml-page${PAGE === 'abogados' ? ' nav-active' : ''}`)}
     ${mobileLink('/nosotros', 'fa-handshake', 'nav.nosotros', ` ml-page${PAGE === 'nosotros' ? ' nav-active' : ''}`)}
     <div class="ml-sep" role="presentation"></div>
     ${MOBILE.map(([id, ico, key]) => mobileLink(id === 'asistente' ? '/nosotros#asistente' : homeLink(id), ico, key)).join('')}
@@ -488,6 +493,7 @@
         <li><a href="/calculadora" data-i18n="nav.calculadoras"></a></li>
         <li><a href="/diaspora" data-i18n="nav.diaspora"></a></li>
         <li><a href="/guias" data-i18n="nav.guias"></a></li>
+        <li><a href="${ABOGADOS_URL}" data-i18n="nav.abogados"></a></li>
         <li><a href="/rastreo" data-i18n="m.rastreo"></a></li>
         <li><a href="/preguntas" data-i18n="m.faq"></a></li>
         <li><a href="${homeLink('app')}" data-i18n="tuto.pie"></a></li>
@@ -544,12 +550,15 @@ ${ES_APP ? renderTabbar() : ''}`;
     }
 
     function initHeaderEventos() {
+        // Las páginas con encabezado propio (p. ej. /abogados) no traen el menú de países ni el menú móvil: cada bloque es opcional.
         const btn = $('paisBtn'), menu = $('paisMenu');
-        const close = () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
-        btn.addEventListener('click', e => { e.stopPropagation(); const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', open); });
-        document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-        menu.addEventListener('click', e => { const b = e.target.closest('[data-pais]'); if (b) { setPais(b.dataset.pais, { toast: true }); close(); } });
+        if (btn && menu) {
+            const close = () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
+            btn.addEventListener('click', e => { e.stopPropagation(); const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', open); });
+            document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+            menu.addEventListener('click', e => { const b = e.target.closest('[data-pais]'); if (b) { setPais(b.dataset.pais, { toast: true }); close(); } });
+        }
 
         document.addEventListener('click', e => {
             const l = e.target.closest('[data-lang]'); if (l) { setLang(l.dataset.lang); toast(t('toast.idioma')); return; }
@@ -558,14 +567,18 @@ ${ES_APP ? renderTabbar() : ''}`;
         });
 
         const m = $('mobileMenu'), mb = $('mobileMenuBtn');
-        const set = open => { m.classList.toggle('hidden', !open); mb.setAttribute('aria-expanded', open); mb.innerHTML = `<i class="fa-solid ${open ? 'fa-xmark' : 'fa-bars'}"></i>`; };
-        mb.addEventListener('click', () => set(m.classList.contains('hidden')));
-        m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+        if (m && mb) {
+            const set = open => { m.classList.toggle('hidden', !open); mb.setAttribute('aria-expanded', open); mb.innerHTML = `<i class="fa-solid ${open ? 'fa-xmark' : 'fa-bars'}"></i>`; };
+            mb.addEventListener('click', () => set(m.classList.contains('hidden')));
+            m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+        }
 
         const bar = $('scrollProgress'), top = $('toTop'), h = document.documentElement;
-        const onScroll = () => { const max = h.scrollHeight - h.clientHeight; bar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%'; top.classList.toggle('show', h.scrollTop > 600); };
-        window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-        top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        if (bar && top) {
+            const onScroll = () => { const max = h.scrollHeight - h.clientHeight; bar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%'; top.classList.toggle('show', h.scrollTop > 600); };
+            window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+            top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
     }
 
     // ---------------- animaciones comunes
@@ -675,7 +688,7 @@ ${ES_APP ? renderTabbar() : ''}`;
 
     /** Aviso discreto en el teléfono (como mucho una vez cada 14 días). */
     function sugerirApp() {
-        if (ES_APP || !ES_MOVIL || !(avisoInstalar || ES_IOS) || $('appHint') || document.querySelector('.lang-hint')) return;
+        if (SIN_APP || ES_APP || !ES_MOVIL || !(avisoInstalar || ES_IOS) || $('appHint') || document.querySelector('.lang-hint')) return;
         if (Date.now() - store.get('tf_app_aviso', 0) < 14 * 864e5) return;
         store.set('tf_app_aviso', Date.now());
         const el = document.createElement('div');
@@ -704,7 +717,7 @@ ${ES_APP ? renderTabbar() : ''}`;
         }
 
         document.addEventListener('click', e => { if (e.target.closest('[data-instalar-app]')) instalar(); });
-        if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+        if (SIN_APP || !('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
         // La versión nueva se instala sola y en silencio: se ve en la próxima página que se abra (sin avisos).
         // Se registra con calma (unos segundos después de abrir) para que la descarga en segundo plano
         // no le quite velocidad a la primera visita.

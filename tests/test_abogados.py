@@ -1,0 +1,217 @@
+"""/abogados: el sitio exclusivo para quien busca un abogado. Solo ofrece lo que existe en el catálogo y no promete lo que no somos."""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+os.environ["TF_TASAS_EN_VIVO"] = "0"
+
+import calculos  # noqa: E402
+
+CAT = calculos.cargar_catalogo()
+HTML = (RAIZ / "abogados.html").read_text(encoding="utf-8")
+UI = json.loads((RAIZ / "data" / "i18n.json").read_text(encoding="utf-8"))["ui"]
+
+
+@pytest.fixture()
+def client(tmp_path, monkeypatch):
+    import app as app_module
+    monkeypatch.setattr(app_module, "DB_PATH", tmp_path / "test.db")
+    app_module._hits.clear()
+    app_module.app.config["TESTING"] = True
+    return app_module.app.test_client()
+
+
+def test_la_pagina_responde_con_su_direccion_y_esta_en_el_mapa(client):
+    r = client.get("/abogados")
+    assert r.status_code == 200
+    h = r.get_data(as_text=True)
+    assert 'data-page="abogados"' in h and '<link rel="canonical" href="https://tramitafacilrd.com/abogados">' in h
+    assert "Abogados para dominicanos en RD y en el exterior" in h
+    assert client.get("/abogados.html").status_code == 301
+    assert "<loc>https://tramitafacilrd.com/abogados</loc>" in (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
+
+
+def test_trae_su_propio_encabezado_y_pie_y_no_el_del_sitio_principal():
+    assert 'id="tf-header"' not in HTML and 'id="tf-footer"' not in HTML
+    assert "ab-hdr" in HTML and "ab-foot" in HTML
+    for idioma in ("es", "en", "fr"):
+        assert f'data-lang="{idioma}"' in HTML
+    # el sitio principal lleva a esta página desde el menú, el menú del celular y el pie (ver también test_los_enlaces_del_sitio_principal_siguen_el_interruptor)
+    core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
+    assert core.count("ABOGADOS_URL") >= 4 and all(UI["nav.abogados"])
+
+
+def test_cada_area_lista_solo_tramites_que_existen_en_el_catalogo(client):
+    h = client.get("/abogados").get_data(as_text=True)
+    listas = re.findall(r'data-servs="([^"]*)"', HTML)
+    assert len(listas) == 8   # 7 áreas + la tarjeta «¿No sabes cuál es tu caso?», que lleva a la consulta legal
+    vistos = []
+    for lista in listas:
+        for sid in lista.split(","):
+            s = CAT["servicios"].get(sid)
+            assert s and not s.get("oculto"), f"{sid}: no está en el catálogo o está oculto"
+            assert f'<a data-serv="{sid}" href="/servicios/{s["slug"]}">{s["title"]}</a>'.replace("&", "&amp;") in h, sid
+            vistos.append(sid)
+    assert len(vistos) == len(set(vistos)), "un trámite no debe repetirse en dos áreas"
+    # todos los trámites «Legal con abogado» tienen su lugar en la página
+    faltan = [sid for sid, s in CAT["servicios"].items() if s.get("category") == "legal_abogado" and sid not in vistos]
+    assert not faltan, f"trámites con abogado que no salen en /abogados: {faltan}"
+
+
+def test_los_textos_estan_en_los_tres_idiomas():
+    usadas = set(re.findall(r'data-i18n(?:-aria|-html)?="([^"]+)"', HTML))
+    ab = {k for k in usadas if k.startswith("ab.")}
+    assert len(ab) > 60
+    for k in usadas:
+        assert k in UI, k
+        assert all(t.strip() for t in UI[k]), k
+    # el texto en español del HTML es el mismo de i18n.json (lo que ve Google y quien no tiene JavaScript)
+    for k, es in re.findall(r'data-i18n="(ab\.[\w.]+)"[^>]*>([^<]+)<', HTML):
+        assert es.strip() == UI[k][0], k
+    assert re.search(r"<title>(.*?)</title>", HTML).group(1) == UI["meta.abogados.title"][0]
+    assert re.search(r'<meta name="description" content="([^"]*)"', HTML).group(1) == UI["meta.abogados.desc"][0]
+    assert all(len(UI["meta.abogados.desc"][i]) <= 160 for i in range(3))
+
+
+def test_no_promete_lo_que_no_somos_ni_lo_que_no_hacemos():
+    """TramitaFácil es una gestoría: no hay abogados propios, ni reservas o pagos en línea, ni resultados garantizados."""
+    textos = " ".join(t for k, v in UI.items() if k.startswith("ab.") for t in v).lower()
+    prohibido = ["somos abogados", "somos un bufete", "nuestros abogados", "profesionales verificados", "verified", "vérifiés",
+                 "reservar", "pagar en línea", "pay online", "book online", "garantizamos", "we guarantee", "nous garantissons",
+                 "100 %", "100%", "tu caso está ganado"]
+    assert not [p for p in prohibido if p in textos]
+    # y deja claro lo que somos
+    assert "no un despacho de abogados" in UI["ab.como.nota"][0] and "no un despacho de abogados" in UI["ab.aviso"][0]
+    assert "no prometemos resultados ni plazos" in UI["ab.aviso"][0].lower()
+
+
+def test_los_botones_de_whatsapp_llevan_su_mensaje_segun_donde_vive_la_persona():
+    claves = set(re.findall(r'data-wa="([^"]+)"', HTML))
+    assert claves == {"ab.wa.general", "ab.wa.consulta"}
+    for k in claves:
+        assert all("{lugar}" in t for t in UI[k])                                  # desde el exterior, con el país que sabemos
+        for variante in ("rd", "fuera"):                                           # y sin país: vive en RD / vive fuera, no sabemos dónde
+            assert all(t.strip() and "{lugar}" not in t for t in UI[f"{k}.{variante}"])
+        assert all("República Dominicana" in t or "Dominican Republic" in t or "République dominicaine" in t for t in UI[f"{k}.rd"])
+
+
+def test_mismo_nombre_que_el_sitio_principal():
+    """Cambia el contenido, no la marca: «TramitaFácil RD · Gestoría digital dominicana», igual que en el resto del sitio."""
+    assert HTML.count('data-i18n="brand.sub">Gestoría digital dominicana<') == 2        # encabezado y pie
+    assert UI["brand.sub"][0] == "Gestoría digital dominicana"
+    assert HTML.count("<b>TramitaFácil<i>RD</i></b>") == 2 and HTML.count('class="ab-logo-mark" aria-hidden="true">TF<') == 2
+    assert "ab.brand.sub" not in UI
+
+
+def test_sirve_a_quien_vive_en_rd_y_a_quien_vive_lejos():
+    # el selector «¿Dónde vives?» con sus dos opciones
+    assert 'data-donde="rd"' in HTML and 'data-donde="fuera"' in HTML and 'data-i18n="ab.donde.label"' in HTML
+    # lo que cambia según dónde vive: en el HTML va la versión «fuera» (lo que lee Google) y existen las dos en los tres idiomas
+    bases = re.findall(r'data-ab="([^"]+)"[^>]*>([^<]+)<', HTML)
+    assert {b for b, _ in bases} == {"ab.hero.p", "ab.ben.1.t", "ab.ben.1.d", "ab.q2", "ab.r2"}
+    for base, es in bases:
+        assert es.strip() == UI[f"{base}.fuera"][0], base
+        for variante in ("rd", "fuera"):
+            assert all(t.strip() for t in UI[f"{base}.{variante}"]), f"{base}.{variante}"
+        assert UI[f"{base}.rd"] != UI[f"{base}.fuera"]
+    # el título habla de las dos audiencias
+    assert "en RD y en el exterior" in UI["meta.abogados.title"][0] and "en RD y en el exterior" in UI["ab.hero.eyebrow"][0]
+    # y el texto no promete cosas distintas a unos y a otros
+    textos = " ".join(t for k, v in UI.items() if k.startswith("ab.") and (k.endswith(".rd") or k.endswith(".fuera")) for t in v).lower()
+    assert "garantiz" not in textos and "gratis" not in textos
+
+
+def test_core_no_se_rompe_en_una_pagina_con_encabezado_propio():
+    """core.js ya no exige el menú de países ni el menú móvil del encabezado común (esta página no los trae)."""
+    core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
+    assert "if (btn && menu) {" in core and "if (m && mb) {" in core and "if (bar && top) {" in core
+
+
+# ---------------------------------------------------------------- el site aparte: abogados.tramitafacilrd.com
+SUB = "abogados.tramitafacilrd.com"
+PRINCIPAL = "https://tramitafacilrd.com"
+
+
+def _en_sub(client, ruta, **kw):
+    return client.get(ruta, base_url=f"https://{SUB}", **kw)
+
+
+def test_el_site_aparte_muestra_solo_la_pagina_de_abogados(client):
+    assert CAT["config"]["abogados_host"] == SUB and isinstance(CAT["config"]["abogados_activo"], bool)
+    r = _en_sub(client, "/")
+    assert r.status_code == 200
+    h = r.get_data(as_text=True)
+    assert 'data-page="abogados"' in h
+    # su propia dirección: canonical, vista previa al compartir y datos para Google
+    assert f'<link rel="canonical" href="https://{SUB}/">' in h
+    assert f'<meta property="og:image" content="https://{SUB}/assets/img/og-abogados.png">' in h
+    assert f'"@id": "https://{SUB}/#sitio"' in h and "BreadcrumbList" not in h
+    assert (RAIZ / "assets" / "img" / "og-abogados.png").is_file()
+    # los trámites y el resto del sitio viven en el dominio principal: enlaces completos
+    assert f'<a data-serv="divorcio_incompatibilidad" href="{PRINCIPAL}/servicios/divorcio-por-incompatibilidad-de-caracteres">' in h
+    for ruta in ("/", "/servicios", "/nosotros", "/datos-legales", "/privacidad", "/terminos"):
+        assert f'<a data-main href="{PRINCIPAL}{ruta}"' in h, ruta
+    assert 'class="ab-logo" href="/"' in h and 'class="ab-logo" href="/abogados"' not in h   # el logo vuelve a su propia portada
+    # no es la app instalable
+    assert "site.webmanifest" not in h and "data-sin-app" in h
+
+
+def test_en_el_site_aparte_lo_demas_se_va_al_sitio_principal(client):
+    for ruta in ("/servicios", "/nosotros", "/preguntas", "/servicios/divorcio-por-incompatibilidad-de-caracteres", "/admin"):
+        r = _en_sub(client, ruta)
+        assert r.status_code == 301 and r.headers["Location"] == PRINCIPAL + ruta, ruta
+    assert _en_sub(client, "/servicios?cat=legal_abogado").headers["Location"] == PRINCIPAL + "/servicios?cat=legal_abogado"
+    r = _en_sub(client, "/abogados")
+    assert r.status_code == 301 and r.headers["Location"] == "/"
+    # lo que la página necesita para funcionar sí se sirve aquí
+    assert _en_sub(client, "/assets/css/abogados.css").status_code == 200
+    assert _en_sub(client, "/assets/js/abogados.js").status_code == 200
+    assert _en_sub(client, "/api/salud").status_code == 200
+
+
+def test_el_site_aparte_tiene_su_propio_robots_y_mapa(client):
+    robots = _en_sub(client, "/robots.txt").get_data(as_text=True)
+    assert f"Sitemap: https://{SUB}/sitemap.xml" in robots and "tramitafacilrd.com/sitemap.xml" not in robots.replace(SUB, "")
+    assert "Disallow: /api/" in robots
+    mapa = _en_sub(client, "/sitemap.xml").get_data(as_text=True)
+    assert mapa.count("<loc>") == 1 and f"<loc>https://{SUB}/</loc>" in mapa
+    # el dominio principal sigue con su robots y su mapa de siempre
+    assert "<loc>https://tramitafacilrd.com/servicios</loc>" in client.get("/sitemap.xml").get_data(as_text=True)
+
+
+def test_el_dominio_principal_no_cambia_y_abogados_se_va_al_site_aparte_solo_cuando_esta_activo(client, monkeypatch):
+    import app as app_module
+    cfg = app_module.catalogo()["config"]
+    monkeypatch.setitem(cfg, "abogados_activo", False)
+    assert client.get("/abogados").status_code == 200            # mientras el site aparte no funcione, la página sigue aquí
+    assert client.get("/servicios").status_code == 200 and client.get("/").status_code == 200
+    h = client.get("/abogados").get_data(as_text=True)
+    assert f'<link rel="canonical" href="{PRINCIPAL}/abogados">' in h
+    monkeypatch.setitem(cfg, "abogados_activo", True)
+    r = client.get("/abogados")
+    assert r.status_code == 301 and r.headers["Location"] == f"https://{SUB}/"
+    assert client.get("/servicios").status_code == 200           # lo demás no se toca
+
+
+def test_los_enlaces_del_sitio_principal_siguen_el_interruptor():
+    core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
+    assert "C.abogados_activo && C.abogados_host ? `https://${C.abogados_host}/` : '/abogados'" in core
+    assert "{ href: ABOGADOS_URL, key: 'nav.abogados'" in core and "mobileLink(ABOGADOS_URL," in core
+    assert '<li><a href="${ABOGADOS_URL}" data-i18n="nav.abogados"></a></li>' in core
+    assert "SIN_APP" in core and "data-sin-app" in HTML
+
+
+def test_el_script_del_servidor_es_valido_y_hace_lo_que_dice():
+    import subprocess
+    script = RAIZ / "tools" / "activar_abogados.sh"
+    assert subprocess.run(["bash", "-n", str(script)], capture_output=True).returncode == 0
+    t = script.read_text(encoding="utf-8")
+    assert 'SUB="abogados.$DOMINIO"' in t and "certbot --nginx" in t and "tramitafacil-abogados" in t
+    assert "server_name $SUB;" in t and "proxy_pass http://127.0.0.1:8000;" in t
+    assert 'tramitafacil <<' not in t                              # no toca la configuración del dominio principal

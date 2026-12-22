@@ -4140,6 +4140,496 @@
       "Elige en la lista de arriba el trámite nuevo.",
       "Pick the new service in the list above.",
       "Choisissez la nouvelle démarche dans la liste ci-dessus."
+    ],
+    "nav.abogados": [
+      "Abogados",
+      "Lawyers",
+      "Avocats"
+    ],
+    "meta.abogados.title": [
+      "Abogados para dominicanos en RD y en el exterior | TramitaFácil RD",
+      "Lawyers for Dominicans in the DR and abroad | TramitaFácil RD",
+      "Avocats pour les Dominicains en RD et à l'étranger | TramitaFácil RD"
+    ],
+    "meta.abogados.desc": [
+      "Divorcios, herencias, pensiones, inmuebles y más. Vivas en RD o en el exterior, cuéntanos tu caso por WhatsApp y un abogado aliado lo revisa.",
+      "Divorce, inheritance, child support, property and more. In the DR or abroad, tell us your case on WhatsApp and an allied lawyer reviews it.",
+      "Divorce, héritage, pension, immobilier et plus. En RD ou à l'étranger, racontez votre cas sur WhatsApp : un avocat partenaire l'examine."
+    ],
+    "ab.top.volver": [
+      "Ir al sitio principal",
+      "Go to the main site",
+      "Aller au site principal"
+    ],
+    "ab.top.tag": [
+      "Área legal de TramitaFácil RD",
+      "Legal area of TramitaFácil RD",
+      "Espace juridique de TramitaFácil RD"
+    ],
+    "ab.nav.areas": [
+      "Áreas",
+      "Areas",
+      "Domaines"
+    ],
+    "ab.nav.como": [
+      "Cómo funciona",
+      "How it works",
+      "Comment ça marche"
+    ],
+    "ab.nav.beneficios": [
+      "Beneficios",
+      "Benefits",
+      "Avantages"
+    ],
+    "ab.nav.faq": [
+      "Preguntas",
+      "Questions",
+      "Questions"
+    ],
+    "ab.cta.wa": [
+      "Hablar por WhatsApp",
+      "Chat on WhatsApp",
+      "Écrire sur WhatsApp"
+    ],
+    "ab.cta.sticky": [
+      "Cuéntanos tu caso por WhatsApp",
+      "Tell us your case on WhatsApp",
+      "Racontez-nous votre cas sur WhatsApp"
+    ],
+    "ab.hero.eyebrow": [
+      "Abogados para dominicanos, en RD y en el exterior",
+      "Lawyers for Dominicans, in the DR and abroad",
+      "Avocats pour les Dominicains, en RD et à l'étranger"
+    ],
+    "ab.hero.h1": [
+      "Un abogado para tu caso en República Dominicana, vivas donde vivas",
+      "A lawyer for your case in the Dominican Republic, wherever you live",
+      "Un avocat pour votre dossier en République dominicaine, où que vous viviez"
+    ],
+    "ab.hero.ver": [
+      "Ver áreas legales",
+      "See legal areas",
+      "Voir les domaines juridiques"
+    ],
+    "ab.chip.1": [
+      "Atención en español",
+      "Support in Spanish",
+      "Assistance en espagnol"
+    ],
+    "ab.chip.2": [
+      "Costo antes de empezar",
+      "Cost before you start",
+      "Coût annoncé avant de commencer"
+    ],
+    "ab.chip.3": [
+      "Sin compromiso",
+      "No obligation",
+      "Sans engagement"
+    ],
+    "ab.hero.alt": [
+      "Ilustración: balanza de la justicia con una casa y un documento en sus platillos",
+      "Illustration: scales of justice with a house and a document on its pans",
+      "Illustration : balance de la justice avec une maison et un document sur ses plateaux"
+    ],
+    "ab.areas.eyebrow": [
+      "Áreas legales",
+      "Legal areas",
+      "Domaines juridiques"
+    ],
+    "ab.areas.h2": [
+      "¿Qué necesitas resolver?",
+      "What do you need to sort out?",
+      "Que devez-vous régler ?"
+    ],
+    "ab.areas.p": [
+      "Elige el área de tu caso. Cada trámite explica qué incluye y cómo lo llevamos.",
+      "Pick the area of your case. Each service explains what it includes and how we handle it.",
+      "Choisissez le domaine de votre cas. Chaque démarche explique ce qu'elle comprend et comment nous la gérons."
+    ],
+    "ab.a.pareja.t": [
+      "Divorcios y pareja",
+      "Divorce and couples",
+      "Divorce et couple"
+    ],
+    "ab.a.pareja.d": [
+      "Separarte, repartir bienes o reconocer una unión.",
+      "Separate, split property or recognise a union.",
+      "Se séparer, partager les biens ou faire reconnaître une union."
+    ],
+    "ab.a.hijos.t": [
+      "Hijos y familia",
+      "Children and family",
+      "Enfants et famille"
+    ],
+    "ab.a.hijos.d": [
+      "Pensión, guarda y visitas, reconocimiento y adopción.",
+      "Child support, custody and visits, recognition and adoption.",
+      "Pension alimentaire, garde et visites, reconnaissance et adoption."
+    ],
+    "ab.a.herencia.t": [
+      "Herencias y sucesiones",
+      "Inheritance and estates",
+      "Héritages et successions"
+    ],
+    "ab.a.herencia.d": [
+      "Herederos, impuesto sucesoral, partición y testamentos.",
+      "Heirs, inheritance tax, division and wills.",
+      "Héritiers, droits de succession, partage et testaments."
+    ],
+    "ab.a.inmueble.t": [
+      "Inmuebles y terrenos",
+      "Property and land",
+      "Immobilier et terrains"
+    ],
+    "ab.a.inmueble.d": [
+      "Compra segura, transferencia, deslinde y alquileres.",
+      "Safe purchase, transfer, land surveys and rentals.",
+      "Achat sécurisé, transfert, bornage et locations."
+    ],
+    "ab.a.contratos.t": [
+      "Contratos y poderes",
+      "Contracts and powers of attorney",
+      "Contrats et procurations"
+    ],
+    "ab.a.contratos.d": [
+      "Contratos revisados y poderes o acuerdos ante notario.",
+      "Contracts reviewed, plus powers of attorney and agreements before a notary.",
+      "Contrats relus, procurations et accords devant notaire."
+    ],
+    "ab.a.reclamos.t": [
+      "Deudas, trabajo y accidentes",
+      "Debts, work and accidents",
+      "Dettes, travail et accidents"
+    ],
+    "ab.a.reclamos.d": [
+      "Reclamos por deudas, prestaciones laborales y seguros.",
+      "Claims for debts, labour benefits and insurance.",
+      "Réclamations pour dettes, indemnités de travail et assurances."
+    ],
+    "ab.a.nacion.t": [
+      "Nacionalidad y actas",
+      "Nationality and records",
+      "Nationalité et actes"
+    ],
+    "ab.a.nacion.d": [
+      "Naturalización y correcciones judiciales de actas.",
+      "Naturalisation and court corrections of civil records.",
+      "Naturalisation et rectifications judiciaires d'actes."
+    ],
+    "ab.a.consulta.t": [
+      "¿No sabes cuál es tu caso?",
+      "Not sure which one is yours?",
+      "Vous ne savez pas lequel est le vôtre ?"
+    ],
+    "ab.a.consulta.d": [
+      "Cuéntanos qué pasó y un abogado aliado te orienta sobre el camino a seguir.",
+      "Tell us what happened and an allied lawyer will point you to the right path.",
+      "Racontez-nous ce qui s'est passé et un avocat partenaire vous oriente."
+    ],
+    "ab.a.consulta.b": [
+      "Pedir una consulta",
+      "Ask for a consultation",
+      "Demander une consultation"
+    ],
+    "ab.como.eyebrow": [
+      "Cómo funciona",
+      "How it works",
+      "Comment ça marche"
+    ],
+    "ab.como.h2": [
+      "Así llevamos tu caso",
+      "How we handle your case",
+      "Comment nous traitons votre dossier"
+    ],
+    "ab.como.1.t": [
+      "Nos cuentas tu caso",
+      "You tell us your case",
+      "Vous nous racontez votre cas"
+    ],
+    "ab.como.1.d": [
+      "Por WhatsApp, con tus palabras: qué pasó y qué necesitas lograr.",
+      "On WhatsApp, in your own words: what happened and what you need to achieve.",
+      "Sur WhatsApp, avec vos mots : ce qui s'est passé et ce que vous voulez obtenir."
+    ],
+    "ab.como.2.t": [
+      "Un abogado aliado lo revisa",
+      "An allied lawyer reviews it",
+      "Un avocat partenaire l'examine"
+    ],
+    "ab.como.2.d": [
+      "Te dice qué camino seguir y qué documentos reunir, y recibes la cotización antes de empezar.",
+      "You learn which path to follow and which documents to gather, and you get the quote before we start.",
+      "Vous savez quelle voie suivre et quels documents réunir, et vous recevez le devis avant de commencer."
+    ],
+    "ab.como.3.t": [
+      "Se lleva tu caso",
+      "Your case is handled",
+      "Votre dossier est pris en charge"
+    ],
+    "ab.como.3.d": [
+      "Si aceptas, el abogado actúa en República Dominicana y te avisamos de cada avance.",
+      "If you accept, the lawyer acts in the Dominican Republic and we keep you posted at every step.",
+      "Si vous acceptez, l'avocat agit en République dominicaine et nous vous tenons informé à chaque étape."
+    ],
+    "ab.como.nota": [
+      "TramitaFácil RD es una gestoría, no un despacho de abogados: la representación legal la ejerce un abogado aliado, y te lo decimos antes de empezar.",
+      "TramitaFácil RD is a processing agency, not a law firm: legal representation is provided by an allied lawyer, and we tell you before we start.",
+      "TramitaFácil RD est un cabinet de démarches, pas un cabinet d'avocats : la représentation juridique est assurée par un avocat partenaire, et nous vous le disons avant de commencer."
+    ],
+    "ab.ben.eyebrow": [
+      "Beneficios para ti",
+      "What you get",
+      "Ce que vous obtenez"
+    ],
+    "ab.ben.h2": [
+      "Por qué hacerlo con nosotros",
+      "Why work with us",
+      "Pourquoi travailler avec nous"
+    ],
+    "ab.ben.2.t": [
+      "Atención en español",
+      "Support in Spanish",
+      "Assistance en espagnol"
+    ],
+    "ab.ben.2.d": [
+      "Todo por WhatsApp, sin oficinas ni llamadas largas.",
+      "Everything on WhatsApp, with no offices and no long calls.",
+      "Tout par WhatsApp, sans bureaux ni longs appels."
+    ],
+    "ab.ben.3.t": [
+      "Sabes el costo antes de empezar",
+      "You know the cost before you start",
+      "Vous connaissez le coût avant de commencer"
+    ],
+    "ab.ben.3.d": [
+      "La cotización llega por WhatsApp antes de comenzar. Sin compromiso.",
+      "The quote reaches you on WhatsApp before anything begins. No obligation.",
+      "Le devis arrive sur WhatsApp avant de commencer. Sans engagement."
+    ],
+    "ab.ben.4.t": [
+      "Claridad antes de iniciar",
+      "Clarity before you begin",
+      "De la clarté avant de commencer"
+    ],
+    "ab.ben.4.d": [
+      "El abogado aliado revisa tu caso y te explica las opciones antes de que decidas.",
+      "The allied lawyer reviews your case and explains your options before you decide.",
+      "L'avocat partenaire examine votre cas et vous explique les options avant que vous décidiez."
+    ],
+    "ab.ben.5.t": [
+      "Documentos y abogado en un solo lugar",
+      "Documents and lawyer in one place",
+      "Documents et avocat au même endroit"
+    ],
+    "ab.ben.5.d": [
+      "Actas, apostillas y traducciones también las gestionamos nosotros.",
+      "We also handle civil records, apostilles and translations.",
+      "Nous gérons aussi les actes, apostilles et traductions."
+    ],
+    "ab.ben.6.t": [
+      "Seguimiento de tu caso",
+      "Follow-up on your case",
+      "Suivi de votre dossier"
+    ],
+    "ab.ben.6.d": [
+      "Te avisamos de cada avance, para que no tengas que andar preguntando.",
+      "We tell you about every step, so you never have to chase for news.",
+      "Nous vous informons de chaque avancée, pour que vous n'ayez pas à relancer."
+    ],
+    "ab.faq.eyebrow": [
+      "Preguntas frecuentes",
+      "Frequently asked questions",
+      "Questions fréquentes"
+    ],
+    "ab.faq.h2": [
+      "Lo que casi todos preguntan",
+      "What almost everyone asks",
+      "Ce que presque tout le monde demande"
+    ],
+    "ab.q1": [
+      "¿TramitaFácil RD es un despacho de abogados?",
+      "Is TramitaFácil RD a law firm?",
+      "TramitaFácil RD est-il un cabinet d'avocats ?"
+    ],
+    "ab.r1": [
+      "No. Somos una gestoría. La representación legal la ejerce un abogado aliado, y te decimos quién lo lleva antes de empezar.",
+      "No. We are a processing agency. Legal representation is provided by an allied lawyer, and we tell you who handles it before we start.",
+      "Non. Nous sommes un cabinet de démarches. La représentation juridique est assurée par un avocat partenaire, et nous vous disons qui s'en charge avant de commencer."
+    ],
+    "ab.q3": [
+      "¿Cuánto cuesta?",
+      "How much does it cost?",
+      "Combien ça coûte ?"
+    ],
+    "ab.r3": [
+      "Cada caso es distinto, por eso no publicamos montos fijos. Te enviamos la cotización por WhatsApp antes de empezar, sin compromiso.",
+      "Every case is different, so we do not publish fixed fees. We send the quote on WhatsApp before we start, with no obligation.",
+      "Chaque cas est différent, c'est pourquoi nous ne publions pas de montants fixes. Nous envoyons le devis sur WhatsApp avant de commencer, sans engagement."
+    ],
+    "ab.q4": [
+      "¿Me garantizan el resultado o un plazo?",
+      "Do you guarantee the outcome or a deadline?",
+      "Garantissez-vous le résultat ou un délai ?"
+    ],
+    "ab.r4": [
+      "No. Nadie puede prometer cómo termina un caso: el resultado y los plazos dependen de los tribunales y de cada situación. Lo que sí hacemos es explicarte el camino con claridad.",
+      "No. Nobody can promise how a case ends: the outcome and timing depend on the courts and on each situation. What we do is explain the path clearly.",
+      "Non. Personne ne peut promettre l'issue d'un dossier : le résultat et les délais dépendent des tribunaux et de chaque situation. Nous vous expliquons clairement la marche à suivre."
+    ],
+    "ab.q5": [
+      "¿Qué pasa si no sé qué trámite necesito?",
+      "What if I do not know which service I need?",
+      "Et si je ne sais pas de quelle démarche j'ai besoin ?"
+    ],
+    "ab.r5": [
+      "Escríbenos y cuéntanos qué ocurrió. Un abogado aliado te orienta sobre el camino a seguir con una consulta legal.",
+      "Write to us and tell us what happened. An allied lawyer will guide you on what to do through a legal consultation.",
+      "Écrivez-nous et racontez ce qui s'est passé. Un avocat partenaire vous oriente lors d'une consultation juridique."
+    ],
+    "ab.q6": [
+      "¿Qué hacen con mi información?",
+      "What do you do with my information?",
+      "Que faites-vous de mes informations ?"
+    ],
+    "ab.r6": [
+      "La usamos solo para atender tu caso. Puedes leer los detalles en nuestra página de privacidad.",
+      "We use it only to handle your case. You can read the details on our privacy page.",
+      "Nous l'utilisons uniquement pour traiter votre dossier. Vous trouverez les détails sur notre page de confidentialité."
+    ],
+    "ab.fin.h2": [
+      "Cuéntanos tu caso hoy",
+      "Tell us your case today",
+      "Racontez-nous votre cas dès aujourd'hui"
+    ],
+    "ab.fin.p": [
+      "Escríbenos por WhatsApp. Un abogado aliado lo revisa y te decimos el costo antes de empezar. Sin compromiso.",
+      "Write to us on WhatsApp. An allied lawyer reviews it and we tell you the cost before we start. No obligation.",
+      "Écrivez-nous sur WhatsApp. Un avocat partenaire l'examine et nous vous indiquons le coût avant de commencer. Sans engagement."
+    ],
+    "ab.fin.mail": [
+      "¿Prefieres el correo? Escríbenos a",
+      "Prefer email? Write to us at",
+      "Vous préférez l'e-mail ? Écrivez-nous à"
+    ],
+    "ab.aviso": [
+      "TramitaFácil RD es una gestoría, no un despacho de abogados. La representación legal la ejerce un abogado aliado. No prometemos resultados ni plazos: dependen de cada caso y de los tribunales. El contenido de esta página es informativo y no sustituye la asesoría de un abogado.",
+      "TramitaFácil RD is a processing agency, not a law firm. Legal representation is provided by an allied lawyer. We do not promise results or deadlines: they depend on each case and on the courts. The content of this page is informational and does not replace a lawyer's advice.",
+      "TramitaFácil RD est un cabinet de démarches, pas un cabinet d'avocats. La représentation juridique est assurée par un avocat partenaire. Nous ne promettons ni résultats ni délais : ils dépendent de chaque cas et des tribunaux. Le contenu de cette page est informatif et ne remplace pas les conseils d'un avocat."
+    ],
+    "ab.foot.desc": [
+      "Gestoría digital dominicana. Tus trámites y tu caso legal en un solo lugar, vivas en RD o en el exterior.",
+      "Dominican digital agency. Your paperwork and your legal case in one place, whether you live in the DR or abroad.",
+      "Agence digitale dominicaine. Vos démarches et votre dossier juridique au même endroit, que vous viviez en RD ou à l'étranger."
+    ],
+    "ab.foot.mas": [
+      "Más de TramitaFácil RD",
+      "More from TramitaFácil RD",
+      "Plus de TramitaFácil RD"
+    ],
+    "ab.wa.general": [
+      "Hola, quiero hablar con un abogado sobre mi caso. Te escribo desde {lugar}.",
+      "Hi, I'd like to talk to a lawyer about my case. I'm writing from {lugar}.",
+      "Bonjour, je voudrais parler à un avocat au sujet de mon cas. Je vous écris depuis {lugar}."
+    ],
+    "ab.wa.consulta": [
+      "Hola, necesito una consulta legal y no sé exactamente qué trámite necesito. Te escribo desde {lugar}.",
+      "Hi, I need a legal consultation and I'm not sure which service I need. I'm writing from {lugar}.",
+      "Bonjour, j'ai besoin d'une consultation juridique et je ne sais pas exactement de quelle démarche j'ai besoin. Je vous écris depuis {lugar}."
+    ],
+    "ab.mas": [
+      "Ver los {n} trámites",
+      "See all {n} services",
+      "Voir les {n} démarches"
+    ],
+    "ab.menos": [
+      "Ver menos",
+      "Show less",
+      "Voir moins"
+    ],
+    "ab.donde.label": [
+      "¿Dónde vives?",
+      "Where do you live?",
+      "Où habitez-vous ?"
+    ],
+    "ab.donde.rd": [
+      "Vivo en RD",
+      "I live in the DR",
+      "J'habite en RD"
+    ],
+    "ab.donde.fuera": [
+      "Vivo en el exterior",
+      "I live abroad",
+      "J'habite à l'étranger"
+    ],
+    "ab.hero.p.fuera": [
+      "Divorcios, herencias, pensiones, inmuebles, deudas y más. Cuéntanos tu caso por WhatsApp desde donde estés: un abogado aliado lo revisa en República Dominicana y te decimos el costo antes de empezar.",
+      "Divorce, inheritance, child support, property, debts and more. Tell us your case on WhatsApp from wherever you are: an allied lawyer reviews it in the Dominican Republic and we tell you the cost before we start.",
+      "Divorce, héritage, pension alimentaire, immobilier, dettes et plus encore. Racontez-nous votre cas sur WhatsApp, d'où que vous soyez : un avocat partenaire l'examine en République dominicaine et nous vous indiquons le coût avant de commencer."
+    ],
+    "ab.hero.p.rd": [
+      "Divorcios, herencias, pensiones, inmuebles, deudas y más. Cuéntanos tu caso por WhatsApp, sin ir de oficina en oficina: un abogado aliado lo revisa y te decimos el costo antes de empezar.",
+      "Divorce, inheritance, child support, property, debts and more. Tell us your case on WhatsApp, without going from office to office: an allied lawyer reviews it and we tell you the cost before we start.",
+      "Divorce, héritage, pension alimentaire, immobilier, dettes et plus encore. Racontez-nous votre cas sur WhatsApp, sans courir de bureau en bureau : un avocat partenaire l'examine et nous vous indiquons le coût avant de commencer."
+    ],
+    "ab.ben.1.t.fuera": [
+      "Evita viajes innecesarios",
+      "Avoid unnecessary trips",
+      "Évitez les voyages inutiles"
+    ],
+    "ab.ben.1.d.fuera": [
+      "Según tu caso, el abogado actúa en República Dominicana y tú lo sigues desde donde estés.",
+      "Depending on your case, the lawyer acts in the Dominican Republic and you follow it from wherever you are.",
+      "Selon votre cas, l'avocat agit en République dominicaine et vous suivez le dossier d'où vous êtes."
+    ],
+    "ab.ben.1.t.rd": [
+      "Sin vueltas innecesarias",
+      "No needless running around",
+      "Sans démarches inutiles"
+    ],
+    "ab.ben.1.d.rd": [
+      "Empiezas desde tu celular: nos cuentas tu caso y un abogado aliado te orienta, sin ir de oficina en oficina.",
+      "You start from your phone: you tell us your case and an allied lawyer guides you, without going from office to office.",
+      "Vous commencez depuis votre téléphone : vous nous racontez votre cas et un avocat partenaire vous oriente, sans courir de bureau en bureau."
+    ],
+    "ab.q2.fuera": [
+      "¿Tengo que viajar a República Dominicana?",
+      "Do I have to travel to the Dominican Republic?",
+      "Dois-je me rendre en République dominicaine ?"
+    ],
+    "ab.r2.fuera": [
+      "Depende del caso. Al revisarlo, el abogado te dice si basta con enviar documentos, si hace falta un poder o si tu presencia es necesaria.",
+      "It depends on the case. When he or she reviews it, the lawyer tells you whether sending documents is enough, whether a power of attorney is needed or whether you must be present.",
+      "Cela dépend du cas. En l'examinant, l'avocat vous dit si l'envoi de documents suffit, si une procuration est nécessaire ou si votre présence est requise."
+    ],
+    "ab.q2.rd": [
+      "¿Tengo que ir a alguna oficina o tribunal?",
+      "Do I have to go to an office or a court?",
+      "Dois-je me rendre dans un bureau ou un tribunal ?"
+    ],
+    "ab.r2.rd": [
+      "Depende del caso. Al revisarlo, el abogado te dice qué documentos necesita y si tu firma o tu presencia serán necesarias en algún momento.",
+      "It depends on the case. When he or she reviews it, the lawyer tells you which documents are needed and whether your signature or presence will be required at some point.",
+      "Cela dépend du cas. En l'examinant, l'avocat vous indique quels documents sont nécessaires et si votre signature ou votre présence seront requises à un moment donné."
+    ],
+    "ab.wa.general.rd": [
+      "Hola, quiero hablar con un abogado sobre mi caso. Vivo en República Dominicana.",
+      "Hi, I'd like to talk to a lawyer about my case. I live in the Dominican Republic.",
+      "Bonjour, je voudrais parler à un avocat au sujet de mon cas. J'habite en République dominicaine."
+    ],
+    "ab.wa.general.fuera": [
+      "Hola, quiero hablar con un abogado sobre mi caso. Vivo fuera de República Dominicana.",
+      "Hi, I'd like to talk to a lawyer about my case. I live outside the Dominican Republic.",
+      "Bonjour, je voudrais parler à un avocat au sujet de mon cas. J'habite hors de la République dominicaine."
+    ],
+    "ab.wa.consulta.rd": [
+      "Hola, necesito una consulta legal y no sé exactamente qué trámite necesito. Vivo en República Dominicana.",
+      "Hi, I need a legal consultation and I'm not sure which service I need. I live in the Dominican Republic.",
+      "Bonjour, j'ai besoin d'une consultation juridique et je ne sais pas exactement de quelle démarche j'ai besoin. J'habite en République dominicaine."
+    ],
+    "ab.wa.consulta.fuera": [
+      "Hola, necesito una consulta legal y no sé exactamente qué trámite necesito. Vivo fuera de República Dominicana.",
+      "Hi, I need a legal consultation and I'm not sure which service I need. I live outside the Dominican Republic.",
+      "Bonjour, j'ai besoin d'une consultation juridique et je ne sais pas exactement de quelle démarche j'ai besoin. J'habite hors de la République dominicaine."
     ]
   },
   "contenido": {

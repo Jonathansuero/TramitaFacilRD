@@ -3141,7 +3141,7 @@ LANDINGS = {
 }
 
 PAGINAS = set(LANDINGS) | {"promo", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas", "calculadora",
-           "nosotros", "privacidad", "terminos", "offline", "admin", "guias", "datos-legales"} | {f"guia-{g}" for g in GUIAS}
+           "nosotros", "privacidad", "terminos", "offline", "admin", "guias", "datos-legales", "abogados"} | {f"guia-{g}" for g in GUIAS}
 # 33200d87b13a122cdb2087cad4e581ff.txt: clave de IndexNow (Bing, Yandex…) para avisar a los buscadores de páginas nuevas
 INDEXNOW_KEY = "33200d87b13a122cdb2087cad4e581ff"
 ARCHIVOS_RAIZ = {"sw.js", "robots.txt", "sitemap.xml", "BingSiteAuth.xml", "site.webmanifest", f"{INDEXNOW_KEY}.txt", "9d50825e306b4b0487bb2751161266d3.txt"}
@@ -3156,7 +3156,7 @@ def _con_busqueda(destino: str) -> str:
 # Cada página sale del servidor con su dirección oficial (canonical) y su vista previa para
 # WhatsApp/Facebook/Google (Open Graph). La página de cada servicio lleva su propio título y descripción.
 SEO_PAGINAS = set(LANDINGS) | {"index", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas",
-               "calculadora", "nosotros", "privacidad", "terminos", "datos-legales"} | {f"diaspora-{c}" for c in
+               "calculadora", "nosotros", "privacidad", "terminos", "datos-legales", "abogados"} | {f"diaspora-{c}" for c in
                ("nueva-york", "madrid", "miami", "boston", "barcelona")} | {"guias"} | {f"guia-{g}" for g in GUIAS}
 _html_cache: dict = {}
 
@@ -3395,6 +3395,33 @@ def _catalogo_estatico(cat_: dict) -> str:
         grupos.append(f'<section class="mb-6"><h2 class="text-lg font-extrabold text-slate-900">{_atr(c.get("label", ""))}</h2>'
                       f'<p class="text-sm text-slate-500 mb-2">{_atr(c.get("resumen", ""))}</p><ul>{lis}</ul></section>')
     return '<div class="cat-page">' + "".join(grupos) + "</div>"
+
+
+def _host_abogados(cfg: dict) -> str:
+    """Dirección del site aparte de abogados (data/catalogo.json → config.abogados_host), o "" si no hay."""
+    return (cfg.get("abogados_host") or "").strip().lower()
+
+
+def _en_sitio_abogados(cfg: dict) -> bool:
+    """¿La visita llegó por la dirección del site aparte (abogados.tramitafacilrd.com)?"""
+    host = _host_abogados(cfg)
+    return bool(host) and (request.host or "").lower().split(":")[0] == host
+
+
+def _abogados_pagina(html: str, cat_: dict, base: str = "") -> str:
+    """/abogados: en cada tarjeta de área, los trámites (enlaces con texto real) que ese bloque lista en data-servs.
+    Los que se ocultan desde el panel no salen; el JavaScript vuelve a pintar la lista igual, ya traducida.
+    En el site aparte (`base` = https://tramitafacilrd.com) los trámites y los enlaces `data-main` apuntan al sitio principal."""
+    def lista(m):
+        ids = [i.strip() for i in m.group(2).split(",") if i.strip() in cat_["servicios"]]
+        lis = "".join(f'<li><a data-serv="{i}" href="{base}{ruta_servicio(i, cat_["servicios"][i])}">{_atr(cat_["servicios"][i]["title"])}</a></li>'
+                      for i in ids)
+        return m.group(1) + lis + "</ul>"
+    html = re.sub(r'(<ul class="ab-lista" data-servs="([^"]*)">)</ul>', lista, html)
+    if base:
+        html = re.sub(r'(<a data-main href=")(/[^"]*)"', lambda m: f'{m.group(1)}{base}{m.group(2)}"', html)
+        html = html.replace('class="ab-logo" href="/abogados"', 'class="ab-logo" href="/"')   # el logo vuelve a su propia portada
+    return html
 
 
 def _preguntas_estaticas(cat_: dict) -> str:
@@ -3947,6 +3974,10 @@ def pagina(nombre: str, sid: str = ""):
     ruta = LANDINGS[nombre][0] if nombre in LANDINGS else "/" if nombre == "index" else (
         "/diaspora/" + nombre[len("diaspora-"):] if nombre.startswith("diaspora-")
         else "/guias/" + nombre[len("guia-"):] if nombre.startswith("guia-") else f"/{nombre}")
+    principal = sitio
+    aparte = nombre == "abogados" and _en_sitio_abogados(cat["config"])   # el site aparte: abogados.tramitafacilrd.com
+    if aparte:
+        sitio, ruta = "https://" + _host_abogados(cat["config"]), "/"
     titulo = re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip()
     m = re.search(r'<meta name="description" content="([^"]*)"', html)
     desc = m.group(1) if m else ""
@@ -3991,8 +4022,10 @@ def pagina(nombre: str, sid: str = ""):
         html = _directorio_pagina(html)
     elif nombre in ("datos-legales", "nosotros"):   # RNC, nombre y enlaces de la DGII y la ONAPI
         html = _datos_legales_pagina(html, cat["config"])
+    elif nombre == "abogados":
+        html = _abogados_pagina(html, cat, principal if aparte else "")
     url = sitio + ruta
-    imagen = f"{sitio}/assets/img/og-tramitafacil.png"
+    imagen = f"{sitio}/assets/img/og-abogados.png" if nombre == "abogados" else f"{sitio}/assets/img/og-tramitafacil.png"
     if nombre == "servicio" and serv and serv.get("slug") and \
             (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
         imagen = f'{sitio}/assets/img/servicios/{serv["slug"]}.jpg'
@@ -4025,7 +4058,15 @@ def pagina(nombre: str, sid: str = ""):
     if nombre.startswith("guia-"):
         html = _rellenar(html, "gServicios", _servicios_guia(nombre[len("guia-"):], cat))
         html = html.replace("</title>", "</title>" + _datos_guia(nombre[len("guia-"):], titulo, desc, url, sitio, html), 1)
-    if nombre in PAGINAS_CON_MIGAS:
+    if aparte:
+        # El site aparte es una portada propia: su WebSite, su página y la empresa de siempre como editora (sin migas de pan)
+        grafo_ab = [{"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD · Abogados", "url": sitio + "/",
+                     "inLanguage": "es-DO", "publisher": {"@id": principal + "/#organizacion"}},
+                    {"@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-DO",
+                     "isPartOf": {"@id": sitio + "/#sitio"}}]
+        etiquetas += '\n    <script type="application/ld+json">' + json.dumps(
+            {"@context": "https://schema.org", "@graph": grafo_ab}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    elif nombre in PAGINAS_CON_MIGAS:
         # Para Google: migas de pan (Inicio › Diáspora › Nueva York) escritas en el HTML
         nombre_pag = re.sub(r"\s*[:·|\u2013\u2014-].*$", "", titulo).strip() or titulo
         migas = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": sitio + "/"}]
@@ -4066,7 +4107,7 @@ def pagina(nombre: str, sid: str = ""):
 # Páginas públicas que llevan migas de pan y WebPage (las fichas y las guías ya tienen sus propios datos)
 PAGINAS_CON_MIGAS = set(LANDINGS) | {"calculadora", "casos", "diaspora", "directorio", "diaspora-nueva-york", "diaspora-madrid", "diaspora-miami",
                      "diaspora-boston", "diaspora-barcelona", "guias", "instituciones", "nosotros", "preguntas",
-                     "privacidad", "rastreo", "servicios", "terminos", "datos-legales"}
+                     "privacidad", "rastreo", "servicios", "terminos", "datos-legales", "abogados"}
 
 
 @app.before_request
@@ -4466,6 +4507,50 @@ def pausa():
     resp.headers["Retry-After"] = "1800"
     resp.headers["Cache-Control"] = "no-store"
     return resp
+
+
+# ---------------------------------------------------------------- site aparte: abogados.tramitafacilrd.com
+# Mismo servidor y misma aplicación, pero esa dirección muestra SOLO la página de abogados (su portada es "/").
+# Todo lo demás de la gestoría vive en el dominio principal: esa dirección lo redirige allá (así Google no ve páginas duplicadas).
+_ABOGADOS_PERMITIDO = ("/assets/", "/api/")
+_ABOGADOS_ARCHIVOS = {"/favicon.ico", "/apple-touch-icon.png"}
+
+
+def _robots_abogados(sitio: str) -> str:
+    """Los mismos permisos del robots.txt principal, con el mapa del site aparte."""
+    base = (BASE_DIR / "robots.txt").read_text(encoding="utf-8")
+    base = "\n".join(l for l in base.splitlines() if not l.lower().startswith("sitemap:")).rstrip()
+    return f"{base}\n\nSitemap: {sitio}/sitemap.xml\n"
+
+
+@app.before_request
+def sitio_abogados():
+    cfg = catalogo()["config"]
+    host = _host_abogados(cfg)
+    if not host or request.method not in ("GET", "HEAD"):
+        return None
+    ruta = request.path
+    if not _en_sitio_abogados(cfg):
+        # En el dominio principal: cuando el site aparte ya funciona (config.abogados_activo), /abogados se va allá
+        if ruta in ("/abogados", "/abogados.html") and cfg.get("abogados_activo"):
+            return redirect(f"https://{host}/", 301)
+        return None
+    sitio = f"https://{host}"
+    if ruta == "/":
+        return pagina("abogados")
+    if ruta in ("/abogados", "/abogados.html", "/index.html"):
+        return redirect("/", 301)
+    if ruta == "/robots.txt":
+        return Response(_robots_abogados(sitio), mimetype="text/plain")
+    if ruta == "/sitemap.xml":
+        hoy = datetime.now().date().isoformat()
+        return Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                        f"  <url><loc>{sitio}/</loc><lastmod>{hoy}</lastmod><priority>1.0</priority></url>\n</urlset>\n",
+                        mimetype="application/xml")
+    if ruta.startswith(_ABOGADOS_PERMITIDO) or ruta in _ABOGADOS_ARCHIVOS:
+        return None
+    principal = cfg.get("sitio", "").rstrip("/")
+    return redirect(principal + request.full_path.rstrip("?"), 301)
 
 
 @app.after_request
