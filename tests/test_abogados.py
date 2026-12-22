@@ -352,6 +352,13 @@ def test_huellas_de_abogados_css_y_core_js_al_dia():
         assert f"/{ruta}?v={huella}" in HTML, f"{ruta}: huella {huella} no está en abogados.html"
 
 
+def test_faq_movil_el_boton_no_tapa_la_pregunta():
+    """styles.css pone el «+» de .serv-faq en absoluto; en /abogados debe ir
+    en el flujo flex, o en móvil tapa el final de la pregunta."""
+    css = (RAIZ / "assets" / "css" / "abogados.css").read_text(encoding="utf-8")
+    assert ".ab-faq summary::after { content: '+'; position: static; flex: 0 0 auto;" in css
+
+
 def test_sin_clave_en_el_bundle_se_deja_el_espanol_del_html():
     core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
     assert "I18N.ui[key] ? t(key) : actual" in core
