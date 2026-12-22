@@ -205,6 +205,23 @@ def fusionar_incluye(por_tramite: list[dict]) -> dict:
     return {"tasas": tasas, "grupos": grupos, "todos": todos}
 
 
+# La primera línea de «lo que incluye» (igual que en la página): lo que se paga, con honorarios, ITBIS e impuestos externos.
+PAGO_UNO = ", honorarios de TramitaFácil, ITBIS e impuestos externos relacionados con el trámite"
+PAGO_VARIOS = ", más los honorarios de TramitaFácil, el ITBIS y los impuestos externos relacionados con los trámites"
+PAGO_SIN_PAGO_ESTADO = "Honorarios de TramitaFácil e ITBIS"
+PAGO_TASA_GENERICA = "Tasa oficial, honorarios de TramitaFácil, ITBIS e impuestos externos relacionados con el trámite"
+_RE_LINEA_PAGO = re.compile(r"^(pago|payment|paiement)\b.*\b(tasas?|impuestos?|gastos|taxe|fees?|tax|costs)\b", re.I)
+
+
+def incluye_con_pago(lineas: list[str], con_tasa: bool) -> list[str]:
+    """Un solo trámite: su línea «Pago de la tasa…» pasa a decir también honorarios, ITBIS e impuestos externos (como en la página)."""
+    resto = list(lineas or [])
+    i = next((j for j, x in enumerate(resto) if con_tasa and _RE_LINEA_PAGO.search(x)), -1)
+    if i >= 0:
+        return [resto.pop(i) + PAGO_UNO] + resto
+    return [PAGO_TASA_GENERICA if con_tasa else PAGO_SIN_PAGO_ESTADO] + resto
+
+
 def linea_tasas(tasas: list[str]) -> str:
     """«Pago de la tasa de la JCE» / «Pago de las tasas de la JCE y del MIREX»."""
     if not tasas:
@@ -422,13 +439,13 @@ def generar(datos: dict) -> bytes:
     if len(items) == 1:
         it = items[0]
         pg.texto(MARGEN, y, "DETALLE DE LO QUE INCLUYE EL TRÁMITE", "F2", 9, AZUL)
-        y = tarjeta(y + 12, [seccion(1, it["titulo"], it.get("inst"), it.get("desc"), it.get("incluye"), it.get("tiempo"), rotulo="QUÉ INCLUYE")])
+        y = tarjeta(y + 12, [seccion(1, it["titulo"], it.get("inst"), it.get("desc"), incluye_con_pago(it.get("incluye"), bool(it.get("con_tasa"))), it.get("tiempo"), rotulo="QUÉ INCLUYE")])
     else:
         f = fusionar_incluye([{"id": i, "lineas": it.get("incluye")} for i, it in enumerate(items)])
         if f["tasas"]:
-            pago = linea_tasas(f["tasas"]) + ", más los honorarios de TramitaFácil"
+            pago = linea_tasas(f["tasas"]) + PAGO_VARIOS
         else:
-            pago = "Tasa oficial y honorarios de TramitaFácil" if any(it.get("con_tasa") for it in items) else "Honorarios de TramitaFácil"
+            pago = PAGO_TASA_GENERICA.replace("el trámite", "los trámites") if any(it.get("con_tasa") for it in items) else PAGO_SIN_PAGO_ESTADO
         pg.texto(MARGEN, y, "LO QUE INCLUYE TU COTIZACIÓN", "F2", 9, AZUL)
         secs = [seccion(None, "Pago de tus trámites", incluye=[pago])]
         for n, it in enumerate(items, 1):
