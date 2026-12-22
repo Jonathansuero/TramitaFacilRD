@@ -1251,8 +1251,8 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .cot-pers b { min-width: 1rem; text-align: center; color: #fff; }
 .cot-quitar { justify-self: start; font-size: .7rem; font-weight: 700; color: #fca5a5; text-decoration: underline; }
 .cot-ayuda { font-size: .7rem; color: #94a3b8; font-style: italic; }
-.cot-agregar { text-align: center; }
-.cot-agregar-link { font-size: .75rem; font-weight: 700; color: #bae6fd; text-decoration: underline; padding: .25rem 0; background: transparent; }
+.cot-agregar { text-align: left; margin-bottom: .9rem; }
+.cot-agregar-link { font-size: .85rem; font-weight: 700; color: #bae6fd; text-decoration: underline; padding: .25rem 0; background: transparent; }
 .cot-agregar-link:hover { color: #fff; }
 .cot-lista { margin-top: .25rem; }
 .cot-picker { text-align: left; margin-top: .5rem; background: #fff; border-radius: .9rem; padding: .6rem; color: #0f172a; }
