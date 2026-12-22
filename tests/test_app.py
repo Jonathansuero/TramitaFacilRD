@@ -1517,7 +1517,10 @@ def test_cotizacion_pdf_con_varios_tramites_une_lo_que_incluyen(client):
     assert "Pago de la tasa de la JCE" not in texto and "Pago de la tasa del MIREX" not in texto
     for repetida in ("Un asesor dedicado a tu caso", "Asesoría para tus futuros trámites", "Te avisamos por WhatsApp en cada paso"):
         assert texto.count(repetida) == 1, repetida
-    assert "Acta escaneada en PDF" in texto and "Original por courier a donde estés" in texto   # lo propio de cada uno sigue ahí
+    assert "Solicitud y retiro del acta en la oficialía" in texto and "Depósito en Cancillería y retiro de la apostilla" in texto   # lo propio de cada uno sigue ahí
+    # el envío del documento y la entrega a un familiar en RD están incluidos, una sola vez; el courier no se promete dentro del precio
+    assert texto.count("Te enviamos el documento en PDF o escaneado") == 1 and texto.count("Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)") == 1
+    assert "courier" not in texto.lower()
     # un solo trámite conserva su detalle de siempre
     uno = _texto_pdf(client.get("/cotizacion.pdf?servicios=apostilla_documentos").data)
     assert "DETALLE DE LO QUE INCLUYE EL TRÁMITE" in uno and "QUÉ INCLUYE" in uno and "Pago de la tasa del MIREX" in uno and "ITBIS" not in uno

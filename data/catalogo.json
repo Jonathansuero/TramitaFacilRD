@@ -348,7 +348,7 @@
       "intro": "La petición familiar es el trámite con el que un ciudadano o residente pide a su cónyuge, hijo, padre o hermano. En EE.UU. es el formulario I-130; en Europa, la reagrupación familiar. En los dos casos lo que decide es la evidencia: el parentesco probado y documentos que coincidan entre sí.",
       "como": [
         "Revisamos quién pide a quién y qué evidencia hace falta en tu caso.",
-        "Reunimos los documentos dominicanos —actas, solterías, antecedentes— legalizados y apostillados.",
+        "Reunimos los documentos dominicanos —actas, solterías, antecedentes— legalizados y apostillados (se cotizan aparte).",
         "Llenamos el formulario, subimos las evidencias al sistema y te acompañamos en el seguimiento."
       ],
       "entrega": "Recibes la petición presentada con su número de recibo, el expediente de evidencias organizado y la lista de lo que viene después.",
@@ -393,8 +393,9 @@
       "incluye": [
         "Pago de la tasa de la DGM",
         "Solicitud en Migración y seguimiento",
-        "Certificación en PDF",
-        "Original por courier si lo necesitas",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
+        "Si es para el exterior, la apostilla se cotiza aparte",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -409,9 +410,9 @@
       "como": [
         "Nos das tu nombre completo, tu documento y el período que necesitas certificar.",
         "Solicitamos la certificación en la Dirección General de Migración y le damos seguimiento.",
-        "Te la enviamos escaneada y, si la vas a usar fuera, apostillada."
+        "Te la enviamos escaneada y, si la vas a usar fuera, apostillada (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Recibes la certificación en PDF y el original por courier si lo necesitas, con la apostilla incluida cuando la pidas.",
+      "entrega": "Recibes la certificación en PDF, apostillada si la pediste (la apostilla se cotiza aparte). Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Tengo que ir yo a Migración?",
@@ -452,8 +453,7 @@
         "Formulario de solicitud lleno y revisado",
         "Reservas de vuelo y hotel",
         "Seguro de viaje",
-        "Revisión del expediente completo antes de la cita",
-        "Lista de verificación del expediente, para que no te la rechacen por papeles incompletos",
+        "Revisión de tu expediente completo antes de la cita, con lista de verificación",
         "Te orientamos sobre el consulado y el centro que te corresponden",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -627,7 +627,9 @@
         "Revisión de qué firmas hacen falta",
         "Redacción de la autorización notarial",
         "Depósito en Migración y seguimiento",
-        "Permiso entregado antes del viaje (escaneado y original)",
+        "Permiso entregado antes del viaje",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -1353,7 +1355,7 @@
         "Te conseguimos la cita",
         "Orientación de los documentos a depositar",
         "Acompañamiento hasta la entrega",
-        "Revisamos tus documentos antes de la cita para que no te la rechacen",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Pase rápido en aeropuerto",
         "Asesoría sobre los países que puedes visitar con tu pasaporte",
         "Orientación para solicitar la visa americana, canadiense, europea y otras",
@@ -1417,7 +1419,7 @@
         "Toma de huellas",
         "Orientación sobre los documentos que debes llevar",
         "Si vives fuera, te decimos qué consulado te corresponde",
-        "Revisamos tus documentos antes de la cita para que no te la rechacen",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Pase rápido en aeropuerto",
         "Asesoría sobre los países que puedes visitar con tu pasaporte",
         "Orientación para solicitar la visa americana, canadiense, europea y otras",
@@ -1597,8 +1599,7 @@
         "Análisis de tu caso: motivo del viaje, vínculos con tu país, fondos e historial de viajes",
         "Te decimos a qué consulado y a qué centro de visado te toca presentar tu solicitud",
         "Revisión de tu formulario de solicitud para detectar errores o datos que no cuadran",
-        "Revisión de tu expediente: reservas, seguro de viaje, carta de trabajo o estudios y sustento de fondos",
-        "Lista de verificación para que no te la rechacen por papeles incompletos",
+        "Revisión de tu expediente (reservas, seguro de viaje, carta de trabajo o estudios y sustento de fondos), con lista de verificación",
         "Orientación si te la negaron antes o si te piden una entrevista",
         "Preparación para el día de la entrega de tus documentos en el centro de visado",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -1715,7 +1716,8 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro en la JCE (el mismo día si se pide temprano)",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -1730,9 +1732,9 @@
       "como": [
         "Nos das tu nombre completo, tu cédula y para qué te piden la certificación.",
         "La solicitamos en la JCE y la retiramos cuando sale: el mismo día, si se pide antes del mediodía.",
-        "Si la vas a usar fuera del país, la apostillamos en el MIREX antes de enviártela."
+        "Si la vas a usar fuera del país, la apostillamos en el MIREX antes de enviártela (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Recibes la certificación escaneada en PDF y, si la pediste apostillada, también el original por courier a donde estés.",
+      "entrega": "Recibes la certificación escaneada en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Es la que me piden para casarme fuera?",
@@ -1774,7 +1776,8 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
-        "Acta escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Revisamos que tus datos estén correctos antes de solicitarla",
@@ -1790,9 +1793,9 @@
       "como": [
         "Nos das el nombre completo de la persona del acta y, si los tienes, el libro, el folio y el año, o su cédula.",
         "La pedimos en la JCE y la retiramos cuando está lista, ya en el formato único que se usa desde julio de 2025.",
-        "Si la vas a usar fuera del país, la apostillamos en el MIREX antes de enviártela."
+        "Si la vas a usar fuera del país, la apostillamos en el MIREX antes de enviártela (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Te llega el acta escaneada en PDF y, si la pediste apostillada, el original por courier a la dirección que nos indiques.",
+      "entrega": "Te llega el acta escaneada en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Qué cambió con el formato único de la JCE?",
@@ -1896,7 +1899,8 @@
         "Pago de la tasa de la JCE",
         "Revisión de qué tipo de corrección aplica",
         "Depósito y seguimiento en la JCE",
-        "Acta corregida en PDF y original por courier",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -1912,7 +1916,7 @@
         "Revisamos en la JCE qué tipo de corrección aplica: administrativa, que se resuelve en la oficialía, o judicial, que pasa por el tribunal.",
         "Hacemos el depósito, damos seguimiento y te entregamos el acta corregida."
       ],
-      "entrega": "Recibes el acta corregida escaneada en PDF y el original por courier, apostillada si la necesitas para el exterior.",
+      "entrega": "Recibes el acta corregida escaneada en PDF, apostillada si la necesitas para el exterior. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Todos los errores se corrigen igual?",
@@ -2015,7 +2019,9 @@
         "Pago de los gastos notariales",
         "Redacción del acto con los datos de la pareja y los testigos",
         "Firma ante notario coordinada",
-        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
+        "Si es para el exterior, la apostilla se cotiza aparte",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -2032,7 +2038,7 @@
         "Redactamos el acto con los datos de los dos y los testigos que correspondan.",
         "Coordinamos la firma ante notario y te entregamos el documento legalizado."
       ],
-      "entrega": "Recibes la declaración notarizada en PDF y en original, apostillada si la vas a usar fuera del país.",
+      "entrega": "Recibes la declaración notarizada en PDF y en original, apostillada si la vas a usar fuera del país (la apostilla se cotiza aparte).",
       "faq": [
         {
           "q": "¿Esto nos casa?",
@@ -2074,7 +2080,9 @@
         "Pago de los gastos notariales",
         "Redacción con el texto que espera la institución que te la pide",
         "Firma ante notario coordinada",
-        "Documento en PDF y original (si es para el exterior, la apostilla se cotiza aparte)",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
+        "Si es para el exterior, la apostilla se cotiza aparte",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -2091,7 +2099,7 @@
         "Redactamos el acto con las palabras que esa institución espera ver.",
         "Coordinamos la firma ante notario y te lo entregamos legalizado."
       ],
-      "entrega": "Recibes la declaración notarizada en PDF y en original, apostillada si es para el exterior.",
+      "entrega": "Recibes la declaración notarizada en PDF y en original, apostillada si es para el exterior (la apostilla se cotiza aparte).",
       "faq": [
         {
           "q": "¿Qué puedo declarar?",
@@ -2192,7 +2200,10 @@
         "Redacción de las estipulaciones (bienes, pensión, hijos)",
         "Firma ante notario de ambas partes",
         "Depósito en el tribunal y seguimiento",
-        "Sentencia e inscripción en el acta, en original y escaneadas",
+        "Sentencia e inscripción en el acta",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
+        "Si es para el exterior, la apostilla se cotiza aparte",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -2210,7 +2221,7 @@
         "Redactamos las estipulaciones y las firman ambos ante notario.",
         "Depositamos en el tribunal, damos seguimiento y te entregamos la sentencia con su inscripción."
       ],
-      "entrega": "Recibes la sentencia de divorcio y la constancia de su inscripción en el acta, escaneadas y en original, apostilladas si las necesitas fuera.",
+      "entrega": "Recibes la sentencia de divorcio y la constancia de su inscripción en el acta, escaneadas y en original, apostilladas si las necesitas fuera (la apostilla se cotiza aparte).",
       "faq": [
         {
           "q": "¿Tenemos que estar los dos en el país?",
@@ -2253,7 +2264,9 @@
         "Revisión del certificado de título y de la carga",
         "Documentos que exige el Registro (incluida la carta de saldo del banco)",
         "Depósito y seguimiento",
-        "Certificado de título actualizado, en original y escaneado",
+        "Certificado de título actualizado",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -2312,7 +2325,8 @@
       "incluye": [
         "Pago de la tasa de Jurisdicción Inmobiliaria",
         "Solicitud en el Registro Inmobiliario",
-        "Certificación en PDF y original",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Explicación clara de cada carga que aparezca",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -2601,7 +2615,8 @@
       "incluye": [
         "Pago de la tasa de la DGII",
         "Solicitud en la DGII",
-        "Certificación en PDF y original por courier",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
         "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -2617,9 +2632,9 @@
       "como": [
         "Nos das tu nombre y tu cédula o pasaporte.",
         "Solicitamos en la DGII la certificación de propiedad o de no registro, según lo que te pidan.",
-        "Te la enviamos escaneada y, si es para el exterior, apostillada."
+        "Te la enviamos escaneada y, si es para el exterior, apostillada (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Recibes la certificación oficial en PDF y el original por courier, apostillada si la pediste.",
+      "entrega": "Recibes la certificación oficial en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Cuánto tarda?",
@@ -2717,7 +2732,9 @@
         "Pago del impuesto de traspaso",
         "Verificación en la DGII de que el vehículo está al día y sin oposición",
         "Redacción y legalización del acto de venta",
-        "Matrícula nueva a nombre del comprador, en mano o por courier",
+        "Matrícula nueva a nombre del comprador",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -2734,7 +2751,7 @@
         "Verificamos en la DGII que el vehículo esté al día y sin oposición.",
         "Redactamos y legalizamos el acto de venta, pagamos el impuesto y sacamos la matrícula nueva."
       ],
-      "entrega": "Recibes la matrícula nueva a nombre del comprador y el acto de venta legalizado, en mano o por courier.",
+      "entrega": "Recibes la matrícula nueva a nombre del comprador y el acto de venta legalizado, en mano. Si necesitas que te lleguen a otro lugar, el envío por courier se cotiza aparte; si los recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Qué pasa si el vehículo tiene oposición?",
@@ -2945,7 +2962,9 @@
       "incluye": [
         "Pago de la tasa del MESCYT",
         "Depósito para firma y legalización",
-        "Título legalizado en PDF y original por courier",
+        "Título legalizado",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -2960,9 +2979,9 @@
       "como": [
         "Nos envías una foto de tu título y nos dices para qué país lo necesitas.",
         "Lo depositamos en el MESCYT para la firma y la legalización.",
-        "Si lo vas a usar fuera, lo apostillamos en el MIREX antes de enviártelo."
+        "Si lo vas a usar fuera, lo apostillamos en el MIREX antes de enviártelo (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Recibes el título legalizado escaneado y el original por courier, apostillado si lo pediste.",
+      "entrega": "Recibes el título legalizado escaneado, apostillado si lo pediste. Si lo necesitas en papel, el envío por courier se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Cuánto tarda?",
@@ -3004,7 +3023,9 @@
       "incluye": [
         "Pago de la tasa de la institución",
         "Depósito en el MINERD o el MESCYT para legalizar",
-        "Récord en PDF y original por courier",
+        "Récord de notas",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -3021,9 +3042,9 @@
       "como": [
         "Nos dices de qué centro o universidad es y para qué país lo necesitas.",
         "Lo depositamos en el MINERD o el MESCYT, según corresponda, para su legalización.",
-        "Si va al exterior, lo apostillamos antes de enviártelo."
+        "Si va al exterior, lo apostillamos antes de enviártelo (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Recibes el récord legalizado escaneado y el original por courier, apostillado si lo pediste.",
+      "entrega": "Recibes el récord legalizado escaneado, apostillado si lo pediste. Si lo necesitas en papel, el envío por courier se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿MINERD o MESCYT?",
@@ -3064,7 +3085,8 @@
       "incluye": [
         "Pago de la tasa de la institución",
         "Solicitud y retiro en el MINERD o en tu universidad",
-        "Certificación en PDF y original por courier",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Lista para legalizar o apostillar (la apostilla se cotiza aparte)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -3083,7 +3105,7 @@
         "Solicitamos y retiramos la certificación en el MINERD o en tu universidad.",
         "La dejamos lista para legalizar o apostillar si la vas a usar fuera."
       ],
-      "entrega": "Recibes la certificación escaneada y el original por courier, legalizada o apostillada si la pediste.",
+      "entrega": "Recibes la certificación escaneada, legalizada o apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Y si el colegio ya no existe?",
@@ -3241,8 +3263,8 @@
         "Pago de la tasa del MIREX",
         "Retiro del documento, o lo sacamos primero si hace falta",
         "Depósito en Cancillería y retiro de la apostilla",
-        "Documento apostillado en PDF el mismo día",
-        "Original por courier a donde estés",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te decimos si el país donde lo usarás exige otros pasos",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -3256,9 +3278,9 @@
       "como": [
         "Nos dices qué documento necesitas apostillar y en qué país lo vas a usar.",
         "Si el documento ya existe, lo retiramos; si hay que sacarlo primero (un acta, un título), lo gestionamos en la institución que lo emite.",
-        "Lo depositamos en el MIREX, retiramos la apostilla y te la enviamos escaneada el mismo día que sale, con el original por courier si lo necesitas."
+        "Lo depositamos en el MIREX, retiramos la apostilla y te la enviamos escaneada el mismo día que sale. Si necesitas el original en papel, el envío por courier se cotiza aparte."
       ],
-      "entrega": "Recibes el documento apostillado escaneado en PDF por correo o WhatsApp, y el original por courier a la dirección que nos des, dentro o fuera del país.",
+      "entrega": "Recibes el documento apostillado escaneado en PDF por correo o WhatsApp. Si lo necesitas en papel, el envío por courier (dentro o fuera del país) se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿La apostilla sirve en cualquier país?",
@@ -3300,7 +3322,8 @@
       "incluye": [
         "Pago de la tasa de la institución (JCE, MESCYT, MINERD o PGR)",
         "Depósito en la institución que corresponde",
-        "Documento legalizado en PDF y original por courier",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás (la apostilla se cotiza aparte)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -3319,9 +3342,9 @@
       "como": [
         "Nos dices qué documento es y para qué lo vas a usar.",
         "Lo depositamos en la institución que corresponde para su legalización.",
-        "Si va al exterior, lo apostillamos en el MIREX y te lo enviamos."
+        "Si va al exterior, lo apostillamos en el MIREX y te lo enviamos (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Recibes el documento legalizado escaneado y el original por courier, apostillado si lo necesitas.",
+      "entrega": "Recibes el documento legalizado escaneado, apostillado si lo necesitas. Si lo necesitas en papel, el envío por courier se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Legalizar y apostillar es lo mismo?",
@@ -3363,9 +3386,10 @@
       "incluye": [
         "Traducción por intérprete judicial autorizado",
         "Firma del intérprete",
-        "Entrega en PDF y original",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
+        "Si es para el exterior, la legalización y la apostilla se cotizan aparte",
         "Idiomas: inglés, francés, italiano y alemán",
-        "Entrega en PDF para que lo envíes de inmediato",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
@@ -3379,9 +3403,9 @@
       "como": [
         "Nos envías el documento escaneado y nos dices a qué idioma y para qué país.",
         "Lo traduce un intérprete judicial autorizado y lo firma.",
-        "Si hace falta, lo legalizamos y lo apostillamos para que valga en el exterior."
+        "Si hace falta, lo legalizamos y lo apostillamos para que valga en el exterior; ese paso se cotiza aparte."
       ],
-      "entrega": "Recibes la traducción firmada por el intérprete en PDF y en original, apostillada si la pediste.",
+      "entrega": "Recibes la traducción firmada por el intérprete en PDF y en original, apostillada si la pediste (la apostilla se cotiza aparte).",
       "faq": [
         {
           "q": "¿Qué idiomas hacen?",
@@ -3537,7 +3561,9 @@
         "Pago de la tasa de ONAPI",
         "Verificación de que el nombre está disponible antes de pagar",
         "Solicitud preparada y depositada",
-        "Certificado de registro en original y escaneado",
+        "Certificado de registro",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre qué hacer después para proteger tu marca",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -3595,7 +3621,9 @@
         "Verificamos que el nombre esté disponible antes de pagar",
         "Solicitud preparada y depositada a tu nombre, como persona física",
         "Lista de actividades que el nombre va a proteger, redactada contigo",
-        "Certificado de registro en original y escaneado",
+        "Certificado de registro",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te avisamos antes de que venza el registro, para que lo renueves a tiempo",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Asesoría para tus futuros trámites, como cliente de la casa",
@@ -3781,7 +3809,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -3840,7 +3869,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -3899,7 +3929,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -3958,7 +3989,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -4017,7 +4049,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -4076,7 +4109,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -4135,7 +4169,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -4194,7 +4229,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -4253,7 +4289,8 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud del servicio VIP en la JCE",
-        "Certificación escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Un asesor dedicado a tu caso, de principio a fin",
@@ -5756,9 +5793,9 @@
       "como": [
         "Nos escribes por WhatsApp y nos dices para qué lo necesitas y en qué país o institución lo vas a presentar.",
         "Revisamos tus datos, lo solicitamos en la Procuraduría y te decimos si donde lo vas a usar piden apostilla.",
-        "Te enviamos el certificado en PDF y, si lo pediste apostillado, el original por courier a donde estés."
+        "Te enviamos el certificado en PDF. La apostilla y el envío del original por courier, si los necesitas, se cotizan aparte."
       ],
-      "entrega": "Recibes el certificado escaneado en PDF y, si lo necesitas en papel o apostillado, el original por courier a la dirección que nos indiques.",
+      "entrega": "Recibes el certificado escaneado en PDF; la apostilla, si la necesitas, se cotiza aparte. Si lo necesitas en papel, el envío por courier se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Para qué me lo piden?",
@@ -5800,7 +5837,8 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
-        "Acta escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si el país donde lo usarás exige apostilla (la apostilla se cotiza aparte)",
         "Revisamos que los datos de los dos cónyuges estén correctos antes de solicitarla",
         "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
@@ -5815,9 +5853,9 @@
       "como": [
         "Nos das los nombres completos de los dos cónyuges y, si los tienes, el libro, el folio, el año y la oficialía donde se inscribió.",
         "La pedimos en la JCE y la retiramos cuando está lista, en el formato único vigente desde julio de 2025.",
-        "Si la vas a usar fuera del país, la apostillamos antes de enviártela."
+        "Si la vas a usar fuera del país, la apostillamos antes de enviártela (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Te llega el acta escaneada en PDF y, si la pediste apostillada, el original por courier a la dirección que nos indiques.",
+      "entrega": "Te llega el acta escaneada en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Y si no recuerdo en qué oficialía se inscribió?",
@@ -5859,7 +5897,8 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
-        "Acta escaneada en PDF",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si el país donde lo usarás exige apostilla (la apostilla se cotiza aparte)",
         "Revisamos los datos de la persona fallecida antes de solicitarla",
         "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
@@ -5874,9 +5913,9 @@
       "como": [
         "Nos das el nombre completo de la persona fallecida y, si lo tienes, la fecha, el lugar del fallecimiento y la oficialía donde se registró.",
         "La pedimos en la JCE y la retiramos cuando está lista, en el formato único vigente.",
-        "Si la vas a usar en otro país, la apostillamos antes de enviártela."
+        "Si la vas a usar en otro país, la apostillamos antes de enviártela (la apostilla se cotiza aparte)."
       ],
-      "entrega": "Te llega el acta escaneada en PDF y, si la pediste apostillada, el original por courier a la dirección que nos indiques.",
+      "entrega": "Te llega el acta escaneada en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Para qué trámites se usa?",
@@ -5934,7 +5973,7 @@
         "Revisamos tu caso con lo que exige la JCE y te decimos qué documentos hacen falta y si el caso necesita un abogado aliado.",
         "Si decides avanzar, te cotizamos, preparamos el expediente y le damos seguimiento, avisándote por WhatsApp en cada paso."
       ],
-      "entrega": "Cuando la JCE termina el registro, recibes el acta de nacimiento escaneada en PDF y, si la necesitas apostillada o en papel, la enviamos por courier.",
+      "entrega": "Cuando la JCE termina el registro, recibes el acta de nacimiento escaneada en PDF, apostillada si la necesitas. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
       "faq": [
         {
           "q": "¿Cuánto tiempo hay para declarar un nacimiento sin que sea tardío?",
