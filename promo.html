@@ -29,7 +29,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="/assets/css/styles.css?v=7f1cc0ba">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=196262f8">
 <style>
 /* Landing /promo — fondo blanco, tono formal. Usa encabezado, pie, colores y tipografías del sitio. */
 .lp-w{max-width:80rem;margin:0 auto;padding:0 1rem}@media(min-width:640px){.lp-w{padding:0 1.5rem}}@media(min-width:1024px){.lp-w{padding:0 2rem}}
@@ -437,7 +437,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="tf-footer"></div>
 <script src="/assets/js/data.js?v=20261220a" defer></script>
-<script src="/assets/js/core.js?v=2fc86e78" defer></script>
+<script src="/assets/js/core.js?v=3b002853" defer></script>
 <script>
 (function(){
 'use strict';
@@ -547,9 +547,7 @@ function pintaCot() {
     <div class="lc-card">
       <div class="lc-h"><h3>Resumen</h3><div class="lc-mon" role="group" aria-label="Moneda">${['DOP','USD','EUR'].map(x => `<button type="button" data-mon="${x}" aria-pressed="${x === m}">${MON[x]}</button>`).join('')}</div></div>
       <p class="lc-t">${esc(s.title)}</p>
-      <div class="lc-r"><span>Tasas oficiales<small>Lo que cobra ${esc(nomInst)}</small></span><b>${fmt(s.tax, m)}</b></div>
-      <div class="lc-r"><span>Honorarios TramitaFácil<small>Revisión, gestión y seguimiento</small></span><b>${fmt(s.fee, m)}</b></div>
-      <div class="lc-r"><span>ITBIS (18%)<small>Sobre tasas y honorarios</small></span><b>${fmt(pr.itbis, m)}</b></div>
+      <div class="lc-r"><span>Todo incluido<small>Tasa de ${esc(nomInst)}, gestión y seguimiento</small></span><b>${fmt(pr.final, m)}</b></div>
       ${extras ? `<div class="lc-r x"><span>Recargos (${[ex ? 'Express' : '', en ? 'Envío' : ''].filter(Boolean).join(' + ')})</span><b>${fmt(extras, m)}</b></div>` : ''}
       <div class="lc-tot"><div class="k">Total estimado</div><div class="v">${fmt(tot, m)}</div>
         <div class="e">≈ ${['DOP','USD','EUR'].filter(x => x !== m).map(x => fmt(tot, x)).join(' · ')}</div></div>

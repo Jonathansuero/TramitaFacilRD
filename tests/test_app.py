@@ -1474,11 +1474,70 @@ def test_cotizacion_en_pdf(client):
     PdfReader = pytest.importorskip("pypdf").PdfReader
     import io as _io
     texto = " ".join(p.extract_text() for p in PdfReader(_io.BytesIO(r.data)).pages)
-    assert "COTIZACIÓN" in texto and "Juan" not in texto and "QUÉ INCLUYE" in texto
+    assert "COTIZACIÓN" in texto and "Juan" not in texto and "LO QUE INCLUYE TU COTIZACIÓN" in texto
     assert "Hora de emisión" in texto and "Válida hasta" in texto and "SERVICIOS COTIZADOS" in texto
     assert "Apostilla de Documentos" in texto and "TOTAL ESTIMADO" in texto and "Servicio Express" in texto
     assert client.get("/cotizacion.pdf?servicios=no_existe").status_code == 400
     assert client.get("/cotizacion.pdf").status_code == 400
+
+
+def _texto_pdf(data):
+    PdfReader = pytest.importorskip("pypdf").PdfReader
+    import io as _io
+    import re as _re
+    return _re.sub(r"\s+", " ", " ".join(p.extract_text() for p in PdfReader(_io.BytesIO(data)).pages))
+
+
+def test_cotizacion_pdf_solo_con_el_total_de_cada_tramite(client):
+    """La cotización al cliente trae el total de cada trámite: lo que cuesta cada parte (tasa, honorarios, ITBIS) queda en el panel."""
+    cfg = CAT["config"]
+    ids = ("acta_nacimiento", "apostilla_documentos")
+    r = client.get("/cotizacion.pdf?servicios=" + ",".join(ids) + "&express=1")
+    assert r.status_code == 200
+    texto = _texto_pdf(r.data)
+    total = 0
+    for sid in ids:
+        s = CAT["servicios"][sid]
+        p = calculos.precio(s, cfg)
+        assert f"RD$ {p['final']:,.0f}" in texto            # su total, con todo incluido
+        for parte in (s["tax"], s["fee"], p["itbis"]):       # y ninguna de sus partes por separado
+            assert f"RD$ {parte:,.0f}" not in texto, (sid, parte)
+        total += p["final"]
+    extra = cfg["express_fee"]
+    assert f"RD$ {total + extra:,.0f}" in texto and "Servicio Express" in texto   # total = trámites + Express
+    for palabra in ("ITBIS", "Subtotal", "Tasa oficial RD$", "honorarios RD$"):
+        assert palabra not in texto, palabra
+
+
+def test_cotizacion_pdf_con_varios_tramites_une_lo_que_incluyen(client):
+    """Con 2 trámites, lo que incluyen sale en una sola información: lo común, una sola vez; el pago de tasas, en una sola línea."""
+    texto = _texto_pdf(client.get("/cotizacion.pdf?servicios=acta_nacimiento,apostilla_documentos").data)
+    assert "LO QUE INCLUYE TU COTIZACIÓN" in texto and "En todos tus trámites" in texto
+    assert "Pago de las tasas de la JCE y del MIREX, más los honorarios de TramitaFácil" in texto
+    assert "Pago de la tasa de la JCE" not in texto and "Pago de la tasa del MIREX" not in texto
+    for repetida in ("Un asesor dedicado a tu caso", "Asesoría para tus futuros trámites", "Te avisamos por WhatsApp en cada paso"):
+        assert texto.count(repetida) == 1, repetida
+    assert "Acta escaneada en PDF" in texto and "Original por courier a donde estés" in texto   # lo propio de cada uno sigue ahí
+    # un solo trámite conserva su detalle de siempre
+    uno = _texto_pdf(client.get("/cotizacion.pdf?servicios=apostilla_documentos").data)
+    assert "DETALLE DE LO QUE INCLUYE EL TRÁMITE" in uno and "QUÉ INCLUYE" in uno and "Pago de la tasa del MIREX" in uno and "ITBIS" not in uno
+
+
+def test_la_pagina_de_cotizar_no_muestra_el_desglose_ni_la_tarjeta_de_hacerlo_por_tu_cuenta(client):
+    slug = CAT["servicios"]["apostilla_documentos"]["slug"]
+    html = client.get(f"/cotizar/{slug}").get_data(as_text=True)
+    for ya_no in ("cmpSolo", "pTaxRow", "pFeeRow", "pItbisRow"):
+        assert ya_no not in html, ya_no
+    assert 'id="cmpCon"' in html and "opSolo" not in html and "Hazlo por tu cuenta" not in html   # queda el total con nosotros; la tarjeta «por tu cuenta» ya no está
+    js = (Path(__file__).resolve().parents[1] / "assets/js/cotizar.js").read_text(encoding="utf-8")
+    assert "cmpSolo" not in js and "pTax" not in js and "pItbis" not in js and "incluyeVariosHtml" in js
+
+
+def test_la_api_publica_de_cotizar_solo_da_el_total(client):
+    r = client.post("/api/cotizar", json={"servicio": "apostilla_documentos", "moneda": "DOP"}).json
+    assert r["total"] == 2974
+    for parte in ("tasas_oficiales", "honorarios", "itbis"):
+        assert parte not in r
 
 
 def test_vista_previa_al_compartir_cotizacion(client):
@@ -1733,8 +1792,9 @@ def test_ficha_con_resumen_escrito_en_el_html(client):
     html = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
     caja = _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', html, _re.S).group(0)
     # el precio de la caja es el mismo que el de los datos estructurados y el del cálculo
-    assert f"Desde RD$ {p['final']:,.0f}" in caja and f"tasa oficial RD$ {p['tax']:,.0f}" in caja
-    assert f"honorarios RD$ {p['fee']:,.0f}" in caja and f"ITBIS RD$ {p['itbis']:,.0f}" in caja
+    assert f"Desde RD$ {p['final']:,.0f}, todo incluido" in caja
+    # lo que cuesta cada parte (tasa, honorarios, ITBIS) no se publica: solo el total
+    assert f"RD$ {p['tax']:,.0f}" not in caja and f"RD$ {p['fee']:,.0f}" not in caja and f"RD$ {p['itbis']:,.0f}" not in caja
     servicio = next(n for n in _nodos_ld(client, "/servicios/apostilla-de-documentos") if n["@type"] == "Service")
     assert servicio["offers"]["price"] == str(p["final"])
     assert "Express" in caja   # trámite con entrega física: Express y courier son opcionales y se suman aparte
@@ -1752,7 +1812,8 @@ def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
     import re as _re
     caja = lambda ruta: _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', client.get(ruta).get_data(as_text=True), _re.S).group(0)
     digital = caja("/servicios/asesoria-visa-americana")
-    assert "Desde RD$ 5,900 (honorarios RD$ 5,000, ITBIS RD$ 900)" in digital and "no lleva entrega Express ni courier" in digital
+    assert "Desde RD$ 5,900, todo incluido" in digital and "no lleva entrega Express ni courier" in digital
+    assert "RD$ 5,000" not in digital and "RD$ 900" not in digital
     assert "tasa oficial" not in digital   # sin tasa del Estado no se inventa una
     # un trámite con abogado no publica precio: lo dice y explica quién representa
     legal = caja("/servicios/compra-segura-de-inmueble")
@@ -1767,7 +1828,8 @@ def test_resumen_sigue_los_cambios_de_precio_del_panel(client, monkeypatch):
     import app as app_module
     monkeypatch.setattr(app_module, "precios_guardados", lambda: {"apostilla_documentos": (1000, 2000)})
     html = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
-    assert "Desde RD$ 3,540 (tasa oficial RD$ 1,000, honorarios RD$ 2,000, ITBIS RD$ 540)" in html   # 3,000 + 18 %
+    assert "Desde RD$ 3,540, todo incluido" in html   # 3,000 + 18 %
+    assert "tasa oficial RD$ 1,000" not in html and "honorarios RD$ 2,000" not in html
 
 
 def test_api_servicio_entrega_el_resumen(client):
@@ -1881,7 +1943,8 @@ def test_honorario_fijo_en_tramites_gratis_y_en_linea(client):
     nss = CAT["servicios"]["nss_seguridad_social"]
     assert nss["fee"] == 990 and nss["tax"] == 0 and not nss.get("por_whatsapp")
     r = client.post("/api/cotizar", json={"servicio": "nss_seguridad_social", "moneda": "DOP"})
-    assert r.status_code == 200 and r.json["total_dop"] == 1168 and r.json["itbis"] == 178 and r.json["honorarios"] == 990
+    assert r.status_code == 200 and r.json["total_dop"] == 1168 and "itbis" not in r.json and "honorarios" not in r.json   # el público ve el total; 990 + 178 de ITBIS quedan en el panel
+    assert calculos.precio(nss, CAT["config"])["itbis"] == 178
 
 
 def test_directorio_sin_datos_no_falla(client, monkeypatch):
