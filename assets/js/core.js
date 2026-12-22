@@ -115,7 +115,7 @@
     /** Número oficial con formato: +1 (849) 243-1206 */
     const waTexto = () => { const p = C.whatsapp; return `+${p[0]} (${p.slice(1, 4)}) ${p.slice(4, 7)}-${p.slice(7)}`; };
     /** Aviso: único número oficial (se usa en el pie y al confirmar una solicitud). */
-    const avisoOficial = (extra = '') => `<p class="aviso-oficial ${extra}"><i class="fa-solid fa-shield-halved"></i><span>${esc(t('oficial.msg'))} <strong>${esc(waTexto())}</strong>. ${esc(t('oficial.correo'))} <strong>${esc(C.email)}</strong>.</span></p>`;
+    const avisoOficial = (extra = '') => `<p class="aviso-oficial ${extra}" data-nosnippet><i class="fa-solid fa-shield-halved"></i><span>${esc(t('oficial.msg'))} <strong>${esc(waTexto())}</strong>. ${esc(t('oficial.correo'))} <strong>${esc(C.email)}</strong>.</span></p>`;
     /** Tiempo estimado oficial de la institución (solo los servicios que lo tienen claro). */
     const tiempo = id => { const x = (D.tiempos || {})[id]; return x ? { txt: x[state.lang] || x.es, fuente: x.fuente } : null; };
     const tiempoHtml = (id, variante = '') => {
