@@ -306,8 +306,10 @@ def test_enlaces_internos_estaticos_hacia_abogados():
     for archivo in ("guia-poder-notarial-desde-el-exterior.html", "guia-error-en-acta-de-nacimiento.html",
                     "guia-ipi-propiedad-desde-el-exterior.html", "poder-notarial-dominicano-desde-el-exterior.html"):
         assert '<a href="/abogados">' in (RAIZ / archivo).read_text(encoding="utf-8"), archivo
-    # y desde /abogados, a la guía del poder (con data-main para el site aparte)
-    assert '<a data-main href="/guias/poder-notarial-desde-el-exterior"' in HTML
+    # la sección «Antes de empezar» (que enlazaba a la guía del poder) se quitó
+    # por decisión de Jonathan (2026-12-22): no debe volver
+    assert 'id="antes"' not in HTML and "ab.antes" not in HTML
+    assert not [k for k in UI if k.startswith("ab.antes")]
 
 
 def test_un_solo_sitio_de_abogados_en_el_dominio_principal(client, monkeypatch):
@@ -328,7 +330,7 @@ def test_un_solo_sitio_de_abogados_en_el_dominio_principal(client, monkeypatch):
 
 def test_el_bundle_servido_trae_todas_las_claves_de_la_pagina():
     """data.js es lo que lee el navegador: si no se regenera tras tocar i18n.json,
-    la página muestra las claves crudas (ab.antes.h2, ab.q7…). Pasó en producción
+    la página muestra las claves crudas (ab.q7…). Pasó en producción
     el 2026-12-22 porque el despliegue no corre `manage.py build`."""
     bundle = (RAIZ / "assets" / "js" / "data.js").read_text(encoding="utf-8")
     datos = json.loads(bundle.split("window.TF_DATA = ", 1)[1].rstrip().rstrip(";"))
