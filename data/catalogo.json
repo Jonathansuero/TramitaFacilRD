@@ -34,7 +34,9 @@
     "rnc": "133878151",
     "nombre_comercial": "Tramita Fácil RD",
     "dgii_url": "https://dgii.gov.do/herramientas/consultas/Paginas/RNC.aspx",
-    "onapi_url": "https://www.onapi.gov.do/index.php/busqueda-de-signos-nombres-y-marcas"
+    "onapi_url": "https://www.onapi.gov.do/index.php/busqueda-de-signos-nombres-y-marcas",
+    "abogados_host": "abogados.tramitafacilrd.com",
+    "abogados_activo": false
   },
   "paises": {
     "rd": {
