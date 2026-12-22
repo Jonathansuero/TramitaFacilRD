@@ -4156,55 +4156,15 @@
       "Divorce, inheritance, child support, property and more. In the DR or abroad, tell us your case on WhatsApp and an allied lawyer reviews it.",
       "Divorce, héritage, pension, immobilier et plus. En RD ou à l'étranger, racontez votre cas sur WhatsApp : un avocat partenaire l'examine."
     ],
-    "ab.top.volver": [
-      "Ir al sitio principal",
-      "Go to the main site",
-      "Aller au site principal"
-    ],
-    "ab.top.tag": [
-      "Área legal de TramitaFácil RD",
-      "Legal area of TramitaFácil RD",
-      "Espace juridique de TramitaFácil RD"
-    ],
-    "ab.nav.areas": [
-      "Áreas",
-      "Areas",
-      "Domaines"
-    ],
-    "ab.nav.como": [
-      "Cómo funciona",
-      "How it works",
-      "Comment ça marche"
-    ],
-    "ab.nav.beneficios": [
-      "Beneficios",
-      "Benefits",
-      "Avantages"
-    ],
-    "ab.nav.faq": [
-      "Preguntas",
-      "Questions",
-      "Questions"
-    ],
     "ab.cta.wa": [
       "Hablar por WhatsApp",
       "Chat on WhatsApp",
       "Écrire sur WhatsApp"
     ],
-    "ab.cta.sticky": [
-      "Cuéntanos tu caso por WhatsApp",
-      "Tell us your case on WhatsApp",
-      "Racontez-nous votre cas sur WhatsApp"
-    ],
     "ab.hero.eyebrow": [
       "Abogados para dominicanos, en RD y en el exterior",
       "Lawyers for Dominicans, in the DR and abroad",
       "Avocats pour les Dominicains, en RD et à l'étranger"
-    ],
-    "ab.hero.h1": [
-      "Un abogado para tu caso en República Dominicana, vivas donde vivas",
-      "A lawyer for your case in the Dominican Republic, wherever you live",
-      "Un avocat pour votre dossier en République dominicaine, où que vous viviez"
     ],
     "ab.hero.ver": [
       "Ver áreas legales",
@@ -4516,16 +4476,6 @@
       "TramitaFácil RD is a processing agency, not a law firm. Legal representation is provided by an allied lawyer. We do not promise results or deadlines: they depend on each case and on the courts. The content of this page is informational and does not replace a lawyer's advice.",
       "TramitaFácil RD est un cabinet de démarches, pas un cabinet d'avocats. La représentation juridique est assurée par un avocat partenaire. Nous ne promettons ni résultats ni délais : ils dépendent de chaque cas et des tribunaux. Le contenu de cette page est informatif et ne remplace pas les conseils d'un avocat."
     ],
-    "ab.foot.desc": [
-      "Gestoría digital dominicana. Tus trámites y tu caso legal en un solo lugar, vivas en RD o en el exterior.",
-      "Dominican digital agency. Your paperwork and your legal case in one place, whether you live in the DR or abroad.",
-      "Agence digitale dominicaine. Vos démarches et votre dossier juridique au même endroit, que vous viviez en RD ou à l'étranger."
-    ],
-    "ab.foot.mas": [
-      "Más de TramitaFácil RD",
-      "More from TramitaFácil RD",
-      "Plus de TramitaFácil RD"
-    ],
     "ab.wa.general": [
       "Hola, quiero hablar con un abogado sobre mi caso. Te escribo desde {lugar}.",
       "Hi, I'd like to talk to a lawyer about my case. I'm writing from {lugar}.",
@@ -4630,6 +4580,16 @@
       "Hola, necesito una consulta legal y no sé exactamente qué trámite necesito. Vivo fuera de República Dominicana.",
       "Hi, I need a legal consultation and I'm not sure which service I need. I live outside the Dominican Republic.",
       "Bonjour, j'ai besoin d'une consultation juridique et je ne sais pas exactement de quelle démarche j'ai besoin. J'habite hors de la République dominicaine."
+    ],
+    "ab.hero.h1a": [
+      "Un abogado para tu caso en República Dominicana,",
+      "A lawyer for your case in the Dominican Republic,",
+      "Un avocat pour votre dossier en République dominicaine,"
+    ],
+    "ab.hero.h1b": [
+      "vivas donde vivas.",
+      "wherever you live.",
+      "où que vous viviez."
     ]
   },
   "contenido": {

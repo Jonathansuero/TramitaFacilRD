@@ -17,7 +17,9 @@
     const IS_HOME = PAGE === 'home';
     const SIN_APP = document.body.hasAttribute('data-sin-app');   // páginas que no son la app (p. ej. el site de abogados): ni aviso de instalar ni service worker
     /** Dirección del site de abogados: la página /abogados, o su propia dirección cuando ya está funcionando (config.abogados_activo). */
-    const ABOGADOS_URL = C.abogados_activo && C.abogados_host ? `https://${C.abogados_host}/` : '/abogados';
+    /** ¿Se está viendo el site aparte de abogados (abogados.tramitafacilrd.com)? */
+    const EN_SITIO_ABOGADOS = !!C.abogados_host && location.hostname === C.abogados_host;
+    const ABOGADOS_URL = EN_SITIO_ABOGADOS ? '/' : C.abogados_activo && C.abogados_host ? `https://${C.abogados_host}/` : '/abogados';
 
     // ---------------- utilidades
     const $ = id => document.getElementById(id);
@@ -851,9 +853,29 @@ ${ES_APP ? renderTabbar() : ''}`;
         }
     }
 
+    /** En el site aparte de abogados, el encabezado y el pie son los mismos del sitio principal: sus enlaces
+        (/servicios, /nosotros…) van al dominio principal, no a páginas que aquí no existen. «Abogados» vuelve a la portada de este site. */
+    function enlacesAlPrincipal() {
+        const base = String(C.sitio || '').replace(/\/$/, '');
+        if (!base) return;
+        ['tf-header', 'tf-footer'].forEach(id => {
+            const host = $(id); if (!host) return;
+            host.querySelectorAll('a[href]').forEach(a => {
+                const h = a.getAttribute('href');
+                if (!h || !h.startsWith('/') || h.startsWith('//') || a.dataset.i18n === 'nav.abogados') return;
+                a.setAttribute('href', base + h);
+            });
+        });
+    }
+
     // Se dibuja de inmediato (el script va al final del body) para que la página pueda usar los elementos.
     renderHeader();
     renderFooter();
+    if (EN_SITIO_ABOGADOS) {
+        enlacesAlPrincipal();
+        // El encabezado vuelve a dibujarse parcialmente al cambiar el país o el idioma: se corrigen también esos enlaces nuevos.
+        ['tf-header', 'tf-footer'].forEach(id => { const h = $(id); if (h) new MutationObserver(enlacesAlPrincipal).observe(h, { childList: true, subtree: true }); });
+    }
     applyI18n();
     renderHeaderDinamico();
     initHeaderEventos();

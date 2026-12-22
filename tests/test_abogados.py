@@ -37,14 +37,26 @@ def test_la_pagina_responde_con_su_direccion_y_esta_en_el_mapa(client):
     assert "<loc>https://tramitafacilrd.com/abogados</loc>" in (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
 
 
-def test_trae_su_propio_encabezado_y_pie_y_no_el_del_sitio_principal():
-    assert 'id="tf-header"' not in HTML and 'id="tf-footer"' not in HTML
-    assert "ab-hdr" in HTML and "ab-foot" in HTML
-    for idioma in ("es", "en", "fr"):
-        assert f'data-lang="{idioma}"' in HTML
+def test_usa_el_encabezado_y_el_pie_del_sitio_principal():
+    """Mismo diseño que el sitio principal: el encabezado y el pie los dibuja core.js, igual que en las demás páginas."""
+    assert '<div id="tf-header"' in HTML and '<div id="tf-footer"></div>' in HTML
+    assert "ab-hdr" not in HTML and "ab-foot" not in HTML and "ab-top" not in HTML      # sin encabezado ni pie propios
+    # misma portada que la del sitio: degradado azul con cuadrícula, contenedor max-w-7xl, mismos títulos y etiquetas de sección
+    assert "bg-gradient-to-b from-slate-900 via-domBlue to-slate-900" in HTML and 'class="hero-grid absolute inset-0"' in HTML
+    assert HTML.count('class="section-title') >= 4 and HTML.count('class="eyebrow ab-eb') >= 3
+    assert HTML.count('class="paso"') == 3                                              # las mismas tarjetas de pasos
+    assert '<body data-page="abogados"' in HTML and HTML.count("<body") == 1 and 'id="toast"' not in HTML   # el aviso emergente lo trae el pie común
     # el sitio principal lleva a esta página desde el menú, el menú del celular y el pie (ver también test_los_enlaces_del_sitio_principal_siguen_el_interruptor)
     core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
     assert core.count("ABOGADOS_URL") >= 4 and all(UI["nav.abogados"])
+
+
+def test_la_paleta_es_la_del_sitio_con_crema_y_amarillo():
+    css = (RAIZ / "assets" / "css" / "abogados.css").read_text(encoding="utf-8")
+    assert "--crema: #FFF8E6" in css and "--amarillo: #FFC72C" in css
+    assert "#002D62" in css and "#CE1126" in css                                        # azul y rojo de la marca
+    assert "#0b2545" not in css.lower() and "#c9a24b" not in css.lower()                # ya no la paleta de la primera versión
+    assert 'class="ab-crema' in HTML and "ab-fin" in HTML                               # secciones en crema y cierre en amarillo
 
 
 def test_cada_area_lista_solo_tramites_que_existen_en_el_catalogo(client):
@@ -102,11 +114,11 @@ def test_los_botones_de_whatsapp_llevan_su_mensaje_segun_donde_vive_la_persona()
 
 
 def test_mismo_nombre_que_el_sitio_principal():
-    """Cambia el contenido, no la marca: «TramitaFácil RD · Gestoría digital dominicana», igual que en el resto del sitio."""
-    assert HTML.count('data-i18n="brand.sub">Gestoría digital dominicana<') == 2        # encabezado y pie
-    assert UI["brand.sub"][0] == "Gestoría digital dominicana"
-    assert HTML.count("<b>TramitaFácil<i>RD</i></b>") == 2 and HTML.count('class="ab-logo-mark" aria-hidden="true">TF<') == 2
-    assert "ab.brand.sub" not in UI
+    """Cambia el contenido, no la marca: «TramitaFácil RD · Gestoría digital dominicana» sale del encabezado y pie comunes."""
+    core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
+    assert UI["brand.sub"][0] == "Gestoría digital dominicana" and 'data-i18n="brand.sub"' in core
+    assert 'TramitaFácil<span class="text-domRed">RD</span>' in core and ">TF</div>" in core
+    assert "ab.brand.sub" not in UI and "brand.sub" not in HTML                        # esta página no repite la marca por su cuenta
 
 
 def test_sirve_a_quien_vive_en_rd_y_a_quien_vive_lejos():
@@ -155,9 +167,7 @@ def test_el_site_aparte_muestra_solo_la_pagina_de_abogados(client):
     assert (RAIZ / "assets" / "img" / "og-abogados.png").is_file()
     # los trámites y el resto del sitio viven en el dominio principal: enlaces completos
     assert f'<a data-serv="divorcio_incompatibilidad" href="{PRINCIPAL}/servicios/divorcio-por-incompatibilidad-de-caracteres">' in h
-    for ruta in ("/", "/servicios", "/nosotros", "/datos-legales", "/privacidad", "/terminos"):
-        assert f'<a data-main href="{PRINCIPAL}{ruta}"' in h, ruta
-    assert 'class="ab-logo" href="/"' in h and 'class="ab-logo" href="/abogados"' not in h   # el logo vuelve a su propia portada
+    assert "data-main" not in h and "ab-logo" not in h      # el encabezado y el pie comunes corrigen sus propios enlaces (ver test_core_corrige_los_enlaces_en_el_site_aparte)
     # no es la app instalable
     assert "site.webmanifest" not in h and "data-sin-app" in h
 
@@ -245,3 +255,11 @@ def test_el_script_nginx_avisa_si_el_servidor_usa_docker():
     t = (RAIZ / "tools" / "activar_abogados.sh").read_text(encoding="utf-8")
     assert "/etc/tramitafacil-docker.conf" in t and "tramita actualizar" in t
     assert t.index("/etc/tramitafacil-docker.conf") < t.index(". /etc/tramitafacil.conf")
+
+
+def test_core_corrige_los_enlaces_en_el_site_aparte():
+    core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
+    assert "EN_SITIO_ABOGADOS = !!C.abogados_host && location.hostname === C.abogados_host" in core
+    assert "const ABOGADOS_URL = EN_SITIO_ABOGADOS ? '/' :" in core                    # «Abogados» vuelve a la portada de este site
+    assert "function enlacesAlPrincipal()" in core and "a.dataset.i18n === 'nav.abogados'" in core
+    assert "new MutationObserver(enlacesAlPrincipal)" in core                          # también los enlaces que se dibujan después (país, idioma)
