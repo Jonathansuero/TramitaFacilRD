@@ -1,4 +1,5 @@
 """Pruebas: python -m pytest -q"""
+import json
 import os
 import sys
 from pathlib import Path
@@ -1534,6 +1535,23 @@ def test_la_pagina_de_cotizar_no_muestra_el_desglose_ni_la_tarjeta_de_hacerlo_po
     assert 'id="cmpCon"' in html and "opSolo" not in html and "Hazlo por tu cuenta" not in html   # queda el total con nosotros; la tarjeta «por tu cuenta» ya no está
     js = (Path(__file__).resolve().parents[1] / "assets/js/cotizar.js").read_text(encoding="utf-8")
     assert "cmpSolo" not in js and "pTax" not in js and "pItbis" not in js and "incluyeVariosHtml" in js
+
+
+def test_se_puede_cambiar_el_tramite_o_empezar_de_cero_desde_la_cotizacion_y_la_calculadora(client):
+    """Si el cliente se equivocó de trámite: «Cambiar trámite» (cotizar y calculadora), quitar el último y elegir otro desde cero."""
+    raiz = Path(__file__).resolve().parents[1]
+    slug = CAT["servicios"]["apostilla_documentos"]["slug"]
+    html = client.get(f"/cotizar/{slug}").get_data(as_text=True)
+    for pieza in ('id="sCambiar"', 'id="sFormas"', 'id="sResto"', 'id="sVacio"', 'id="sPickerT"'):
+        assert pieza in html, pieza
+    js = (raiz / "assets/js/cotizar.js").read_text(encoding="utf-8")
+    for funcion in ("function cambiar(", "function abrirPicker(", "function vistaVacia(", "data-cambiar", "data-quitar"):
+        assert funcion in js, funcion
+    cal = (raiz / "assets/js/cotizador.js").read_text(encoding="utf-8")
+    assert "data-cambiar" in cal and "cambiando" in cal and "cesta-cambiar" in (raiz / "assets/css/styles.css").read_text(encoding="utf-8")
+    ui = json.loads((raiz / "data/i18n.json").read_text(encoding="utf-8"))["ui"]
+    for clave in ("cart.cambiar", "cart.cambiarpor", "cart.cambiaritem", "cart.eligeNuevo", "cart.vacioCot", "cart.eligeArriba"):
+        assert clave in ui and all(ui[clave]), clave   # español, inglés y francés
 
 
 def test_la_api_publica_de_cotizar_solo_da_el_total(client):

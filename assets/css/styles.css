@@ -997,6 +997,11 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .cesta-precio { margin-left: auto; font-weight: 800; font-size: 14px; color: #0f172a; white-space: nowrap; }
 .cesta-doc { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; font-weight: 700; color: #065f46; background: #d1fae5; border-radius: 12px; padding: 5px 10px; line-height: 1.35; }
 .cesta-quitar { display: block; margin-top: 6px; padding: 0; background: none; border: 0; font-size: 12px; font-weight: 700; color: #CE1126; cursor: pointer; }
+.cesta-acc { display: flex; gap: 16px; align-items: center; margin-top: 6px; }
+.cesta-acc .cesta-quitar { margin-top: 0; }
+.cesta-cambiar { padding: 0; background: none; border: 0; font-size: 12px; font-weight: 700; color: #002D62; text-decoration: underline; cursor: pointer; }
+.cesta-item.is-cambiando { border-color: #002D62; box-shadow: 0 0 0 3px rgba(0,45,98,.15); }
+.cesta-doc.es-aviso { color: #002D62; background: #e0ecfb; }
 .res-tr { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
 .res-tr:first-child { padding-top: 0; }
 .res-tr .h { font-size: 13px; font-weight: 700; color: #bae6fd; }
@@ -1254,6 +1259,11 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .cot-agregar { text-align: left; margin-bottom: .9rem; }
 .cot-agregar-link { font-size: .85rem; font-weight: 700; color: #bae6fd; text-decoration: underline; padding: .25rem 0; background: transparent; }
 .cot-agregar-link:hover { color: #fff; }
+.cot-cambiar-link { margin-right: 1.1rem; }
+.cot-picker-t { font-size: .8rem; font-weight: 800; color: #002D62; margin: 0 0 .45rem; padding: 0 .1rem; }
+.cot-acc { display: flex; gap: .9rem; align-items: center; }
+.cot-cambiar { justify-self: start; font-size: .7rem; font-weight: 700; color: #bae6fd; text-decoration: underline; }
+.cot-vacio { margin: .2rem 0 .8rem; font-size: .9rem; color: #cbd5e1; line-height: 1.4; }
 .cot-lista { margin-top: .25rem; }
 .cot-picker { text-align: left; margin-top: .5rem; background: #fff; border-radius: .9rem; padding: .6rem; color: #0f172a; }
 .cot-buscar { width: 100%; border: 1px solid #cbd5e1; border-radius: .6rem; padding: .55rem .7rem; font-size: .85rem; }

@@ -20,8 +20,23 @@
     const tituloLista = () => grupos().map(([k, n]) => tc('servicios', k).title + (n > 1 ? ` ×${n}` : '')).join(' + ');
     const aviso = msg => { const e = $('sAviso'); e.textContent = msg; e.classList.toggle('hidden', !msg); };
 
+    /** Sin ningún trámite en la cotización: solo queda el buscador abierto para elegir uno desde cero. */
+    function vistaVacia(vacio) {
+        ['sFormas', 'sResto', 'confirmar', 'sVolver', 'sExterior'].forEach(x => { const e = $(x); if (e) e.classList.toggle('hidden', vacio); });
+        const nav = document.querySelector('nav.breadcrumb'); if (nav) nav.classList.toggle('hidden', vacio);
+        $('sCambiar').classList.toggle('hidden', vacio); $('sAgregar').classList.toggle('hidden', vacio);
+        $('sVacio').classList.toggle('hidden', !vacio);
+    }
     function render() {
+        vistaVacia(!lista.length);
+        if (!lista.length) {
+            document.title = `${t('cotizar.titulo')} | TramitaFácil RD`;
+            $('sTitle').textContent = t('cart.eligeNuevo'); $('pTitulo').classList.add('hidden'); $('sLista').innerHTML = '';
+            abrirPicker(null, true);
+            return;
+        }
         const s = SERV[id], tr = tc('servicios', id), cat = tc('categorias', s.category), varios = lista.length > 1;
+        $('sCambiar').classList.toggle('hidden', varios);   // con varios, cada trámite trae su propio «Cambiar»
         document.title = `${t('cotizar.titulo')}: ${varios ? t('cart.titulos', { n: lista.length }) : tr.title} | TramitaFácil RD`;
         // Trámite 100 % digital: sin Express, courier ni poder
         const dig = todosDigitales();
@@ -46,13 +61,16 @@
             <div class="cot-pers"><span>${esc(t('cart.personas'))}</span>
                 <button type="button" data-menos="${k}" aria-label="${esc(t('cart.menos'))}"${n < 2 ? ' disabled' : ''}>−</button><b>${n}</b>
                 <button type="button" data-mas="${k}" aria-label="${esc(t('cart.mas'))}">+</button></div>
-            ${g.length > 1 ? `<button type="button" class="cot-quitar" data-quitar="${k}">${esc(t('cart.quitar'))}</button>` : ''}</div>
+            <div class="cot-acc"><button type="button" class="cot-cambiar" data-cambiar="${k}">${esc(t('cart.cambiaritem'))}</button>
+                <button type="button" class="cot-quitar" data-quitar="${k}">${esc(t('cart.quitar'))}</button></div></div>
             <span class="cot-item-p">${esc(money(TF.precio(SERV[k], false, false).total * n))}</span></div>`).join('');
         box.insertAdjacentHTML('beforeend', `<p class="cot-ayuda">${esc(t('cart.pagoNota'))}</p>`);
     }
     function sincronizarUrl() {
         const u = new URL(location.href);
-        if (lista.length > 1 || lista[0] !== idDeUrl()) u.searchParams.set('cesta', lista.join(',')); else u.searchParams.delete('cesta');
+        if (!lista.length) { u.searchParams.delete('cesta'); history.replaceState(null, '', u); return; }   // vacía: al recargar no resucita lo quitado
+        if (lista.length === 1 && SERV[lista[0]].slug) { u.pathname = '/cotizar/' + SERV[lista[0]].slug; u.searchParams.delete('cesta'); }
+        else u.searchParams.set('cesta', lista.join(','));
         history.replaceState(null, '', u);
     }
     function agregar(k) {
@@ -66,16 +84,42 @@
     }
     function quitar(k, todos) {
         if (todos) lista = lista.filter(x => x !== k); else lista.splice(lista.lastIndexOf(k), 1);
-        if (!lista.length) lista = [k];
-        aviso(''); id = lista[0]; sincronizarUrl(); render();
+        aviso(''); id = lista[0]; cerrarPicker(); sincronizarUrl(); render();
     }
-    function cerrarPicker() { $('sPicker').hidden = true; $('sAgregar').setAttribute('aria-expanded', 'false'); $('sBuscar').value = ''; }
+    /** Cambia un trámite por otro (las personas que tenía pasan al nuevo). Si el nuevo ya estaba, se juntan. */
+    function cambiar(k, nuevo) {
+        if (!SERV[nuevo] || nuevo === k) return;
+        const prueba = lista.map(x => x === k ? nuevo : x);
+        if (prueba.filter(x => x === nuevo).length > TF.MAX_PERSONAS) return aviso(t('cart.maxp', { n: TF.MAX_PERSONAS }));
+        aviso(''); lista = prueba;
+        const g = new Map(); lista.forEach(x => g.set(x, (g.get(x) || 0) + 1));
+        lista = [...g].flatMap(([x, n]) => Array(n).fill(x));
+        id = lista[0]; sincronizarUrl(); render();
+    }
+    // `cambiando`: null = el buscador agrega · un id = el buscador reemplaza ese trámite
+    let cambiando = null;
+    /** Abre el buscador: para agregar (modo null) o para cambiar el trámite `modo`. `fijo`: se queda abierto (no hay trámites). */
+    function abrirPicker(modo, fijo) {
+        cambiando = modo;
+        const sub = $('sPickerT');
+        sub.hidden = !(modo || fijo);
+        sub.textContent = modo ? t('cart.cambiarpor', { t: tc('servicios', modo).title }) : t('cart.eligeNuevo');
+        $('sPicker').hidden = false;
+        ['sAgregar', 'sCambiar'].forEach(x => $(x).setAttribute('aria-expanded', String(!fijo)));
+        opcionesPicker();
+        if (!fijo) $('sBuscar').focus();
+    }
+    function cerrarPicker() {
+        if (!lista.length) return;   // sin trámites el buscador no se cierra
+        cambiando = null; $('sPicker').hidden = true; $('sPickerT').hidden = true;
+        ['sAgregar', 'sCambiar'].forEach(x => $(x).setAttribute('aria-expanded', 'false')); $('sBuscar').value = '';
+    }
     function opcionesPicker() {
         const q = TF.normal ? TF.normal($('sBuscar').value) : $('sBuscar').value.toLowerCase();
         const n = x => (TF.normal ? TF.normal(x) : x.toLowerCase());
-        const res = TF.cotizables().filter(k => !q || n(tc('servicios', k).title).includes(q))
+        const res = TF.cotizables().filter(k => k !== cambiando && (!q || n(tc('servicios', k).title).includes(q)))
             .sort((a, b) => SERV[b].paises.includes(state.pais) - SERV[a].paises.includes(state.pais)).slice(0, 8);
-        $('sOpciones').innerHTML = res.map(k => `<li><button type="button" data-add="${k}"><span>${esc(tc('servicios', k).title)}${lista.includes(k) ? ` <small>(${esc(t('cart.mas'))})</small>` : ''}</span><em>${esc(money(TF.precio(SERV[k], false, false).total))}</em></button></li>`).join('')
+        $('sOpciones').innerHTML = res.map(k => `<li><button type="button" data-add="${k}"><span>${esc(tc('servicios', k).title)}${!cambiando && lista.includes(k) ? ` <small>(${esc(t('cart.mas'))})</small>` : ''}</span><em>${esc(money(TF.precio(SERV[k], false, false).total))}</em></button></li>`).join('')
             || `<li class="cot-sinres">${esc(t('calc.sinres'))}</li>`;
     }
 
@@ -173,6 +217,7 @@
     }
 
     function precio() {
+        if (!lista.length) return;
         incluye();
         const dig = todosDigitales(), exp = !dig && $('pExp').checked, env = !dig && $('pEnv').checked;
         $$('#monedaToggle button').forEach(b => b.classList.toggle('is-active', b.dataset.moneda === state.moneda));
@@ -210,15 +255,20 @@
             const url = (location.protocol.startsWith('http') && (lista.length > 1 ? TF.enlaceCesta(lista, op) : TF.enlaceCliente(id, op))) || location.href;
             TF.compartirTramite(tituloLista(), url);
         });
-        $('sAgregar').addEventListener('click', () => { const p = $('sPicker'), abrir = p.hidden; p.hidden = !abrir; $('sAgregar').setAttribute('aria-expanded', String(abrir)); if (abrir) { opcionesPicker(); $('sBuscar').focus(); } });
+        $('sAgregar').addEventListener('click', () => { if (!$('sPicker').hidden && cambiando === null) cerrarPicker(); else abrirPicker(null); });
+        $('sCambiar').addEventListener('click', () => { if (!$('sPicker').hidden && cambiando === lista[0]) cerrarPicker(); else abrirPicker(lista[0]); });
         $('sBuscar').addEventListener('input', opcionesPicker);
-        $('sOpciones').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; agregar(b.dataset.add); cerrarPicker(); });
+        $('sOpciones').addEventListener('click', e => {
+            const b = e.target.closest('[data-add]'); if (!b) return;
+            if (cambiando) cambiar(cambiando, b.dataset.add); else agregar(b.dataset.add);
+            cerrarPicker();
+        });
         // el buscador se esconde al tocar en cualquier otro lugar (o con Escape)
-        document.addEventListener('click', e => { if (!$('sPicker').hidden && !e.target.closest('#sPicker, #sAgregar')) cerrarPicker(); });
+        document.addEventListener('click', e => { if (!$('sPicker').hidden && !e.target.closest('#sPicker, #sAgregar, #sCambiar, [data-cambiar]')) cerrarPicker(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarPicker(); });
         $('sLista').addEventListener('click', e => {
             const b = e.target.closest('button'); if (!b || b.disabled) return;
-            if (b.dataset.mas) agregar(b.dataset.mas); else if (b.dataset.menos) quitar(b.dataset.menos, false); else if (b.dataset.quitar) quitar(b.dataset.quitar, true);
+            if (b.dataset.mas) agregar(b.dataset.mas); else if (b.dataset.cambiar) { abrirPicker(b.dataset.cambiar); $('sPicker').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else if (b.dataset.menos) quitar(b.dataset.menos, false); else if (b.dataset.quitar) quitar(b.dataset.quitar, true);
         });
         TF.on('lang', () => { render(); renderConfirmar(); opcionesPicker(); }); TF.on('pais', () => { render(); renderConfirmar(); }); TF.on('moneda', precio);
         if (location.hash === '#datos') setTimeout(() => irAConfirmar(false), 50);

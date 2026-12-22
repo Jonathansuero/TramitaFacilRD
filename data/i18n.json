@@ -4110,6 +4110,36 @@
       "En todos tus trámites",
       "In all your services",
       "Dans toutes vos démarches"
+    ],
+    "cart.cambiar": [
+      "Cambiar trámite",
+      "Change service",
+      "Changer de démarche"
+    ],
+    "cart.cambiarpor": [
+      "Cambiar «{t}» por:",
+      "Replace “{t}” with:",
+      "Remplacer « {t} » par :"
+    ],
+    "cart.cambiaritem": [
+      "Cambiar",
+      "Change",
+      "Changer"
+    ],
+    "cart.eligeNuevo": [
+      "Elige el trámite que quieres cotizar",
+      "Choose the service you want a quote for",
+      "Choisissez la démarche à chiffrer"
+    ],
+    "cart.vacioCot": [
+      "Aún no hay ningún trámite en tu cotización. Búscalo aquí abajo y elígelo.",
+      "There is no service in your quote yet. Search for it below and pick it.",
+      "Il n'y a pas encore de démarche dans votre devis. Cherchez-la ci-dessous et choisissez-la."
+    ],
+    "cart.eligeArriba": [
+      "Elige en la lista de arriba el trámite nuevo.",
+      "Pick the new service in the list above.",
+      "Choisissez la nouvelle démarche dans la liste ci-dessus."
     ]
   },
   "contenido": {
