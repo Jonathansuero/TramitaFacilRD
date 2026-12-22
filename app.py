@@ -4508,9 +4508,10 @@ def pausa():
     return resp
 
 
-# ---------------------------------------------------------------- site aparte: abogados.tramitafacilrd.com
-# Mismo servidor y misma aplicación, pero esa dirección muestra SOLO la página de abogados (su portada es "/").
-# Todo lo demás de la gestoría vive en el dominio principal: esa dirección lo redirige allá (así Google no ve páginas duplicadas).
+# ---------------------------------------------------------------- site aparte: abogados.tramitafacilrd.com (APAGADO)
+# Decisión de Jonathan (2026-12-22): el único sitio de abogados es tramitafacilrd.com/abogados.
+# Mientras config.abogados_activo sea false, el subdominio no sirve nada (404): ni página duplicada ni redirección.
+# El mecanismo queda dormido por si algún día se decide activarlo; activarlo exigiría poner el interruptor en true.
 _ABOGADOS_PERMITIDO = ("/assets/", "/api/")
 # Además de los iconos: la clave de IndexNow y la verificación de Bing, que cada «host» necesita en su propia raíz
 _ABOGADOS_ARCHIVOS = {"/favicon.ico", "/apple-touch-icon.png", f"/{INDEXNOW_KEY}.txt", "/BingSiteAuth.xml"}
@@ -4530,6 +4531,8 @@ def sitio_abogados():
     if not host or request.method not in ("GET", "HEAD"):
         return None
     ruta = request.path
+    if _en_sitio_abogados(cfg) and not cfg.get("abogados_activo"):
+        abort(404)   # site aparte apagado: el único sitio de abogados es tramitafacilrd.com/abogados
     if not _en_sitio_abogados(cfg):
         # En el dominio principal: cuando el site aparte ya funciona (config.abogados_activo), /abogados se va allá
         if ruta in ("/abogados", "/abogados.html") and cfg.get("abogados_activo"):
