@@ -83,7 +83,7 @@ def cmd_sitemap(_args):
     sitio = cat["config"]["sitio"].rstrip("/")
     urls = [("/", "1.0"), ("/instituciones", "0.8"), ("/directorio", "0.7"), ("/diaspora", "0.8"),
             ("/servicios", "0.9"), ("/casos", "0.8"), ("/calculadora", "0.8"), ("/preguntas", "0.7"), ("/rastreo", "0.5"),
-            ("/nosotros", "0.7"), ("/datos-legales", "0.7"), ("/terminos", "0.3"), ("/privacidad", "0.3")]
+            ("/nosotros", "0.7"), ("/datos-legales", "0.7")]
     urls += [(f"/diaspora/{c}", "0.7") for c in ("nueva-york", "madrid", "miami", "boston", "barcelona")]
     from app import GUIAS
     urls += [("/guias", "0.8")] + [(f"/guias/{g}", "0.8") for g in GUIAS]
