@@ -107,14 +107,15 @@ def cmd_sitemap(_args):
 
 # Enlaces a los CSS y JS propios: /assets/css/x.css o /assets/js/x.js, con o sin ?v=...
 _ENLACE_ASSET = re.compile(r"(/assets/(?:css|js)/[A-Za-z0-9_./-]+\.(?:css|js))(\?v=[A-Za-z0-9]*)?")
-# data.js lo sirve app.py con su propia frescura (1 minuto + ETag) y cambia en cada build: no lleva huella
-_SIN_VERSION = {"assets/js/data.js"}
+# data.js lleva huella como los demás: sin ella, una ?v= vieja en las páginas deja al navegador
+# con un bundle cacheado (immutable) sin las claves nuevas y se ven claves crudas (cnf.docs.r).
+_SIN_VERSION = set()
 
 
 def _archivos_con_enlaces() -> list:
     """Los archivos que enlazan a CSS/JS: las páginas .html de la raíz y los scripts que cargan otros scripts."""
     base = calculos.BASE_DIR
-    js = [f for f in sorted((base / "assets" / "js").glob("*.js")) if f.relative_to(base).as_posix() not in _SIN_VERSION]
+    js = [f for f in sorted((base / "assets" / "js").glob("*.js")) if f.relative_to(base).as_posix() != "assets/js/data.js"]
     return sorted(base.glob("*.html")) + js
 
 
