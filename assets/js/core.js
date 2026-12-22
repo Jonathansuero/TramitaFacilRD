@@ -93,12 +93,15 @@
 
     /** Aplica data-i18n, data-i18n-html, data-i18n-ph, data-i18n-aria, data-i18n-title al DOM. */
     function applyI18n(root = document) {
-        $$('[data-i18n]', root).forEach(el => el.textContent = t(el.dataset.i18n));
-        $$('[data-i18n-html]', root).forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
-        $$('[data-i18n-ph]', root).forEach(el => el.placeholder = t(el.dataset.i18nPh));
-        $$('[data-i18n-aria]', root).forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
-        $$('[data-i18n-title]', root).forEach(el => el.title = t(el.dataset.i18nTitle));
-        $$('[data-i18n-alt]', root).forEach(el => el.alt = t(el.dataset.i18nAlt));
+        // Si una clave falta en data.js (bundle sin regenerar), se deja el texto en español
+        // que ya trae el HTML: nunca se muestra la clave cruda (p. ej. «ab.antes.h2»).
+        const txt = (key, actual) => I18N.ui[key] ? t(key) : actual;
+        $$('[data-i18n]', root).forEach(el => el.textContent = txt(el.dataset.i18n, el.textContent));
+        $$('[data-i18n-html]', root).forEach(el => el.innerHTML = txt(el.dataset.i18nHtml, el.innerHTML));
+        $$('[data-i18n-ph]', root).forEach(el => el.placeholder = txt(el.dataset.i18nPh, el.placeholder));
+        $$('[data-i18n-aria]', root).forEach(el => el.setAttribute('aria-label', txt(el.dataset.i18nAria, el.getAttribute('aria-label') || '')));
+        $$('[data-i18n-title]', root).forEach(el => el.title = txt(el.dataset.i18nTitle, el.title));
+        $$('[data-i18n-alt]', root).forEach(el => el.alt = txt(el.dataset.i18nAlt, el.alt));
         document.documentElement.lang = state.lang;
         const mt = I18N.ui['meta.' + PAGE + '.title'];
         if (mt) document.title = t('meta.' + PAGE + '.title');

@@ -324,3 +324,32 @@ def test_un_solo_sitio_de_abogados_en_el_dominio_principal(client, monkeypatch):
     assert f'<link rel="canonical" href="{PRINCIPAL}/abogados">' in h
     assert f"https://{SUB}" not in h
     assert f"({PRINCIPAL}/abogados)" in client.get("/llms.txt").get_data(as_text=True)
+
+
+def test_el_bundle_servido_trae_todas_las_claves_de_la_pagina():
+    """data.js es lo que lee el navegador: si no se regenera tras tocar i18n.json,
+    la página muestra las claves crudas (ab.antes.h2, ab.q7…). Pasó en producción
+    el 2026-12-22 porque el despliegue no corre `manage.py build`."""
+    bundle = (RAIZ / "assets" / "js" / "data.js").read_text(encoding="utf-8")
+    datos = json.loads(bundle.split("window.TF_DATA = ", 1)[1].rstrip().rstrip(";"))
+    ui = datos["i18n"]["ui"]
+    usadas = set(re.findall(r'data-i18n(?:-aria|-html)?="(ab\.[\w.]+)"', HTML))
+    assert usadas, "la página debería usar claves ab.*"
+    assert not (usadas - set(ui)), f"claves sin regenerar en data.js: {sorted(usadas - set(ui))}"
+    # y el bundle va al día con i18n.json en las claves de abogados
+    for k in usadas:
+        assert ui[k] == UI[k], k
+
+
+def test_huellas_de_abogados_css_y_core_js_al_dia():
+    """Los CSS/JS con ?v= se cachean un año: si la huella no cambia con el archivo,
+    el navegador sigue sirviendo la versión vieja (la tarjeta crema tras el PR #64)."""
+    import hashlib
+    for ruta in ("assets/css/abogados.css", "assets/js/core.js"):
+        huella = hashlib.sha256((RAIZ / ruta).read_bytes()).hexdigest()[:8]
+        assert f"/{ruta}?v={huella}" in HTML, f"{ruta}: huella {huella} no está en abogados.html"
+
+
+def test_sin_clave_en_el_bundle_se_deja_el_espanol_del_html():
+    core = (RAIZ / "assets" / "js" / "core.js").read_text(encoding="utf-8")
+    assert "I18N.ui[key] ? t(key) : actual" in core
