@@ -263,3 +263,31 @@ def test_core_corrige_los_enlaces_en_el_site_aparte():
     assert "const ABOGADOS_URL = EN_SITIO_ABOGADOS ? '/' :" in core                    # «Abogados» vuelve a la portada de este site
     assert "function enlacesAlPrincipal()" in core and "a.dataset.i18n === 'nav.abogados'" in core
     assert "new MutationObserver(enlacesAlPrincipal)" in core                          # también los enlaces que se dibujan después (país, idioma)
+
+
+# ---------------------------------------------------------------- mejoras SEO/GEO (sin activar el subdominio)
+def test_las_preguntas_van_tambien_para_google_y_la_pagina_en_llms(client):
+    h = client.get("/abogados").get_data(as_text=True)
+    assert '"@type": "FAQPage"' in h
+    # las 10 preguntas visibles (clase serv-faq) son las que salen en los datos estructurados
+    assert HTML.count('<details class="serv-faq">') == 10
+    for pregunta in ("¿TramitaFácil RD es un despacho de abogados?",
+                     "¿Puedo divorciarme en RD si vivo en Estados Unidos o España?",
+                     "¿Cómo sé que el abogado está colegiado?"):
+        assert pregunta in h
+    llms = client.get("/llms.txt").get_data(as_text=True)
+    assert "[Abogado en República Dominicana desde el exterior](https://tramitafacilrd.com/abogados)" in llms
+    assert "no un despacho" in llms.split("/abogados)")[1].split("\n")[0]
+
+
+def test_whatsapp_funciona_sin_javascript():
+    assert "https://wa.me/" not in HTML   # sin JavaScript el botón ya lleva al número oficial con su mensaje
+    assert HTML.count("https://api.whatsapp.com/send?phone=18492431206&text=") >= 3
+
+
+def test_enlaces_internos_estaticos_hacia_abogados():
+    for archivo in ("guia-poder-notarial-desde-el-exterior.html", "guia-error-en-acta-de-nacimiento.html",
+                    "guia-ipi-propiedad-desde-el-exterior.html", "poder-notarial-dominicano-desde-el-exterior.html"):
+        assert '<a href="/abogados">' in (RAIZ / archivo).read_text(encoding="utf-8"), archivo
+    # y desde /abogados, a la guía del poder (con data-main para el site aparte)
+    assert '<a data-main href="/guias/poder-notarial-desde-el-exterior"' in HTML

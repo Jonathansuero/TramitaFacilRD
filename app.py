@@ -4078,8 +4078,8 @@ def pagina(nombre: str, sid: str = ""):
         if nombre in ("nosotros", "datos-legales"):   # las páginas sobre la empresa: aquí va su ficha completa (con el RNC)
             pagina_ld["about"] = {"@id": sitio + "/#organizacion"}
             grafo_pag.append(_org_completa(cat["config"], sitio))
-        if nombre in LANDINGS:   # las preguntas escritas en la página, también para Google
-            preguntas = re.findall(r'<details class="serv-faq"><summary>(.*?)</summary><p>(.*?)</p></details>', html, re.S)
+        if nombre in LANDINGS or nombre == "abogados":   # las preguntas escritas en la página, también para Google
+            preguntas = re.findall(r'<details class="serv-faq"><summary[^>]*>(.*?)</summary><p[^>]*>(.*?)</p></details>', html, re.S)
             if preguntas:
                 limpio = lambda x: html_lib.unescape(re.sub(r"<[^>]+>", "", x)).strip()
                 grafo_pag.append({"@type": "FAQPage", "mainEntity": [
@@ -4373,6 +4373,7 @@ def llms_txt():
         "",
         "## Páginas principales",
         f"- [Todos los trámites]({sitio}/servicios)",
+        f"- [Abogado en República Dominicana desde el exterior]({sitio}/abogados): para quien busca un abogado en RD viviendo en RD, Estados Unidos, España o Europa (divorcio, herencia, pensión, inmuebles). TramitaFácil RD es una gestoría, no un despacho: orienta, gestiona los documentos y coordina con un abogado aliado, que ejerce la representación legal. Cotización por WhatsApp antes de empezar, en RD$, US$ o €; sin promesa de resultado ni de plazo.",
         f"- [Guía para la diáspora]({sitio}/diaspora)",
         f"- [Preguntas frecuentes]({sitio}/preguntas)",
         f"- [Instituciones donde gestionamos]({sitio}/instituciones)",
