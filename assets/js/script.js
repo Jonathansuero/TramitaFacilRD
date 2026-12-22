@@ -400,6 +400,20 @@
         loadChecklist(ui.checklistKey);
     }
 
+
+    // Acordeón de confianza: botones reales, paneles cerrados por defecto.
+    function initConfianza() {
+        $$('.cnf-ac-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const panel = $(btn.getAttribute('aria-controls'));
+                if (!panel) return;
+                const open = btn.getAttribute('aria-expanded') !== 'true';
+                btn.setAttribute('aria-expanded', String(open));
+                panel.hidden = !open;
+            });
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         ui.checklistKey = PAISES[state.pais].destacados.find(k => D.checklists[k]) || Object.keys(D.checklists)[0];
         TF.cotizador.mount('cotizadorApp', { onSolicitar: k => irASolicitud(k), formSelect: 'fServicio' });
@@ -407,7 +421,7 @@
         // enlace con varios trámites: /?cesta=a,b&express=1&pais=us#solicitar
         const cesta = new URLSearchParams(location.search).get('cesta');
         if (cesta) { const o = TF.leerEnlace(); if (o) TF.cotizador.fijar(o); TF.cotizador.cargarCesta(cesta.split(',')); if (location.hash === '#cotizador') setTimeout(() => goTo('cotizador'), 300); }
-        initPresencia(); initMapaDiferido(); initMundo(); initQuiz(); initSolicitud(); initDelegacion();
+        initConfianza(); initPresencia(); initMapaDiferido(); initMundo(); initQuiz(); initSolicitud(); initDelegacion();
         $('checklistTabs').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) loadChecklist(b.dataset.key); });
         renderTodo(false);
 
