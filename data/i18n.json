@@ -4702,6 +4702,10 @@
         "pension_antiguedad_dgjp": [
           "Length-of-Service Pension (DGJP)",
           "We help you apply to the DGJP for your length-of-service pension as a state employee, even if you live outside the DR."
+        ],
+        "acta_divorcio": [
+          "Dominican Divorce Certificate (JCE)",
+          "Dominican divorce certificate (JCE record, single format), ready to apostille and sent wherever you are."
         ]
       },
       "checklists": {
@@ -5723,6 +5727,10 @@
         "pension_antiguedad_dgjp": [
           "Pension pour ancienneté de service (DGJP)",
           "Nous vous aidons à demander à la DGJP votre pension pour ancienneté en tant qu'agent de l'État, même si vous vivez hors de la RD."
+        ],
+        "acta_divorcio": [
+          "Acte de divorce dominicain (JCE)",
+          "Certificat de divorce dominicain (acte de la JCE, au format unique), prêt à apostiller et envoyé où que vous soyez."
         ]
       },
       "checklists": {

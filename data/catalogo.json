@@ -5935,6 +5935,66 @@
         "apostilla_documentos"
       ]
     },
+    "acta_divorcio": {
+      "title": "Acta de Divorcio Dominicana (JCE)",
+      "slug": "acta-de-divorcio",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legales",
+      "paises": [
+        "us",
+        "es",
+        "rd",
+        "mundo"
+      ],
+      "desc": "Certificación de divorcio dominicana (acta de la JCE, en formato único), lista para apostillar y enviada a donde estés.",
+      "incluye": [
+        "Pago de la tasa de la JCE",
+        "Solicitud y retiro del acta en la oficialía",
+        "Te enviamos el documento en PDF o escaneado",
+        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
+        "Te orientamos sobre si el país donde lo usarás exige apostilla",
+        "Revisamos que los datos de los dos excónyuges estén correctos antes de solicitarla",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+      ],
+      "inst": [
+        "jce"
+      ],
+      "seo_titulo": "Acta de divorcio dominicana desde el exterior",
+      "seo": "¿Necesitas tu certificación de divorcio dominicana de la JCE desde el exterior? La tramitamos sin que viajes y te la enviamos. Cotiza gratis.",
+      "intro": "El acta de divorcio deja constancia en el registro civil dominicano de que el matrimonio terminó. Se pide para volver a casarte, para peticiones familiares y residencias en otro país, y para trámites en los que debes probar tu estado civil. Desde el exterior suele atrasarse, porque la oficialía donde quedó registrada queda en RD.",
+      "como": [
+        "Nos das los nombres completos de los dos excónyuges y, si los tienes, la fecha del divorcio y la oficialía o el tribunal donde se registró.",
+        "La pedimos en la JCE y la retiramos cuando está lista, en el formato único vigente desde julio de 2025.",
+        "Si la vas a usar fuera del país, la apostillamos antes de enviártela (la apostilla se cotiza aparte)."
+      ],
+      "entrega": "Te llega el acta escaneada en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "faq": [
+        {
+          "q": "¿Es lo mismo que la sentencia de divorcio?",
+          "a": "No. La sentencia es la decisión del tribunal; el acta es el documento de la JCE que deja constancia del divorcio en el registro civil. Según el trámite te piden una, la otra o las dos: confirma cuál necesitas con quien te la exige."
+        },
+        {
+          "q": "¿Y si no recuerdo en qué oficialía se registró?",
+          "a": "Dinos la fecha aproximada del divorcio, la ciudad y los nombres de los dos. Con eso podemos ubicar el registro; si no aparece, te explicamos qué otras vías hay."
+        },
+        {
+          "q": "¿Y si me divorcié en otro país?",
+          "a": "Un divorcio dictado fuera no consta en el registro dominicano automáticamente: normalmente hay que reconocer la sentencia en RD (exequátur) para que se pueda usar aquí. Cuéntanos tu caso y te decimos por dónde empezar."
+        },
+        {
+          "q": "¿Cuánto tarda en salir?",
+          "a": "Depende de la oficialía donde se registró el divorcio y de cómo esté ese registro. No prometemos un plazo exacto, pero te avisamos por WhatsApp en cada paso."
+        }
+      ],
+      "relacionados": [
+        "acta_matrimonio",
+        "apostilla_documentos",
+        "exequatur_sentencia_extranjera"
+      ]
+    },
     "declaracion_tardia_nacimiento": {
       "title": "Declaración de Nacimiento Fuera de Plazo (JCE)",
       "slug": "declaracion-tardia-de-nacimiento",
