@@ -27,6 +27,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
+<style>
+.guia-acc-btn{display:flex;align-items:center;gap:.6rem;width:100%;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:4px;border-radius:.5rem}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:2rem;height:2rem;border-radius:99px;border:1px solid #e2e8f0;background:#eff6ff;color:#002D62;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;line-height:1}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{background:#002D62;color:#fff;transform:rotate(45deg)}
+.guia-acc-btn h2{flex:1;min-width:0}
+.guia-acc-panel{margin-top:1rem}
+.guia-acc-panel[hidden]{display:none}
+article.legal-card{scroll-margin-top:6rem}
+</style>
 </head>
 
 <body data-page="guia-acta-de-nacimiento-desde-el-exterior" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
@@ -220,5 +230,79 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/assets/js/core.js?v=9ac6337c" defer></script>
 <script src="/assets/js/legal.js?v=57c20acf" defer></script>
 <script>(function(){var t="En resumen: tu acta desde el exterior sin viajar";function aplicar(){var b=document.getElementById('tfChatBtn');if(!b)return false;var s=b.querySelector('.tfc-btn-txt');if(s&&s.textContent!==t){s.textContent=t;b.setAttribute('aria-label',t);}if(s&&!s.dataset.tfGuia){s.dataset.tfGuia='1';new MutationObserver(aplicar).observe(s,{characterData:true,childList:true,subtree:true});}return true;}if(!aplicar()){var o=new MutationObserver(function(){if(aplicar())o.disconnect();});o.observe(document.body,{childList:true});}})();</script>
+<script>
+(function(){
+var cards=[];
+document.querySelectorAll('article[id^="s"].legal-card').forEach(function(card){
+  var head=card.querySelector(':scope > .legal-head');
+  if(head&&head.querySelector('h2'))cards.push({card:card,head:head});
+});
+if(!cards.length){
+  document.querySelectorAll('div.texto-legal').forEach(function(card,i){
+    var h2=card.querySelector(':scope > h2');
+    if(!h2||card.querySelector('.resumen-guia'))return;
+    if(!card.id)card.id='sec-'+(cards.length+1);
+    cards.push({card:card,head:h2});
+  });
+}
+if(!cards.length)return;
+var items=cards.map(function(entry,i){
+  var card=entry.card,head=entry.head;
+  var panel=document.createElement('div');
+  panel.className='guia-acc-panel';
+  panel.id=card.id+'-panel';
+  panel.setAttribute('role','region');
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='guia-acc-btn';
+  btn.id=card.id+'-btn';
+  btn.setAttribute('aria-controls',panel.id);
+  btn.setAttribute('aria-expanded','false');
+  while(head.firstChild)btn.appendChild(head.firstChild);
+  var ico=document.createElement('span');
+  ico.className='guia-acc-ico';
+  ico.setAttribute('aria-hidden','true');
+  ico.textContent='+';
+  btn.appendChild(ico);
+  head.appendChild(btn);
+  var node=head.nextSibling;
+  while(node){var next=node.nextSibling;panel.appendChild(node);node=next;}
+  card.appendChild(panel);
+  panel.setAttribute('aria-labelledby',btn.id);
+  return {card:card,btn:btn,panel:panel};
+});
+function abrir(item,desplazar){
+  items.forEach(function(it){
+    var open=it===item;
+    it.btn.setAttribute('aria-expanded',open?'true':'false');
+    it.panel.hidden=!open;
+  });
+  document.querySelectorAll('a[data-sec]').forEach(function(a){
+    if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  });
+  if(desplazar)item.card.scrollIntoView({block:'start',behavior:'auto'});
+}
+items.forEach(function(item){
+  item.btn.addEventListener('click',function(){
+    if(item.btn.getAttribute('aria-expanded')==='true'){
+      item.btn.setAttribute('aria-expanded','false');
+      item.panel.hidden=true;
+    }else abrir(item,false);
+  });
+});
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[data-sec]'):null;
+  if(!a)return;
+  var item=items.filter(function(it){return it.card.id===a.getAttribute('data-sec');})[0];
+  if(!item)return;
+  e.preventDefault();e.stopPropagation();
+  abrir(item,true);
+  if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
+},true);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
+abrir(inicial,false);
+})();
+</script>
 </body>
 </html>
