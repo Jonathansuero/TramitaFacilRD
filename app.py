@@ -97,7 +97,10 @@ from flask import Flask, Response, abort, g, has_app_context, jsonify, redirect,
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 from werkzeug.security import check_password_hash, generate_password_hash
 
+import base64
+
 import avisos
+from og_imagenes import OG_IMAGENES
 import push
 import calculos
 import cotizacion_pdf
@@ -3895,11 +3898,16 @@ def _directorio_ficha(slug: str):
     <meta property="og:title" content="{_atr(og_titulo)}">
     <meta property="og:description" content="{_atr(desc)}">
     <meta property="og:image" content="{imagen}">
+    <meta property="og:image:secure_url" content="{imagen}">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="TramitaFácil RD · Todos tus trámites en un solo lugar">
+    <meta property="og:image:alt" content="{_atr(og_titulo)}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{_atr(og_titulo)}">
+    <meta name="twitter:description" content="{_atr(desc)}">
     <meta name="twitter:image" content="{imagen}">
+    <meta name="twitter:image:alt" content="{_atr(og_titulo)}">
     <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/")}</script>"""
     html = _leer_html("directorio-tramite")
     html = html.replace("@@TITULO@@", _atr(titulo), 1).replace("@@DESC@@", _atr(desc), 1)
@@ -3955,11 +3963,44 @@ def _vista_previa(url: str, titulo: str, desc: str, imagen: str, alt: str) -> st
     <meta property="og:title" content="{_atr(titulo)}">
     <meta property="og:description" content="{_atr(desc)}">
     <meta property="og:image" content="{_atr(imagen)}">
+    <meta property="og:image:secure_url" content="{_atr(imagen)}">
+    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "jpeg"}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{_atr(alt)}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{_atr(imagen)}">"""
+    <meta name="twitter:title" content="{_atr(titulo)}">
+    <meta name="twitter:description" content="{_atr(desc)}">
+    <meta name="twitter:image" content="{_atr(imagen)}">
+    <meta name="twitter:image:alt" content="{_atr(alt)}">"""
+
+
+# Tarjeta de vista previa propia por página (og_imagenes.py): al pegar el enlace en WhatsApp
+# se ve de qué trata esa página, no la imagen genérica. Servicios y guías ya traen su foto.
+OG_PAGINAS = {
+    "servicios": "servicios", "casos": "casos", "nosotros": "nosotros", "preguntas": "preguntas",
+    "guias": "guias", "diaspora": "diaspora", "instituciones": "instituciones",
+    "directorio": "directorio", "calculadora": "calculadora", "rastreo": "rastreo",
+    "datos-legales": "datos-legales",
+    "acta-de-nacimiento-dominicana-desde-espana": "acta-espana",
+    "acta-de-nacimiento-dominicana-desde-estados-unidos": "acta-estados-unidos",
+    "apostilla-documentos-dominicanos-desde-espana": "apostilla-espana",
+    "apostilla-documentos-dominicanos-desde-estados-unidos": "apostilla-estados-unidos",
+    "poder-notarial-dominicano-desde-el-exterior": "poder-exterior",
+    "en-dominican-birth-certificate": "en-birth-certificate",
+    "en-dominican-documents-apostille": "en-apostille",
+    "en-dominican-power-of-attorney": "en-power-of-attorney",
+}
+
+
+@app.get("/og/<slug>.jpg")
+def og_imagen(slug: str):
+    """Sirve la tarjeta Open Graph 1200x630 de una página (JPEG guardado en og_imagenes.py)."""
+    datos = OG_IMAGENES.get(slug)
+    if not datos:
+        abort(404)
+    return Response(base64.b64decode(datos), mimetype="image/jpeg",
+                    headers={"Cache-Control": "public, max-age=604800, immutable"})
 
 
 def pagina(nombre: str, sid: str = ""):
@@ -4024,6 +4065,9 @@ def pagina(nombre: str, sid: str = ""):
         html = _abogados_pagina(html, cat, principal if aparte else "")
     url = sitio + ruta
     imagen = f"{sitio}/assets/img/og-abogados.png" if nombre == "abogados" else f"{sitio}/assets/img/og-tramitafacil.png"
+    tarjeta = OG_PAGINAS.get(nombre) or (nombre if nombre.startswith("diaspora-") else None)
+    if tarjeta in OG_IMAGENES:
+        imagen = f"{sitio}/og/{tarjeta}.jpg"
     if nombre == "servicio" and serv and serv.get("slug") and \
             (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
         imagen = f'{sitio}/assets/img/servicios/{serv["slug"]}.jpg'
@@ -4040,11 +4084,16 @@ def pagina(nombre: str, sid: str = ""):
     <meta property="og:title" content="{_atr(og_titulo)}">
     <meta property="og:description" content="{_atr(desc)}">
     <meta property="og:image" content="{imagen}">
+    <meta property="og:image:secure_url" content="{imagen}">
+    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "jpeg"}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="TramitaFácil RD · Todos tus trámites en un solo lugar">
+    <meta property="og:image:alt" content="{_atr(og_titulo)}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{imagen}">"""
+    <meta name="twitter:title" content="{_atr(og_titulo)}">
+    <meta name="twitter:description" content="{_atr(desc)}">
+    <meta name="twitter:image" content="{imagen}">
+    <meta name="twitter:image:alt" content="{_atr(og_titulo)}">"""
     if nombre in LANDINGS:
         # hreflang ES/EN: Google sirve cada versión a quien busca en ese idioma
         for lang, alt in LANDINGS[nombre][2].items():
