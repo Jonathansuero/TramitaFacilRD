@@ -80,6 +80,7 @@ import html as html_lib
 import json
 import os
 import re
+import unicodedata
 import secrets
 import smtplib
 import sqlite3
@@ -101,6 +102,7 @@ import base64
 
 import avisos
 from og_imagenes import OG_IMAGENES
+from og_tramites import OG_EXTRA, OG_SECTORES, OG_TRAMITES
 import push
 import calculos
 import cotizacion_pdf
@@ -3888,7 +3890,8 @@ def _directorio_ficha(slug: str):
              {"@type": "BreadcrumbList", "itemListElement": migas},
              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     og_titulo = titulo if "TramitaFácil RD" in titulo else f"{titulo} | TramitaFácil RD"
-    imagen = f"{sitio}/assets/img/og-tramitafacil.png"
+    sector_slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", f.get("s", "")).encode("ascii", "ignore").decode().lower()).strip("-")
+    imagen = f"{sitio}/og/sector-{sector_slug}.jpg" if sector_slug in OG_SECTORES else f"{sitio}/assets/img/og-tramitafacil.png"
     etiquetas = f"""
     <link rel="canonical" href="{_atr(url)}">
     <meta property="og:site_name" content="TramitaFácil RD">
@@ -3899,7 +3902,7 @@ def _directorio_ficha(slug: str):
     <meta property="og:description" content="{_atr(desc)}">
     <meta property="og:image" content="{imagen}">
     <meta property="og:image:secure_url" content="{imagen}">
-    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "jpeg"}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{_atr(og_titulo)}">
@@ -3947,7 +3950,10 @@ def _datos_legales_pagina(html: str, cfg: dict) -> str:
 
 
 def _imagen_servicio(serv: dict | None, sitio: str) -> str:
-    """Foto del trámite para la vista previa al compartir; si no tiene, la imagen general de la marca."""
+    """Tarjeta del trámite para compartir: foto alusiva a su familia de trámite con su
+    nombre (og_tramites.py); si no tiene, su foto y, en último caso, la imagen de marca."""
+    if serv and serv.get("slug") in OG_TRAMITES:
+        return f'{sitio}/og/servicio-{serv["slug"]}.jpg'
     if serv and serv.get("slug") and (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
         return f'{sitio}/assets/img/servicios/{serv["slug"]}.jpg'
     return f"{sitio}/assets/img/og-tramitafacil.png"
@@ -3997,6 +4003,12 @@ OG_PAGINAS = {
 def og_imagen(slug: str):
     """Sirve la tarjeta Open Graph 1200x630 de una página (JPEG guardado en og_imagenes.py)."""
     datos = OG_IMAGENES.get(slug)
+    if not datos and slug.startswith("servicio-"):
+        datos = OG_TRAMITES.get(slug[len("servicio-"):])
+    if not datos and slug.startswith("sector-"):
+        datos = OG_SECTORES.get(slug[len("sector-"):])
+    if not datos:
+        datos = OG_EXTRA.get(slug)
     if not datos:
         abort(404)
     return Response(base64.b64decode(datos), mimetype="image/jpeg",
@@ -4068,9 +4080,10 @@ def pagina(nombre: str, sid: str = ""):
     tarjeta = OG_PAGINAS.get(nombre) or (nombre if nombre.startswith("diaspora-") else None)
     if tarjeta in OG_IMAGENES:
         imagen = f"{sitio}/og/{tarjeta}.jpg"
-    if nombre == "servicio" and serv and serv.get("slug") and \
-            (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
-        imagen = f'{sitio}/assets/img/servicios/{serv["slug"]}.jpg'
+    if nombre == "servicio" and serv:
+        imagen = _imagen_servicio(serv, sitio)
+    if nombre in OG_EXTRA:
+        imagen = f"{sitio}/og/{nombre}.jpg"
     if nombre.startswith("guia-") and (BASE_DIR / "assets" / "img" / "guias" / f'{nombre[len("guia-"):]}.jpg').exists():
         imagen = f'{sitio}/assets/img/guias/{nombre[len("guia-"):]}.jpg'
     # Al compartir el enlace (WhatsApp, Facebook) sí se ve la marca, aunque el título de Google no la lleve
