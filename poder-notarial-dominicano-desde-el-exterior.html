@@ -28,14 +28,39 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <style>
-.guia-acc-btn{display:flex;align-items:center;gap:.6rem;width:100%;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:4px;border-radius:.5rem}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:2rem;height:2rem;border-radius:99px;border:1px solid #e2e8f0;background:#eff6ff;color:#002D62;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;line-height:1}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{background:#002D62;color:#fff;transform:rotate(45deg)}
-.guia-acc-btn h2{flex:1;min-width:0}
-.guia-acc-panel{margin-top:1rem}
+/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+.legal-wrap{grid-template-columns:minmax(0,1fr)!important}
+.legal-list{width:100%;gap:.65rem}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
+.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.guia-acc-card .legal-head{margin:0}
+.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn:hover{background:#f8fafc}
+.guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
+.guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
+.guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
+.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
+.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
+.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
+.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
 .guia-acc-panel[hidden]{display:none}
 article.legal-card{scroll-margin-top:6rem}
+@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+/* Trámites a cotizar al final */
+.tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
+.tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
+.tc-lista{display:grid;gap:.55rem}
+@media(min-width:640px){.tc-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc-item{display:flex;align-items:center;gap:.75rem;padding:.8rem .95rem;border:1px solid #e2e8f0;border-radius:.9rem;background:#f8fafc}
+.tc-item:hover{border-color:#93c5fd;background:#eff6ff}
+.tc-info{flex:1;min-width:0}
+.tc-info a{font-size:.9rem;font-weight:700;color:#002D62;text-decoration:none;line-height:1.35;display:block}
+.tc-precio{display:block;margin-top:.15rem;font-size:.82rem;font-weight:700;color:#16a34a}
+.tc-wa{flex-shrink:0;background:#25d366;color:#fff;font-size:.8rem;font-weight:800;padding:.5rem .8rem;border-radius:99px;text-decoration:none;white-space:nowrap}
+.tc-nota{margin:.8rem 0 0;font-size:.85rem;color:#64748b;line-height:1.55}
 </style>
 </head>
 <body data-page="poder-notarial-dominicano-desde-el-exterior" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
@@ -56,7 +81,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="-mt-12 pb-16 relative z-10"><div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
         
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2>Qué necesitamos de ti</h2>
+            <h2><span class="guia-emoji" aria-hidden="true">📄</span> Qué necesitamos de ti</h2>
 <ul>
 <li>Qué necesitas autorizar y a quién: vender, comprar, cobrar, firmar o representarte ante una institución.</li>
 <li>Nombre completo y cédula de tu apoderado en RD (cualquier persona mayor de edad de tu confianza).</li>
@@ -65,11 +90,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>Las dos vías de firma, paso a paso y con los errores que cuestan un viaje, están en la <a href="/guias/poder-notarial-desde-el-exterior">guía del poder notarial desde el exterior</a>.</p>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2>Preguntas frecuentes</h2>
+            <h2><span class="guia-emoji" aria-hidden="true">❓</span> Preguntas frecuentes</h2>
 <div><details class="serv-faq"><summary>¿Lo firmo en el consulado o ante un notario?</summary><p>En el consulado dominicano queda listo para usarse en RD. Ante un notario de tu país hay que apostillarlo después. Elige la vía que te quede más cerca; te damos las instrucciones de ambas.</p></details><details class="serv-faq"><summary>¿A quién puedo poner como apoderado?</summary><p>A cualquier persona mayor de edad de tu confianza que esté en RD. Necesitamos su nombre completo y su cédula.</p></details><details class="serv-faq"><summary>¿Hasta cuándo vale el poder?</summary><p>Hasta que termine la gestión o hasta la fecha que pongamos en el documento. Puedes revocarlo antes si cambias de opinión.</p></details><details class="serv-faq"><summary>¿Sirve para vender una propiedad?</summary><p>Sí, es de los usos más frecuentes. El poder se redacta con los datos exactos del inmueble y de la operación que autorizas.</p></details></div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2>Quién te lo hace, sin letra pequeña</h2>
+            <h2><span class="guia-emoji" aria-hidden="true">🤝</span> Quién te lo hace, sin letra pequeña</h2>
 <p>Somos una <strong>gestoría privada</strong>, no una institución oficial ni parte del Estado dominicano. La tasa oficial la cobra la institución (JCE, MIREX, notaría); nuestros honorarios cubren pedir, retirar, revisar y enviarte el documento, con un asesor dedicado a tu caso.</p>
 <ul>
 <li><strong>Precio cerrado antes de empezar:</strong> ves el total en la cotización, también cotizado en US$ y en €. Pagas una parte al iniciar y el resto al entregar.</li>
@@ -103,7 +128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .resumen-guia .rg-rel{margin:1rem 0 0}
 .resumen-guia .rg-rel>span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#64748b;margin-bottom:.5rem}
 .resumen-guia .rg-rel-links{display:flex;flex-wrap:wrap;gap:.45rem}
-</style><img src="/assets/img/guias/ilustracion-poder.svg" alt="Ilustración de un poder notarial dominicano firmado con pluma y sello" width="960" height="540" loading="lazy" decoding="async" class="w-full rounded-xl border border-slate-200"><div class="resumen-guia"><div class="rg-head"><h2>En resumen</h2></div><dl><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><div><dt>Gastos notariales</dt><dd>RD$1,500</dd></div></div><div class="rg-row rg-destacada"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><div><dt>Con nosotros</dt><dd>Desde RD$ 5,015 todo incluido (gastos notariales, honorarios e ITBIS); también se cotiza en US$ y en €</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 5 9-5 9-5-9z"/><circle cx="12" cy="12" r="1.6"/><path d="M12 13.6V21"/></svg></span><div><dt>Firma</dt><dd>En el consulado dominicano de tu ciudad queda listo para RD; ante notario local hay que apostillarlo después</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></span><div><dt>Entrega</dt><dd>Poder redactado en PDF listo para firmar, con instrucciones y seguimiento</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><dt>Alcance</dt><dd>Es un poder especial: autoriza solo lo que el documento dice</dd></div></div></dl><p class="rg-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Somos una gestoría privada: redactamos el poder con el alcance exacto, te lo mandamos en PDF para revisarlo antes de firmar y seguimos la gestión, con código de seguimiento y WhatsApp 24 horas en el +1 (849) 243-1206.</span></p><div class="acciones-legal"><a class="btn-legal" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20fuera%20de%20RD%20y%20necesito%20un%20poder%20notarial%20especial.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div><div class="rg-rel"><span>Relacionado</span><div class="rg-rel-links"><a class="mini-serv" href="/abogados">Abogado en República Dominicana desde el exterior</a><a class="mini-serv" href="/guias/poder-notarial-desde-el-exterior">Guía del poder notarial desde el exterior</a><a class="mini-serv" href="/servicios/apostilla-de-documentos">Apostilla de documentos (MIREX)</a><a class="mini-serv" href="/diaspora">Guía para la diáspora</a></div></div></div></div>
+</style><img src="/assets/img/guias/ilustracion-poder.svg" alt="Ilustración de un poder notarial dominicano firmado con pluma y sello" width="960" height="540" loading="lazy" decoding="async" class="w-full rounded-xl border border-slate-200"><div class="resumen-guia"><div class="rg-head"><h2>En resumen</h2></div><dl><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><div><dt>Gastos notariales</dt><dd>RD$1,500</dd></div></div><div class="rg-row rg-destacada"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><div><dt>Con nosotros</dt><dd>Desde RD$ 5,015 todo incluido (gastos notariales, honorarios e ITBIS); también se cotiza en US$ y en €</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 5 9-5 9-5-9z"/><circle cx="12" cy="12" r="1.6"/><path d="M12 13.6V21"/></svg></span><div><dt>Firma</dt><dd>En el consulado dominicano de tu ciudad queda listo para RD; ante notario local hay que apostillarlo después</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></span><div><dt>Entrega</dt><dd>Poder redactado en PDF listo para firmar, con instrucciones y seguimiento</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><dt>Alcance</dt><dd>Es un poder especial: autoriza solo lo que el documento dice</dd></div></div></dl><p class="rg-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Somos una gestoría privada: redactamos el poder con el alcance exacto, te lo mandamos en PDF para revisarlo antes de firmar y seguimos la gestión, con código de seguimiento y WhatsApp 24 horas en el +1 (849) 243-1206.</span></p><div class="acciones-legal"><a class="btn-legal" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20fuera%20de%20RD%20y%20necesito%20un%20poder%20notarial%20especial.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div><div class="rg-rel"><span>Relacionado</span><div class="rg-rel-links"><a class="mini-serv" href="/abogados">Abogado en República Dominicana desde el exterior</a><a class="mini-serv" href="/guias/poder-notarial-desde-el-exterior">Guía del poder notarial desde el exterior</a><a class="mini-serv" href="/servicios/apostilla-de-documentos">Apostilla de documentos (MIREX)</a><a class="mini-serv" href="/diaspora">Guía para la diáspora</a></div></div></div><div class="tramites-cotizar"><h3>Trámites que puedes cotizar</h3><div class="tc-lista"><div class="tc-item"><div class="tc-info"><a href="/servicios/poder-notarial-especial">Poderes Notariales Especiales</a><span class="tc-precio">Desde RD$ 5,015 todo incluido</span></div><a class="tc-wa" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20fuera%20de%20RD%20y%20necesito%20un%20poder%20notarial%20especial.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar</a></div><div class="tc-item"><div class="tc-info"><a href="/servicios/apostilla-de-documentos">Apostilla de Documentos (MIREX Cancillería)</a><span class="tc-precio">Desde RD$ 2,974 todo incluido</span></div><a class="tc-wa" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20fuera%20de%20RD%20y%20necesito%20un%20poder%20notarial%20especial.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar</a></div></div><p class="tc-nota">Cotiza sin compromiso: te decimos qué te falta antes de pagar nada. WhatsApp 24 horas en el +1 (849) 243-1206.</p></div></div>
         </div></section>
 </main>
 <div id="tf-footer"></div>
@@ -143,6 +168,8 @@ var items=cards.map(function(entry,i){
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
   ico.textContent='+';
+  card.classList.add('guia-acc-card');
+  card.classList.add('guia-acc-card');
   btn.appendChild(ico);
   head.appendChild(btn);
   var node=head.nextSibling;
@@ -156,6 +183,10 @@ function abrir(item,desplazar){
     var open=it===item;
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
+    it.card.classList.toggle('is-open',open);
+    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.card.classList.toggle('is-open',open);
+    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -168,6 +199,10 @@ items.forEach(function(item){
     if(item.btn.getAttribute('aria-expanded')==='true'){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
+      item.card.classList.remove('is-open');
+      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.card.classList.remove('is-open');
+      item.btn.querySelector('.guia-acc-ico').textContent='+';
     }else abrir(item,false);
   });
 });

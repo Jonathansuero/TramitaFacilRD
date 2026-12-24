@@ -28,14 +28,39 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <style>
-.guia-acc-btn{display:flex;align-items:center;gap:.6rem;width:100%;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:4px;border-radius:.5rem}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:2rem;height:2rem;border-radius:99px;border:1px solid #e2e8f0;background:#eff6ff;color:#002D62;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;line-height:1}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{background:#002D62;color:#fff;transform:rotate(45deg)}
-.guia-acc-btn h2{flex:1;min-width:0}
-.guia-acc-panel{margin-top:1rem}
+/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+.legal-wrap{grid-template-columns:minmax(0,1fr)!important}
+.legal-list{width:100%;gap:.65rem}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
+.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.guia-acc-card .legal-head{margin:0}
+.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn:hover{background:#f8fafc}
+.guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
+.guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
+.guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
+.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
+.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
+.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
+.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
 .guia-acc-panel[hidden]{display:none}
 article.legal-card{scroll-margin-top:6rem}
+@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+/* Trámites a cotizar al final */
+.tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
+.tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
+.tc-lista{display:grid;gap:.55rem}
+@media(min-width:640px){.tc-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc-item{display:flex;align-items:center;gap:.75rem;padding:.8rem .95rem;border:1px solid #e2e8f0;border-radius:.9rem;background:#f8fafc}
+.tc-item:hover{border-color:#93c5fd;background:#eff6ff}
+.tc-info{flex:1;min-width:0}
+.tc-info a{font-size:.9rem;font-weight:700;color:#002D62;text-decoration:none;line-height:1.35;display:block}
+.tc-precio{display:block;margin-top:.15rem;font-size:.82rem;font-weight:700;color:#16a34a}
+.tc-wa{flex-shrink:0;background:#25d366;color:#fff;font-size:.8rem;font-weight:800;padding:.5rem .8rem;border-radius:99px;text-decoration:none;white-space:nowrap}
+.tc-nota{margin:.8rem 0 0;font-size:.85rem;color:#64748b;line-height:1.55}
 </style>
 </head>
 <body data-page="acta-de-nacimiento-dominicana-desde-estados-unidos" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
@@ -56,7 +81,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="-mt-12 pb-16 relative z-10"><div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
         
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2>Qué necesitamos de ti</h2>
+            <h2><span class="guia-emoji" aria-hidden="true">📄</span> Qué necesitamos de ti</h2>
 <ul>
 <li>Nombre completo de la persona del acta y, si los tienes, su cédula o el libro, folio y año. No son obligatorios: con el nombre solemos encontrarla.</li>
 <li>Para qué la vas a usar (pasaporte, visa, matrimonio, proceso migratorio), para decirte si debe ir apostillada o traducida.</li>
@@ -65,11 +90,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>El detalle completo está en la <a href="/guias/acta-de-nacimiento-desde-el-exterior">guía del acta de nacimiento desde el exterior</a>. Si estás en Nueva York, Miami o Boston, mira también <a href="/diaspora/nueva-york">trámites desde Nueva York</a>, <a href="/diaspora/miami">desde Miami</a> y <a href="/diaspora/boston">desde Boston</a>.</p>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2>Preguntas frecuentes</h2>
+            <h2><span class="guia-emoji" aria-hidden="true">❓</span> Preguntas frecuentes</h2>
 <div><details class="serv-faq"><summary>¿Sirve para renovar el pasaporte dominicano en el consulado?</summary><p>Sí, y es de lo que más se pide: el consulado exige el acta actualizada con código QR. Si la tuya es vieja, pide una nueva antes de tu cita.</p></details><details class="serv-faq"><summary>¿La necesito apostillada para usarla en EE.UU.?</summary><p>Depende de quién la pide. Para trámites dominicanos no; ante autoridades estadounidenses, a menudo sí. Dinos el uso y te lo confirmamos antes de cobrarte nada.</p></details><details class="serv-faq"><summary>¿Puedo pedirla sin viajar a República Dominicana?</summary><p>Sí. La solicitamos y retiramos en la JCE por ti y te la enviamos escaneada y, si hace falta, en papel por courier.</p></details><details class="serv-faq"><summary>¿Cuánto tiempo dura vigente el acta?</summary><p>Lo fija la institución que la pide y muchas la exigen reciente. Conviene sacarla cerca de la fecha en que la vas a presentar.</p></details></div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2>Quién te lo hace, sin letra pequeña</h2>
+            <h2><span class="guia-emoji" aria-hidden="true">🤝</span> Quién te lo hace, sin letra pequeña</h2>
 <p>Somos una <strong>gestoría privada</strong>, no una institución oficial ni parte del Estado dominicano. La tasa oficial la cobra la institución (JCE, MIREX, notaría); nuestros honorarios cubren pedir, retirar, revisar y enviarte el documento, con un asesor dedicado a tu caso.</p>
 <ul>
 <li><strong>Precio cerrado antes de empezar:</strong> ves el total en la cotización, también cotizado en US$ y en €. Pagas una parte al iniciar y el resto al entregar.</li>
@@ -103,7 +128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .resumen-guia .rg-rel{margin:1rem 0 0}
 .resumen-guia .rg-rel>span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#64748b;margin-bottom:.5rem}
 .resumen-guia .rg-rel-links{display:flex;flex-wrap:wrap;gap:.45rem}
-</style><img src="/assets/img/guias/ilustracion-acta.svg" alt="Ilustración de un acta de nacimiento dominicana con código QR y sello, lista para enviar a Estados Unidos" width="960" height="540" loading="lazy" decoding="async" class="w-full rounded-xl border border-slate-200"><div class="resumen-guia"><div class="rg-head"><h2>En resumen</h2></div><dl><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2-1.5L15 21l-3-1.5L9 21l-2-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><div><dt>Tasa oficial JCE</dt><dd>RD$600 por acta</dd></div></div><div class="rg-row rg-destacada"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><div><dt>Con nosotros</dt><dd>Desde RD$ 2,478 todo incluido (tasa, honorarios e ITBIS); también se cotiza en US$</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 1 2.5 2.5c0 2-1 3-1 5h-3c0-2-1-3-1-5A2.5 2.5 0 0 1 12 3z"/><path d="M5 21h14M6 17.5h12V21H6z"/></svg></span><div><dt>Apostilla</dt><dd>Puede que la necesites ante una autoridad de EE.UU.; se cotiza aparte y el MIREX toma unos 3 días laborables</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></span><div><dt>Entrega</dt><dd>PDF escaneado por correo o WhatsApp; el original por courier a EE.UU. se cotiza aparte</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><div><dt>Formato</dt><dd>Desde el 1 de julio de 2025, un solo formato con código QR</dd></div></div></dl><p class="rg-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Somos una gestoría privada, no la JCE: la tasa oficial la cobra la JCE y nuestros honorarios cubren pedirla, retirarla, revisarla y enviártela, con código de seguimiento y WhatsApp 24 horas en el +1 (849) 243-1206.</span></p><div class="acciones-legal"><a class="btn-legal" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20en%20Estados%20Unidos%20y%20necesito%20mi%20acta%20de%20nacimiento%20dominicana.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div><div class="rg-rel"><span>Relacionado</span><div class="rg-rel-links"><a class="mini-serv" href="/apostilla-documentos-dominicanos-desde-estados-unidos">Apostilla de documentos dominicanos desde EE.UU.</a><a class="mini-serv" href="/servicios/apostilla-de-documentos">Apostilla de documentos (MIREX)</a><a class="mini-serv" href="/guias/pasaporte-dominicano">Guía del pasaporte dominicano</a><a class="mini-serv" href="/acta-de-nacimiento-dominicana-desde-espana">Acta desde España</a></div></div></div></div>
+</style><img src="/assets/img/guias/ilustracion-acta.svg" alt="Ilustración de un acta de nacimiento dominicana con código QR y sello, lista para enviar a Estados Unidos" width="960" height="540" loading="lazy" decoding="async" class="w-full rounded-xl border border-slate-200"><div class="resumen-guia"><div class="rg-head"><h2>En resumen</h2></div><dl><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2-1.5L15 21l-3-1.5L9 21l-2-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><div><dt>Tasa oficial JCE</dt><dd>RD$600 por acta</dd></div></div><div class="rg-row rg-destacada"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><div><dt>Con nosotros</dt><dd>Desde RD$ 2,478 todo incluido (tasa, honorarios e ITBIS); también se cotiza en US$</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 1 2.5 2.5c0 2-1 3-1 5h-3c0-2-1-3-1-5A2.5 2.5 0 0 1 12 3z"/><path d="M5 21h14M6 17.5h12V21H6z"/></svg></span><div><dt>Apostilla</dt><dd>Puede que la necesites ante una autoridad de EE.UU.; se cotiza aparte y el MIREX toma unos 3 días laborables</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></span><div><dt>Entrega</dt><dd>PDF escaneado por correo o WhatsApp; el original por courier a EE.UU. se cotiza aparte</dd></div></div><div class="rg-row"><span class="rg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><div><dt>Formato</dt><dd>Desde el 1 de julio de 2025, un solo formato con código QR</dd></div></div></dl><p class="rg-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Somos una gestoría privada, no la JCE: la tasa oficial la cobra la JCE y nuestros honorarios cubren pedirla, retirarla, revisarla y enviártela, con código de seguimiento y WhatsApp 24 horas en el +1 (849) 243-1206.</span></p><div class="acciones-legal"><a class="btn-legal" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20en%20Estados%20Unidos%20y%20necesito%20mi%20acta%20de%20nacimiento%20dominicana.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div><div class="rg-rel"><span>Relacionado</span><div class="rg-rel-links"><a class="mini-serv" href="/apostilla-documentos-dominicanos-desde-estados-unidos">Apostilla de documentos dominicanos desde EE.UU.</a><a class="mini-serv" href="/servicios/apostilla-de-documentos">Apostilla de documentos (MIREX)</a><a class="mini-serv" href="/guias/pasaporte-dominicano">Guía del pasaporte dominicano</a><a class="mini-serv" href="/acta-de-nacimiento-dominicana-desde-espana">Acta desde España</a></div></div></div><div class="tramites-cotizar"><h3>Trámites que puedes cotizar</h3><div class="tc-lista"><div class="tc-item"><div class="tc-info"><a href="/servicios/acta-de-nacimiento">Acta de Nacimiento Dominicana (JCE)</a><span class="tc-precio">Desde RD$ 2,478 todo incluido</span></div><a class="tc-wa" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20en%20Estados%20Unidos%20y%20necesito%20mi%20acta%20de%20nacimiento%20dominicana.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar</a></div><div class="tc-item"><div class="tc-info"><a href="/servicios/apostilla-de-documentos">Apostilla de Documentos (MIREX Cancillería)</a><span class="tc-precio">Desde RD$ 2,974 todo incluido</span></div><a class="tc-wa" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20en%20Estados%20Unidos%20y%20necesito%20mi%20acta%20de%20nacimiento%20dominicana.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar</a></div><div class="tc-item"><div class="tc-info"><a href="/servicios/rectificacion-de-actas-jce">Rectificación de Actas de la JCE</a></div><a class="tc-wa" href="https://api.whatsapp.com/send?phone=18492431206&text=Hola%2C%20vivo%20en%20Estados%20Unidos%20y%20necesito%20mi%20acta%20de%20nacimiento%20dominicana.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener">Cotizar</a></div></div><p class="tc-nota">Cotiza sin compromiso: te decimos qué te falta antes de pagar nada. WhatsApp 24 horas en el +1 (849) 243-1206.</p></div></div>
         </div></section>
 </main>
 <div id="tf-footer"></div>
@@ -143,6 +168,8 @@ var items=cards.map(function(entry,i){
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
   ico.textContent='+';
+  card.classList.add('guia-acc-card');
+  card.classList.add('guia-acc-card');
   btn.appendChild(ico);
   head.appendChild(btn);
   var node=head.nextSibling;
@@ -156,6 +183,10 @@ function abrir(item,desplazar){
     var open=it===item;
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
+    it.card.classList.toggle('is-open',open);
+    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.card.classList.toggle('is-open',open);
+    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -168,6 +199,10 @@ items.forEach(function(item){
     if(item.btn.getAttribute('aria-expanded')==='true'){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
+      item.card.classList.remove('is-open');
+      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.card.classList.remove('is-open');
+      item.btn.querySelector('.guia-acc-ico').textContent='+';
     }else abrir(item,false);
   });
 });
