@@ -12,6 +12,28 @@
     const LEIDO = '<svg width="16" height="10" viewBox="0 0 20 12" fill="none" stroke="#2A9DF4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3.5 3.5L11 3M8 9.5L9 10.5 17 2"/></svg>';
     const X = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     const OK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+
+    // Foto real alusiva a cada problema (sin banderas ni texto legible).
+    const FOTOS = {
+        rectificacion_actas_jce: '/assets/img/guias/foto-error.svg',
+        poderes_especiales: '/assets/img/guias/foto-poder.svg',
+        pasaporte_electronico: '/assets/img/guias/foto-pasaporte.svg',
+        visa_ds160: '/assets/img/casos/caso-visa-ds160.svg',
+        apostilla_documentos: '/assets/img/guias/foto-apostilla.svg',
+        estado_juridico_inmueble: '/assets/img/casos/caso-inmueble.svg',
+        permiso_menores: '/assets/img/casos/caso-permiso-menores.svg',
+        traspaso_vehicular: '/assets/img/casos/caso-traspaso-vehicular.svg',
+        registro_empresa_onapi: '/assets/img/casos/caso-empresa-onapi.svg',
+        e_ticket: '/assets/img/casos/caso-eticket.svg',
+        residencia_dominicana: '/assets/img/casos/caso-residencia.svg',
+        renovacion_licencia: '/assets/img/guias/foto-licencia.svg',
+        hipotecas_cargas: '/assets/img/casos/caso-hipoteca.svg',
+        constitucion_empresas: '/assets/img/casos/caso-constitucion-empresa.svg',
+        legalizacion_mescyt: '/assets/img/casos/caso-titulo-mescyt.svg',
+        ipi_impuesto: '/assets/img/guias/foto-ipi.svg',
+        multas_transito: '/assets/img/casos/caso-multas.svg',
+        traduccion_documentos: '/assets/img/casos/caso-traduccion.svg'
+    };
     const reducido = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /** Una burbuja del chat. `nota` es el separador gris («2 semanas después»). */
@@ -39,7 +61,9 @@
     function slide(c, i, total, simple) {
         const s = SERV[c.servicio], tr = tc('servicios', c.servicio), tiempo = TF.tiempo(c.servicio);
         const antes = c.problema.chat || [], despues = c.solucion.chat || [];
+        const foto = FOTOS[c.servicio];
         return `<article class="crs-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${total}" data-i="${i}">
+            ${foto ? `<figure class="crs-img"><img src="${foto}" alt="${esc(tr.title)}" width="1200" height="675" loading="lazy" decoding="async"><figcaption>${esc(tr.title)}</figcaption></figure>` : ''}
             <div class="crs-cuerpo">
                 <div class="crs-chats${antes.length ? '' : ' crs-chats-uno'}">
                     ${antes.length ? `<div class="crs-chat">

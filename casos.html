@@ -27,6 +27,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
+    <style>
+    .crs-img{min-height:0;height:230px;overflow:hidden;border-radius:1.75rem 1.75rem 0 0}
+    .crs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    @media (max-width:860px){.crs-img{height:180px}.crs-img img{position:absolute;height:100%}}
+    </style>
 </head>
 <body data-page="casos" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 <!-- Google Tag Manager (noscript) -->
@@ -59,20 +64,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </section>
 
-    <!-- Qué hacemos, para quién y para qué (mismo bloque que en «Cómo funciona» de la portada) -->
-    <section class="py-14 md:py-16 bg-slate-50 border-y border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-8">
-                <span class="eyebrow bg-red-100 text-domRed" data-i18n="casos.men.eyebrow">En pocas palabras</span>
-                <h2 class="section-title" data-i18n="casos.men.t">Así te ayudamos</h2>
-            </div>
-            <dl class="mensaje-quieto mensaje-quieto-final" aria-label="Qué hacemos, para quién y para qué">
-                <div><dt data-i18n="men.que.l">Qué hacemos</dt><dd data-i18n="men.que.t">Gestionamos tus trámites en República Dominicana: pasaportes, apostillas, actas, poderes y más.</dd></div>
-                <div><dt data-i18n="men.quien.l">Para quién</dt><dd data-i18n="men.quien.t">Para dominicanos que viven en el exterior, y para quienes están en RD y no tienen tiempo de hacer filas.</dd></div>
-                <div><dt data-i18n="men.para.l">Para qué</dt><dd data-i18n="men.para.t">Para que resuelvas sin viajar ni depender de un familiar, con precio claro y seguimiento en línea.</dd></div>
-            </dl>
-        </div>
-    </section>
 
     <section id="inicia" class="py-16 md:py-20 bg-white">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
@@ -109,7 +100,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="tf-footer"></div>
 <script src="/assets/js/data.js?v=5fac535c" defer></script>
 <script src="/assets/js/core.js?v=9ac6337c" defer></script>
-<script src="/assets/js/carrusel.js?v=d158ad38" defer></script>
+<script src="/assets/js/carrusel.js?v=325066c6" defer></script>
 <script src="/assets/js/casos.js?v=dc33197a" defer></script>
 </body>
 </html>
