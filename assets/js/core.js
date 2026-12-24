@@ -447,7 +447,7 @@
         <span class="block text-[10px] text-slate-500 font-medium tracking-widest uppercase -mt-1" data-i18n="brand.sub"></span></div>
     </a>
     <div class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-600">
-      ${NAV.map(n => `<a href="${n.href}" class="nav-link ${n.page === PAGE ? 'nav-active' : ''}" data-i18n="${n.key}"></a>`).join('')}
+      ${NAV.map(n => `<a href="${n.href}" class="nav-link ${n.page === PAGE ? 'nav-active' : ''}"${n.page === PAGE ? ' aria-current="page"' : ''} data-i18n="${n.key}"></a>`).join('')}
     </div>
     <div class="flex items-center gap-2">
       <div class="relative">

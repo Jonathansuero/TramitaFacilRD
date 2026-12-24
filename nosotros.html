@@ -26,7 +26,22 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=6bbff04f">
+    <style>
+    .nos-tabs{max-width:72rem;margin:0 auto;padding:3rem 1.5rem 0}
+    .nos-tab-btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1.2rem 0}
+    .nos-tab-btn{border:1px solid #cbd5e1;background:#fff;color:#002D62;font-weight:800;border-radius:999px;padding:.7rem 1.2rem;min-height:48px;cursor:pointer}
+    .nos-tab-btn[aria-selected="true"]{background:#002D62;color:#fff;border-color:#002D62}
+    .nos-tab-panel{display:grid;grid-template-columns:1.15fr 1fr;gap:1.5rem;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:1.25rem;box-shadow:0 24px 50px -38px rgba(0,45,98,.5)}
+    .nos-tab-panel img{width:100%;height:100%;max-height:360px;object-fit:cover;border-radius:1.1rem;display:block}
+    .nos-tab-panel h3{color:#002D62;font-size:1.4rem;font-weight:800;margin:.2rem 0 .6rem}
+    .nos-tab-panel p{color:#475569;line-height:1.65}
+    .nos-checks{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem;color:#334155;font-weight:600}
+    .nos-checks li::before{content:"✓";color:#059669;font-weight:900;margin-right:.55rem}
+    .dig-pasos li{cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .dig-pasos li.nos-activo{box-shadow:0 0 0 3px rgba(0,45,98,.25);transform:translateY(-3px)}
+    @media (max-width:820px){.nos-tab-panel{grid-template-columns:1fr}.nos-tab-panel img{max-height:240px}}
+    </style>
 </head>
 <body data-page="nosotros" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 <!-- Google Tag Manager (noscript) -->
@@ -51,6 +66,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="dig-btns">
                 <a class="dig-b2" id="digWa" style="background:#25d366;border-color:#25d366;color:#fff" href="https://wa.me/18492431206?text=Hola%2C%20quiero%20que%20me%20tramiten%20un%20documento." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Hablar por WhatsApp</span></a>
                 <a class="dig-b1" href="/servicios"><span>Ver los trámites</span></a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="nos-tabs" aria-label="Conócenos en 30 segundos">
+        <div class="nos-head">
+            <span class="eyebrow bg-red-100 text-domRed">Conócenos</span>
+            <h2 class="section-title">TramitaFácil RD en 30 segundos</h2>
+            <p class="nos-sub">Toca cada pestaña y mira quiénes somos, para quién trabajamos y qué recibes al final.</p>
+        </div>
+        <div class="nos-tab-btns" role="tablist" aria-label="Quiénes somos">
+            <button type="button" class="nos-tab-btn" role="tab" aria-selected="true" data-nos-tab="0">Quiénes somos</button>
+            <button type="button" class="nos-tab-btn" role="tab" aria-selected="false" data-nos-tab="1">Para quién</button>
+            <button type="button" class="nos-tab-btn" role="tab" aria-selected="false" data-nos-tab="2">El resultado</button>
+        </div>
+        <div class="nos-tab-panel" role="tabpanel">
+            <img id="nosTabImg" src="/assets/img/nosotros-equipo.svg" alt="Equipo de TramitaFácil RD trabajando en tu trámite" width="1200" height="675" loading="lazy" decoding="async">
+            <div>
+                <h3 id="nosTabTitle">Una gestoría digital dominicana, con personas reales detrás</h3>
+                <p id="nosTabText">Somos una empresa privada en Santo Domingo. Revisamos tu expediente, gestionamos ante la institución y te avisamos de cada avance por WhatsApp.</p>
+                <ul class="nos-checks" id="nosTabChecks"><li>Precio cerrado antes de empezar</li><li>Seguimiento con tu código en línea</li><li>WhatsApp 24 horas</li></ul>
             </div>
         </div>
     </section>
@@ -130,6 +167,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </section>
 
+    <section class="nos-tabs" style="padding-top:0"><img src="/assets/img/nosotros-entrega.svg" alt="Entrega de tu documento listo" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;max-height:380px;object-fit:cover;border-radius:1.5rem;display:block"></section>
+
     <section class="nos-sec nos-blanco nos-ultima">
         <div class="nos-wrap">
             <div class="nos-head">
@@ -164,7 +203,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 <div id="tf-footer"></div>
 <script src="/assets/js/data.js?v=5fac535c" defer></script>
-<script src="/assets/js/core.js?v=9ac6337c" defer></script>
+<script src="/assets/js/core.js?v=b13e4b36" defer></script>
 <script src="/assets/js/datos-legales.js?v=8f0d9e15" defer></script>
+<script>
+(function(){
+ var datos=[
+  {img:'/assets/img/nosotros-equipo.svg',alt:'Equipo de TramitaFácil RD trabajando en tu trámite',t:'Una gestoría digital dominicana, con personas reales detrás',p:'Somos una empresa privada en Santo Domingo. Revisamos tu expediente, gestionamos ante la institución y te avisamos de cada avance por WhatsApp.',c:['Precio cerrado antes de empezar','Seguimiento con tu código en línea','WhatsApp 24 horas']},
+  {img:'/assets/img/nosotros-cliente.svg',alt:'Dominicano en el exterior resolviendo su trámite desde casa',t:'Para dominicanos en el exterior y para quien no tiene tiempo de filas',p:'Estés en Estados Unidos, España, Italia o aquí en RD, resuelves tu trámite sin viajar ni depender de un familiar.',c:['Sin viajar a República Dominicana','Sin pedir favores a familiares','Atención en tu horario por WhatsApp']},
+  {img:'/assets/img/nosotros-familia.svg',alt:'Familia recibiendo su documento listo en casa',t:'Tu documento listo, sin enredos',p:'Depositamos, damos seguimiento, retiramos y te enviamos el documento donde estés. Si algo no se puede resolver, te lo decimos antes de cobrarte.',c:['Expediente completo y a tiempo','Avisos en cada paso','Entrega donde estés']}
+ ];
+ var btns=document.querySelectorAll('[data-nos-tab]');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+  btns.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');
+  var d=datos[+b.dataset.nosTab],im=document.getElementById('nosTabImg');
+  im.src=d.img;im.alt=d.alt;
+  document.getElementById('nosTabTitle').textContent=d.t;
+  document.getElementById('nosTabText').textContent=d.p;
+  document.getElementById('nosTabChecks').innerHTML=d.c.map(function(x){return '<li>'+x+'</li>'}).join('');
+ })});
+ var pasos=document.querySelectorAll('.dig-pasos li');
+ pasos.forEach(function(li,i){li.setAttribute('tabindex','0');li.setAttribute('role','button');li.setAttribute('aria-label','Paso '+(i+1));
+  function act(){pasos.forEach(function(x){x.classList.remove('nos-activo')});li.classList.add('nos-activo')}
+  li.addEventListener('click',act);li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+ });
+ if(pasos[0])pasos[0].classList.add('nos-activo');
+})();
+</script>
 </body>
 </html>

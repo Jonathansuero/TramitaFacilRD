@@ -1598,3 +1598,20 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .lg-nos { margin-bottom: 0; }
 
 #checklistBar { transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+
+/* Encabezado: jerarquía clara, activo visible, selector y WhatsApp ordenados */
+.site-nav{box-shadow:0 10px 30px -22px rgba(0,45,98,.45)}
+.site-nav .nav-link{padding:.5rem .8rem;border-radius:999px;white-space:nowrap}
+.site-nav .nav-link:hover{background:#eef4ff}
+.site-nav .nav-link::after{left:.8rem;right:.8rem;bottom:.28rem}
+.site-nav .nav-active{background:#e8f1ff;font-weight:800}
+.site-nav #paisBtn{background:#f8fafc;min-height:44px}
+.site-nav #paisBtn:hover{background:#eef4ff}
+.site-nav #navWa{min-height:44px;border-radius:999px;padding-left:1.1rem;padding-right:1.1rem}
+.site-nav #mobileMenuBtn{width:44px;height:44px;border:1px solid #e2e8f0;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.site-nav a:focus-visible,.site-nav button:focus-visible{outline:3px solid rgba(206,17,38,.35);outline-offset:2px}
+@media (max-width:480px){.site-nav #paisBtn{padding-left:.6rem;padding-right:.6rem}.site-nav .h-16{gap:.4rem}}
+.site-nav #paisBtn{white-space:nowrap}
+@media (max-width:1400px){.site-nav .nav-link{padding:.45rem .55rem}.site-nav .nav-link::after{left:.55rem;right:.55rem}}
+@media (min-width:1280px){.site-nav #mobileMenuBtn{display:none}}
+@media (max-width:1400px){.site-nav nav,.site-nav .max-w-7xl{gap:.4rem}.site-nav .hidden.xl\:flex{gap:.35rem}}
