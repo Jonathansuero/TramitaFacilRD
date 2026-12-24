@@ -28,27 +28,36 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <style>
-/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+/* Guías desplegables estilo preguntas frecuentes */
 .legal-wrap{grid-template-columns:minmax(0,1fr)!important}
-.legal-list{width:100%;gap:.65rem}
-.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
-.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.legal-list{width:100%;gap:.9rem;background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;padding:1rem;box-shadow:0 14px 34px -24px rgba(15,23,42,.35)}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1rem!important;border:1px solid #e5e7eb!important;background:#fff;box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+.guia-acc-card.is-open{border-color:#bfdbfe!important;box-shadow:0 10px 24px -16px rgba(0,45,98,.35)}
 .guia-acc-card .legal-head{margin:0}
-.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn{display:flex;align-items:center;gap:.85rem;width:100%;background:#fff;border:0;padding:1rem 1.1rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
 .guia-acc-btn:hover{background:#f8fafc}
 .guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
 .guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
 .guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
-.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
-.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
-.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
-.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
-.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
+.guia-ico{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.guia-ico svg{width:1.25rem;height:1.25rem}
+.guia-txt{flex:1;min-width:0;display:block}
+.guia-acc-btn h2,.guia-tit{display:block;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2,.guia-acc-card.is-open .guia-tit{color:#002D62}
+.guia-sub{display:block;margin-top:.15rem;font-size:.86rem;font-weight:500;line-height:1.45;color:#64748b}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:999px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;color:#64748b;transition:transform .18s ease,background .18s ease}
+.guia-acc-ico svg{width:1.05rem;height:1.05rem}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{transform:rotate(180deg);background:#dbeafe;color:#002D62}
+.guia-acc-panel{padding:.35rem 1.15rem 1.25rem 4.45rem;border-top:1px solid #eef2f7;font-weight:400}
 .guia-acc-panel[hidden]{display:none}
+.guia-acc-panel strong,.guia-acc-panel b{font-weight:400}
+.guia-acc-panel ul{list-style:none;padding-left:0}
+.guia-acc-panel ul li{position:relative;padding-left:1.55rem;margin:.45rem 0}
+.guia-acc-panel ul li::before{content:"";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
 article.legal-card{scroll-margin-top:6rem}
-@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+@media(max-width:639px){.legal-list{padding:.7rem;border-radius:1.1rem}.guia-acc-panel{padding-left:1.15rem}}
+@media(min-width:640px){.guia-acc-btn{padding:1.1rem 1.3rem}.guia-acc-panel{padding-right:1.5rem;padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.guia-acc-ico{transition:none}}
 /* Trámites a cotizar al final */
 .tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
 .tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
@@ -84,88 +93,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="legal-list">
             
 <article id="s1" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📌</span><h2>Lo esencial, en cuatro líneas</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="guia-txt"><h2>Lo que necesitas saber antes de empezar</h2><span class="guia-sub">Lo esencial, en cuatro líneas.</span></span></header>
             <div class="guia-dos">
                 <div>
                     
                     <ul>
-                        <li><strong>Cuesta RD$6,700</strong> la tasa oficial del pasaporte electrónico de 10 años.</li>
-                        <li><strong>Dura 10 años</strong> para adultos y <strong>5 años</strong> para menores de edad.</li>
-                        <li><strong>En el país</strong> pides cita por internet y la libreta sale en 24 a 48 horas.</li>
-                        <li><strong>Desde el exterior</strong> ya se saca en ocho consulados: Nueva York, Nueva Jersey, Boston, Madrid, Barcelona, Sevilla, Roma y Milán.</li>
+                        <li>Cuesta RD$6,700 la tasa oficial del pasaporte electrónico de 10 años.</li>
+                        <li>Dura 10 años para adultos y 5 años para menores de edad.</li>
+                        <li>En el país pides cita por internet y la libreta sale en 24 a 48 horas.</li>
+                        <li>Desde el exterior ya se saca en ocho consulados: Nueva York, Nueva Jersey, Boston, Madrid, Barcelona, Sevilla, Roma y Milán.</li>
                     </ul>
                 </div>
                 
             </div>
-            <p>Tu pasaporte actual <strong>sigue siendo válido</strong> hasta que se venza. No tienes que correr a cambiarlo.</p>
+            <p>Tu pasaporte actual sigue siendo válido hasta que se venza. No tienes que correr a cambiarlo.</p>
         
             </article>
             <article id="s2" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🔄</span><h2>Qué cambió en 2026</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><span class="guia-txt"><h2>Lo nuevo de 2026 que te afecta</h2><span class="guia-sub">Precio, vigencia y dónde se saca ahora.</span></span></header>
             
             <p>El 15 de enero de 2026 la Dirección General de Pasaportes (DGP) abrió las citas del nuevo pasaporte electrónico, y la entrega empezó pocos días después. Es una libreta con un chip que las máquinas de los aeropuertos leen solas, así que los controles migratorios van más rápido.</p>
             <p>Tres cosas cambiaron de golpe:</p>
             <ul>
-                <li><strong>La vigencia subió a 10 años.</strong> El pasaporte anterior duraba seis.</li>
-                <li><strong>El precio subió.</strong> La libreta vieja costaba RD$1,650 y la VIP RD$2,650. La electrónica cuesta RD$6,700.</li>
-                <li><strong>Trae un seguro incluido</strong> de repatriación de restos de hasta US$9,000 si un dominicano fallece en el exterior, sin costo adicional.</li>
+                <li>La vigencia subió a 10 años. El pasaporte anterior duraba seis.</li>
+                <li>El precio subió. La libreta vieja costaba RD$1,650 y la VIP RD$2,650. La electrónica cuesta RD$6,700.</li>
+                <li>Trae un seguro incluido de repatriación de restos de hasta US$9,000 si un dominicano fallece en el exterior, sin costo adicional.</li>
             </ul>
         
             </article>
             <article id="s3" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">💰</span><h2>Cuánto cuesta</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16v-9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></span><span class="guia-txt"><h2>Cuánto vas a pagar en total, sin sorpresas</h2><span class="guia-sub">Tasas y cargos claros antes de empezar.</span></span></header>
             
             <p>La única tarifa que la DGP ha publicado de forma clara es la del pasaporte ordinario:</p>
             <ul>
-                <li><strong>Pasaporte electrónico, adulto, 10 años: RD$6,700.</strong></li>
+                <li>Pasaporte electrónico, adulto, 10 años: RD$6,700.</li>
             </ul>
-            <p>Para las demás situaciones, y esto conviene decirlo con honestidad, <strong>la DGP todavía no ha publicado una tabla oficial</strong>. Hemos visto circular cifras para menores, para urgencia y para reposición por pérdida que ninguna fuente oficial confirma. Si alguien te da un número cerrado para esos casos, pídele de dónde lo sacó.</p>
+            <p>Para las demás situaciones, y esto conviene decirlo con honestidad, la DGP todavía no ha publicado una tabla oficial. Hemos visto circular cifras para menores, para urgencia y para reposición por pérdida que ninguna fuente oficial confirma. Si alguien te da un número cerrado para esos casos, pídele de dónde lo sacó.</p>
             <p>Lo que sí podemos decirte por experiencia propia es que en la ventanilla, cuando el trámite va con urgencia, la tasa sale más alta que la ordinaria. Antes de pagar, confirma el monto exacto en la DGP o en tu consulado.</p>
             <p class="aviso-legal">Si vas a sacarlo en un consulado, el cobro va en la moneda del país. En el consulado de Nueva York se ha informado un costo cercano a los US$200. Confirma con tu consulado antes de ir.</p>
         
             </article>
             <article id="s4" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📄</span><h2>Qué documentos te piden</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><span class="guia-txt"><h2>Los documentos que no te pueden faltar</h2><span class="guia-sub">Llévalos completos y evita devoluciones.</span></span></header>
             
             <p>Para una renovación normal de adulto, esto es lo que hay que llevar el día de la cita:</p>
             <ul>
-                <li><strong>Tu cédula física</strong> y una fotocopia de los dos lados.</li>
-                <li><strong>Tu acta de nacimiento original</strong>, actualizada y con el código QR. Esta es la que más problemas da: las actas viejas no traen QR y no sirven.</li>
-                <li><strong>El pasaporte que tienes ahora</strong>, más fotocopia de las páginas 2 y 3.</li>
-                <li><strong>El comprobante del pago</strong> de la tasa.</li>
+                <li>Tu cédula física y una fotocopia de los dos lados.</li>
+                <li>Tu acta de nacimiento original, actualizada y con el código QR. Esta es la que más problemas da: las actas viejas no traen QR y no sirven.</li>
+                <li>El pasaporte que tienes ahora, más fotocopia de las páginas 2 y 3.</li>
+                <li>El comprobante del pago de la tasa.</li>
             </ul>
             
             <p>La foto y las huellas te las toman allí mismo; no tienes que llevarlas hechas.</p>
         
             </article>
             <article id="s5" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📌</span><h2>Cómo sacarlo estando en República Dominicana</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span class="guia-txt"><h2>Estás en RD: así lo sacas sin filas</h2><span class="guia-sub">Cita, documentos y entrega, en orden.</span></span></header>
             
             <ol>
-                <li><strong>Pide la cita por internet</strong>, en el portal de citas de la DGP (citas-e.pasaportes.gob.do). Eliges si es renovación o primera vez.</li>
-                <li><strong>Llenas tus datos y pagas</strong> la tasa en el mismo portal.</li>
-                <li><strong>Escoges día, hora y oficina.</strong></li>
-                <li><strong>Vas a la cita</strong> con los documentos. Te toman la foto y las huellas.</li>
-                <li><strong>Recoges la libreta</strong>, normalmente entre 24 y 48 horas después.</li>
+                <li>Pide la cita por internet, en el portal de citas de la DGP (citas-e.pasaportes.gob.do). Eliges si es renovación o primera vez.</li>
+                <li>Llenas tus datos y pagas la tasa en el mismo portal.</li>
+                <li>Escoges día, hora y oficina.</li>
+                <li>Vas a la cita con los documentos. Te toman la foto y las huellas.</li>
+                <li>Recoges la libreta, normalmente entre 24 y 48 horas después.</li>
             </ol>
             <p>El cuello de botella no es la entrega, es la cita: según la oficina, puede tardar en aparecer un cupo. Por eso conviene pedirla con tiempo y no la semana antes del viaje.</p>
         
             </article>
             <article id="s6" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">✈️</span><h2>Cómo sacarlo desde el exterior</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span class="guia-txt"><h2>Vives fuera: así lo sacas sin viajar</h2><span class="guia-sub">Los consulados que ya lo expiden.</span></span></header>
             
             <p>Esta es la novedad buena de 2026. Hasta hace poco había que viajar a la isla; hoy ocho consulados ya expiden el pasaporte electrónico:</p>
             <div class="guia-ciudades">
-                <div class="guia-ciudad"><div class="b">🇺🇸</div><div class="c">Nueva York</div><div class="f">desde septiembre</div></div>
-                <div class="guia-ciudad"><div class="b">🇺🇸</div><div class="c">Nueva Jersey</div><div class="f">desde septiembre</div></div>
-                <div class="guia-ciudad"><div class="b">🇺🇸</div><div class="c">Boston</div><div class="f">desde septiembre</div></div>
-                <div class="guia-ciudad"><div class="b">🇪🇸</div><div class="c">Madrid</div><div class="f">13 de octubre</div></div>
-                <div class="guia-ciudad"><div class="b">🇪🇸</div><div class="c">Barcelona</div><div class="f">desde octubre</div></div>
-                <div class="guia-ciudad"><div class="b">🇪🇸</div><div class="c">Sevilla</div><div class="f">desde octubre</div></div>
-                <div class="guia-ciudad"><div class="b">🇮🇹</div><div class="c">Roma</div><div class="f">desde octubre</div></div>
-                <div class="guia-ciudad"><div class="b">🇮🇹</div><div class="c">Milán</div><div class="f">desde octubre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Nueva York</div><div class="f">desde septiembre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Nueva Jersey</div><div class="f">desde septiembre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Boston</div><div class="f">desde septiembre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Madrid</div><div class="f">13 de octubre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Barcelona</div><div class="f">desde octubre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Sevilla</div><div class="f">desde octubre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Roma</div><div class="f">desde octubre</div></div>
+                <div class="guia-ciudad"><div class="b"></div><div class="c">Milán</div><div class="f">desde octubre</div></div>
             </div>
-            <p>En Nueva York se atendía <strong>por orden de llegada, sin cita</strong>, y la entrega rondaba una semana en el consulado y unas dos semanas en oficinas externas. Son datos de los primeros meses: confirma con tu consulado antes de ir, porque esto está cambiando mes a mes.</p>
+            <p>En Nueva York se atendía por orden de llegada, sin cita, y la entrega rondaba una semana en el consulado y unas dos semanas en oficinas externas. Son datos de los primeros meses: confirma con tu consulado antes de ir, porque esto está cambiando mes a mes.</p>
             <h3>¿Y si tu consulado no está en la lista?</h3>
             <p>Si vives en Miami, Panamá, Suiza, Canadá o cualquier otro sitio que todavía no aparece, hoy tienes dos caminos: esperar a que te toque, porque la DGP sigue ampliando, o sacarlo aprovechando un viaje a República Dominicana.</p>
             <p>Si vas a viajar, lo que no conviene es llegar y ponerte a buscar cita. Nosotros te conseguimos la cita antes de que montes el avión y te decimos exactamente qué llevar, para que resuelvas en un solo día de tu viaje.</p>
@@ -173,28 +182,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s7" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🧩</span><h2>Casos especiales</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a2 2 0 1 1 4 0h7v7a2 2 0 1 0 0 4v7h-7a2 2 0 1 1-4 0H3v-7a2 2 0 1 0 0-4V3z"/></svg></span><span class="guia-txt"><h2>¿Tu caso es especial? Revisa aquí</h2><span class="guia-sub">Perdido, dañado, menor de edad y más.</span></span></header>
             
             <ul>
-                <li><strong>Pasaporte perdido.</strong> Necesitas una certificación de pérdida de la Policía Nacional, además de los documentos normales.</li>
-                <li><strong>Pasaporte dañado.</strong> Lleva la libreta dañada y las fotocopias de las páginas 2 y 3.</li>
-                <li><strong>Pasaporte sin páginas libres.</strong> Lo mismo, más una copia de la última página donde se ve que está agotado.</li>
-                <li><strong>Menores de edad.</strong> La libreta les dura 5 años. Van acompañados de sus padres o tutores, con el acta de nacimiento del menor y las cédulas de los padres.</li>
+                <li>Pasaporte perdido. Necesitas una certificación de pérdida de la Policía Nacional, además de los documentos normales.</li>
+                <li>Pasaporte dañado. Lleva la libreta dañada y las fotocopias de las páginas 2 y 3.</li>
+                <li>Pasaporte sin páginas libres. Lo mismo, más una copia de la última página donde se ve que está agotado.</li>
+                <li>Menores de edad. La libreta les dura 5 años. Van acompañados de sus padres o tutores, con el acta de nacimiento del menor y las cédulas de los padres.</li>
             </ul>
         
             </article>
             <article id="s8" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">⚠️</span><h2>Los tres errores que más devoluciones causan</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Los tres errores que te devuelven la cita</h2><span class="guia-sub">Evítalos y resuelve en una sola visita.</span></span></header>
             
             <ol>
-                <li><strong>Llevar un acta de nacimiento vieja, sin código QR.</strong> Es la causa número uno. Si tu acta tiene años guardada, saca una nueva antes de la cita.</li>
-                <li><strong>Un nombre que no coincide.</strong> Si tu acta dice «Jose» y tu cédula «José», o si el apellido está escrito distinto, hay que corregir el acta en la JCE primero. <a href="/servicios/rectificacion-de-actas-jce">Eso se gestiona aparte</a> y toma su tiempo.</li>
-                <li><strong>Documentos ilegibles o maltratados.</strong> Una fotocopia borrosa o un acta rota pueden hacer que te devuelvan la solicitud y pierdas la cita.</li>
+                <li>Llevar un acta de nacimiento vieja, sin código QR. Es la causa número uno. Si tu acta tiene años guardada, saca una nueva antes de la cita.</li>
+                <li>Un nombre que no coincide. Si tu acta dice «Jose» y tu cédula «José», o si el apellido está escrito distinto, hay que corregir el acta en la JCE primero. <a href="/servicios/rectificacion-de-actas-jce">Eso se gestiona aparte</a> y toma su tiempo.</li>
+                <li>Documentos ilegibles o maltratados. Una fotocopia borrosa o un acta rota pueden hacer que te devuelvan la solicitud y pierdas la cita.</li>
             </ol>
         
             </article>
             <article id="s9" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Novena</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">❓</span><h2>Preguntas frecuentes</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Novena</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Las dudas que todos nos preguntan</h2><span class="guia-sub">Respuestas claras, sin letra pequeña.</span></span></header>
             
             <div>
                 <details class="serv-faq"><summary>¿Tengo que cambiar mi pasaporte actual ahora mismo?</summary><p>No. Tu pasaporte sigue siendo válido hasta la fecha de vencimiento que tiene impresa. El cambio al electrónico se hace cuando se te venza, cuando le queden menos de seis meses, cuando se le acaben las páginas o si lo pierdes o se daña.</p></details>
@@ -207,7 +216,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s10" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Décima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🤝</span><h2>Si quieres que lo resolvamos nosotros</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Décima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><h2>¿Quieres que lo resolvamos por ti?</h2><span class="guia-sub">Sin filas, sin viajes y con seguimiento.</span></span></header>
             
             <p>Somos una gestoría digital dominicana. En el caso del pasaporte, lo que hacemos es conseguirte la cita, revisarte los documentos antes para que no te devuelvan la solicitud y acompañarte el día de la gestión. La foto y las huellas te las tienen que tomar en persona, eso no lo puede hacer nadie por ti.</p>
             <p>Si lo que te falta es el acta de nacimiento con QR, o hay que corregir un nombre en la JCE, eso sí lo hacemos completo desde aquí, estés donde estés.</p>
@@ -215,7 +224,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s11" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Undécima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🔎</span><h2>De dónde salen estos datos</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Undécima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><h2>Datos verificados, no inventados</h2><span class="guia-sub">Las fuentes oficiales detrás de esta guía.</span></span></header>
             
             <p>Esta guía se armó con información publicada por la prensa dominicana y con nuestra propia experiencia gestionando el trámite. Última revisión: 11 de noviembre de 2026.</p>
             <ul>
@@ -289,7 +298,7 @@ var items=cards.map(function(entry,i){
   var ico=document.createElement('span');
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
-  ico.textContent='+';
+  ico.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   card.classList.add('guia-acc-card');
   card.classList.add('guia-acc-card');
   btn.appendChild(ico);
@@ -306,9 +315,9 @@ function abrir(item,desplazar){
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -322,9 +331,9 @@ items.forEach(function(item){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
     }else abrir(item,false);
   });
 });
@@ -337,8 +346,9 @@ document.addEventListener('click',function(e){
   abrir(item,true);
   if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
 },true);
-var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
-abrir(inicial,false);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0];
+if(inicial)abrir(inicial,false);
+else items.forEach(function(it){it.btn.setAttribute('aria-expanded','false');it.panel.hidden=true;it.card.classList.remove('is-open');});
 })();
 </script>
 </body>

@@ -28,27 +28,36 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <style>
-/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+/* Guías desplegables estilo preguntas frecuentes */
 .legal-wrap{grid-template-columns:minmax(0,1fr)!important}
-.legal-list{width:100%;gap:.65rem}
-.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
-.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.legal-list{width:100%;gap:.9rem;background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;padding:1rem;box-shadow:0 14px 34px -24px rgba(15,23,42,.35)}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1rem!important;border:1px solid #e5e7eb!important;background:#fff;box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+.guia-acc-card.is-open{border-color:#bfdbfe!important;box-shadow:0 10px 24px -16px rgba(0,45,98,.35)}
 .guia-acc-card .legal-head{margin:0}
-.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn{display:flex;align-items:center;gap:.85rem;width:100%;background:#fff;border:0;padding:1rem 1.1rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
 .guia-acc-btn:hover{background:#f8fafc}
 .guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
 .guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
 .guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
-.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
-.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
-.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
-.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
-.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
+.guia-ico{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.guia-ico svg{width:1.25rem;height:1.25rem}
+.guia-txt{flex:1;min-width:0;display:block}
+.guia-acc-btn h2,.guia-tit{display:block;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2,.guia-acc-card.is-open .guia-tit{color:#002D62}
+.guia-sub{display:block;margin-top:.15rem;font-size:.86rem;font-weight:500;line-height:1.45;color:#64748b}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:999px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;color:#64748b;transition:transform .18s ease,background .18s ease}
+.guia-acc-ico svg{width:1.05rem;height:1.05rem}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{transform:rotate(180deg);background:#dbeafe;color:#002D62}
+.guia-acc-panel{padding:.35rem 1.15rem 1.25rem 4.45rem;border-top:1px solid #eef2f7;font-weight:400}
 .guia-acc-panel[hidden]{display:none}
+.guia-acc-panel strong,.guia-acc-panel b{font-weight:400}
+.guia-acc-panel ul{list-style:none;padding-left:0}
+.guia-acc-panel ul li{position:relative;padding-left:1.55rem;margin:.45rem 0}
+.guia-acc-panel ul li::before{content:"";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
 article.legal-card{scroll-margin-top:6rem}
-@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+@media(max-width:639px){.legal-list{padding:.7rem;border-radius:1.1rem}.guia-acc-panel{padding-left:1.15rem}}
+@media(min-width:640px){.guia-acc-btn{padding:1.1rem 1.3rem}.guia-acc-panel{padding-right:1.5rem;padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.guia-acc-ico{transition:none}}
 /* Trámites a cotizar al final */
 .tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
 .tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
@@ -85,16 +94,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="legal-list">
             
             <article id="s1" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📌</span><h2>Lo esencial</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="guia-txt"><h2>Lo que necesitas saber antes de empezar</h2><span class="guia-sub">Lo esencial, claro y sin rodeos.</span></span></header>
 <div class="guia-dos">
                 <div>
                     
                     <ul>
-                        <li><strong>Los dominicanos necesitan visa</strong> para entrar al espacio Schengen, incluso para una estancia corta de hasta 90 días en cada período de 180.</li>
-                        <li><strong>Cuesta 90 euros por adulto.</strong> En pesos, el consulado la tiene en RD$6,694, y BLS cobra aparte RD$1,257 por su servicio.</li>
-                        <li><strong>Se pide con cita en el centro BLS</strong> de Santo Domingo, entre 6 meses y 15 días antes del viaje. El consulado recomienda hacerlo con 30 días o más.</li>
-                        <li><strong>Responden en 15 días naturales</strong>, que pueden ser hasta 45 si piden documentos o una entrevista.</li>
-                        <li><strong>Si no demuestras fondos suficientes</strong>, la denegación es automática, según el propio consulado.</li>
+                        <li>Los dominicanos necesitan visa para entrar al espacio Schengen, incluso para una estancia corta de hasta 90 días en cada período de 180.</li>
+                        <li>Cuesta 90 euros por adulto. En pesos, el consulado la tiene en RD$6,694, y BLS cobra aparte RD$1,257 por su servicio.</li>
+                        <li>Se pide con cita en el centro BLS de Santo Domingo, entre 6 meses y 15 días antes del viaje. El consulado recomienda hacerlo con 30 días o más.</li>
+                        <li>Responden en 15 días naturales, que pueden ser hasta 45 si piden documentos o una entrevista.</li>
+                        <li>Si no demuestras fondos suficientes, la denegación es automática, según el propio consulado.</li>
                     </ul>
                 </div>
                 
@@ -102,55 +111,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s2" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🏛️</span><h2>Dónde se pide: BLS, no el consulado</h2></header>
-            <p>La solicitud no se entrega en el consulado. Se presenta en el <strong>BLS Spain Visa Application Centre</strong> de Santo Domingo, en Unicentro Plaza (avenida Abraham Lincoln esquina 27 de Febrero, suite 46 II). La cita se reserva en línea en el portal de BLS o por teléfono.</p>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="guia-txt"><h2>Dónde se pide de verdad: BLS, no el consulado</h2><span class="guia-sub">No pierdas el viaje yendo al lugar equivocado.</span></span></header>
+            <p>La solicitud no se entrega en el consulado. Se presenta en el BLS Spain Visa Application Centre de Santo Domingo, en Unicentro Plaza (avenida Abraham Lincoln esquina 27 de Febrero, suite 46 II). La cita se reserva en línea en el portal de BLS o por teléfono.</p>
             <p>Vas en persona, porque en el centro te toman las huellas y la foto digital. Están exentos los menores de 12 años y quienes ya tengan huellas registradas en los últimos 59 meses.</p>
             <h3>Ante qué país se pide</h3>
             <p>Se pide ante el país donde vas a pasar más días. Si no se puede determinar, se pide ante el país por el que entras primero al espacio Schengen. Esta guía es para España. Si tu destino principal es otro país, confirma con su consulado o con su centro de visados.</p>
             <h3>Con cuánta anticipación</h3>
-            <p>La solicitud se puede presentar desde 6 meses antes del viaje. <strong>Con menos de 15 días de antelación no la aceptan.</strong> El consulado recomienda sacar la cita para entregar los documentos al menos 30 días antes, porque pueden pedirte papeles adicionales o convocarte a una entrevista.</p>
+            <p>La solicitud se puede presentar desde 6 meses antes del viaje. Con menos de 15 días de antelación no la aceptan. El consulado recomienda sacar la cita para entregar los documentos al menos 30 días antes, porque pueden pedirte papeles adicionales o convocarte a una entrevista.</p>
         
             </article>
             <article id="s3" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">💰</span><h2>Cuánto cuesta</h2></header>
-            <p>La tasa está fijada en euros para todos los países Schengen. En Santo Domingo se paga en <strong>efectivo y en pesos dominicanos</strong>, al presentar la solicitud. Este es el importe de la lista de precios del consulado con fecha del 1 de enero de 2026:</p>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16v-9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></span><span class="guia-txt"><h2>Cuánto vas a pagar en total, sin sorpresas</h2><span class="guia-sub">Tasas y cargos claros antes de empezar.</span></span></header>
+            <p>La tasa está fijada en euros para todos los países Schengen. En Santo Domingo se paga en efectivo y en pesos dominicanos, al presentar la solicitud. Este es el importe de la lista de precios del consulado con fecha del 1 de enero de 2026:</p>
             <ul>
-                <li><strong>Adultos:</strong> 90 euros, que en la lista son RD$6,694.</li>
-                <li><strong>Niños de 6 a 12 años:</strong> 45 euros, que en la lista son RD$3,347.</li>
-                <li><strong>Menores de 6 años:</strong> no pagan tasa.</li>
-                <li><strong>Cargo de servicio de BLS:</strong> RD$1,257, según el consulado y el sitio de BLS.</li>
+                <li>Adultos: 90 euros, que en la lista son RD$6,694.</li>
+                <li>Niños de 6 a 12 años: 45 euros, que en la lista son RD$3,347.</li>
+                <li>Menores de 6 años: no pagan tasa.</li>
+                <li>Cargo de servicio de BLS: RD$1,257, según el consulado y el sitio de BLS.</li>
             </ul>
-            <p>Para un adulto, entre la tasa y el cargo de BLS son <strong>RD$7,951</strong> (6,694 más 1,257). A eso se suman el seguro de viaje y las reservas de vuelo y alojamiento. El monto en pesos lo fija el consulado en su lista y puede cambiar, así que confírmalo antes de ir a la cita.</p>
+            <p>Para un adulto, entre la tasa y el cargo de BLS son RD$7,951 (6,694 más 1,257). A eso se suman el seguro de viaje y las reservas de vuelo y alojamiento. El monto en pesos lo fija el consulado en su lista y puede cambiar, así que confírmalo antes de ir a la cita.</p>
         
             </article>
             <article id="s4" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📄</span><h2>Los documentos que piden</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><span class="guia-txt"><h2>Los documentos que no te pueden faltar</h2><span class="guia-sub">Llévalos completos y evita devoluciones.</span></span></header>
             <p>Estos son los documentos de la ficha del consulado para una solicitud de visado de estancia:</p>
             <ul>
-                <li><strong>Formulario Schengen</strong> completo y firmado. En un menor lo firma su representante legal.</li>
-                <li><strong>Una foto reciente</strong> en color, tamaño carné, con fondo claro, de frente y sin gafas oscuras ni nada que tape el rostro.</li>
-                <li><strong>Pasaporte vigente al menos 3 meses</strong> después de la fecha en que saldrás del espacio Schengen, con dos páginas en blanco y expedido hace no más de 10 años. Llevas el original y una copia de la página con tus datos.</li>
-                <li><strong>Seguro médico de viaje</strong> con cobertura mínima de 30,000 euros. Tiene que cubrir urgencias y repatriación durante todo el viaje y en toda el área Schengen.</li>
-                <li><strong>Comprobante de pago</strong> de la tasa.</li>
-                <li><strong>Vuelo de ida y vuelta</strong> reservado.</li>
-                <li><strong>Alojamiento en España:</strong> una reserva de hotel o una carta de invitación de la Policía Nacional, que coincida con tu itinerario.</li>
-                <li><strong>Prueba de residencia en República Dominicana.</strong> Si no eres dominicano, tu permiso o visado de residencia.</li>
-                <li><strong>Medios económicos y arraigo</strong>, que son lo que más se revisa. Los explicamos en las dos secciones que siguen.</li>
+                <li>Formulario Schengen completo y firmado. En un menor lo firma su representante legal.</li>
+                <li>Una foto reciente en color, tamaño carné, con fondo claro, de frente y sin gafas oscuras ni nada que tape el rostro.</li>
+                <li>Pasaporte vigente al menos 3 meses después de la fecha en que saldrás del espacio Schengen, con dos páginas en blanco y expedido hace no más de 10 años. Llevas el original y una copia de la página con tus datos.</li>
+                <li>Seguro médico de viaje con cobertura mínima de 30,000 euros. Tiene que cubrir urgencias y repatriación durante todo el viaje y en toda el área Schengen.</li>
+                <li>Comprobante de pago de la tasa.</li>
+                <li>Vuelo de ida y vuelta reservado.</li>
+                <li>Alojamiento en España: una reserva de hotel o una carta de invitación de la Policía Nacional, que coincida con tu itinerario.</li>
+                <li>Prueba de residencia en República Dominicana. Si no eres dominicano, tu permiso o visado de residencia.</li>
+                <li>Medios económicos y arraigo, que son lo que más se revisa. Los explicamos en las dos secciones que siguen.</li>
             </ul>
             <p>Según el motivo del viaje (turismo, visita familiar, negocios, estudios cortos o tratamiento médico) se añaden requisitos. Revísalos en la ficha oficial, que dejamos enlazada al final.</p>
             <p>Si tu pasaporte está por vencer o ya tiene más de 10 años, primero tendrás que renovarlo: <a href="/guias/pasaporte-dominicano">aquí está la guía del pasaporte dominicano</a>.</p>
         
             </article>
             <article id="s5" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">💰</span><h2>El dinero que tienes que demostrar</h2></header>
-            <p>Desde el 1 de enero de 2026, el consulado exige <strong>122.10 euros por persona y por día de viaje</strong>, con un mínimo total de <strong>1,098.90 euros</strong> aunque el viaje sea corto. Ese mínimo equivale a 9 días.</p>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16v-9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></span><span class="guia-txt"><h2>El dinero que debes demostrar, sin fallar</h2><span class="guia-sub">La cifra exacta que revisa el consulado.</span></span></header>
+            <p>Desde el 1 de enero de 2026, el consulado exige 122.10 euros por persona y por día de viaje, con un mínimo total de 1,098.90 euros aunque el viaje sea corto. Ese mínimo equivale a 9 días.</p>
             <p>Un ejemplo con un viaje de 15 días: 15 por 122.10 son 1,831.50 euros por persona. Se acredita con nóminas o con extractos bancarios de al menos los últimos 6 meses. Si el viaje lo paga una institución o una empresa, igual tienes que demostrar fondos propios.</p>
             <p>Si alguien te patrocina, el consulado no acepta como garante a quien no sea un familiar directo, salvo que exista una dependencia documentada. Es un punto que conviene resolver antes de la cita, no durante.</p>
             <p>Esta cifra se actualiza con los años. Confírmala en la ficha antes de reunir el dinero.</p>
         
             </article>
             <article id="s6" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🏛️</span><h2>Lo que el consulado necesita ver: que vas a volver</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="guia-txt"><h2>Lo que el consulado quiere ver: que volverás</h2><span class="guia-sub">Cómo demostrar tus arraigos.</span></span></header>
             <p>Además del dinero, la ficha pide pruebas de que tienes vínculos con República Dominicana y de que saldrás del espacio Schengen antes de que venza el visado. Es lo que se llama arraigo. El consulado menciona estos ejemplos:</p>
             <ul>
                 <li>Una carta explicando el viaje y tu situación.</li>
@@ -163,7 +172,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s7" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">👣</span><h2>Cómo se hace, paso a paso</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h.5"/></svg></span><span class="guia-txt"><h2>Cómo se hace, paso a paso y sin enredos</h2><span class="guia-sub">De la cita a la respuesta, en orden.</span></span></header>
             <ol>
                 <li>Reserva tu cita en el portal de BLS, con al menos 30 días de margen antes del viaje.</li>
                 <li>Reúne los documentos: formulario, foto, pasaporte, seguro, reservas, fondos y pruebas de arraigo.</li>
@@ -174,25 +183,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s8" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">👪</span><h2>Si eres familiar de un español o de un ciudadano de la UE</h2></header>
-            <p>El trámite es otro. No pides la visa Schengen común, sino el <strong>visado de familiar de ciudadano de la Unión</strong>, que tiene su propia ficha y sus propios requisitos. Permite estancias de hasta 90 días en cualquier período de 180 y también se solicita con cita en BLS.</p>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><h2>¿Familiar de un ciudadano europeo? Tu vía es otra</h2><span class="guia-sub">Requisitos distintos y más favorables.</span></span></header>
+            <p>El trámite es otro. No pides la visa Schengen común, sino el visado de familiar de ciudadano de la Unión, que tiene su propia ficha y sus propios requisitos. Permite estancias de hasta 90 días en cualquier período de 180 y también se solicita con cita en BLS.</p>
             <p>En 2020 el consulado informó que estos familiares no pagan la tasa del visado y solo el cargo de BLS. Como ese aviso tiene años, confirma en la ficha si sigue igual.</p>
         
             </article>
             <article id="s9" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Novena</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🚫</span><h2>Si te la niegan</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Novena</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></span><span class="guia-txt"><h2>Si te la niegan, no todo está perdido</h2><span class="guia-sub">Tus opciones reales después de un no.</span></span></header>
             <p>La denegación se notifica por escrito, con los motivos. Según la ficha del consulado, se deniega cuando falta cualquiera de los requisitos, cuando no hay datos de contacto válidos o cuando los medios económicos no alcanzan. Lo último es una denegación automática.</p>
             <h3>Tienes tres caminos</h3>
             <ol>
-                <li><strong>Recurso de reposición</strong> ante el mismo consulado, en el plazo de un mes desde la notificación. Se presenta en persona en la sección de visados, sin cita, los días que indica el consulado en su web, con un escrito tuyo y los documentos que consideres útiles. El consulado tiene 30 días para responder. Si no contesta, se entiende que lo rechazó.</li>
-                <li><strong>Recurso contencioso-administrativo</strong> ante el Tribunal Superior de Justicia de Madrid, en el plazo de dos meses desde la notificación, o desde que se rechaza el recurso de reposición. Esta vía la lleva un abogado.</li>
-                <li><strong>Una solicitud nueva</strong>, corrigiendo lo que motivó la denegación. Es otro expediente y paga su propia tasa y su propio cargo de BLS, que no se devuelve.</li>
+                <li>Recurso de reposición ante el mismo consulado, en el plazo de un mes desde la notificación. Se presenta en persona en la sección de visados, sin cita, los días que indica el consulado en su web, con un escrito tuyo y los documentos que consideres útiles. El consulado tiene 30 días para responder. Si no contesta, se entiende que lo rechazó.</li>
+                <li>Recurso contencioso-administrativo ante el Tribunal Superior de Justicia de Madrid, en el plazo de dos meses desde la notificación, o desde que se rechaza el recurso de reposición. Esta vía la lleva un abogado.</li>
+                <li>Una solicitud nueva, corrigiendo lo que motivó la denegación. Es otro expediente y paga su propia tasa y su propio cargo de BLS, que no se devuelve.</li>
             </ol>
             <p>Antes de volver a pedirla, lee el motivo que te dieron. Presentar el mismo expediente otra vez, sin cambiar lo que falló, no tiene sentido.</p>
         
             </article>
             <article id="s10" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Décima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🛂</span><h2>Con la visa en la mano: el control en el aeropuerto</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Décima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span class="guia-txt"><h2>Con la visa en la mano: el control final</h2><span class="guia-sub">Lo que te pueden pedir al llegar.</span></span></header>
             <p>La visa no te da un derecho automático a entrar. En la frontera pueden negarte la entrada si no demuestras el motivo y las condiciones del viaje, o si no cumples las demás condiciones de entrada. Lleva a mano la reserva de alojamiento o la carta de invitación, el vuelo de regreso, el seguro y los fondos.</p>
             <h3>El sistema de entradas y salidas (EES)</h3>
             <p>Desde el 10 de abril de 2026, el EES funciona por completo en las fronteras exteriores de los países Schengen. Registra los datos del pasaporte, la foto, las huellas, y la fecha y el lugar de entrada y salida. Reemplaza al sello manual en el pasaporte.</p>
@@ -200,7 +209,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s11" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Undécima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">❓</span><h2>Preguntas frecuentes</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Undécima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Las dudas que todos nos preguntan</h2><span class="guia-sub">Respuestas claras, sin letra pequeña.</span></span></header>
 <details class="serv-faq"><summary>¿Cuánto cuesta la visa Schengen para dominicanos?</summary><p>La tasa es de 90 euros para adultos, que en la lista del consulado de enero de 2026 son RD$6,694. Los niños de 6 a 12 años pagan 45 euros y los menores de 6 no pagan. Aparte, BLS cobra RD$1,257 por su servicio.</p></details>
 <details class="serv-faq"><summary>¿Dónde se solicita la visa para España?</summary><p>En el centro BLS Spain Visa Application Centre de Santo Domingo, en Unicentro Plaza, con cita previa que se reserva en línea o por teléfono. La solicitud no se entrega en el consulado.</p></details>
 <details class="serv-faq"><summary>¿Cuánto tarda en salir?</summary><p>El consulado resuelve en 15 días naturales desde que presentas la solicitud. Si te piden documentos adicionales o una entrevista, el plazo puede llegar a 45 días.</p></details>
@@ -210,14 +219,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s12" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Duodécima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🤝</span><h2>Si quieres que lo resolvamos nosotros</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Duodécima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><h2>¿Quieres que lo resolvamos por ti?</h2><span class="guia-sub">Sin filas, sin viajes y con seguimiento.</span></span></header>
 <p>Somos una gestoría digital dominicana. Para la visa Schengen armamos tu expediente: la lista exacta de documentos que te toca, el formulario, las reservas de vuelo y alojamiento, el seguro de viaje y tu cita en BLS. Revisamos todo contigo antes de presentarlo y pagamos por ti la tasa consular y el cargo de BLS.</p>
 <p>No podemos prometerte la visa, porque la decide el consulado. Lo que sí hacemos es que tu expediente llegue completo y en orden a la cita.</p>
 
         
             </article>
             <article id="s13" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Decimotercera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🔎</span><h2>De dónde salen estos datos</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Decimotercera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><h2>Datos verificados, no inventados</h2><span class="guia-sub">Las fuentes oficiales detrás de esta guía.</span></span></header>
 <p>Esta guía se armó con la ficha oficial del Consulado General de España en Santo Domingo, su lista de precios y la normativa europea. Última revisión: 5 de diciembre de 2026.</p>
 <ul>
 <li><a href="https://www.exteriores.gob.es/Consulados/santodomingo/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&amp;scco=Rep%C3%BAblica+Dominicana&amp;scd=262&amp;scs=Visado+de+estancia+%28visado+Schengen%29" target="_blank" rel="noopener nofollow">Consulado General de España en Santo Domingo — Visado de estancia (visado Schengen)</a> — lugar de presentación, plazos, documentos, medios económicos, tasa, resolución y recursos.</li>
@@ -292,7 +301,7 @@ var items=cards.map(function(entry,i){
   var ico=document.createElement('span');
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
-  ico.textContent='+';
+  ico.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   card.classList.add('guia-acc-card');
   card.classList.add('guia-acc-card');
   btn.appendChild(ico);
@@ -309,9 +318,9 @@ function abrir(item,desplazar){
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -325,9 +334,9 @@ items.forEach(function(item){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
     }else abrir(item,false);
   });
 });
@@ -340,8 +349,9 @@ document.addEventListener('click',function(e){
   abrir(item,true);
   if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
 },true);
-var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
-abrir(inicial,false);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0];
+if(inicial)abrir(inicial,false);
+else items.forEach(function(it){it.btn.setAttribute('aria-expanded','false');it.panel.hidden=true;it.card.classList.remove('is-open');});
 })();
 </script>
 </body>

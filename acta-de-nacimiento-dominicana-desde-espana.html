@@ -29,27 +29,36 @@
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Sirve para el expediente de nacionalidad española?", "acceptedAnswer": {"@type": "Answer", "text": "Es el documento base de ese expediente. Pídela apostillada de una vez para no repetir la gestión, y cerca de la fecha de presentación, porque las instituciones suelen exigirla reciente."}}, {"@type": "Question", "name": "¿Me piden el acta «literal» o inextensa, cuál es?", "acceptedAnswer": {"@type": "Answer", "text": "Era la versión completa del acta. Desde julio de 2025 la JCE emite un solo formato, así que hoy basta pedir el acta de nacimiento en el formato único vigente."}}, {"@type": "Question", "name": "¿Puedo pedir el acta de un familiar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Necesitamos los datos de la persona del acta; si es de un menor o de un fallecido, te decimos qué dato adicional hace falta según el caso."}}, {"@type": "Question", "name": "¿Cuánto tarda en llegar a España?", "acceptedAnswer": {"@type": "Answer", "text": "El escaneado en PDF te llega en cuanto el acta sale de la JCE (y de la apostilla, si la pediste). El original por courier depende de la empresa de envío y se cotiza aparte."}}, {"@type": "Question", "name": "¿No puedo pedirla yo en el consulado o la JCE en España?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes, si tienes una oficina cerca, cita disponible y tiempo para ir. Nosotros existimos para cuando no: si vives lejos, trabajas en horario de oficina o tu plazo no admite esperas, hacemos la gestión completa en RD y te llega a casa."}}, {"@type": "Question", "name": "¿Y si mi acta no aparece o tiene un error?", "acceptedAnswer": {"@type": "Answer", "text": "Te lo decimos antes de cobrarte el resto: revisamos el acta al salir de la JCE y, si hay un error en nombre o fecha, te orientamos con la rectificación primero, porque apostillar un documento con error es botar el dinero."}}]}</script>
 <style>
-/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+/* Guías desplegables estilo preguntas frecuentes */
 .legal-wrap{grid-template-columns:minmax(0,1fr)!important}
-.legal-list{width:100%;gap:.65rem}
-.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
-.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.legal-list{width:100%;gap:.9rem;background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;padding:1rem;box-shadow:0 14px 34px -24px rgba(15,23,42,.35)}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1rem!important;border:1px solid #e5e7eb!important;background:#fff;box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+.guia-acc-card.is-open{border-color:#bfdbfe!important;box-shadow:0 10px 24px -16px rgba(0,45,98,.35)}
 .guia-acc-card .legal-head{margin:0}
-.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn{display:flex;align-items:center;gap:.85rem;width:100%;background:#fff;border:0;padding:1rem 1.1rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
 .guia-acc-btn:hover{background:#f8fafc}
 .guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
 .guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
 .guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
-.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
-.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
-.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
-.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
-.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
+.guia-ico{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.guia-ico svg{width:1.25rem;height:1.25rem}
+.guia-txt{flex:1;min-width:0;display:block}
+.guia-acc-btn h2,.guia-tit{display:block;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2,.guia-acc-card.is-open .guia-tit{color:#002D62}
+.guia-sub{display:block;margin-top:.15rem;font-size:.86rem;font-weight:500;line-height:1.45;color:#64748b}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:999px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;color:#64748b;transition:transform .18s ease,background .18s ease}
+.guia-acc-ico svg{width:1.05rem;height:1.05rem}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{transform:rotate(180deg);background:#dbeafe;color:#002D62}
+.guia-acc-panel{padding:.35rem 1.15rem 1.25rem 4.45rem;border-top:1px solid #eef2f7;font-weight:400}
 .guia-acc-panel[hidden]{display:none}
+.guia-acc-panel strong,.guia-acc-panel b{font-weight:400}
+.guia-acc-panel ul{list-style:none;padding-left:0}
+.guia-acc-panel ul li{position:relative;padding-left:1.55rem;margin:.45rem 0}
+.guia-acc-panel ul li::before{content:"";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
 article.legal-card{scroll-margin-top:6rem}
-@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+@media(max-width:639px){.legal-list{padding:.7rem;border-radius:1.1rem}.guia-acc-panel{padding-left:1.15rem}}
+@media(min-width:640px){.guia-acc-btn{padding:1.1rem 1.3rem}.guia-acc-panel{padding-right:1.5rem;padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.guia-acc-ico{transition:none}}
 /* Trámites a cotizar al final */
 .tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
 .tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
@@ -83,26 +92,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="-mt-12 pb-16 relative z-10"><div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
         
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">⏳</span> Si esperas, el expediente se te cae</h2>
+            <h2><span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="guia-txt"><span class="guia-tit">Si esperas, tu expediente se puede caer</span><span class="guia-sub">Cada semana de espera juega en tu contra.</span></span></h2>
 <p>El acta es el documento que más expedientes frena en España, y no por difícil: por depender de otros.</p>
 <ul>
-<li><strong>Te la piden reciente.</strong> Las instituciones suelen exigirla emitida hace poco; si la pides tarde o llega vieja, toca repetir la gestión y el plazo sigue corriendo.</li>
-<li><strong>Sin apostilla, no vale.</strong> Para nacionalidad, matrimonio o reagrupación casi siempre debe ir apostillada por el MIREX. Un acta sin apostillar es un papel que te devuelven.</li>
-<li><strong>Un error la invalida.</strong> Un nombre o una fecha mal escritos en la JCE hacen que en España te la rechacen; corregirla después cuesta más tiempo que revisarla antes.</li>
-<li><strong>Depender de un familiar sale caro.</strong> Filas, días libres y envíos improvisados, sin nadie que responda si algo sale mal.</li>
+<li>Te la piden reciente. Las instituciones suelen exigirla emitida hace poco; si la pides tarde o llega vieja, toca repetir la gestión y el plazo sigue corriendo.</li>
+<li>Sin apostilla, no vale. Para nacionalidad, matrimonio o reagrupación casi siempre debe ir apostillada por el MIREX. Un acta sin apostillar es un papel que te devuelven.</li>
+<li>Un error la invalida. Un nombre o una fecha mal escritos en la JCE hacen que en España te la rechacen; corregirla después cuesta más tiempo que revisarla antes.</li>
+<li>Depender de un familiar sale caro. Filas, días libres y envíos improvisados, sin nadie que responda si algo sale mal.</li>
 </ul>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🤝</span> Así lo resolvemos por ti, sin que viajes</h2>
+            <h2><span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><span class="guia-tit">Así lo resolvemos por ti, sin que viajes</span><span class="guia-sub">Tú envías los datos; nosotros hacemos el trámite.</span></span></h2>
 <ul>
-<li><strong>1. Nos escribes por WhatsApp</strong> con tu nombre completo y para qué la necesitas en España. Te confirmamos el total cerrado, también en €, antes de empezar.</li>
-<li><strong>2. La sacamos en la JCE</strong> en el formato único vigente con código QR y revisamos que nombres y fechas estén correctos antes de seguir.</li>
-<li><strong>3. La apostillamos en el MIREX</strong> si tu trámite lo exige, para que te la acepten a la primera.</li>
-<li><strong>4. Te la enviamos</strong> escaneada en PDF en cuanto sale, y el original por courier a tu dirección en España. Pagas una parte al iniciar y el resto al entregar, con código de seguimiento de tu expediente.</li>
+<li>1. Nos escribes por WhatsApp con tu nombre completo y para qué la necesitas en España. Te confirmamos el total cerrado, también en €, antes de empezar.</li>
+<li>2. La sacamos en la JCE en el formato único vigente con código QR y revisamos que nombres y fechas estén correctos antes de seguir.</li>
+<li>3. La apostillamos en el MIREX si tu trámite lo exige, para que te la acepten a la primera.</li>
+<li>4. Te la enviamos escaneada en PDF en cuanto sale, y el original por courier a tu dirección en España. Pagas una parte al iniciar y el resto al entregar, con código de seguimiento de tu expediente.</li>
 </ul>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">📄</span> Qué necesitamos de ti</h2>
+            <h2><span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><span class="guia-txt"><span class="guia-tit">Solo esto necesitamos de ti</span><span class="guia-sub">Nos lo envías y hacemos el resto.</span></span></h2>
 <ul>
 <li>Nombre completo de la persona del acta y, si los tienes, su cédula o el libro, folio y año de inscripción. Ayudan, pero no son obligatorios: con el nombre solemos encontrarla.</li>
 <li>Para qué la vas a usar en España (nacionalidad, matrimonio, reagrupación…), para decirte si debe ir apostillada.</li>
@@ -111,11 +120,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>El paso a paso completo está en nuestra <a href="/guias/acta-de-nacimiento-desde-el-exterior">guía del acta de nacimiento desde el exterior</a>. Si vives en Madrid o Barcelona, también tienes las páginas de <a href="/diaspora/madrid">trámites desde Madrid</a> y <a href="/diaspora/barcelona">desde Barcelona</a>.</p>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🧩</span> Arma tu caso en 30 segundos</h2>
+            <h2><span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a2 2 0 1 1 4 0h7v7a2 2 0 1 0 0 4v7h-7a2 2 0 1 1-4 0H3v-7a2 2 0 1 0 0-4V3z"/></svg></span><span class="guia-txt"><span class="guia-tit">Arma tu caso en 30 segundos</span><span class="guia-sub">Elige tu situación y cotiza al instante.</span></span></h2>
 <p>Toca para qué necesitas el acta y marca lo que ya tienes. Al final, el botón de WhatsApp lleva tu caso ya escrito, para que no tengas que explicar todo desde cero.</p>
 <div data-tf-widget>
-<div class="ciudad-servs" data-tf-casos role="group" aria-label="Elige tu caso"><button class="ciudad-serv" aria-pressed="false" data-caso="Nacionalidad española" data-ruta="<strong>Ruta:</strong> acta en formato único con QR, apostillada en el MIREX y reciente. Es el documento base del expediente: pídela cerca de tu fecha de presentación. <strong>Con nosotros:</strong> desde RD$ 2,478, te llega a España."><strong>Nacionalidad española</strong><span>Acta reciente y apostillada, lista para tu expediente</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Reagrupación familiar" data-ruta="<strong>Ruta:</strong> acta apostillada para probar el parentesco. Revisa que los nombres coincidan con los pasaportes de toda la familia antes de apostillar. <strong>Con nosotros:</strong> desde RD$ 2,478."><strong>Reagrupación familiar</strong><span>Prueba el parentesco sin depender de un familiar</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Matrimonio en España" data-ruta="<strong>Ruta:</strong> acta reciente y apostillada para el expediente matrimonial. Si tu acta trae una anotación o un error, se corrige primero en la JCE. <strong>Con nosotros:</strong> desde RD$ 2,478."><strong>Matrimonio en España</strong><span>El acta que te piden para casarte, sin viajar</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Otro trámite" data-ruta="<strong>Ruta:</strong> cuéntanos ante quién la presentas y te decimos si debe ir apostillada o basta el acta sola. No pagues apostilla si no te la piden."><strong>Otro trámite</strong><span>Te decimos si necesita apostilla o no</span></button></div>
-<div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mt-5" data-tf-resultado aria-live="polite"><strong>Elige tu caso arriba</strong> y te mostramos la ruta exacta. Si prefieres, marca abajo los documentos que ya tienes.</div>
+<div class="ciudad-servs" data-tf-casos role="group" aria-label="Elige tu caso"><button class="ciudad-serv" aria-pressed="false" data-caso="Nacionalidad española" data-ruta="Ruta: acta en formato único con QR, apostillada en el MIREX y reciente. Es el documento base del expediente: pídela cerca de tu fecha de presentación. Con nosotros: desde RD$ 2,478, te llega a España.">Nacionalidad española<span>Acta reciente y apostillada, lista para tu expediente</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Reagrupación familiar" data-ruta="Ruta: acta apostillada para probar el parentesco. Revisa que los nombres coincidan con los pasaportes de toda la familia antes de apostillar. Con nosotros: desde RD$ 2,478.">Reagrupación familiar<span>Prueba el parentesco sin depender de un familiar</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Matrimonio en España" data-ruta="Ruta: acta reciente y apostillada para el expediente matrimonial. Si tu acta trae una anotación o un error, se corrige primero en la JCE. Con nosotros: desde RD$ 2,478.">Matrimonio en España<span>El acta que te piden para casarte, sin viajar</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Otro trámite" data-ruta="Ruta: cuéntanos ante quién la presentas y te decimos si debe ir apostillada o basta el acta sola. No pagues apostilla si no te la piden.">Otro trámite<span>Te decimos si necesita apostilla o no</span></button></div>
+<div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mt-5" data-tf-resultado aria-live="polite">Elige tu caso arriba y te mostramos la ruta exacta. Si prefieres, marca abajo los documentos que ya tienes.</div>
 <h3>Tu lista de documentos</h3>
 <label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Mi nombre completo tal como está en mi pasaporte</span></label><label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Cédula dominicana o libro, folio y año del acta (si los tengo)</span></label><label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Sé para qué trámite en España la necesito</span></label><label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Revisé que mi acta no tenga errores de nombre o fecha</span></label>
 <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden mt-4" data-tf-barra aria-hidden="true"><div class="h-full bg-emerald-600 rounded-full"></div></div>
@@ -124,43 +133,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🔎</span> Datos clave del acta, sin rodeos</h2>
+            <h2><span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><span class="guia-tit">Los datos clave de tu acta, sin rodeos</span><span class="guia-sub">Lo que de verdad importa, en una mirada.</span></span></h2>
 <div class="overflow-x-auto"><table class="w-full text-sm"><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Quién la expide</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">La Junta Central Electoral (JCE), en las Oficialías del Estado Civil y centros de servicio.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Formato vigente</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">Formato único con código QR desde el 1 de julio de 2025. Ya no se emite «inextensa» ni «extracto»; si en España te piden la inextensa, el formato único es su equivalente.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Tasa oficial</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">RD$600 por acta en la JCE.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Apostilla</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">La pone el MIREX, en línea, por RD$620 por documento; el MIREX publica 24 horas laborables de respuesta y su carta de servicios compromete hasta 3 días laborables.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Validez en España</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">El acta no caduca como tal, pero las oficinas suelen pedirla reciente; si tu expediente tiene fecha, pídela cerca de presentarla.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Traducción</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">No necesitas traducción jurada: el acta dominicana ya está en español.</td></tr></table></div>
 <p><em>Datos verificados en diciembre de 2026 contra las fuentes oficiales enlazadas al final de esta página. Las tasas pueden cambiar; el total cerrado de tu caso te lo confirmamos por WhatsApp antes de empezar.</em></p>
         </div>
 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">👣</span> La ruta gratuita, paso a paso, por si quieres hacerlo tú</h2>
+            <h2><span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h.5"/></svg></span><span class="guia-txt"><span class="guia-tit">¿Quieres hacerlo tú? La ruta gratuita</span><span class="guia-sub">Paso a paso, sin pagarle a nadie.</span></span></h2>
 <p>Seremos honestos: hay una vía oficial sin pagarnos. Si tienes tiempo y una oficina cerca, úsala.</p>
 <ul>
-<li><strong>1. Oficinas de la JCE en España.</strong> La JCE tiene Oficinas de Servicios en el Exterior en Madrid, Barcelona y Valencia, y oficina satélite en Sevilla. Escribe o llama antes de ir para confirmar si expiden actas, si necesitas cita y cómo se paga.</li>
-<li><strong>2. Pide el formato único con QR.</strong> Si tu acta está automatizada, se puede expedir en cualquier oficialía; si no, debe expedirla la oficialía donde se declaró tu nacimiento, y eso ya no se resuelve desde España.</li>
-<li><strong>3. Apostilla en línea en el MIREX.</strong> Entra a servicios.mirex.gob.do, sube la imagen del acta original con QR, espera la aprobación por correo y paga RD$620.</li>
-<li><strong>4. Revisa antes de presentar.</strong> Comprueba que nombres, apellidos y fechas coincidan exactamente con tu pasaporte. Un error descubierto en la ventanilla de España cuesta semanas.</li>
+<li>1. Oficinas de la JCE en España. La JCE tiene Oficinas de Servicios en el Exterior en Madrid, Barcelona y Valencia, y oficina satélite en Sevilla. Escribe o llama antes de ir para confirmar si expiden actas, si necesitas cita y cómo se paga.</li>
+<li>2. Pide el formato único con QR. Si tu acta está automatizada, se puede expedir en cualquier oficialía; si no, debe expedirla la oficialía donde se declaró tu nacimiento, y eso ya no se resuelve desde España.</li>
+<li>3. Apostilla en línea en el MIREX. Entra a servicios.mirex.gob.do, sube la imagen del acta original con QR, espera la aprobación por correo y paga RD$620.</li>
+<li>4. Revisa antes de presentar. Comprueba que nombres, apellidos y fechas coincidan exactamente con tu pasaporte. Un error descubierto en la ventanilla de España cuesta semanas.</li>
 </ul>
 <p>¿Dónde se traba la ruta gratuita? Cuando tu acta no está automatizada, cuando vives lejos de las cuatro ciudades, cuando tu plazo de nacionalidad o reagrupación no admite esperas, o cuando el acta trae un error que hay que rectificar en RD primero. Ahí es donde entramos nosotros: hacemos todo el recorrido en República Dominicana y te llega a casa, desde RD$ 2,478.</p>
         </div>
 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🧩</span> Casos que casi nadie te cuenta</h2>
+            <h2><span class="guia-ico" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="guia-txt"><span class="guia-tit">Casos que casi nadie te cuenta</span><span class="guia-sub">Lo que puede salir mal y cómo evitarlo.</span></span></h2>
 <ul>
-<li><strong>Declaración tardía o nombres que no coinciden.</strong> Si fuiste declarado fuera de plazo o tu acta tiene un apellido distinto al de tu pasaporte, en España pueden pedirte explicaciones o rechazarte el documento. Conviene detectarlo y, si hace falta, rectificar en la JCE antes de apostillar.</li>
-<li><strong>Acta antigua sin código QR.</strong> El MIREX solo apostilla actas en el formato nuevo con QR. Esa acta guardada desde hace años no pasa: hay que sacar una nueva.</li>
-<li><strong>Si tu destino fuera Alemania, la apostilla dominicana no vale.</strong> Alemania mantiene su objeción a la adhesión dominicana al Convenio de La Haya, según la tabla oficial de la HCCH; para España y Estados Unidos sí vale sin problema.</li>
-<li><strong>Errores que provocan rechazo:</strong> presentar el acta sin apostillar, llevar una fotocopia simple en vez del original apostillado, pagar una traducción que no necesitas, o entregar un acta vieja cuando te la piden reciente.</li>
+<li>Declaración tardía o nombres que no coinciden. Si fuiste declarado fuera de plazo o tu acta tiene un apellido distinto al de tu pasaporte, en España pueden pedirte explicaciones o rechazarte el documento. Conviene detectarlo y, si hace falta, rectificar en la JCE antes de apostillar.</li>
+<li>Acta antigua sin código QR. El MIREX solo apostilla actas en el formato nuevo con QR. Esa acta guardada desde hace años no pasa: hay que sacar una nueva.</li>
+<li>Si tu destino fuera Alemania, la apostilla dominicana no vale. Alemania mantiene su objeción a la adhesión dominicana al Convenio de La Haya, según la tabla oficial de la HCCH; para España y Estados Unidos sí vale sin problema.</li>
+<li>Errores que provocan rechazo: presentar el acta sin apostillar, llevar una fotocopia simple en vez del original apostillado, pagar una traducción que no necesitas, o entregar un acta vieja cuando te la piden reciente.</li>
 </ul>
 <p>Relacionado: <a href="/apostilla-documentos-dominicanos-desde-espana">apostilla desde España</a> · <a href="/acta-de-nacimiento-dominicana-desde-estados-unidos">acta desde Estados Unidos</a> · <a href="/servicios/rectificacion-de-actas-jce">rectificación de actas</a> · <a href="/guias/acta-de-nacimiento-desde-el-exterior">guía completa del acta desde el exterior</a>.</p>
-<p><strong>Fuentes oficiales:</strong> <a href="https://jce.gob.do" target="_blank" rel="noopener">Junta Central Electoral</a> · <a href="https://servicios360.mirex.gob.do/apostillas-legalizaciones/" target="_blank" rel="noopener">MIREX, apostillas y legalizaciones</a> · <a href="https://www.hcch.net/es/instruments/conventions/status-table/notifications/?csid=1037&amp;disp=type" target="_blank" rel="noopener">HCCH, objeciones al Convenio de Apostilla</a>. Verificado en diciembre de 2026.</p>
+<p>Fuentes oficiales: <a href="https://jce.gob.do" target="_blank" rel="noopener">Junta Central Electoral</a> · <a href="https://servicios360.mirex.gob.do/apostillas-legalizaciones/" target="_blank" rel="noopener">MIREX, apostillas y legalizaciones</a> · <a href="https://www.hcch.net/es/instruments/conventions/status-table/notifications/?csid=1037&amp;disp=type" target="_blank" rel="noopener">HCCH, objeciones al Convenio de Apostilla</a>. Verificado en diciembre de 2026.</p>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">❓</span> Preguntas frecuentes</h2>
+            <h2><span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5v.01"/></svg></span><span class="guia-txt"><span class="guia-tit">Las dudas que todos nos preguntan</span><span class="guia-sub">Respuestas claras, sin letra pequeña.</span></span></h2>
 <div><details class="serv-faq"><summary>¿Sirve para el expediente de nacionalidad española?</summary><p>Es el documento base de ese expediente. Pídela apostillada de una vez para no repetir la gestión, y cerca de la fecha de presentación, porque las instituciones suelen exigirla reciente.</p></details><details class="serv-faq"><summary>¿Me piden el acta «literal» o inextensa, cuál es?</summary><p>Era la versión completa del acta. Desde julio de 2025 la JCE emite un solo formato, así que hoy basta pedir el acta de nacimiento en el formato único vigente.</p></details><details class="serv-faq"><summary>¿Puedo pedir el acta de un familiar?</summary><p>Sí. Necesitamos los datos de la persona del acta; si es de un menor o de un fallecido, te decimos qué dato adicional hace falta según el caso.</p></details><details class="serv-faq"><summary>¿Cuánto tarda en llegar a España?</summary><p>El escaneado en PDF te llega en cuanto el acta sale de la JCE (y de la apostilla, si la pediste). El original por courier depende de la empresa de envío y se cotiza aparte.</p></details><details class="serv-faq"><summary>¿No puedo pedirla yo en el consulado o la JCE en España?</summary><p>Puedes, si tienes una oficina cerca, cita disponible y tiempo para ir. Nosotros existimos para cuando no: si vives lejos, trabajas en horario de oficina o tu plazo no admite esperas, hacemos la gestión completa en RD y te llega a casa.</p></details><details class="serv-faq"><summary>¿Y si mi acta no aparece o tiene un error?</summary><p>Te lo decimos antes de cobrarte el resto: revisamos el acta al salir de la JCE y, si hay un error en nombre o fecha, te orientamos con la rectificación primero, porque apostillar un documento con error es botar el dinero.</p></details></div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🤝</span> Quién te lo hace, sin letra pequeña</h2>
-<p>Somos una <strong>gestoría privada</strong>, no una institución oficial ni parte del Estado dominicano. La tasa oficial la cobra la institución (JCE, MIREX, notaría); nuestros honorarios cubren pedir, retirar, revisar y enviarte el documento, con un asesor dedicado a tu caso.</p>
+            <h2><span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="guia-txt"><span class="guia-tit">Quién te lo hace, sin letra pequeña</span><span class="guia-sub">Precio cerrado y seguimiento de tu caso.</span></span></h2>
+<p>Somos una gestoría privada, no una institución oficial ni parte del Estado dominicano. La tasa oficial la cobra la institución (JCE, MIREX, notaría); nuestros honorarios cubren pedir, retirar, revisar y enviarte el documento, con un asesor dedicado a tu caso.</p>
 <ul>
-<li><strong>Precio cerrado antes de empezar:</strong> ves el total en la cotización, también cotizado en US$ y en €. Pagas una parte al iniciar y el resto al entregar.</li>
-<li><strong>Seguimiento real:</strong> recibes un código de expediente para rastrear tu trámite y te avisamos por WhatsApp en cada paso.</li>
-<li><strong>WhatsApp 24 horas</strong> en el número oficial +1 (849) 243-1206. Si alguien te escribe desde otro número diciendo que es TramitaFácil RD, confírmalo antes de enviar dinero.</li>
+<li>Precio cerrado antes de empezar: ves el total en la cotización, también cotizado en US$ y en €. Pagas una parte al iniciar y el resto al entregar.</li>
+<li>Seguimiento real: recibes un código de expediente para rastrear tu trámite y te avisamos por WhatsApp en cada paso.</li>
+<li>WhatsApp 24 horas en el número oficial +1 (849) 243-1206. Si alguien te escribe desde otro número diciendo que es TramitaFácil RD, confírmalo antes de enviar dinero.</li>
 </ul>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
@@ -260,7 +269,7 @@ var items=cards.map(function(entry,i){
   var ico=document.createElement('span');
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
-  ico.textContent='+';
+  ico.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   card.classList.add('guia-acc-card');
   card.classList.add('guia-acc-card');
   btn.appendChild(ico);
@@ -277,9 +286,9 @@ function abrir(item,desplazar){
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -293,9 +302,9 @@ items.forEach(function(item){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
     }else abrir(item,false);
   });
 });
@@ -308,8 +317,9 @@ document.addEventListener('click',function(e){
   abrir(item,true);
   if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
 },true);
-var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
-abrir(inicial,false);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0];
+if(inicial)abrir(inicial,false);
+else items.forEach(function(it){it.btn.setAttribute('aria-expanded','false');it.panel.hidden=true;it.card.classList.remove('is-open');});
 })();
 </script>
 </body>

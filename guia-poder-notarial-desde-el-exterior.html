@@ -28,27 +28,36 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <style>
-/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+/* Guías desplegables estilo preguntas frecuentes */
 .legal-wrap{grid-template-columns:minmax(0,1fr)!important}
-.legal-list{width:100%;gap:.65rem}
-.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
-.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.legal-list{width:100%;gap:.9rem;background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;padding:1rem;box-shadow:0 14px 34px -24px rgba(15,23,42,.35)}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1rem!important;border:1px solid #e5e7eb!important;background:#fff;box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+.guia-acc-card.is-open{border-color:#bfdbfe!important;box-shadow:0 10px 24px -16px rgba(0,45,98,.35)}
 .guia-acc-card .legal-head{margin:0}
-.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn{display:flex;align-items:center;gap:.85rem;width:100%;background:#fff;border:0;padding:1rem 1.1rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
 .guia-acc-btn:hover{background:#f8fafc}
 .guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
 .guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
 .guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
-.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
-.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
-.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
-.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
-.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
+.guia-ico{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.guia-ico svg{width:1.25rem;height:1.25rem}
+.guia-txt{flex:1;min-width:0;display:block}
+.guia-acc-btn h2,.guia-tit{display:block;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2,.guia-acc-card.is-open .guia-tit{color:#002D62}
+.guia-sub{display:block;margin-top:.15rem;font-size:.86rem;font-weight:500;line-height:1.45;color:#64748b}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:999px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;color:#64748b;transition:transform .18s ease,background .18s ease}
+.guia-acc-ico svg{width:1.05rem;height:1.05rem}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{transform:rotate(180deg);background:#dbeafe;color:#002D62}
+.guia-acc-panel{padding:.35rem 1.15rem 1.25rem 4.45rem;border-top:1px solid #eef2f7;font-weight:400}
 .guia-acc-panel[hidden]{display:none}
+.guia-acc-panel strong,.guia-acc-panel b{font-weight:400}
+.guia-acc-panel ul{list-style:none;padding-left:0}
+.guia-acc-panel ul li{position:relative;padding-left:1.55rem;margin:.45rem 0}
+.guia-acc-panel ul li::before{content:"";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
 article.legal-card{scroll-margin-top:6rem}
-@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+@media(max-width:639px){.legal-list{padding:.7rem;border-radius:1.1rem}.guia-acc-panel{padding-left:1.15rem}}
+@media(min-width:640px){.guia-acc-btn{padding:1.1rem 1.3rem}.guia-acc-panel{padding-right:1.5rem;padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.guia-acc-ico{transition:none}}
 /* Trámites a cotizar al final */
 .tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
 .tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
@@ -85,15 +94,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="legal-list">
             
 <article id="s1" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📌</span><h2>Lo esencial</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="guia-txt"><h2>Lo que necesitas saber antes de empezar</h2><span class="guia-sub">Lo esencial, claro y sin rodeos.</span></span></header>
 <div class="guia-dos">
                 <div>
                     
                     <ul>
-                        <li><strong>Un poder</strong> es el documento con el que autorizas a alguien de confianza a actuar por ti en RD.</li>
-                        <li><strong>En el consulado dominicano</strong> la mayoría de los actos notariales cuesta <strong>US$100</strong> y se hace en una o dos horas.</li>
-                        <li><strong>Te piden un testigo</strong> en casi todos los casos, y dos para la partición de bienes.</li>
-                        <li><strong>El otro camino</strong> es firmarlo ante un notario del país donde vives y apostillarlo allá.</li>
+                        <li>Un poder es el documento con el que autorizas a alguien de confianza a actuar por ti en RD.</li>
+                        <li>En el consulado dominicano la mayoría de los actos notariales cuesta US$100 y se hace en una o dos horas.</li>
+                        <li>Te piden un testigo en casi todos los casos, y dos para la partición de bienes.</li>
+                        <li>El otro camino es firmarlo ante un notario del país donde vives y apostillarlo allá.</li>
                     </ul>
                 </div>
                 
@@ -101,68 +110,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s2" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">✍️</span><h2>Cuándo necesitas un poder</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg></span><span class="guia-txt"><h2>Cuándo necesitas un poder y para qué</h2><span class="guia-sub">Si no puedes estar en RD, esto te resuelve.</span></span></header>
             <p>Cada vez que haya que firmar algo en República Dominicana y tú no estés allí. Los casos que más nos llegan:</p>
             <ul>
-                <li><strong>Vender o comprar un inmueble</strong>, o traspasar el título.</li>
-                <li><strong>Retirar un certificado de título</strong> del Registro de Títulos.</li>
-                <li><strong>Un divorcio</strong> por mutuo consentimiento o por incompatibilidad de caracteres.</li>
-                <li><strong>Reclamar una herencia</strong> o firmar la partición de bienes.</li>
-                <li><strong>Vender o traspasar un vehículo.</strong></li>
-                <li><strong>Gestiones bancarias</strong>, hipotecas o préstamos.</li>
-                <li><strong>Autorizar que un menor viaje</strong> o gestionar sus documentos.</li>
+                <li>Vender o comprar un inmueble, o traspasar el título.</li>
+                <li>Retirar un certificado de título del Registro de Títulos.</li>
+                <li>Un divorcio por mutuo consentimiento o por incompatibilidad de caracteres.</li>
+                <li>Reclamar una herencia o firmar la partición de bienes.</li>
+                <li>Vender o traspasar un vehículo.</li>
+                <li>Gestiones bancarias, hipotecas o préstamos.</li>
+                <li>Autorizar que un menor viaje o gestionar sus documentos.</li>
             </ul>
             <p>Un poder general sirve para muchas cosas a la vez, pero da mucha autoridad a otra persona. Un poder especial sirve solo para lo que dice, y por eso es el que recomendamos casi siempre.</p>
         
             </article>
             <article id="s3" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">👣</span><h2>Camino 1: el consulado dominicano</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="guia-txt"><h2>Camino 1: firmarlo en el consulado</h2><span class="guia-sub">La vía directa si tienes uno cerca.</span></span></header>
             <p>Las oficinas consulares dominicanas funcionan como notaría pública. Es el camino más directo porque el documento sale ya en formato dominicano.</p>
             <h3>Lo que piden en casi todos los casos</h3>
             <ol>
                 <li>Tu cédula dominicana, si la tienes.</li>
                 <li>Tu pasaporte dominicano, si lo tienes.</li>
                 <li>Un documento de identidad tuyo como poderdante.</li>
-                <li><strong>Nombre completo, documento de identidad y dirección del apoderado</strong>, la persona que te va a representar.</li>
+                <li>Nombre completo, documento de identidad y dirección del apoderado, la persona que te va a representar.</li>
                 <li>La información del asunto.</li>
-                <li><strong>Un testigo</strong> (dos, si es partición de bienes).</li>
+                <li>Un testigo (dos, si es partición de bienes).</li>
             </ol>
             <h3>Lo que piden según el acto</h3>
             <ul>
-                <li><strong>Venta de inmueble:</strong> el título, o la descripción exacta del inmueble con tipo, ubicación, dimensiones y registro catastral.</li>
-                <li><strong>Gestión o administración de inmuebles e hipotecas:</strong> copia del título de propiedad.</li>
-                <li><strong>Vehículos:</strong> copia de la matrícula y datos del comprador.</li>
-                <li><strong>Divorcio:</strong> el documento de identidad con el que te casaste y el acta de matrimonio.</li>
-                <li><strong>Guarda o adopción de un menor:</strong> acta de nacimiento del menor y datos de los padres.</li>
-                <li><strong>Reclamo de herencia o partición:</strong> copia del título de los bienes, si existe.</li>
-                <li><strong>Revocar un poder anterior:</strong> copia de ese acto.</li>
+                <li>Venta de inmueble: el título, o la descripción exacta del inmueble con tipo, ubicación, dimensiones y registro catastral.</li>
+                <li>Gestión o administración de inmuebles e hipotecas: copia del título de propiedad.</li>
+                <li>Vehículos: copia de la matrícula y datos del comprador.</li>
+                <li>Divorcio: el documento de identidad con el que te casaste y el acta de matrimonio.</li>
+                <li>Guarda o adopción de un menor: acta de nacimiento del menor y datos de los padres.</li>
+                <li>Reclamo de herencia o partición: copia del título de los bienes, si existe.</li>
+                <li>Revocar un poder anterior: copia de ese acto.</li>
             </ul>
             <h3>Cuánto cuesta</h3>
-            <p>Según el consulado en Nueva York, la mayoría de los actos notariales y las declaraciones juradas cuesta <strong>US$100</strong>. La autorización para que un menor viaje cuesta <strong>US$50</strong>, y la autorización para cobrar una pensión es <strong>gratis</strong>. Algunos actos, como la venta y el testamento, tienen precio variable. Las tasas consulares se pagan en dólares.</p>
-            <p>El tiempo de atención es de <strong>una a dos horas</strong>, dependiendo de cuánta gente haya ese día.</p>
+            <p>Según el consulado en Nueva York, la mayoría de los actos notariales y las declaraciones juradas cuesta US$100. La autorización para que un menor viaje cuesta US$50, y la autorización para cobrar una pensión es gratis. Algunos actos, como la venta y el testamento, tienen precio variable. Las tasas consulares se pagan en dólares.</p>
+            <p>El tiempo de atención es de una a dos horas, dependiendo de cuánta gente haya ese día.</p>
         
             </article>
             <article id="s4" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">👣</span><h2>Camino 2: notario local más apostilla</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7"/><path d="M7 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M11 8h5M11 12h5"/></svg></span><span class="guia-txt"><h2>Camino 2: notario local más apostilla</h2><span class="guia-sub">Sin consulado cerca, también se puede.</span></span></header>
             
-            <p>Si no tienes consulado cerca o no consigues cita, puedes firmar el poder ante un notario del país donde vives y luego apostillarlo <strong>en ese país</strong>, no en República Dominicana.</p>
+            <p>Si no tienes consulado cerca o no consigues cita, puedes firmar el poder ante un notario del país donde vives y luego apostillarlo en ese país, no en República Dominicana.</p>
             <p>Suele salir más caro y agrega un paso: casi siempre hay que traducirlo al español con un traductor oficial, y a veces hay que registrar esa traducción en RD. En cambio, se consigue más rápido cuando los consulados están colapsados.</p>
             <h3>El paso que la gente olvida</h3>
-            <p>Un poder hecho fuera casi nunca se usa tal cual. Para muchos trámites hay que <strong>legalizarlo en la Cancillería</strong> en Santo Domingo antes de presentarlo. Si vas a venderle a alguien o a ir al Registro de Títulos, pregunta de antemano qué formato te van a aceptar.</p>
+            <p>Un poder hecho fuera casi nunca se usa tal cual. Para muchos trámites hay que legalizarlo en la Cancillería en Santo Domingo antes de presentarlo. Si vas a venderle a alguien o a ir al Registro de Títulos, pregunta de antemano qué formato te van a aceptar.</p>
         
             </article>
             <article id="s5" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">⚠️</span><h2>Los errores que cuestan un viaje</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Los errores que te pueden costar un viaje</h2><span class="guia-sub">Revísalos antes de firmar nada.</span></span></header>
             <ol>
-                <li><strong>Poner mal el nombre del apoderado.</strong> Tiene que coincidir letra por letra con su cédula. Un nombre mal escrito invalida el poder donde lo presentes.</li>
-                <li><strong>Describir mal el inmueble.</strong> Sin el número de título o la designación catastral, el Registro no lo acepta.</li>
-                <li><strong>Hacer un poder demasiado amplio.</strong> Dar autoridad para vender cuando solo querías que retiraran un papel es un riesgo que no hace falta correr.</li>
-                <li><strong>No llevar testigo.</strong> Es requisito. Perder el turno por eso pasa todos los días.</li>
+                <li>Poner mal el nombre del apoderado. Tiene que coincidir letra por letra con su cédula. Un nombre mal escrito invalida el poder donde lo presentes.</li>
+                <li>Describir mal el inmueble. Sin el número de título o la designación catastral, el Registro no lo acepta.</li>
+                <li>Hacer un poder demasiado amplio. Dar autoridad para vender cuando solo querías que retiraran un papel es un riesgo que no hace falta correr.</li>
+                <li>No llevar testigo. Es requisito. Perder el turno por eso pasa todos los días.</li>
             </ol>
         
             </article>
             <article id="s6" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">❓</span><h2>Preguntas frecuentes</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Las dudas que todos nos preguntan</h2><span class="guia-sub">Respuestas claras, sin letra pequeña.</span></span></header>
 <details class="serv-faq"><summary>¿Cuánto cuesta hacer un poder en el consulado dominicano?</summary><p>Según el consulado en Nueva York, la mayoría de los actos notariales cuesta US$100. La autorización de viaje de un menor cuesta US$50 y la autorización para cobrar pensión es gratis. Algunos actos, como la venta de inmueble y el testamento, tienen precio variable.</p></details>
 <details class="serv-faq"><summary>¿Tengo que ir en persona al consulado?</summary><p>Para firmar un poder, sí: el cónsul tiene que verte firmar. Hay servicios donde se exige expresamente la presencia del interesado, como la autorización de cobro de pensión o la de viaje de un menor. Para el contrato de venta de inmueble deben ir comprador y vendedor.</p></details>
 <details class="serv-faq"><summary>¿Sirve un poder hecho ante un notario de Estados Unidos o España?</summary><p>Sí, siempre que lo apostilles en ese mismo país y, si está en otro idioma, lo traduzcas al español. Para muchos trámites además hay que legalizarlo en la Cancillería dominicana antes de usarlo.</p></details>
@@ -172,7 +181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s7" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🤝</span><h2>Si quieres que lo resolvamos nosotros</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><h2>¿Quieres que lo resolvamos por ti?</h2><span class="guia-sub">Sin filas, sin viajes y con seguimiento.</span></span></header>
 <p>Somos una gestoría digital dominicana. Redactamos el poder con el texto exacto que te van a pedir en destino, te decimos qué datos del apoderado y del bien hacen falta, y te lo dejamos revisado antes de que lo firmes. Así no gastas una cita del consulado para que te devuelvan el papel.</p>
 <p>Si ya lo firmaste fuera, nos encargamos de la legalización en Cancillería y de llevarlo a donde tenga que ir en República Dominicana.</p>
 <p>Si el poder es para un caso legal —un divorcio, una herencia o la venta de un inmueble—, mira también nuestra página para quien busca un <a href="/abogados">abogado en República Dominicana desde el exterior</a>: la gestoría coordina los documentos y un abogado aliado lleva el caso.</p>
@@ -180,7 +189,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s8" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🔎</span><h2>De dónde salen estos datos</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><h2>Datos verificados, no inventados</h2><span class="guia-sub">Las fuentes oficiales detrás de esta guía.</span></span></header>
 <p>Esta guía se armó con la información publicada por el Ministerio de Relaciones Exteriores y el Consulado General en Nueva York, más nuestra experiencia redactando poderes para clientes en el exterior. Última revisión: 11 de noviembre de 2026.</p>
 <ul>
 <li><a href="https://servicios360.mirex.gob.do/poderes-notariales/" target="_blank" rel="noopener nofollow">MIREX — Poderes notariales</a> — requisitos generales, documentos por tipo de acto y tiempo de atención.</li>
@@ -251,7 +260,7 @@ var items=cards.map(function(entry,i){
   var ico=document.createElement('span');
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
-  ico.textContent='+';
+  ico.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   card.classList.add('guia-acc-card');
   card.classList.add('guia-acc-card');
   btn.appendChild(ico);
@@ -268,9 +277,9 @@ function abrir(item,desplazar){
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -284,9 +293,9 @@ items.forEach(function(item){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
     }else abrir(item,false);
   });
 });
@@ -299,8 +308,9 @@ document.addEventListener('click',function(e){
   abrir(item,true);
   if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
 },true);
-var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
-abrir(inicial,false);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0];
+if(inicial)abrir(inicial,false);
+else items.forEach(function(it){it.btn.setAttribute('aria-expanded','false');it.panel.hidden=true;it.card.classList.remove('is-open');});
 })();
 </script>
 </body>

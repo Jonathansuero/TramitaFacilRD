@@ -28,27 +28,36 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <style>
-/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+/* Guías desplegables estilo preguntas frecuentes */
 .legal-wrap{grid-template-columns:minmax(0,1fr)!important}
-.legal-list{width:100%;gap:.65rem}
-.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
-.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.legal-list{width:100%;gap:.9rem;background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;padding:1rem;box-shadow:0 14px 34px -24px rgba(15,23,42,.35)}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1rem!important;border:1px solid #e5e7eb!important;background:#fff;box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+.guia-acc-card.is-open{border-color:#bfdbfe!important;box-shadow:0 10px 24px -16px rgba(0,45,98,.35)}
 .guia-acc-card .legal-head{margin:0}
-.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn{display:flex;align-items:center;gap:.85rem;width:100%;background:#fff;border:0;padding:1rem 1.1rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
 .guia-acc-btn:hover{background:#f8fafc}
 .guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
 .guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
 .guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
-.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
-.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
-.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
-.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
-.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
+.guia-ico{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.guia-ico svg{width:1.25rem;height:1.25rem}
+.guia-txt{flex:1;min-width:0;display:block}
+.guia-acc-btn h2,.guia-tit{display:block;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2,.guia-acc-card.is-open .guia-tit{color:#002D62}
+.guia-sub{display:block;margin-top:.15rem;font-size:.86rem;font-weight:500;line-height:1.45;color:#64748b}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:999px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;color:#64748b;transition:transform .18s ease,background .18s ease}
+.guia-acc-ico svg{width:1.05rem;height:1.05rem}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{transform:rotate(180deg);background:#dbeafe;color:#002D62}
+.guia-acc-panel{padding:.35rem 1.15rem 1.25rem 4.45rem;border-top:1px solid #eef2f7;font-weight:400}
 .guia-acc-panel[hidden]{display:none}
+.guia-acc-panel strong,.guia-acc-panel b{font-weight:400}
+.guia-acc-panel ul{list-style:none;padding-left:0}
+.guia-acc-panel ul li{position:relative;padding-left:1.55rem;margin:.45rem 0}
+.guia-acc-panel ul li::before{content:"";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
 article.legal-card{scroll-margin-top:6rem}
-@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+@media(max-width:639px){.legal-list{padding:.7rem;border-radius:1.1rem}.guia-acc-panel{padding-left:1.15rem}}
+@media(min-width:640px){.guia-acc-btn{padding:1.1rem 1.3rem}.guia-acc-panel{padding-right:1.5rem;padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.guia-acc-ico{transition:none}}
 /* Trámites a cotizar al final */
 .tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
 .tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
@@ -85,15 +94,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="legal-list">
             
 <article id="s1" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📌</span><h2>Lo esencial</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="guia-txt"><h2>Lo que necesitas saber antes de empezar</h2><span class="guia-sub">Lo esencial, claro y sin rodeos.</span></span></header>
 <div class="guia-dos">
                 <div>
                     
                     <ul>
-                        <li><strong>La tasa de la JCE</strong> es de <strong>RD$600</strong> por cada acta de nacimiento.</li>
-                        <li><strong>Desde el 1 de julio de 2025</strong> hay un solo formato: ya no existen el extracto ni la inextensa para las actas nuevas.</li>
-                        <li><strong>La regla vale también en el exterior</strong>, a través de las Oficinas de Servicios en el Exterior de la JCE.</li>
-                        <li><strong>Si la vas a usar fuera</strong> del país, casi siempre hay que apostillarla después.</li>
+                        <li>La tasa de la JCE es de RD$600 por cada acta de nacimiento.</li>
+                        <li>Desde el 1 de julio de 2025 hay un solo formato: ya no existen el extracto ni la inextensa para las actas nuevas.</li>
+                        <li>La regla vale también en el exterior, a través de las Oficinas de Servicios en el Exterior de la JCE.</li>
+                        <li>Si la vas a usar fuera del país, casi siempre hay que apostillarla después.</li>
                     </ul>
                 </div>
                 
@@ -101,75 +110,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s2" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">⏳</span><h2>Por qué esta acta es la que más se atrasa</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="guia-txt"><h2>Por qué tu acta puede tardar más de lo normal</h2><span class="guia-sub">Y cómo evitar que se quede trabada.</span></span></header>
             <p>El acta de nacimiento es el documento base del que salen la cédula, el pasaporte, el acta de matrimonio y la mayoría de los trámites migratorios. Cuando la necesitas, el resto del proceso queda esperando.</p>
             <p>El problema de fondo es geográfico: tu acta está inscrita en una oficialía del estado civil de República Dominicana, y si vives en Nueva York, Madrid o Milán no puedes pasar a recogerla un martes por la mañana. Por eso conviene saber de antemano qué caminos existen y cuál te sirve.</p>
         
             </article>
             <article id="s3" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🔄</span><h2>Qué cambió con el formato único</h2></header>
-            <p>La Junta Central Electoral aplica desde el <strong>1 de julio de 2025</strong> la Resolución 09-2025, modificada por la Resolución 14-2025. Con ella unificó en un único formato las actas de nacimiento, reconocimiento, matrimonio, divorcio y defunción, y <strong>eliminó los formatos de «extracto» y «inextensa»</strong>.</p>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><span class="guia-txt"><h2>El nuevo formato que te van a exigir</h2><span class="guia-sub">Si tu acta es vieja, esto te afecta.</span></span></header>
+            <p>La Junta Central Electoral aplica desde el 1 de julio de 2025 la Resolución 09-2025, modificada por la Resolución 14-2025. Con ella unificó en un único formato las actas de nacimiento, reconocimiento, matrimonio, divorcio y defunción, y eliminó los formatos de «extracto» y «inextensa».</p>
             <p>En la práctica significa que, si tu trámite te pedía «el acta inextensa», hoy lo que corresponde es el acta en el formato vigente. La JCE explica que el cambio busca reducir las demoras en la expedición, y que se aplica tanto dentro del país como en el exterior.</p>
             <p>Sobre las actas emitidas antes de esa fecha, la JCE no detalla en su anuncio qué pasa con ellas. Algunos medios dominicanos señalan que las que traen código QR conservan su validez, pero cada institución decide qué acepta. Si te piden un acta reciente, lo más seguro es sacar una nueva en lugar de arriesgar el rechazo.</p>
         
             </article>
             <article id="s4" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">💰</span><h2>Cuánto cuesta</h2></header>
-            <p>La tasa oficial publicada por la JCE es de <strong>RD$600 por cada acta</strong> de nacimiento, reconocimiento, matrimonio, divorcio o defunción. Las boletas de actas para uso escolar o para la cédula, y las actas para fines judiciales que pide la Consultoría Jurídica de la JCE, figuran con costo de RD$0.00.</p>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16v-9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></span><span class="guia-txt"><h2>Cuánto vas a pagar en total, sin sorpresas</h2><span class="guia-sub">Tasas y cargos claros antes de empezar.</span></span></header>
+            <p>La tasa oficial publicada por la JCE es de RD$600 por cada acta de nacimiento, reconocimiento, matrimonio, divorcio o defunción. Las boletas de actas para uso escolar o para la cédula, y las actas para fines judiciales que pide la Consultoría Jurídica de la JCE, figuran con costo de RD$0.00.</p>
             <p>Esa es la tasa del documento. Lo que cambia según el camino que elijas es lo que se suma alrededor:</p>
             <ul>
-                <li><strong>Pedirla en un consulado:</strong> el consulado dominicano en Madrid, por ejemplo, publica el servicio a distancia con un precio de <strong>€30</strong> y avisa que <strong>no incluye el envío a domicilio</strong>. Cada consulado tiene sus propios precios y condiciones, así que confirma el del tuyo.</li>
-                <li><strong>Que alguien la pida en RD:</strong> pagas la tasa de la JCE y lo que cueste hacerla llegar a tu país.</li>
-                <li><strong>Con una gestoría:</strong> el precio de la ficha del servicio ya incluye la tasa y nuestro trabajo.</li>
+                <li>Pedirla en un consulado: el consulado dominicano en Madrid, por ejemplo, publica el servicio a distancia con un precio de €30 y avisa que no incluye el envío a domicilio. Cada consulado tiene sus propios precios y condiciones, así que confirma el del tuyo.</li>
+                <li>Que alguien la pida en RD: pagas la tasa de la JCE y lo que cueste hacerla llegar a tu país.</li>
+                <li>Con una gestoría: el precio de la ficha del servicio ya incluye la tasa y nuestro trabajo.</li>
             </ul>
         
             </article>
             <article id="s5" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">👣</span><h2>Tres caminos para pedirla si vives fuera</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h.5"/></svg></span><span class="guia-txt"><h2>Vives fuera: tus tres caminos para pedirla</h2><span class="guia-sub">Elige el que menos te complique.</span></span></header>
             
             <ol>
-                <li><strong>El consulado o la Oficina de Servicios en el Exterior de la JCE.</strong> Es el camino oficial para quien vive fuera. Hay que revisar qué pide el consulado de tu ciudad: el de Madrid, por ejemplo, exige enviar los requisitos completos por correo <em>antes</em> de poder pagar la solicitud.</li>
-                <li><strong>Alguien de confianza en República Dominicana.</strong> La JCE indica que el acta se solicita en cualquier oficialía del estado civil o centro de expedición de actas y cédulas. Una persona de tu familia puede ir con los datos, pero depende de lo que le pida cada oficialía.</li>
-                <li><strong>Una gestoría.</strong> Es lo que hacemos nosotros: la pedimos en la JCE, la retiramos, la escaneamos y, si la necesitas fuera del país, la apostillamos y te la enviamos.</li>
+                <li>El consulado o la Oficina de Servicios en el Exterior de la JCE. Es el camino oficial para quien vive fuera. Hay que revisar qué pide el consulado de tu ciudad: el de Madrid, por ejemplo, exige enviar los requisitos completos por correo <em>antes</em> de poder pagar la solicitud.</li>
+                <li>Alguien de confianza en República Dominicana. La JCE indica que el acta se solicita en cualquier oficialía del estado civil o centro de expedición de actas y cédulas. Una persona de tu familia puede ir con los datos, pero depende de lo que le pida cada oficialía.</li>
+                <li>Una gestoría. Es lo que hacemos nosotros: la pedimos en la JCE, la retiramos, la escaneamos y, si la necesitas fuera del país, la apostillamos y te la enviamos.</li>
             </ol>
             <p>No hay un camino único mejor para todos. Si tienes familia cerca de una oficialía y tiempo, el segundo es el más barato. Si tienes poco tiempo, vives lejos de un consulado o necesitas el documento apostillado, el tercero ahorra viajes y esperas.</p>
         
             </article>
             <article id="s6" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📄</span><h2>Qué datos ayudan a encontrar el acta</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><h2>Los datos que hacen aparecer tu acta</h2><span class="guia-sub">Sin ellos, la búsqueda se traba.</span></span></header>
             <p>La JCE no publica una lista cerrada de datos para pedir una copia, y los requisitos pueden variar si el nacimiento fue declarado tarde o si el acta tiene correcciones. En la práctica, mientras más datos tengas, más rápido aparece:</p>
             <ul>
-                <li>El <strong>nombre completo</strong> de la persona, tal como figura en el acta.</li>
-                <li>La <strong>fecha y el lugar de nacimiento</strong>.</li>
-                <li>El <strong>libro, el folio y el año</strong> del registro, si los tienes de un acta anterior.</li>
-                <li>El número de <strong>cédula</strong>, si la persona la tiene, y los nombres de los padres.</li>
+                <li>El nombre completo de la persona, tal como figura en el acta.</li>
+                <li>La fecha y el lugar de nacimiento.</li>
+                <li>El libro, el folio y el año del registro, si los tienes de un acta anterior.</li>
+                <li>El número de cédula, si la persona la tiene, y los nombres de los padres.</li>
             </ul>
             <p>Si tienes una copia vieja del acta, aunque sea una foto del celular, guárdala: ahí están el libro y el folio.</p>
         
             </article>
             <article id="s7" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">👶</span><h2>Si el acta es de un menor</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5"/></svg></span><span class="guia-txt"><h2>Si el acta es de tu hijo o un menor</h2><span class="guia-sub">Requisitos especiales que debes conocer.</span></span></header>
             <p>Cuando se trata de un hijo menor de edad, los consulados dominicanos manejan un formulario de autorización (el MIREX lo identifica como formulario 0210) con el que los padres o representantes legales autorizan a un adulto, o a una empresa, a solicitar el acta, el pasaporte o la visa del menor.</p>
             <p>Cada padre llena su propio formulario, y se anexa la prueba de la relación (el acta de nacimiento del menor o una sentencia de guarda o tutela) y copia legible del documento de identidad de la persona autorizada. Se presenta en el consulado: el propio formulario advierte que no tiene validez ante otras autoridades.</p>
         
             </article>
             <article id="s8" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">⚠️</span><h2>Antes de apostillar, revisa que no tenga errores</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Antes de apostillar, revisa esto primero</h2><span class="guia-sub">Un error aquí te devuelve todo el trámite.</span></span></header>
             <p>Un acta con una letra cambiada en el nombre se arrastra a todo lo demás, y apostillarla solo certifica la firma, no corrige el error. Lee el acta con la cédula y el pasaporte al lado antes de gastar en la apostilla.</p>
             <p>Si encuentras una diferencia, <a href="/guias/error-en-acta-de-nacimiento">en nuestra guía sobre errores en el acta</a> explicamos qué corrige la JCE por vía administrativa y qué necesita un juez. Y si el documento va a otro país, <a href="/guias/apostilla-de-documentos">la guía de la apostilla</a> cuenta cómo se hace y cuánto tarda.</p>
         
             </article>
             <article id="s9" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Novena</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">💡</span><h2>Tres consejos de quien hace esto todas las semanas</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Novena</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1H9.6c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/></svg></span><span class="guia-txt"><h2>Tres consejos de quien hace esto cada semana</h2><span class="guia-sub">Errores que vemos a diario, evítalos.</span></span></header>
             <ol>
-                <li><strong>Pídela cerca de la fecha en que la vas a usar.</strong> Muchas instituciones piden un acta reciente y no sabes cuánto tiempo te van a aceptar la que sacaste hace años.</li>
-                <li><strong>Si te la piden en dos lugares, pide dos de una vez.</strong> Cada acta paga su propia tasa, pero te ahorras repetir el trámite y la espera por segunda vez.</li>
-                <li><strong>Resuelve el acta antes de pedir la cita.</strong> Si vas a sacar el pasaporte o una visa, <a href="/guias/pasaporte-dominicano">asegúrate de que el acta ya esté en regla</a>: perder una cita por un papel es lo más caro del proceso.</li>
+                <li>Pídela cerca de la fecha en que la vas a usar. Muchas instituciones piden un acta reciente y no sabes cuánto tiempo te van a aceptar la que sacaste hace años.</li>
+                <li>Si te la piden en dos lugares, pide dos de una vez. Cada acta paga su propia tasa, pero te ahorras repetir el trámite y la espera por segunda vez.</li>
+                <li>Resuelve el acta antes de pedir la cita. Si vas a sacar el pasaporte o una visa, <a href="/guias/pasaporte-dominicano">asegúrate de que el acta ya esté en regla</a>: perder una cita por un papel es lo más caro del proceso.</li>
             </ol>
         
             </article>
             <article id="s10" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Décima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">❓</span><h2>Preguntas frecuentes</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Décima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Las dudas que todos nos preguntan</h2><span class="guia-sub">Respuestas claras, sin letra pequeña.</span></span></header>
 <details class="serv-faq"><summary>¿Cuánto cuesta el acta de nacimiento dominicana?</summary><p>La tasa de la JCE es de RD$600 por acta, en el formato único vigente desde el 1 de julio de 2025. Si la pides en un consulado o con una gestoría, se suman los costos de ese servicio y del envío.</p></details>
 <details class="serv-faq"><summary>¿Qué es el acta inextensa y el extracto?</summary><p>Eran dos versiones del acta de nacimiento. Desde el 1 de julio de 2025 la JCE emite un solo formato y eliminó esa distinción para las actas nuevas, de modo que hoy basta con pedir el acta de nacimiento.</p></details>
 <details class="serv-faq"><summary>¿Puedo pedir mi acta sin viajar a República Dominicana?</summary><p>Sí. Puedes hacerlo por el consulado o la oficina de servicios de la JCE en el exterior, o encargarla a alguien en el país o a una gestoría que la solicite y la retire por ti.</p></details>
@@ -179,14 +188,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s11" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Undécima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🤝</span><h2>Si quieres que lo resolvamos nosotros</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Undécima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><h2>¿Quieres que lo resolvamos por ti?</h2><span class="guia-sub">Sin filas, sin viajes y con seguimiento.</span></span></header>
 <p>Somos una gestoría digital dominicana. Pedimos tu acta en la JCE en el formato vigente, la retiramos, te la enviamos escaneada y, si la necesitas fuera del país, la apostillamos y te la mandamos por courier.</p>
 <p>Si no tienes el libro ni el folio, no te preocupes: cuéntanos lo que sabes y la buscamos. Y si ves un error en tu acta, también te decimos qué camino corresponde.</p>
 
         
             </article>
             <article id="s12" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Duodécima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🔎</span><h2>De dónde salen estos datos</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Duodécima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><h2>Datos verificados, no inventados</h2><span class="guia-sub">Las fuentes oficiales detrás de esta guía.</span></span></header>
 <p>Esta guía se basa en los anuncios de la Junta Central Electoral sobre el formato único y las nuevas tasas, y en la información publicada por el consulado dominicano en Madrid y el MIREX. Última revisión: 26 de noviembre de 2026.</p>
 <ul>
 <li><a href="https://jce.gob.do/Noticias/jce-informa-que-este-martes-entra-en-vigor-formato-unico-para-actas-del-estado-civil-y-el-reajuste-de-las-tasas" target="_blank" rel="noopener nofollow">JCE — Entra en vigor el formato único para actas del estado civil y el reajuste de las tasas</a> — Resolución 09-2025, tasa de RD$600 y alcance en el exterior.</li>
@@ -260,7 +269,7 @@ var items=cards.map(function(entry,i){
   var ico=document.createElement('span');
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
-  ico.textContent='+';
+  ico.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   card.classList.add('guia-acc-card');
   card.classList.add('guia-acc-card');
   btn.appendChild(ico);
@@ -277,9 +286,9 @@ function abrir(item,desplazar){
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -293,9 +302,9 @@ items.forEach(function(item){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
     }else abrir(item,false);
   });
 });
@@ -308,8 +317,9 @@ document.addEventListener('click',function(e){
   abrir(item,true);
   if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
 },true);
-var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
-abrir(inicial,false);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0];
+if(inicial)abrir(inicial,false);
+else items.forEach(function(it){it.btn.setAttribute('aria-expanded','false');it.panel.hidden=true;it.card.classList.remove('is-open');});
 })();
 </script>
 </body>
