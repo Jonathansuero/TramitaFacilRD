@@ -29,27 +29,36 @@
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La apostilla dominicana sirve en Estados Unidos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. EE.UU. y República Dominicana están en el Convenio de La Haya, así que el documento apostillado en el MIREX tiene validez legal allá."}}, {"@type": "Question", "name": "¿Necesito traducción al inglés?", "acceptedAnswer": {"@type": "Answer", "text": "A menudo sí, cuando el documento se presenta ante una autoridad o institución estadounidense. Hacemos la traducción oficial si tu caso la exige."}}, {"@type": "Question", "name": "¿Puedo apostillar una copia que tengo en casa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Se apostilla el original emitido por la institución dominicana. Sacamos el original primero y después lo apostillamos."}}, {"@type": "Question", "name": "¿Cuánto tarda todo el proceso?", "acceptedAnswer": {"@type": "Answer", "text": "La apostilla en sí toma unos 3 días laborables en el MIREX. Si hay que emitir el documento antes, se suma ese tiempo; te lo decimos en la cotización."}}, {"@type": "Question", "name": "¿No puedo apostillarlo yo en línea en el portal del MIREX?", "acceptedAnswer": {"@type": "Answer", "text": "El portal existe, pero exige tener ya el original correcto y su legalización previa; si falta un paso, la solicitud se rechaza y pierdes días. Nosotros nos encargamos de todo el recorrido, incluido sacar el original, para que no dependas de familiares ni de prueba y error."}}, {"@type": "Question", "name": "¿Qué pasa si mi documento tiene un error o está vencido?", "acceptedAnswer": {"@type": "Answer", "text": "Lo revisamos antes de apostillar y te avisamos: apostillar un documento con error o vencido es botar el dinero. Si hay que corregirlo o reemitirlo, te decimos cómo y cuánto suma antes de seguir."}}]}</script>
 <style>
-/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+/* Guías desplegables estilo preguntas frecuentes */
 .legal-wrap{grid-template-columns:minmax(0,1fr)!important}
-.legal-list{width:100%;gap:.65rem}
-.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
-.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.legal-list{width:100%;gap:.9rem;background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;padding:1rem;box-shadow:0 14px 34px -24px rgba(15,23,42,.35)}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1rem!important;border:1px solid #e5e7eb!important;background:#fff;box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+.guia-acc-card.is-open{border-color:#bfdbfe!important;box-shadow:0 10px 24px -16px rgba(0,45,98,.35)}
 .guia-acc-card .legal-head{margin:0}
-.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn{display:flex;align-items:center;gap:.85rem;width:100%;background:#fff;border:0;padding:1rem 1.1rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
 .guia-acc-btn:hover{background:#f8fafc}
 .guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
 .guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
 .guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
-.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
-.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
-.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
-.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
-.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
+.guia-ico{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.guia-ico svg{width:1.25rem;height:1.25rem}
+.guia-txt{flex:1;min-width:0;display:block}
+.guia-acc-btn h2,.guia-tit{display:block;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2,.guia-acc-card.is-open .guia-tit{color:#002D62}
+.guia-sub{display:block;margin-top:.15rem;font-size:.86rem;font-weight:500;line-height:1.45;color:#64748b}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:999px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;color:#64748b;transition:transform .18s ease,background .18s ease}
+.guia-acc-ico svg{width:1.05rem;height:1.05rem}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{transform:rotate(180deg);background:#dbeafe;color:#002D62}
+.guia-acc-panel{padding:.35rem 1.15rem 1.25rem 4.45rem;border-top:1px solid #eef2f7;font-weight:400}
 .guia-acc-panel[hidden]{display:none}
+.guia-acc-panel strong,.guia-acc-panel b{font-weight:400}
+.guia-acc-panel ul{list-style:none;padding-left:0}
+.guia-acc-panel ul li{position:relative;padding-left:1.55rem;margin:.45rem 0}
+.guia-acc-panel ul li::before{content:"";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
 article.legal-card{scroll-margin-top:6rem}
-@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+@media(max-width:639px){.legal-list{padding:.7rem;border-radius:1.1rem}.guia-acc-panel{padding-left:1.15rem}}
+@media(min-width:640px){.guia-acc-btn{padding:1.1rem 1.3rem}.guia-acc-panel{padding-right:1.5rem;padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.guia-acc-ico{transition:none}}
 /* Trámites a cotizar al final */
 .tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
 .tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
@@ -83,25 +92,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="-mt-12 pb-16 relative z-10"><div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
         
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">⏳</span> Lo que pasa si lo dejas para después</h2>
+            <h2><span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="guia-txt"><span class="guia-tit">Lo que pasa si lo dejas para después</span><span class="guia-sub">Esperar sale más caro que resolverlo hoy.</span></span></h2>
 <ul>
-<li><strong>Sin apostilla, el documento no tiene validez en EE.UU.</strong> Acta, título o antecedentes sin apostillar es como no tenerlos: te los devuelven y tu proceso se retrasa.</li>
-<li><strong>La copia que tienes en casa no sirve.</strong> Se apostilla el original dominicano. Si solo tienes copia, hay que sacar el original primero, y eso toma su tiempo en la institución que lo emite.</li>
-<li><strong>La legalización previa frena a muchos.</strong> Varios documentos necesitan un paso previo antes del MIREX; llegar sin él es perder el viaje y los días.</li>
-<li><strong>Y a menudo falta la traducción.</strong> Ante autoridades e instituciones de EE.UU. suelen pedir traducción oficial al inglés; descubrirlo al final retrasa todo.</li>
+<li>Sin apostilla, el documento no tiene validez en EE.UU. Acta, título o antecedentes sin apostillar es como no tenerlos: te los devuelven y tu proceso se retrasa.</li>
+<li>La copia que tienes en casa no sirve. Se apostilla el original dominicano. Si solo tienes copia, hay que sacar el original primero, y eso toma su tiempo en la institución que lo emite.</li>
+<li>La legalización previa frena a muchos. Varios documentos necesitan un paso previo antes del MIREX; llegar sin él es perder el viaje y los días.</li>
+<li>Y a menudo falta la traducción. Ante autoridades e instituciones de EE.UU. suelen pedir traducción oficial al inglés; descubrirlo al final retrasa todo.</li>
 </ul>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🤝</span> Así lo resolvemos por ti, sin que viajes</h2>
+            <h2><span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><span class="guia-tit">Así lo resolvemos por ti, sin que viajes</span><span class="guia-sub">Tú envías los datos; nosotros hacemos el trámite.</span></span></h2>
 <ul>
-<li><strong>1. Nos escribes por WhatsApp</strong> qué documento es y ante quién lo vas a presentar en EE.UU. Te confirmamos si necesitas traducción y el total cerrado, también en US$, antes de empezar.</li>
-<li><strong>2. Sacamos el original</strong> en la institución dominicana que lo emite, si no lo tienes, y hacemos la legalización previa que corresponda.</li>
-<li><strong>3. Lo apostillamos en el MIREX</strong> (unos 3 días laborables desde que el documento está en sus manos).</li>
-<li><strong>4. Te lo enviamos</strong> escaneado en PDF el mismo día que sale, y el original por courier a EE.UU. Pagas una parte al iniciar y el resto al entregar, con código de seguimiento.</li>
+<li>1. Nos escribes por WhatsApp qué documento es y ante quién lo vas a presentar en EE.UU. Te confirmamos si necesitas traducción y el total cerrado, también en US$, antes de empezar.</li>
+<li>2. Sacamos el original en la institución dominicana que lo emite, si no lo tienes, y hacemos la legalización previa que corresponda.</li>
+<li>3. Lo apostillamos en el MIREX (unos 3 días laborables desde que el documento está en sus manos).</li>
+<li>4. Te lo enviamos escaneado en PDF el mismo día que sale, y el original por courier a EE.UU. Pagas una parte al iniciar y el resto al entregar, con código de seguimiento.</li>
 </ul>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">📄</span> Qué necesitamos de ti</h2>
+            <h2><span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><span class="guia-txt"><span class="guia-tit">Solo esto necesitamos de ti</span><span class="guia-sub">Nos lo envías y hacemos el resto.</span></span></h2>
 <ul>
 <li>Qué documento necesitas apostillar y ante quién lo vas a presentar en EE.UU., para confirmar si además necesitas traducción al inglés.</li>
 <li>Si el documento ya existe, lo retiramos; si hay que sacarlo primero, lo gestionamos en la institución que lo emite.</li>
@@ -110,11 +119,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>El procedimiento completo está en la <a href="/guias/apostilla-de-documentos">guía de la apostilla de documentos</a>.</p>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🧩</span> Arma tu caso en 30 segundos</h2>
+            <h2><span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a2 2 0 1 1 4 0h7v7a2 2 0 1 0 0 4v7h-7a2 2 0 1 1-4 0H3v-7a2 2 0 1 0 0-4V3z"/></svg></span><span class="guia-txt"><span class="guia-tit">Arma tu caso en 30 segundos</span><span class="guia-sub">Elige tu situación y cotiza al instante.</span></span></h2>
 <p>Toca qué documento vas a apostillar y marca lo que ya tienes. El botón final lleva tu caso escrito a WhatsApp.</p>
 <div data-tf-widget>
-<div class="ciudad-servs" data-tf-casos role="group" aria-label="Elige tu caso"><button class="ciudad-serv" aria-pressed="false" data-caso="Acta de la JCE" data-ruta="<strong>Ruta:</strong> acta en formato nuevo con código QR y apostilla del MIREX en línea, RD$620 de tasa. Acta antigua sin QR no pasa: se saca una nueva. <strong>Con nosotros:</strong> desde RD$ 2,974."><strong>Acta de la JCE</strong><span>Formato con QR y apostilla del MIREX</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Título universitario" data-ruta="<strong>Ruta:</strong> primero certificación del MESCYT, después apostilla del MIREX. Sin ese paso previo te rechazan la solicitud. <strong>Con nosotros:</strong> desde RD$ 2,974."><strong>Título universitario</strong><span>MESCYT primero, apostilla después: te lo hacemos</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Antecedentes penales" data-ruta="<strong>Ruta:</strong> legalización previa en la Procuraduría y luego apostilla. Ojo con la vigencia: si se vence en el camino, toca repetir. <strong>Con nosotros:</strong> desde RD$ 2,974."><strong>Antecedentes penales</strong><span>Legalización y apostilla sin que se te venza</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Documento de EE.UU. para RD" data-ruta="<strong>Ruta al revés:</strong> se apostilla en Estados Unidos, ante la autoridad del estado que lo emitió, no en el MIREX. Escríbenos y te orientamos con tu estado."><strong>Documento de EE.UU. para RD</strong><span>La ruta correcta, sin pagar de más</span></button></div>
-<div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mt-5" data-tf-resultado aria-live="polite"><strong>Elige tu caso arriba</strong> y te mostramos la ruta exacta. Si prefieres, marca abajo los documentos que ya tienes.</div>
+<div class="ciudad-servs" data-tf-casos role="group" aria-label="Elige tu caso"><button class="ciudad-serv" aria-pressed="false" data-caso="Acta de la JCE" data-ruta="Ruta: acta en formato nuevo con código QR y apostilla del MIREX en línea, RD$620 de tasa. Acta antigua sin QR no pasa: se saca una nueva. Con nosotros: desde RD$ 2,974.">Acta de la JCE<span>Formato con QR y apostilla del MIREX</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Título universitario" data-ruta="Ruta: primero certificación del MESCYT, después apostilla del MIREX. Sin ese paso previo te rechazan la solicitud. Con nosotros: desde RD$ 2,974.">Título universitario<span>MESCYT primero, apostilla después: te lo hacemos</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Antecedentes penales" data-ruta="Ruta: legalización previa en la Procuraduría y luego apostilla. Ojo con la vigencia: si se vence en el camino, toca repetir. Con nosotros: desde RD$ 2,974.">Antecedentes penales<span>Legalización y apostilla sin que se te venza</span></button><button class="ciudad-serv" aria-pressed="false" data-caso="Documento de EE.UU. para RD" data-ruta="Ruta al revés: se apostilla en Estados Unidos, ante la autoridad del estado que lo emitió, no en el MIREX. Escríbenos y te orientamos con tu estado.">Documento de EE.UU. para RD<span>La ruta correcta, sin pagar de más</span></button></div>
+<div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mt-5" data-tf-resultado aria-live="polite">Elige tu caso arriba y te mostramos la ruta exacta. Si prefieres, marca abajo los documentos que ya tienes.</div>
 <h3>Tu lista de documentos</h3>
 <label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Tengo el documento original dominicano (no una copia)</span></label><label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Sé ante quién lo voy a presentar en EE.UU.</span></label><label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Revisé si necesita legalización previa</span></label><label class="flex items-start gap-3 py-3 border-b border-slate-200 cursor-pointer" data-tf-check><input type="checkbox"><span class="text-sm text-slate-600 leading-relaxed">Sé si necesito traducción oficial al inglés</span></label>
 <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden mt-4" data-tf-barra aria-hidden="true"><div class="h-full bg-emerald-600 rounded-full"></div></div>
@@ -123,43 +132,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🔎</span> Datos clave de la apostilla, sin rodeos</h2>
+            <h2><span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><span class="guia-tit">Los datos clave de tu apostilla, sin rodeos</span><span class="guia-sub">Lo que de verdad importa, en una mirada.</span></span></h2>
 <div class="overflow-x-auto"><table class="w-full text-sm"><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Quién apostilla</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">El Ministerio de Relaciones Exteriores (MIREX), Dirección de Legalización de Documentos, en Santo Domingo.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Canal</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">Totalmente en línea en servicios.mirex.gob.do: subes la imagen del original, aprueban por correo y pagas.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Tarifa oficial</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">RD$620 por documento.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Plazo oficial</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">El MIREX publica 24 horas laborables; su carta de servicios 2026 compromete hasta 3 días laborables. Cuenta con 3.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Qué se apostilla</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">El original dominicano, nunca una copia. Las actas deben ser del formato nuevo de la JCE con código QR.</td></tr><tr><th class="text-left px-3 py-2 border-b border-slate-200 whitespace-nowrap text-slate-900 font-bold">Dónde vale</th><td class="px-3 py-2 border-b border-slate-200 text-slate-600 leading-relaxed">En los países del Convenio de La Haya, incluido Estados Unidos. Alemania mantiene su objeción y no reconoce la apostilla dominicana, según la HCCH.</td></tr></table></div>
 <p><em>Datos verificados en diciembre de 2026 contra las fuentes oficiales enlazadas al final de esta página. Las tasas pueden cambiar; el total cerrado de tu caso te lo confirmamos por WhatsApp antes de empezar.</em></p>
         </div>
 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">👣</span> La ruta gratuita, paso a paso, por si quieres hacerlo tú</h2>
+            <h2><span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h.5"/></svg></span><span class="guia-txt"><span class="guia-tit">¿Quieres hacerlo tú? La ruta gratuita</span><span class="guia-sub">Paso a paso, sin pagarle a nadie.</span></span></h2>
 <p>El portal del MIREX es público y puedes usarlo sin nosotros. Así va:</p>
 <ul>
-<li><strong>1. Consigue el original correcto.</strong> Acta en formato nuevo con QR, título legalizado, antecedentes vigentes. Sin el original correcto, todo lo demás se cae.</li>
-<li><strong>2. Haz la legalización previa si tu documento la exige.</strong> Actas: formato nuevo con QR. Documentos judiciales y antecedentes: Departamento de Legalización de Firmas de la Procuraduría. Títulos universitarios: MESCYT. Primaria y secundaria: Ministerio de Educación. Documentos de salud: Salud Pública.</li>
-<li><strong>3. Solicita en línea.</strong> En servicios.mirex.gob.do llenas el formulario, subes imágenes del original sin bordes ni recibos, esperas la aprobación por correo y pagas RD$620.</li>
-<li><strong>4. Verifica y traduce si hace falta.</strong> La apostilla se puede comprobar en el portal del MIREX, y ante autoridades de EE.UU. a menudo te pedirán además traducción oficial al inglés.</li>
+<li>1. Consigue el original correcto. Acta en formato nuevo con QR, título legalizado, antecedentes vigentes. Sin el original correcto, todo lo demás se cae.</li>
+<li>2. Haz la legalización previa si tu documento la exige. Actas: formato nuevo con QR. Documentos judiciales y antecedentes: Departamento de Legalización de Firmas de la Procuraduría. Títulos universitarios: MESCYT. Primaria y secundaria: Ministerio de Educación. Documentos de salud: Salud Pública.</li>
+<li>3. Solicita en línea. En servicios.mirex.gob.do llenas el formulario, subes imágenes del original sin bordes ni recibos, esperas la aprobación por correo y pagas RD$620.</li>
+<li>4. Verifica y traduce si hace falta. La apostilla se puede comprobar en el portal del MIREX, y ante autoridades de EE.UU. a menudo te pedirán además traducción oficial al inglés.</li>
 </ul>
 <p>¿Dónde se traba? Cuando no tienes el original y hay que sacarlo en RD, cuando falta la legalización previa y te rechazan la solicitud perdiendo días, o cuando tu proceso migratorio, empleo o universidad tiene fecha. Nosotros hacemos el recorrido completo, desde RD$ 2,974, y te enviamos el PDF el mismo día que sale.</p>
         </div>
 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🧩</span> Casos que casi nadie te cuenta</h2>
+            <h2><span class="guia-ico" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="guia-txt"><span class="guia-tit">Casos que casi nadie te cuenta</span><span class="guia-sub">Lo que puede salir mal y cómo evitarlo.</span></span></h2>
 <ul>
-<li><strong>Documentos de EE.UU. para usar en RD van al revés.</strong> Un acta o sentencia estadounidense se apostilla en Estados Unidos, ante la autoridad competente del estado que lo emitió, no en el MIREX ni en un consulado dominicano.</li>
-<li><strong>Lo firmado en un consulado dominicano no se apostilla.</strong> Un poder hecho ante el cónsul se legaliza en el MIREX, que es otro trámite con otra tarifa.</li>
-<li><strong>Alemania no reconoce la apostilla dominicana.</strong> Mantiene su objeción al Convenio según la HCCH; Bélgica y Austria ya retiraron la suya. Para EE.UU. no hay problema.</li>
-<li><strong>Errores que provocan rechazo:</strong> subir una copia o una foto con bordes y recibos, acta antigua sin QR, documento vencido o con un error en el nombre, y descubrir al final que faltaba la traducción.</li>
+<li>Documentos de EE.UU. para usar en RD van al revés. Un acta o sentencia estadounidense se apostilla en Estados Unidos, ante la autoridad competente del estado que lo emitió, no en el MIREX ni en un consulado dominicano.</li>
+<li>Lo firmado en un consulado dominicano no se apostilla. Un poder hecho ante el cónsul se legaliza en el MIREX, que es otro trámite con otra tarifa.</li>
+<li>Alemania no reconoce la apostilla dominicana. Mantiene su objeción al Convenio según la HCCH; Bélgica y Austria ya retiraron la suya. Para EE.UU. no hay problema.</li>
+<li>Errores que provocan rechazo: subir una copia o una foto con bordes y recibos, acta antigua sin QR, documento vencido o con un error en el nombre, y descubrir al final que faltaba la traducción.</li>
 </ul>
 <p>Relacionado: <a href="/apostilla-documentos-dominicanos-desde-espana">apostilla desde España</a> · <a href="/acta-de-nacimiento-dominicana-desde-estados-unidos">acta desde Estados Unidos</a> · <a href="/poder-notarial-dominicano-desde-el-exterior">poder notarial desde el exterior</a> · <a href="/guias/apostilla-de-documentos">guía completa de la apostilla</a>.</p>
-<p><strong>Fuentes oficiales:</strong> <a href="https://servicios360.mirex.gob.do/apostillas-legalizaciones/" target="_blank" rel="noopener">MIREX, apostillas y legalizaciones</a> · <a href="https://www.hcch.net/es/instruments/conventions/status-table/notifications/?csid=1037&amp;disp=type" target="_blank" rel="noopener">HCCH, objeciones al Convenio de Apostilla</a> · <a href="https://jce.gob.do" target="_blank" rel="noopener">Junta Central Electoral</a>. Verificado en diciembre de 2026.</p>
+<p>Fuentes oficiales: <a href="https://servicios360.mirex.gob.do/apostillas-legalizaciones/" target="_blank" rel="noopener">MIREX, apostillas y legalizaciones</a> · <a href="https://www.hcch.net/es/instruments/conventions/status-table/notifications/?csid=1037&amp;disp=type" target="_blank" rel="noopener">HCCH, objeciones al Convenio de Apostilla</a> · <a href="https://jce.gob.do" target="_blank" rel="noopener">Junta Central Electoral</a>. Verificado en diciembre de 2026.</p>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">❓</span> Preguntas frecuentes</h2>
+            <h2><span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5v.01"/></svg></span><span class="guia-txt"><span class="guia-tit">Las dudas que todos nos preguntan</span><span class="guia-sub">Respuestas claras, sin letra pequeña.</span></span></h2>
 <div><details class="serv-faq"><summary>¿La apostilla dominicana sirve en Estados Unidos?</summary><p>Sí. EE.UU. y República Dominicana están en el Convenio de La Haya, así que el documento apostillado en el MIREX tiene validez legal allá.</p></details><details class="serv-faq"><summary>¿Necesito traducción al inglés?</summary><p>A menudo sí, cuando el documento se presenta ante una autoridad o institución estadounidense. Hacemos la traducción oficial si tu caso la exige.</p></details><details class="serv-faq"><summary>¿Puedo apostillar una copia que tengo en casa?</summary><p>No. Se apostilla el original emitido por la institución dominicana. Sacamos el original primero y después lo apostillamos.</p></details><details class="serv-faq"><summary>¿Cuánto tarda todo el proceso?</summary><p>La apostilla en sí toma unos 3 días laborables en el MIREX. Si hay que emitir el documento antes, se suma ese tiempo; te lo decimos en la cotización.</p></details><details class="serv-faq"><summary>¿No puedo apostillarlo yo en línea en el portal del MIREX?</summary><p>El portal existe, pero exige tener ya el original correcto y su legalización previa; si falta un paso, la solicitud se rechaza y pierdes días. Nosotros nos encargamos de todo el recorrido, incluido sacar el original, para que no dependas de familiares ni de prueba y error.</p></details><details class="serv-faq"><summary>¿Qué pasa si mi documento tiene un error o está vencido?</summary><p>Lo revisamos antes de apostillar y te avisamos: apostillar un documento con error o vencido es botar el dinero. Si hay que corregirlo o reemitirlo, te decimos cómo y cuánto suma antes de seguir.</p></details></div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
-            <h2><span class="guia-emoji" aria-hidden="true">🤝</span> Quién te lo hace, sin letra pequeña</h2>
-<p>Somos una <strong>gestoría privada</strong>, no una institución oficial ni parte del Estado dominicano. La tasa oficial la cobra la institución (JCE, MIREX, notaría); nuestros honorarios cubren pedir, retirar, revisar y enviarte el documento, con un asesor dedicado a tu caso.</p>
+            <h2><span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="guia-txt"><span class="guia-tit">Quién te lo hace, sin letra pequeña</span><span class="guia-sub">Precio cerrado y seguimiento de tu caso.</span></span></h2>
+<p>Somos una gestoría privada, no una institución oficial ni parte del Estado dominicano. La tasa oficial la cobra la institución (JCE, MIREX, notaría); nuestros honorarios cubren pedir, retirar, revisar y enviarte el documento, con un asesor dedicado a tu caso.</p>
 <ul>
-<li><strong>Precio cerrado antes de empezar:</strong> ves el total en la cotización, también cotizado en US$ y en €. Pagas una parte al iniciar y el resto al entregar.</li>
-<li><strong>Seguimiento real:</strong> recibes un código de expediente para rastrear tu trámite y te avisamos por WhatsApp en cada paso.</li>
-<li><strong>WhatsApp 24 horas</strong> en el número oficial +1 (849) 243-1206. Si alguien te escribe desde otro número diciendo que es TramitaFácil RD, confírmalo antes de enviar dinero.</li>
+<li>Precio cerrado antes de empezar: ves el total en la cotización, también cotizado en US$ y en €. Pagas una parte al iniciar y el resto al entregar.</li>
+<li>Seguimiento real: recibes un código de expediente para rastrear tu trámite y te avisamos por WhatsApp en cada paso.</li>
+<li>WhatsApp 24 horas en el número oficial +1 (849) 243-1206. Si alguien te escribe desde otro número diciendo que es TramitaFácil RD, confírmalo antes de enviar dinero.</li>
 </ul>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 texto-legal">
@@ -259,7 +268,7 @@ var items=cards.map(function(entry,i){
   var ico=document.createElement('span');
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
-  ico.textContent='+';
+  ico.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   card.classList.add('guia-acc-card');
   card.classList.add('guia-acc-card');
   btn.appendChild(ico);
@@ -276,9 +285,9 @@ function abrir(item,desplazar){
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -292,9 +301,9 @@ items.forEach(function(item){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
     }else abrir(item,false);
   });
 });
@@ -307,8 +316,9 @@ document.addEventListener('click',function(e){
   abrir(item,true);
   if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
 },true);
-var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
-abrir(inicial,false);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0];
+if(inicial)abrir(inicial,false);
+else items.forEach(function(it){it.btn.setAttribute('aria-expanded','false');it.panel.hidden=true;it.card.classList.remove('is-open');});
 })();
 </script>
 </body>

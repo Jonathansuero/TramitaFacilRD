@@ -28,27 +28,36 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/styles.css?v=5d42903c">
 <style>
-/* Guías desplegables estilo preguntas frecuentes (versión mejorada) */
+/* Guías desplegables estilo preguntas frecuentes */
 .legal-wrap{grid-template-columns:minmax(0,1fr)!important}
-.legal-list{width:100%;gap:.65rem}
-.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1.1rem!important}
-.guia-acc-card.is-open{border-color:#bfdbfe;box-shadow:0 10px 28px -20px rgba(0,45,98,.45)}
+.legal-list{width:100%;gap:.9rem;background:#fff;border:1px solid #e2e8f0;border-radius:1.4rem;padding:1rem;box-shadow:0 14px 34px -24px rgba(15,23,42,.35)}
+.guia-acc-card{padding:0!important;overflow:hidden;border-radius:1rem!important;border:1px solid #e5e7eb!important;background:#fff;box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+.guia-acc-card.is-open{border-color:#bfdbfe!important;box-shadow:0 10px 24px -16px rgba(0,45,98,.35)}
 .guia-acc-card .legal-head{margin:0}
-.guia-acc-btn{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;padding:1.05rem 1.15rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
+.guia-acc-btn{display:flex;align-items:center;gap:.85rem;width:100%;background:#fff;border:0;padding:1rem 1.1rem;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0f172a}
 .guia-acc-btn:hover{background:#f8fafc}
 .guia-acc-card.is-open .guia-acc-btn{background:#f7faff}
 .guia-acc-btn:focus-visible{outline:3px solid #CE1126;outline-offset:-3px}
 .guia-acc-btn .legal-dot,.guia-acc-btn .legal-ord,.guia-acc-btn .legal-sep{display:none}
-.guia-emoji{flex-shrink:0;width:2.3rem;height:2.3rem;border-radius:.75rem;background:#eff6ff;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
-.guia-acc-card.is-open .guia-emoji{background:#dbeafe}
-.guia-acc-btn h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
-.guia-acc-card.is-open .guia-acc-btn h2{color:#002D62}
-.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.4rem;text-align:center;font-size:1.35rem;font-weight:800;line-height:1;color:#94a3b8}
-.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{color:#002D62}
-.guia-acc-panel{padding:.25rem 1.15rem 1.25rem;border-top:1px solid #e2e8f0}
+.guia-ico{flex-shrink:0;width:2.5rem;height:2.5rem;border-radius:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.guia-ico svg{width:1.25rem;height:1.25rem}
+.guia-txt{flex:1;min-width:0;display:block}
+.guia-acc-btn h2,.guia-tit{display:block;margin:0;font-size:1rem;font-weight:800;line-height:1.35;color:#0f172a}
+.guia-acc-card.is-open .guia-acc-btn h2,.guia-acc-card.is-open .guia-tit{color:#002D62}
+.guia-sub{display:block;margin-top:.15rem;font-size:.86rem;font-weight:500;line-height:1.45;color:#64748b}
+.guia-acc-ico{margin-left:auto;flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:999px;background:#f1f5f9;display:inline-flex;align-items:center;justify-content:center;color:#64748b;transition:transform .18s ease,background .18s ease}
+.guia-acc-ico svg{width:1.05rem;height:1.05rem}
+.guia-acc-btn[aria-expanded="true"] .guia-acc-ico{transform:rotate(180deg);background:#dbeafe;color:#002D62}
+.guia-acc-panel{padding:.35rem 1.15rem 1.25rem 4.45rem;border-top:1px solid #eef2f7;font-weight:400}
 .guia-acc-panel[hidden]{display:none}
+.guia-acc-panel strong,.guia-acc-panel b{font-weight:400}
+.guia-acc-panel ul{list-style:none;padding-left:0}
+.guia-acc-panel ul li{position:relative;padding-left:1.55rem;margin:.45rem 0}
+.guia-acc-panel ul li::before{content:"";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
 article.legal-card{scroll-margin-top:6rem}
-@media(min-width:640px){.guia-acc-btn{padding:1.15rem 1.5rem}.guia-acc-panel{padding:.35rem 1.5rem 1.5rem}}
+@media(max-width:639px){.legal-list{padding:.7rem;border-radius:1.1rem}.guia-acc-panel{padding-left:1.15rem}}
+@media(min-width:640px){.guia-acc-btn{padding:1.1rem 1.3rem}.guia-acc-panel{padding-right:1.5rem;padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.guia-acc-ico{transition:none}}
 /* Trámites a cotizar al final */
 .tramites-cotizar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #e2e8f0}
 .tramites-cotizar h3{margin:0 0 .8rem;font-size:1.02rem;font-weight:800;color:#002D62}
@@ -85,15 +94,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="legal-list">
             
 <article id="s1" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📌</span><h2>Lo esencial</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Primera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="guia-txt"><h2>Lo que necesitas saber antes de empezar</h2><span class="guia-sub">Lo esencial, claro y sin rodeos.</span></span></header>
 <div class="guia-dos">
                 <div>
                     
                     <ul>
-                        <li><strong>Cuesta RD$620</strong> la tasa oficial del MIREX por documento.</li>
-                        <li><strong>Responden en 24 horas laborables</strong> según la propia Cancillería.</li>
-                        <li><strong>Se pide en línea</strong>, subiendo fotos de los documentos originales.</li>
-                        <li><strong>Muchos documentos</strong> necesitan una certificación previa en otra institución antes de llegar al MIREX. Ahí es donde se cae la mayoría.</li>
+                        <li>Cuesta RD$620 la tasa oficial del MIREX por documento.</li>
+                        <li>Responden en 24 horas laborables según la propia Cancillería.</li>
+                        <li>Se pide en línea, subiendo fotos de los documentos originales.</li>
+                        <li>Muchos documentos necesitan una certificación previa en otra institución antes de llegar al MIREX. Ahí es donde se cae la mayoría.</li>
                     </ul>
                 </div>
                 
@@ -101,58 +110,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s2" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">📜</span><h2>Qué es exactamente una apostilla</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Segunda</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#eff6ff;color:#002D62" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7"/><path d="M7 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M11 8h5M11 12h5"/></svg></span><span class="guia-txt"><h2>Qué es una apostilla y para qué te sirve</h2><span class="guia-sub">Explicado simple, sin lenguaje legal.</span></span></header>
             <p>Una apostilla es un sello que certifica que la firma y el sello de un documento dominicano son auténticos. No dice que el contenido del documento sea cierto: dice que quien lo firmó tenía autoridad para firmarlo.</p>
             <p>Sirve porque existe un acuerdo internacional, el Convenio de La Haya, del que República Dominicana forma parte. Entre los países que lo firmaron, un documento apostillado se acepta directamente, sin pasar por la embajada.</p>
             <h3>Apostilla o legalización consular: no son lo mismo</h3>
-            <p>Si el país donde vas a usar el documento firmó el convenio (Estados Unidos, España, Italia, Francia, Países Bajos, Panamá y la mayoría de los destinos de la diáspora), necesitas <strong>apostilla</strong>.</p>
-            <p>Si no lo firmó, la apostilla no te sirve de nada: necesitas <strong>legalización consular</strong>, que es pasar el documento por el consulado de ese país en Santo Domingo. Pedir lo que no es cuesta semanas.</p>
+            <p>Si el país donde vas a usar el documento firmó el convenio (Estados Unidos, España, Italia, Francia, Países Bajos, Panamá y la mayoría de los destinos de la diáspora), necesitas apostilla.</p>
+            <p>Si no lo firmó, la apostilla no te sirve de nada: necesitas legalización consular, que es pasar el documento por el consulado de ese país en Santo Domingo. Pedir lo que no es cuesta semanas.</p>
         
             </article>
             <article id="s3" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🏛️</span><h2>La parte que tumba las solicitudes: la legalización previa</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Tercera</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="guia-txt"><h2>El paso que tumba la mayoría de solicitudes</h2><span class="guia-sub">Sin legalización previa, no hay apostilla.</span></span></header>
             <p>El MIREX no apostilla cualquier papel. Antes, el documento tiene que estar certificado por la institución que le corresponde. Esta es la tabla, tal como la publica la Cancillería:</p>
             <ul>
-                <li><strong>Actas de nacimiento, matrimonio, divorcio, defunción y certificados de cédula:</strong> tienen que ser actas en el <strong>formato nuevo con código QR</strong>. Un acta vieja no se apostilla.</li>
-                <li><strong>Sentencias, actos notariales, intérpretes judiciales y antecedentes penales:</strong> Departamento de Legalización de Firmas de la Procuraduría General de la República.</li>
-                <li><strong>Documentos de primaria y secundaria:</strong> Ministerio de Educación (MINERD).</li>
-                <li><strong>Títulos y documentos universitarios:</strong> MESCYT.</li>
-                <li><strong>Documentos de salud:</strong> Ministerio de Salud Pública.</li>
-                <li><strong>Registro mercantil, asambleas y constitución de compañías:</strong> Cámara de Comercio.</li>
-                <li><strong>Documentos con firma privada:</strong> Registro Civil, para darles fecha cierta.</li>
-                <li><strong>Documentos militares:</strong> Legalización del Ministerio de Defensa o de la Policía Nacional.</li>
-                <li><strong>Documentos religiosos católicos:</strong> Departamento de Legalización del Arzobispado.</li>
+                <li>Actas de nacimiento, matrimonio, divorcio, defunción y certificados de cédula: tienen que ser actas en el formato nuevo con código QR. Un acta vieja no se apostilla.</li>
+                <li>Sentencias, actos notariales, intérpretes judiciales y antecedentes penales: Departamento de Legalización de Firmas de la Procuraduría General de la República.</li>
+                <li>Documentos de primaria y secundaria: Ministerio de Educación (MINERD).</li>
+                <li>Títulos y documentos universitarios: MESCYT.</li>
+                <li>Documentos de salud: Ministerio de Salud Pública.</li>
+                <li>Registro mercantil, asambleas y constitución de compañías: Cámara de Comercio.</li>
+                <li>Documentos con firma privada: Registro Civil, para darles fecha cierta.</li>
+                <li>Documentos militares: Legalización del Ministerio de Defensa o de la Policía Nacional.</li>
+                <li>Documentos religiosos católicos: Departamento de Legalización del Arzobispado.</li>
             </ul>
             <p>Un documento emitido en otro país no se apostilla en República Dominicana. Se apostilla en el país que lo emitió.</p>
         
             </article>
             <article id="s4" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">👣</span><h2>Cómo se pide, paso a paso</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Cuarta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h.5"/></svg></span><span class="guia-txt"><h2>Cómo se pide, paso a paso y sin enredos</h2><span class="guia-sub">El proceso completo, en orden.</span></span></header>
             
             <ol>
                 <li>Entra al portal de servicios en línea del MIREX.</li>
                 <li>Abre una solicitud en el módulo de Apostilla-Legalización y llena el formulario con tus datos y los documentos.</li>
-                <li>Sube las fotos. Cada imagen debe mostrar <strong>solo el documento original</strong>: sin bordes, sin objetos alrededor y sin recibos.</li>
+                <li>Sube las fotos. Cada imagen debe mostrar solo el documento original: sin bordes, sin objetos alrededor y sin recibos.</li>
                 <li>Espera el correo. Te dicen si aprobaron o rechazaron la solicitud.</li>
                 <li>Si la aprobaron, pagas. Si la rechazaron, corriges lo que te señalaron y vuelves a enviar.</li>
             </ol>
             <h3>Cuánto cuesta en total</h3>
-            <p>La tasa del MIREX es de <strong>RD$620 por documento</strong>. A eso hay que sumarle lo que cueste la certificación previa, que depende de la institución, y la traducción si el país destino la exige.</p>
-            <p>Ojo con esto último: varios países no aceptan el documento solo apostillado, sino traducido por un <strong>intérprete judicial</strong> y con esa traducción también apostillada. Pregunta en destino antes de pagar.</p>
+            <p>La tasa del MIREX es de RD$620 por documento. A eso hay que sumarle lo que cueste la certificación previa, que depende de la institución, y la traducción si el país destino la exige.</p>
+            <p>Ojo con esto último: varios países no aceptan el documento solo apostillado, sino traducido por un intérprete judicial y con esa traducción también apostillada. Pregunta en destino antes de pagar.</p>
         
             </article>
             <article id="s5" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">⚠️</span><h2>Los cuatro errores que más vemos</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Quinta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Los cuatro errores que más devuelven casos</h2><span class="guia-sub">Revísalos antes de enviar nada.</span></span></header>
             <ol>
-                <li><strong>Mandar un acta vieja.</strong> Si no tiene código QR, el MIREX la rechaza. Hay que pedir una nueva en la JCE primero.</li>
-                <li><strong>Fotos mal tomadas.</strong> Con el borde de la mesa, con el recibo encima o con un dedo en la esquina. Es causa de rechazo automático.</li>
-                <li><strong>Saltarse la certificación previa.</strong> Llevar un título universitario directo al MIREX sin pasar por el MESCYT: rechazado.</li>
-                <li><strong>Apostillar cuando hacía falta legalizar.</strong> O al revés. Depende del país donde vas a usar el documento, no del tuyo.</li>
+                <li>Mandar un acta vieja. Si no tiene código QR, el MIREX la rechaza. Hay que pedir una nueva en la JCE primero.</li>
+                <li>Fotos mal tomadas. Con el borde de la mesa, con el recibo encima o con un dedo en la esquina. Es causa de rechazo automático.</li>
+                <li>Saltarse la certificación previa. Llevar un título universitario directo al MIREX sin pasar por el MESCYT: rechazado.</li>
+                <li>Apostillar cuando hacía falta legalizar. O al revés. Depende del país donde vas a usar el documento, no del tuyo.</li>
             </ol>
         
             </article>
             <article id="s6" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">❓</span><h2>Preguntas frecuentes</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Sexta</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#e0f2fe;color:#0369a1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5v.01"/></svg></span><span class="guia-txt"><h2>Las dudas que todos nos preguntan</h2><span class="guia-sub">Respuestas claras, sin letra pequeña.</span></span></header>
 <details class="serv-faq"><summary>¿Cuánto cuesta la apostilla en República Dominicana?</summary><p>La tasa oficial del MIREX es de RD$620 por documento. A eso hay que sumarle el costo de la certificación previa, si el documento la necesita, y la traducción si el país destino la exige.</p></details>
 <details class="serv-faq"><summary>¿Cuánto tarda?</summary><p>La Cancillería indica un tiempo de respuesta de 24 horas laborables una vez aprobada la solicitud. Lo que suele tardar es la certificación previa en la otra institución.</p></details>
 <details class="serv-faq"><summary>¿Puedo apostillar desde el exterior?</summary><p>Sí. La solicitud es en línea y no exige que estés en el país, pero el documento físico original tiene que estar en República Dominicana para que le pongan el sello. Por eso la mayoría de la gente lo hace con un familiar o con una gestoría.</p></details>
@@ -162,14 +171,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
             </article>
             <article id="s7" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🤝</span><h2>Si quieres que lo resolvamos nosotros</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Séptima</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="m16 11 2 2 4-4"/></svg></span><span class="guia-txt"><h2>¿Quieres que lo resolvamos por ti?</h2><span class="guia-sub">Sin filas, sin viajes y con seguimiento.</span></span></header>
 <p>Somos una gestoría digital dominicana. La apostilla es de los trámites que sí podemos hacer completos por ti: conseguimos la certificación previa, subimos la solicitud, pagamos la tasa y te mandamos el documento apostillado.</p>
 <p>Si el acta que tienes es del formato viejo, o si hay un nombre mal escrito, lo resolvemos en la JCE primero. Es lo que más atrasa el proceso y es mejor saberlo antes de empezar.</p>
 
         
             </article>
             <article id="s8" class="legal-card texto-legal">
-                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span class="guia-emoji" aria-hidden="true">🔎</span><h2>De dónde salen estos datos</h2></header>
+                <header class="legal-head"><span class="legal-dot" aria-hidden="true"></span><span class="legal-ord">Octava</span><span class="legal-sep" aria-hidden="true">·</span><span <span class="guia-ico" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="guia-txt"><h2>Datos verificados, no inventados</h2><span class="guia-sub">Las fuentes oficiales detrás de esta guía.</span></span></header>
 <p>Esta guía se armó con la información publicada por el Ministerio de Relaciones Exteriores y con nuestra experiencia gestionando apostillas todas las semanas. Última revisión: 11 de noviembre de 2026.</p>
 <ul>
 <li><a href="https://servicios360.mirex.gob.do/apostillas-legalizaciones/" target="_blank" rel="noopener nofollow">MIREX — Apostillas y Legalizaciones</a> — tasa, tiempo de respuesta, requisitos y tabla de certificaciones previas.</li>
@@ -240,7 +249,7 @@ var items=cards.map(function(entry,i){
   var ico=document.createElement('span');
   ico.className='guia-acc-ico';
   ico.setAttribute('aria-hidden','true');
-  ico.textContent='+';
+  ico.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   card.classList.add('guia-acc-card');
   card.classList.add('guia-acc-card');
   btn.appendChild(ico);
@@ -257,9 +266,9 @@ function abrir(item,desplazar){
     it.btn.setAttribute('aria-expanded',open?'true':'false');
     it.panel.hidden=!open;
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
     it.card.classList.toggle('is-open',open);
-    it.btn.querySelector('.guia-acc-ico').textContent=open?'−':'+';
+    it.btn.querySelector('.guia-acc-ico').setAttribute('data-open',open?'true':'false');
   });
   document.querySelectorAll('a[data-sec]').forEach(function(a){
     if(a.getAttribute('data-sec')===item.card.id)a.setAttribute('aria-current','true');
@@ -273,9 +282,9 @@ items.forEach(function(item){
       item.btn.setAttribute('aria-expanded','false');
       item.panel.hidden=true;
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
       item.card.classList.remove('is-open');
-      item.btn.querySelector('.guia-acc-ico').textContent='+';
+      item.btn.querySelector('.guia-acc-ico').setAttribute('data-open','false');
     }else abrir(item,false);
   });
 });
@@ -288,8 +297,9 @@ document.addEventListener('click',function(e){
   abrir(item,true);
   if(history.replaceState)history.replaceState(null,'','#'+item.card.id);
 },true);
-var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0]||items[0];
-abrir(inicial,false);
+var inicial=items.filter(function(it){return '#'+it.card.id===location.hash;})[0];
+if(inicial)abrir(inicial,false);
+else items.forEach(function(it){it.btn.setAttribute('aria-expanded','false');it.panel.hidden=true;it.card.classList.remove('is-open');});
 })();
 </script>
 </body>
