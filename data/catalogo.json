@@ -567,17 +567,17 @@
         "ext",
         "mundo"
       ],
-      "desc": "Compramos tu vuelo por ti, o el de tu familiar: te enviamos precios de varias aerolíneas, te explicamos los beneficios entre una y otra y te entregamos el boleto listo para viajar.",
+      "desc": "Te enviamos precios de varias aerolíneas para que elijas y compramos tu vuelo o el de tu familiar.",
       "incluye": [
         "Envío de precios de varias aerolíneas para tu ruta y tus fechas, para que compares antes de decidir",
-        "Explicación clara de los beneficios entre una aerolínea y otra: equipaje, cambios, horarios y condiciones de cada tarifa",
+        "Explicación clara de los beneficios entre una aerolínea y otra: equipaje, si permite cambios o cancelación, horarios y condiciones de cada tarifa",
         "Compra del boleto a nombre del pasajero que nos indiques",
         "Revisión de que el nombre coincida con su pasaporte o documento de viaje",
         "Boleto e itinerario enviados por WhatsApp y correo, listos para presentar",
         "Gestión del paso rápido en el aeropuerto para el pasajero (sujeta a la disponibilidad y aprobación del aeropuerto)",
         "Orientación sobre equipaje, cambios y condiciones de la tarifa comprada",
-        "Gestoría: RD$ 3,900. El precio del vuelo se paga aparte, según la aerolínea",
         "Un asesor dedicado a tu caso, de principio a fin",
+        "Asesoría para tus futuros trámites, como cliente de la casa",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [],
@@ -588,8 +588,7 @@
       "como": [
         "Nos escribes por WhatsApp con la ruta, las fechas y los datos del pasajero tal como salen en su pasaporte.",
         "Te enviamos los precios de varias aerolíneas y te explicamos los beneficios entre una y otra; eliges la opción que te convenga.",
-        "Confirmas y pagas el boleto más los RD$ 3,900 de gestoría; hacemos la compra a nombre del pasajero y gestionamos su paso rápido en el aeropuerto.",
-        "Te enviamos el boleto y el itinerario por WhatsApp y correo, y te explicamos equipaje y hora de presentación."
+        "Confirmas y pagas el boleto más los RD$ 3,900 de gestoría; hacemos la compra a nombre del pasajero, gestionamos su paso rápido en el aeropuerto y te enviamos el boleto y el itinerario por WhatsApp y correo, con el equipaje y la hora de presentación."
       ],
       "entrega": "Recibes el boleto comprado a nombre del pasajero, con su código de reserva e itinerario, por WhatsApp y correo electrónico, junto con la gestión del paso rápido en el aeropuerto.",
       "faq": [
@@ -599,19 +598,11 @@
         },
         {
           "q": "¿Puedo comprar el vuelo para otra persona aunque yo no viaje?",
-          "a": "Sí. El boleto se emite a nombre del pasajero que nos indiques, con sus datos tal como aparecen en su pasaporte o documento de viaje. Tú solo nos das la ruta, las fechas y confirmas la opción."
-        },
-        {
-          "q": "¿Qué datos necesitas del pasajero?",
-          "a": "Nombre completo tal como sale en el pasaporte, fecha de nacimiento y, si la aerolínea lo pide, número de pasaporte y su vencimiento. También la ruta, las fechas y si lleva equipaje facturado."
+          "a": "Sí. El boleto se emite a nombre del pasajero que nos indiques. Necesitamos su nombre completo tal como sale en el pasaporte, su fecha de nacimiento y, si la aerolínea lo pide, número de pasaporte y su vencimiento; también la ruta, las fechas y si lleva equipaje facturado. Tú solo confirmas la opción."
         },
         {
           "q": "¿Garantizan el precio o la disponibilidad del vuelo?",
           "a": "No. Los precios y cupos los fija cada aerolínea y cambian hasta que el boleto se emite. Por eso te confirmamos la opción y el total antes de comprar, y la compra se hace al confirmar."
-        },
-        {
-          "q": "¿Puedo cambiar o cancelar el boleto después?",
-          "a": "Depende de la tarifa comprada: algunas no permiten cambios ni reembolsos y otras cobran penalidad más diferencia de tarifa. Te explicamos las condiciones antes de pagar para que elijas con eso claro."
         },
         {
           "q": "¿El paso rápido en el aeropuerto está incluido?",
