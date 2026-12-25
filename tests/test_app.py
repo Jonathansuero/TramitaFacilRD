@@ -109,7 +109,7 @@ def test_rastreo_demo_y_desconocido(client):
 
 def test_cotizar_api(client):
     r = client.post("/api/cotizar", json={"servicio": "apostilla_documentos", "moneda": "DOP"}).json
-    assert r["total"] == 2974  # 620 tasas + 1900 honorarios + 18 % de ITBIS
+    assert r["total"] == 2900  # 620 tasas + 1838 honorarios + 18 % de ITBIS
 
 
 # ------------------------------------------------ v3: idiomas, instituciones, diáspora
@@ -219,7 +219,7 @@ def test_varios_tramites_un_codigo(client):
         exp = r.json["expediente"]
         codigo, items = exp["codigo"], exp["tramites"]
         assert len(items) == 2 and items[1]["titulo"] == "Certificado de buena conducta"
-        assert exp["total_dop"] == 2974 + 2500
+        assert exp["total_dop"] == 2900 + 2500
 
         # cada trámite avanza por su cuenta; el resumen va al ritmo del más atrasado
         client.post("/api/admin/estado", json={"codigo": codigo, "tramite": items[0]["id"], "paso": 4, "detalle": "Apostilla lista."})
@@ -311,18 +311,18 @@ def test_panel_cobros_precios_origen(client):
         codigo = r.json["codigo"]
         e = client.get("/api/admin/expedientes").json["expedientes"][0]
         assert (e["origen"], e["origen_detalle"], e["pagina"], e["dispositivo"]) == ("instagram", "l.instagram.com", "casos", "movil")
-        assert e["total_dop"] == 2974 and e["pagado"] == 0 and e["pendiente"] == 2974
+        assert e["total_dop"] == 2900 and e["pagado"] == 0 and e["pendiente"] == 2900
 
         # cobro 50 / 50
-        e = client.post("/api/admin/pago", json={"codigo": codigo, "tipo": "anticipo", "monto": 1487, "metodo": "Zelle",
+        e = client.post("/api/admin/pago", json={"codigo": codigo, "tipo": "anticipo", "monto": 1450, "metodo": "Zelle",
                                                  "fecha": "2026-10-20"}).json["expediente"]
-        assert e["pagado"] == 1487 and e["pendiente"] == 1487 and e["pagos"][0]["metodo"] == "Zelle"
+        assert e["pagado"] == 1450 and e["pendiente"] == 1450 and e["pagos"][0]["metodo"] == "Zelle"
         assert client.post("/api/admin/pago", json={"codigo": codigo, "monto": -5}).status_code == 400
         assert client.post("/api/admin/pago", json={"codigo": "RD-NADA", "monto": 5}).status_code == 404
-        e = client.post("/api/admin/pago", json={"codigo": codigo, "tipo": "saldo", "monto": 1487}).json["expediente"]
+        e = client.post("/api/admin/pago", json={"codigo": codigo, "tipo": "saldo", "monto": 1450}).json["expediente"]
         assert e["pendiente"] == 0
         e = client.post("/api/admin/pago/quitar", json={"codigo": codigo, "id": e["pagos"][1]["id"]}).json["expediente"]
-        assert e["pendiente"] == 1487
+        assert e["pendiente"] == 1450
 
         # notas internas (no salen en el rastreo) y documentos recibidos
         e = client.post("/api/admin/nota", json={"codigo": codigo, "texto": "Falta copia de cédula"}).json["expediente"]
@@ -1206,7 +1206,7 @@ def test_pago_inicial_cubre_la_tasa_oficial():
     assert calculos.anticipo(1000, 5000) == 1000          # nunca más que el total
     # tasa menor que los honorarios: se paga todo menos los honorarios, y los honorarios al terminar
     # apostilla: tasa + ITBIS (1,074) sería el 36 % -> sube al 40 %
-    assert calculos.anticipo(ap["total"], 620, 1900) == round(ap["total"] * 0.4, 2)
+    assert calculos.anticipo(ap["total"], 620, 1838) == round(ap["total"] * 0.4, 2)
     # soltería: tasa + ITBIS (2,040) es el 58 % -> se queda así
     so = calculos.precio(srv["certificacion_solteria"], cfg)
     assert calculos.anticipo(so["total"], 1500, 1500 + 1) == so["total"] - 1501
@@ -1219,8 +1219,8 @@ def test_pago_inicial_cubre_la_tasa_oficial():
                                  {"servicio_id": None, "precio": 1180}], srv, cfg)
     assert comp["tasas"] == 6700 and comp["itbis"] == pe["itbis"] + 180 and comp["honorarios"] == 2900 + 1000
     # un precio viejo, sin ITBIS, no suma ITBIS
-    viejo = calculos.composicion([{"servicio_id": "apostilla_documentos", "precio": 2520}], srv, cfg)
-    assert viejo == {"tasas": 620, "itbis": 0, "honorarios": 1900, "inicial": 1008}   # 620 sería el 25 % -> 40 % de 2,520
+    viejo = calculos.composicion([{"servicio_id": "apostilla_documentos", "precio": 2458}], srv, cfg)
+    assert viejo == {"tasas": 620, "itbis": 0, "honorarios": 1838, "inicial": 983.2}   # 620 sería el 25 % -> 40 % de 2,458
     # servicios digitales (web, CV, Turnitin): fuera de la regla -> la mitad
     web = calculos.precio(srv["pagina_web_basico"], cfg)
     assert calculos.composicion([{"servicio_id": "pagina_web_basico", "precio": web["total"]}], srv, cfg)["inicial"] == web["total"] / 2
@@ -1392,7 +1392,7 @@ def test_solicitud_con_varios_tramites_un_solo_codigo(client):
     r = _pedir(client, ["certificacion_solteria", "apostilla_documentos"])
     assert r.status_code == 201
     assert "Soltería" in r.json["servicio"] and "Apostilla" in r.json["servicio"]
-    assert _tramites_de(r.json["codigo"]) == [("certificacion_solteria", 3540), ("apostilla_documentos", 2974)]
+    assert _tramites_de(r.json["codigo"]) == [("certificacion_solteria", 3500), ("apostilla_documentos", 2900)]
 
 
 def test_varios_tramites_express_y_courier_se_cobran_una_sola_vez(client):
@@ -1403,8 +1403,8 @@ def test_varios_tramites_express_y_courier_se_cobran_una_sola_vez(client):
     con = sqlite3.connect(app_module.DB_PATH)
     total_est = con.execute("SELECT total_estimado FROM solicitudes WHERE codigo=?", (codigo,)).fetchone()[0]
     con.close()
-    assert precios == [3540 + 1750 + 600, 2974]          # el cargo extra va en el primero, una sola vez
-    assert total_est == sum(precios) == 3540 + 2974 + 1750 + 600
+    assert precios == [3500 + 1750 + 600, 2900]          # el cargo extra va en el primero, una sola vez
+    assert total_est == sum(precios) == 3500 + 2900 + 1750 + 600
 
 
 def test_varios_tramites_limites_y_nota_de_apostilla(client):
@@ -1425,7 +1425,7 @@ def test_varios_tramites_limites_y_nota_de_apostilla(client):
 def test_formulario_viejo_con_un_solo_servicio_sigue_funcionando(client):
     r = client.post("/api/solicitud", json={"nombre": "Luis Pérez", "whatsapp": "+1 809 555 9999", "email": "luis@correo.com",
                                             "pais": "us", "servicio": "apostilla_documentos", "acepta": True})
-    assert r.status_code == 201 and _tramites_de(r.json["codigo"]) == [("apostilla_documentos", 2974)]
+    assert r.status_code == 201 and _tramites_de(r.json["codigo"]) == [("apostilla_documentos", 2900)]
 
 
 def test_varias_personas_en_el_mismo_tramite_un_solo_codigo(client):
@@ -1437,13 +1437,13 @@ def test_varias_personas_en_el_mismo_tramite_un_solo_codigo(client):
     assert "×3" in r.json["servicio"]
     filas = _tramites_de(codigo)
     assert [f[0] for f in filas] == ["certificacion_solteria"] * 3 + ["apostilla_documentos"] * 3   # cada persona, su trámite
-    assert [f[1] for f in filas] == [3540 + 1750 + 600, 3540, 3540, 2974, 2974, 2974]               # Express y courier, una vez
+    assert [f[1] for f in filas] == [3500 + 1750 + 600, 3500, 3500, 2900, 2900, 2900]               # Express y courier, una vez
     con = sqlite3.connect(app_module.DB_PATH)
     titulos = [x[0] for x in con.execute("SELECT titulo FROM tramites WHERE codigo=? ORDER BY id", (codigo,))]
     total = con.execute("SELECT total_estimado FROM solicitudes WHERE codigo=?", (codigo,)).fetchone()[0]
     con.close()
     assert titulos[0].endswith("persona 1 de 3") and titulos[2].endswith("persona 3 de 3")
-    assert total == 3 * 3540 + 3 * 2974 + 1750 + 600
+    assert total == 3 * 3500 + 3 * 2900 + 1750 + 600
     muchas = ["certificacion_solteria"] * 6 + ["apostilla_documentos"] * 6 + ["cert_cedula_vip"]
     assert _pedir(client, muchas).status_code == 400                                              # más de 12 en total
 
@@ -1559,7 +1559,7 @@ def test_se_puede_cambiar_el_tramite_o_empezar_de_cero_desde_la_cotizacion_y_la_
 
 def test_la_api_publica_de_cotizar_solo_da_el_total(client):
     r = client.post("/api/cotizar", json={"servicio": "apostilla_documentos", "moneda": "DOP"}).json
-    assert r["total"] == 2974
+    assert r["total"] == 2900
     for parte in ("tasas_oficiales", "honorarios", "itbis"):
         assert parte not in r
 
@@ -1668,7 +1668,7 @@ def test_tramite_a_determinar_por_whatsapp_no_se_cotiza_ni_se_pide(client):
     # el catálogo estático lista la categoría nueva
     assert "Legal con abogado" in client.get("/servicios").get_data(as_text=True)
     # un trámite normal sigue igual
-    assert client.post("/api/cotizar", json={"servicio": "apostilla_documentos"}).json["total"] == 2974
+    assert client.post("/api/cotizar", json={"servicio": "apostilla_documentos"}).json["total"] == 2900
 
 
 def test_panel_trámite_a_determinar_por_whatsapp(client):
@@ -1816,12 +1816,13 @@ def test_ficha_con_resumen_escrito_en_el_html(client):
     html = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
     caja = _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', html, _re.S).group(0)
     # el precio de la caja es el mismo que el de los datos estructurados y el del cálculo
-    assert f"Desde RD$ {p['final']:,.0f}, todo incluido" in caja
+    assert 'Precio:' in caja and f'data-dop="{p["final"]:.2f}" data-sel="1">RD$ {p["final"]:,.0f}</span>' in caja
+    assert "Todo incluido" in caja and "Desde estos precios" not in caja
     # lo que cuesta cada parte (tasa, honorarios, ITBIS) no se publica: solo el total
     assert f"RD$ {p['tax']:,.0f}" not in caja and f"RD$ {p['fee']:,.0f}" not in caja and f"RD$ {p['itbis']:,.0f}" not in caja
     servicio = next(n for n in _nodos_ld(client, "/servicios/apostilla-de-documentos") if n["@type"] == "Service")
     assert servicio["offers"]["price"] == str(p["final"])
-    assert "Express" in caja   # trámite con entrega física: Express y courier son opcionales y se suman aparte
+    assert "Express" not in caja and "courier" not in caja   # esa nota ya no va en la tarjeta: Express y courier se eligen al cotizar
     for x in s["incluye"]:
         assert x in caja, x
     assert "Ministerio de Relaciones Exteriores (MIREX)" in caja and 'href="/instituciones#mirex"' in caja
@@ -1836,7 +1837,7 @@ def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
     import re as _re
     caja = lambda ruta: _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', client.get(ruta).get_data(as_text=True), _re.S).group(0)
     digital = caja("/servicios/asesoria-visa-americana")
-    assert "Desde RD$ 5,900, todo incluido" in digital and "no lleva entrega Express ni courier" in digital
+    assert "RD$ 5,900" in digital and "Todo incluido" in digital and "Express" not in digital
     assert "RD$ 5,000" not in digital and "RD$ 900" not in digital
     assert "tasa oficial" not in digital   # sin tasa del Estado no se inventa una
     # un trámite con abogado no publica precio: lo dice y explica quién representa
@@ -1848,11 +1849,56 @@ def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
     assert not _re.search(r'id="sPrecioWa"[^>]*hidden', html) and not _re.search(r'id="sCtaWa"[^>]*hidden', html)
 
 
+def test_precios_de_cuatro_cifras_terminan_en_00():
+    """Regla del dueño: el total de los servicios de RD$ 1,000 a RD$ 9,999 termina en 00 (se ajustan los honorarios, nunca la tasa).
+    Excepción: el NSS, de honorario fijo RD$ 990 + ITBIS (RD$ 1,168), que está publicado así en el directorio."""
+    import math
+    cfg = CAT["config"]
+    malos = []
+    for sid, s in CAT["servicios"].items():
+        if s.get("por_whatsapp") or sid == "nss_seguridad_social":
+            continue
+        base = s["tax"] + s["fee"]
+        final = calculos.precio(s, cfg)["final"]
+        # el ITBIS se redondea igual en Python y en JavaScript (sin empates de .5)
+        assert round(base * cfg["itbis"]) == math.floor(base * cfg["itbis"] + 0.5), sid
+        if 1000 <= final <= 9999 and final % 100:
+            malos.append((sid, final))
+    assert not malos, malos
+
+
+def test_resumen_muestra_el_precio_arriba_con_selector_de_moneda(client):
+    """Arriba del resumen: «Precio:» con el total en rojo y «Todo incluido»; botones Pesos / Dólares / Euros para cambiar la moneda;
+    al final de la lista, la franja «Todo incluido»."""
+    import re as _re
+    cfg = CAT["config"]
+    s = CAT["servicios"]["pasaporte_electronico"]
+    total = calculos.precio(s, cfg)["final"]
+    caja = _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', client.get("/servicios/pasaporte-electronico-dominicano").get_data(as_text=True), _re.S).group(0)
+    assert caja.index("Precio:") < caja.index("serv-mon-fila") < caja.index("Este precio incluye") < caja.index("<ul>") < caja.index("serv-franja")
+    # el total en rojo (en pesos hasta que el navegador aplique la moneda del cliente) con «Todo incluido»
+    assert _re.search(r'Precio:<span class="serv-dt-precio" data-dop="' + f"{total:.2f}" + r'" data-sel="1">RD\$ ' + f"{total:,.0f}" + '</span><span class="serv-dt-todo">Todo incluido</span>', caja)
+    # los botones solo llevan la bandera (o el símbolo del euro) y el nombre: sin montos
+    botones = _re.findall(r'<button type="button" class="serv-mon".*?</button>', caja, _re.S)
+    assert [_re.search(r'data-cur="(\w+)"', b).group(1) for b in botones] == ["DOP", "USD", "EUR"]
+    assert [_re.sub(r"<[^>]+>", "", b) for b in botones] == ["Pesos", "Dólares", "€Euros"]
+    assert "<svg" in botones[0] and "<svg" in botones[1] and "serv-mon-eur" in botones[2] and "<svg" not in botones[2]
+    assert 'Este precio incluye</dt>' in caja   # el subtítulo ya no lleva el precio debajo
+    assert '<div class="serv-franja"><strong>Todo incluido:</strong> el proceso completo, de principio a fin.</div>' in caja
+    # un trámite sin precio publicado no inventa precio, monedas ni franja
+    legal = _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', client.get("/servicios/compra-segura-de-inmueble").get_data(as_text=True), _re.S).group(0)
+    assert "Precio:" in legal and "A determinar por WhatsApp" in legal
+    assert "serv-mon" not in legal and "serv-franja" not in legal and "US$" not in legal and "€" not in legal
+    # el navegador escribe el precio en la moneda elegida y los botones la cambian para toda la página
+    js = (Path(__file__).resolve().parents[1] / "assets" / "js" / "servicio.js").read_text(encoding="utf-8")
+    assert "function pintarDivisas" in js and "#sResumen [data-dop][data-sel]" in js and "TF.setMoneda(b.dataset.cur)" in js
+
+
 def test_resumen_sigue_los_cambios_de_precio_del_panel(client, monkeypatch):
     import app as app_module
     monkeypatch.setattr(app_module, "precios_guardados", lambda: {"apostilla_documentos": (1000, 2000)})
     html = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
-    assert "Desde RD$ 3,540, todo incluido" in html   # 3,000 + 18 %
+    assert 'data-dop="3540.00" data-sel="1">RD$ 3,540</span>' in html   # 3,000 + 18 %
     assert "tasa oficial RD$ 1,000" not in html and "honorarios RD$ 2,000" not in html
 
 

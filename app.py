@@ -3197,10 +3197,31 @@ def _dop(n: float) -> str:
     return f"RD$ {n:,.0f}"
 
 
+# Banderas dibujadas (no emoji: en Windows los emoji de bandera salen como letras y la captura se vería mal)
+_BANDERA_DO = ('<svg class="serv-mon-b" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/>'
+               '<rect width="13" height="8.5" fill="#002D62"/><rect x="17" width="13" height="8.5" fill="#CE1126"/>'
+               '<rect y="11.5" width="13" height="8.5" fill="#CE1126"/><rect x="17" y="11.5" width="13" height="8.5" fill="#002D62"/></svg>')
+_BANDERA_US = ('<svg class="serv-mon-b" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/>'
+               + "".join(f'<rect y="{i * 20 / 13:.2f}" width="30" height="{20 / 13:.2f}" fill="#B22234"/>' for i in range(0, 13, 2))
+               + '<rect width="12.5" height="10.77" fill="#3C3B6E"/>'
+               + "".join(f'<circle cx="{2 + c * 3.1:.1f}" cy="{2 + r * 2.5:.1f}" r=".6" fill="#fff"/>' for r in range(4) for c in range(4))
+               + '</svg>')
+_SIMBOLO_EUR = '<span class="serv-mon-b serv-mon-eur" aria-hidden="true">€</span>'
+
+
+def _selector_moneda() -> str:
+    """Tres botones (pesos, dólares, euros) para que el cliente elija en qué moneda ve el precio; el navegador los activa."""
+    opciones = [("DOP", "Pesos", _BANDERA_DO), ("USD", "Dólares", _BANDERA_US), ("EUR", "Euros", _SIMBOLO_EUR)]
+    botones = "".join(f'<button type="button" class="serv-mon" data-cur="{c}" aria-pressed="{"true" if c == "DOP" else "false"}">'
+                      f'{ico}<span>{n}</span></button>' for c, n, ico in opciones)
+    return f'<div class="serv-mon-fila" role="group" aria-label="Moneda del precio">{botones}</div>'
+
+
 def _resumen_servicio(serv: dict, cat_: dict) -> str:
     """«En resumen»: precio, qué incluye y dónde se gestiona, escritos en el HTML. Los asistentes de IA (ChatGPT, Claude,
     Perplexity) leen la página sin ejecutar JavaScript: sin esto no verían ni el precio ni lo que incluye."""
     filas = []
+    precio_total = None
     if serv.get("por_whatsapp"):
         if calculos.con_abogado(serv):
             precio = ("A determinar por WhatsApp. Un abogado aliado revisa tu caso y te dice el costo antes de empezar, "
@@ -3211,14 +3232,19 @@ def _resumen_servicio(serv: dict, cat_: dict) -> str:
     else:
         p = calculos.precio(serv, cat_["config"])
         # solo el total: lo que cuesta cada parte (tasa, honorarios, ITBIS) queda en el panel
-        precio = f"Desde {_dop(p['final'])}, todo incluido. También se cotiza en US$ y en €."
-        precio += (" Es un servicio digital: no lleva entrega Express ni courier." if serv.get("digital")
-                   else " Si pides entrega Express o envío por courier, se suman aparte.")
-    filas.append(("Precio", f"<p>{_atr(precio)}</p>"))
+        precio_total = p["final"]
+    if precio_total is not None:   # con precio: arriba el total en rojo con «Todo incluido» y las tres divisas
+        titulo = (f'Precio:<span class="serv-dt-precio" data-dop="{precio_total:.2f}" data-sel="1">{_dop(precio_total)}</span>'
+                  '<span class="serv-dt-todo">Todo incluido</span>')
+        filas.append((titulo, _selector_moneda()))
+    else:                          # «A determinar por WhatsApp»: sin precio inventado
+        filas.append(("Precio:", f"<p>{_atr(precio)}</p>"))
     incluye = [str(x) for x in serv.get("incluye", []) if str(x).strip()]
     if incluye:
-        filas.append(("Este precio incluye" if not serv.get("por_whatsapp") else "El servicio incluye",
-                      "<ul>" + "".join(f"<li>{_atr(x)}</li>" for x in incluye) + "</ul>"))
+        lista = "<ul>" + "".join(f"<li>{_atr(x)}</li>" for x in incluye) + "</ul>"
+        if precio_total is not None:   # franja de cierre: el proceso completo está dentro del precio
+            lista += '<div class="serv-franja"><strong>Todo incluido:</strong> el proceso completo, de principio a fin.</div>'
+        filas.append(("Este precio incluye" if not serv.get("por_whatsapp") else "El servicio incluye", lista))
     insts = [(i, cat_["instituciones"][i]) for i in serv.get("inst", []) if i in cat_.get("instituciones", {})]
     if insts:
         filas.append(("Dónde se gestiona", "<p>" + ", ".join(
