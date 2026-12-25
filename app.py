@@ -103,6 +103,7 @@ import base64
 import avisos
 from og_imagenes import OG_IMAGENES
 from og_tramites import OG_EXTRA, OG_SECTORES, OG_TRAMITES
+from og_compra_vuelos import OG_COMPRA_VUELOS
 import push
 import calculos
 import cotizacion_pdf
@@ -3952,7 +3953,7 @@ def _datos_legales_pagina(html: str, cfg: dict) -> str:
 def _imagen_servicio(serv: dict | None, sitio: str) -> str:
     """Tarjeta del trámite para compartir: foto alusiva a su familia de trámite con su
     nombre (og_tramites.py); si no tiene, su foto y, en último caso, la imagen de marca."""
-    if serv and serv.get("slug") in OG_TRAMITES:
+    if serv and serv.get("slug") in {**OG_TRAMITES, **OG_COMPRA_VUELOS}:
         return f'{sitio}/og/servicio-{serv["slug"]}.jpg'
     if serv and serv.get("slug") and (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
         return f'{sitio}/assets/img/servicios/{serv["slug"]}.jpg'
@@ -4004,7 +4005,7 @@ def og_imagen(slug: str):
     """Sirve la tarjeta Open Graph 1200x630 de una página (JPEG guardado en og_imagenes.py)."""
     datos = OG_IMAGENES.get(slug)
     if not datos and slug.startswith("servicio-"):
-        datos = OG_TRAMITES.get(slug[len("servicio-"):])
+        datos = OG_TRAMITES.get(slug[len("servicio-"):]) or OG_COMPRA_VUELOS.get(slug[len("servicio-"):])
     if not datos and slug.startswith("sector-"):
         datos = OG_SECTORES.get(slug[len("sector-"):])
     if not datos:

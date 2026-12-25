@@ -5221,6 +5221,10 @@
         "acta_divorcio": [
           "Dominican Divorce Certificate (JCE)",
           "Dominican divorce certificate (JCE record, single format), ready to apostille and sent wherever you are."
+        ],
+        "compra_vuelos": [
+          "Flight Booking for Someone Else",
+          "We book the flight for your family member or whoever you tell us and send the ticket ready to travel."
         ]
       },
       "checklists": {
@@ -5503,6 +5507,17 @@
             "The name you want to register, plus a second option in case it is taken",
             "What your business does, to choose the activities the name will protect",
             "Phone or email and address to receive notifications"
+          ]
+        ],
+        "compra_vuelos": [
+          "Flight booking for someone else",
+          [
+            "Passenger name exactly as it appears on the passport or travel document",
+            "Passenger date of birth",
+            "Route: departure city and arrival city",
+            "Departure and return dates (or one way)",
+            "Whether checked baggage is needed and how many bags",
+            "Email and WhatsApp where to send the ticket"
           ]
         ]
       },
@@ -6246,6 +6261,10 @@
         "acta_divorcio": [
           "Acte de divorce dominicain (JCE)",
           "Certificat de divorce dominicain (acte de la JCE, au format unique), prêt à apostiller et envoyé où que vous soyez."
+        ],
+        "compra_vuelos": [
+          "Achat de billets d'avion pour une autre personne",
+          "Nous achetons le vol de votre proche ou de la personne que vous nous indiquez et nous vous envoyons le billet."
         ]
       },
       "checklists": {
@@ -6528,6 +6547,17 @@
             "Le nom que vous voulez enregistrer, et une deuxième option au cas où il serait pris",
             "Ce que fait votre activité, pour choisir les activités que le nom protégera",
             "Téléphone ou courriel et adresse pour recevoir les notifications"
+          ]
+        ],
+        "compra_vuelos": [
+          "Achat de billets pour une autre personne",
+          [
+            "Nom du passager tel qu'il figure sur le passeport ou le document de voyage",
+            "Date de naissance du passager",
+            "Itinéraire : ville de départ et ville d'arrivée",
+            "Dates d'aller et de retour (ou aller simple)",
+            "Bagages en soute et nombre de valises",
+            "Courriel et WhatsApp pour envoyer le billet"
           ]
         ]
       },
