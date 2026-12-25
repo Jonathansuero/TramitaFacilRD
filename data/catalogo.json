@@ -554,6 +554,70 @@
         "pase_rapido_aeropuerto"
       ]
     },
+    "compra_vuelos": {
+      "title": "Compramos tu vuelo por ti",
+      "slug": "compra-de-vuelos-para-otras-personas",
+      "tax": 0,
+      "fee": 3390,
+      "category": "viajes",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "ext",
+        "mundo"
+      ],
+      "desc": "Compramos tu vuelo por ti, o el de tu familiar, y te enviamos el boleto listo para viajar.",
+      "incluye": [
+        "Búsqueda de opciones de vuelo según la ruta y las fechas que nos pidas",
+        "Compra del boleto a nombre del pasajero que nos indiques",
+        "Revisión de que el nombre coincida con su pasaporte o documento de viaje",
+        "Boleto e itinerario enviados por WhatsApp y correo, listos para presentar",
+        "Orientación sobre equipaje, cambios y condiciones de la tarifa comprada",
+        "Gestoría: RD$ 4,000. El precio del vuelo se paga aparte, según la aerolínea",
+        "Un asesor dedicado a tu caso, de principio a fin",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+      ],
+      "inst": [],
+      "digital": true,
+      "seo_titulo": "Compramos tu vuelo por ti: para ti o un familiar",
+      "seo": "¿Quieres comprarle el vuelo a tu mamá, tu hijo o un familiar y no sabes cómo? Lo compramos por ti y te enviamos el boleto. Gestoría RD$ 4,000.",
+      "intro": "Comprar un boleto para otra persona parece fácil hasta que el nombre no coincide con el pasaporte, la tarifa no permite cambios o el pago es rechazado por no ser el titular quien viaja. Nosotros buscamos las opciones, revisamos los datos del pasajero contigo y hacemos la compra para que tu familiar reciba su boleto sin errores. Los RD$ 4,000 son por los gastos de gestoría; el precio del vuelo se paga aparte, según la aerolínea, la ruta y la fecha.",
+      "como": [
+        "Nos escribes por WhatsApp con la ruta, las fechas y los datos del pasajero tal como salen en su pasaporte.",
+        "Te presentamos las opciones disponibles con el precio del vuelo y sus condiciones, y eliges la que te convenga.",
+        "Confirmas y pagas el boleto más los RD$ 4,000 de gestoría; hacemos la compra a nombre del pasajero.",
+        "Te enviamos el boleto y el itinerario por WhatsApp y correo, y te explicamos equipaje y hora de presentación."
+      ],
+      "entrega": "Recibes el boleto comprado a nombre del pasajero, con su código de reserva e itinerario, por WhatsApp y correo electrónico.",
+      "faq": [
+        {
+          "q": "¿Cuánto cuesta en total?",
+          "a": "La gestoría cuesta RD$ 4,000. El precio del vuelo se paga aparte y depende de la aerolínea, la ruta, la fecha y la tarifa disponible al momento de comprar; te lo confirmamos antes de pagar."
+        },
+        {
+          "q": "¿Puedo comprar el vuelo para otra persona aunque yo no viaje?",
+          "a": "Sí. El boleto se emite a nombre del pasajero que nos indiques, con sus datos tal como aparecen en su pasaporte o documento de viaje. Tú solo nos das la ruta, las fechas y confirmas la opción."
+        },
+        {
+          "q": "¿Qué datos necesitas del pasajero?",
+          "a": "Nombre completo tal como sale en el pasaporte, fecha de nacimiento y, si la aerolínea lo pide, número de pasaporte y su vencimiento. También la ruta, las fechas y si lleva equipaje facturado."
+        },
+        {
+          "q": "¿Garantizan el precio o la disponibilidad del vuelo?",
+          "a": "No. Los precios y cupos los fija cada aerolínea y cambian hasta que el boleto se emite. Por eso te confirmamos la opción y el total antes de comprar, y la compra se hace al confirmar."
+        },
+        {
+          "q": "¿Puedo cambiar o cancelar el boleto después?",
+          "a": "Depende de la tarifa comprada: algunas no permiten cambios ni reembolsos y otras cobran penalidad más diferencia de tarifa. Te explicamos las condiciones antes de pagar para que elijas con eso claro."
+        }
+      ],
+      "relacionados": [
+        "e_ticket",
+        "pase_rapido_aeropuerto",
+        "permiso_menores"
+      ]
+    },
     "pase_rapido_aeropuerto": {
       "title": "Pase Rápido en Aeropuerto",
       "slug": "pase-rapido-aeropuerto",
@@ -7271,6 +7335,17 @@
         "El nombre que quieres registrar, y una segunda opción por si ya está tomado",
         "Qué hace tu negocio, para elegir las actividades que protegerá el nombre",
         "Teléfono o correo y dirección para recibir notificaciones"
+      ]
+    },
+    "compra_vuelos": {
+      "label": "Compramos tu vuelo por ti",
+      "items": [
+        "Nombre del pasajero tal como sale en su pasaporte o documento de viaje",
+        "Fecha de nacimiento del pasajero",
+        "Ruta: ciudad de salida y ciudad de llegada",
+        "Fechas de ida y de regreso (o solo ida)",
+        "Si lleva equipaje facturado y cuántas maletas",
+        "Correo y WhatsApp donde enviar el boleto"
       ]
     }
   },
