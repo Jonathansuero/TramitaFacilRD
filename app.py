@@ -909,7 +909,7 @@ def saldo_cliente(db: sqlite3.Connection, codigo: str) -> dict:
         return {"total": None, "pagado": pagado, "falta": None, "pct": None}
     falta = max(0, round(total - pagado, 2))
     pct = 100 if total <= 0 else max(0, min(100, round(pagado / total * 100)))
-    # pago inicial: la mitad, o las tasas oficiales si son más; el resto, cuando el trámite esté listo
+    # pago inicial: la tasa oficial + el ITBIS completo (o la mitad, si es más); el resto, cuando el trámite esté listo
     cat = catalogo()
     comp = calculos.composicion([dict(t) for t in db.execute("SELECT servicio_id, precio FROM tramites WHERE codigo=?", (codigo,))],
                                 cat["servicios"], cat["config"])
@@ -3217,6 +3217,22 @@ def _selector_moneda() -> str:
     return f'<div class="serv-mon-fila" role="group" aria-label="Moneda del precio">{botones}</div>'
 
 
+def _pagos_del_servicio(serv: dict, cfg: dict) -> str:
+    """Los dos pagos de un trámite, sin detalles: lo que se paga hoy (la tasa oficial y el ITBIS completo van dentro) y el
+    restante, con una frase corta de cuándo se paga («cuando tengas tu pasaporte en la mano»; campo «al_recibir» del catálogo).
+    Mismo cálculo que el navegador (calculos.anticipo / core.js precio)."""
+    p = calculos.pago_dividido(serv, cfg)
+    cuando = _atr(str(serv.get("al_recibir") or "").strip() or "cuando finalice el proceso")
+
+    def monto(n):
+        return f'<b data-dop="{n:.2f}" data-sel="1">{_dop(n)}</b>'
+    return ('<div class="serv-pagos">'
+            f'<div class="serv-pago"><div class="serv-pago-t"><span>Pagas hoy</span>{monto(p["hoy"])}</div></div>'
+            f'<div class="serv-pago"><div class="serv-pago-t"><span>El restante</span>{monto(p["resto"])}</div>'
+            f'<p>{cuando[:1].upper() + cuando[1:]}</p></div>'
+            '</div>')
+
+
 def _resumen_servicio(serv: dict, cat_: dict) -> str:
     """«En resumen»: precio, qué incluye y dónde se gestiona, escritos en el HTML. Los asistentes de IA (ChatGPT, Claude,
     Perplexity) leen la página sin ejecutar JavaScript: sin esto no verían ni el precio ni lo que incluye."""
@@ -3244,6 +3260,7 @@ def _resumen_servicio(serv: dict, cat_: dict) -> str:
         lista = "<ul>" + "".join(f"<li>{_atr(x)}</li>" for x in incluye) + "</ul>"
         if precio_total is not None:   # franja de cierre: el proceso completo está dentro del precio
             lista += '<div class="serv-franja"><strong>Todo incluido:</strong> el proceso completo, de principio a fin.</div>'
+            lista += _pagos_del_servicio(serv, cat_["config"])
         filas.append(("Este precio incluye" if not serv.get("por_whatsapp") else "El servicio incluye", lista))
     insts = [(i, cat_["instituciones"][i]) for i in serv.get("inst", []) if i in cat_.get("instituciones", {})]
     if insts:

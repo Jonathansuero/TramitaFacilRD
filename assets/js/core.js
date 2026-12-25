@@ -763,10 +763,11 @@ ${ES_APP ? renderTabbar() : ''}`;
         const en = envio && !s.digital ? (C.delivery_fee || 0) : 0;
         const total = final + ex + en;
         // pago inicial (igual que calculos.anticipo): si la tasa es menor que los honorarios, se paga todo menos los honorarios
-        // (tasa + ITBIS + extras) y los honorarios al terminar; si no, la mitad o la tasa, lo que sea más
+        // (tasa + ITBIS + extras) y los honorarios al terminar; si no, la mitad o la tasa, lo que sea más; y nunca menos que tasa + ITBIS
         const conHon = !s.digital && (s.tax || 0) < (s.fee || 0);   // los servicios digitales (web, CV, Turnitin) quedan fuera
         let ini = conHon ? total - (s.fee || 0) : Math.max(total / 2, s.tax || 0);
         ini = Math.min(Math.max(ini, total * 0.4), Math.max(total * 0.6, s.tax || 0));   // entre 40 % y 60 %, salvo una tasa mayor
+        if (!s.digital) ini = Math.max(ini, total - (s.fee || 0));   // siempre alcanza para la tasa oficial y el ITBIS completos (igual que calculos.anticipo)
         const hoy = Math.round(Math.min(total, ini));
         return { tax: s.tax || 0, fee: s.fee || 0, itbis, final, express: ex, envio: en, total, hoy, fin: total - hoy };
     }

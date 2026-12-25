@@ -3057,9 +3057,9 @@
       "Vous faites le paiement initial pour commencer"
     ],
     "pago.2.d": [
-      "Cubre la tasa oficial del trámite, así la gestión arranca sin esperas. Recibes tu código de expediente en ese momento.",
-      "It covers the official fee, so the process starts without delays. You get your file code right then.",
-      "Il couvre la taxe officielle, pour démarrer sans attendre. Vous recevez votre code de dossier à ce moment."
+      "Cubre la tasa oficial del trámite y el ITBIS completo, así la gestión arranca sin esperas. Recibes tu código de expediente en ese momento.",
+      "It covers the official fee and the full ITBIS, so the process starts without delays. You get your file code right then.",
+      "Il couvre la taxe officielle et l'ITBIS complet, pour démarrer sans attendre. Vous recevez votre code de dossier à ce moment."
     ],
     "pago.3.t": [
       "Lo gestionamos y te avisamos",
