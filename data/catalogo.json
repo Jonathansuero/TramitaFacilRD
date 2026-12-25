@@ -558,7 +558,7 @@
       "title": "Compramos tu vuelo por ti",
       "slug": "compra-de-vuelos-para-otras-personas",
       "tax": 0,
-      "fee": 3390,
+      "fee": 3305,
       "category": "viajes",
       "paises": [
         "rd",
@@ -567,33 +567,35 @@
         "ext",
         "mundo"
       ],
-      "desc": "Compramos tu vuelo por ti, o el de tu familiar, y te enviamos el boleto listo para viajar.",
+      "desc": "Compramos tu vuelo por ti, o el de tu familiar: te enviamos precios de varias aerolíneas, te explicamos los beneficios entre una y otra y te entregamos el boleto listo para viajar.",
       "incluye": [
-        "Búsqueda de opciones de vuelo según la ruta y las fechas que nos pidas",
+        "Envío de precios de varias aerolíneas para tu ruta y tus fechas, para que compares antes de decidir",
+        "Explicación clara de los beneficios entre una aerolínea y otra: equipaje, cambios, horarios y condiciones de cada tarifa",
         "Compra del boleto a nombre del pasajero que nos indiques",
         "Revisión de que el nombre coincida con su pasaporte o documento de viaje",
         "Boleto e itinerario enviados por WhatsApp y correo, listos para presentar",
+        "Gestión del paso rápido en el aeropuerto para el pasajero (sujeta a la disponibilidad y aprobación del aeropuerto)",
         "Orientación sobre equipaje, cambios y condiciones de la tarifa comprada",
-        "Gestoría: RD$ 4,000. El precio del vuelo se paga aparte, según la aerolínea",
+        "Gestoría: RD$ 3,900. El precio del vuelo se paga aparte, según la aerolínea",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [],
       "digital": true,
       "seo_titulo": "Compramos tu vuelo por ti: para ti o un familiar",
-      "seo": "¿Quieres comprarle el vuelo a tu mamá, tu hijo o un familiar y no sabes cómo? Lo compramos por ti y te enviamos el boleto. Gestoría RD$ 4,000.",
-      "intro": "Comprar un boleto para otra persona parece fácil hasta que el nombre no coincide con el pasaporte, la tarifa no permite cambios o el pago es rechazado por no ser el titular quien viaja. Nosotros buscamos las opciones, revisamos los datos del pasajero contigo y hacemos la compra para que tu familiar reciba su boleto sin errores. Los RD$ 4,000 son por los gastos de gestoría; el precio del vuelo se paga aparte, según la aerolínea, la ruta y la fecha.",
+      "seo": "¿Quieres comprarle el vuelo a tu mamá, tu hijo o un familiar y no sabes cómo? Te enviamos precios de varias aerolíneas, te explicamos los beneficios de cada una y lo compramos por ti. Gestoría RD$ 3,900.",
+      "intro": "Comprar un boleto para otra persona parece fácil hasta que el nombre no coincide con el pasaporte, la tarifa no permite cambios o el pago es rechazado por no ser el titular quien viaja. Nosotros te enviamos los precios de varias aerolíneas, te explicamos los beneficios entre una y otra para que elijas bien, revisamos los datos del pasajero contigo y hacemos la compra para que tu familiar reciba su boleto sin errores. También gestionamos el paso rápido en el aeropuerto para el pasajero. Los RD$ 3,900 son por los gastos de gestoría; el precio del vuelo se paga aparte, según la aerolínea, la ruta y la fecha.",
       "como": [
         "Nos escribes por WhatsApp con la ruta, las fechas y los datos del pasajero tal como salen en su pasaporte.",
-        "Te presentamos las opciones disponibles con el precio del vuelo y sus condiciones, y eliges la que te convenga.",
-        "Confirmas y pagas el boleto más los RD$ 4,000 de gestoría; hacemos la compra a nombre del pasajero.",
+        "Te enviamos los precios de varias aerolíneas y te explicamos los beneficios entre una y otra; eliges la opción que te convenga.",
+        "Confirmas y pagas el boleto más los RD$ 3,900 de gestoría; hacemos la compra a nombre del pasajero y gestionamos su paso rápido en el aeropuerto.",
         "Te enviamos el boleto y el itinerario por WhatsApp y correo, y te explicamos equipaje y hora de presentación."
       ],
-      "entrega": "Recibes el boleto comprado a nombre del pasajero, con su código de reserva e itinerario, por WhatsApp y correo electrónico.",
+      "entrega": "Recibes el boleto comprado a nombre del pasajero, con su código de reserva e itinerario, por WhatsApp y correo electrónico, junto con la gestión del paso rápido en el aeropuerto.",
       "faq": [
         {
           "q": "¿Cuánto cuesta en total?",
-          "a": "La gestoría cuesta RD$ 4,000. El precio del vuelo se paga aparte y depende de la aerolínea, la ruta, la fecha y la tarifa disponible al momento de comprar; te lo confirmamos antes de pagar."
+          "a": "La gestoría cuesta RD$ 3,900 e incluye el envío de precios de varias aerolíneas, la explicación de los beneficios entre una y otra, la compra del boleto y la gestión del paso rápido en el aeropuerto. El precio del vuelo se paga aparte y depende de la aerolínea, la ruta, la fecha y la tarifa disponible al momento de comprar; te lo confirmamos antes de pagar."
         },
         {
           "q": "¿Puedo comprar el vuelo para otra persona aunque yo no viaje?",
@@ -610,6 +612,10 @@
         {
           "q": "¿Puedo cambiar o cancelar el boleto después?",
           "a": "Depende de la tarifa comprada: algunas no permiten cambios ni reembolsos y otras cobran penalidad más diferencia de tarifa. Te explicamos las condiciones antes de pagar para que elijas con eso claro."
+        },
+        {
+          "q": "¿El paso rápido en el aeropuerto está incluido?",
+          "a": "Sí, la gestión del paso rápido en el aeropuerto para el pasajero está incluida en la gestoría. Su aprobación final depende de la disponibilidad y las reglas del aeropuerto, y te confirmamos el resultado antes del viaje."
         }
       ],
       "relacionados": [
