@@ -108,7 +108,7 @@
     function cargarMapa() {
         if (cargarMapa.hecho) return; cargarMapa.hecho = true;
         const add = src => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = ok; document.body.appendChild(s); });
-        add('/assets/js/mapa-data.js?v=2dbfd8ab').then(() => add('/assets/js/mapa.js?v=3a9c8bd3')).then(() => { if (window.TF_MAPA_UI) window.TF_MAPA_UI.mostrar(state.pais); });
+        add('/assets/js/mapa-data.js?v=92dbae5f').then(() => add('/assets/js/mapa.js?v=3a9c8bd3')).then(() => { if (window.TF_MAPA_UI) window.TF_MAPA_UI.mostrar(state.pais); });
     }
     function initMapaDiferido() {
         const zona = $('presencia');
