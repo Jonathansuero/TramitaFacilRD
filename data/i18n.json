@@ -5225,6 +5225,14 @@
         "compra_vuelos": [
           "We Book Your Flight for You",
           "We book your flight for you, or your family member's, and send the ticket ready to travel."
+        ],
+        "reserva_vuelos": [
+          "Flight Reservation for Consular Purposes",
+          "We make your flight reservation with an itinerary ready to show at your consular appointment or procedure, without buying the ticket yet."
+        ],
+        "reporte_maletas": [
+          "Lost Baggage Report",
+          "We report your lost suitcase to the airline and follow up until it shows up or they answer for it."
         ]
       },
       "checklists": {
@@ -5518,6 +5526,28 @@
             "Departure and return dates (or one way)",
             "Whether checked baggage is needed and how many bags",
             "Email and WhatsApp where to send the ticket"
+          ]
+        ],
+        "reserva_vuelos": [
+          "Flight reservation for consular purposes",
+          [
+            "Full name exactly as it appears on your passport",
+            "Date of birth",
+            "Route: departure city and arrival city",
+            "Tentative departure and return dates",
+            "Date of your consular appointment or the procedure you need it for",
+            "Email and WhatsApp where to send the itinerary"
+          ]
+        ],
+        "reporte_maletas": [
+          "Lost baggage report",
+          [
+            "Ticket or flight booking code",
+            "Baggage tag (photo of the barcode sticker)",
+            "Suitcase description: color, size and brand if any",
+            "Main contents of the suitcase",
+            "Case number (PIR) if you already reported it at the airport",
+            "Address and phone where the suitcase can be delivered"
           ]
         ]
       },
@@ -6265,6 +6295,14 @@
         "compra_vuelos": [
           "Nous achetons votre billet d'avion pour vous",
           "Nous achetons votre vol pour vous, ou celui de votre proche, et nous vous envoyons le billet prêt à voyager."
+        ],
+        "reserva_vuelos": [
+          "Réservation de vol à des fins consulaires",
+          "Nous faisons votre réservation de vol avec un itinéraire prêt à présenter à votre rendez-vous consulaire ou à votre démarche, sans acheter le billet tout de suite."
+        ],
+        "reporte_maletas": [
+          "Signalement de bagages perdus",
+          "Nous signalons votre valise perdue auprès de la compagnie aérienne et suivons le dossier jusqu'à ce qu'elle réapparaisse ou qu'elle réponde."
         ]
       },
       "checklists": {
@@ -6558,6 +6596,28 @@
             "Dates d'aller et de retour (ou aller simple)",
             "Bagages en soute et nombre de valises",
             "Courriel et WhatsApp pour envoyer le billet"
+          ]
+        ],
+        "reserva_vuelos": [
+          "Réservation de vol à des fins consulaires",
+          [
+            "Nom complet tel qu'il figure sur votre passeport",
+            "Date de naissance",
+            "Itinéraire : ville de départ et ville d'arrivée",
+            "Dates provisoires d'aller et de retour",
+            "Date de votre rendez-vous consulaire ou de la démarche concernée",
+            "Courriel et WhatsApp pour envoyer l'itinéraire"
+          ]
+        ],
+        "reporte_maletas": [
+          "Signalement de bagages perdus",
+          [
+            "Billet ou code de réservation du vol",
+            "Étiquette de bagage (photo de l'autocollant à code-barres)",
+            "Description de la valise : couleur, taille et marque si possible",
+            "Contenu principal de la valise",
+            "Numéro de dossier (PIR) si vous l'avez déjà signalée à l'aéroport",
+            "Adresse et téléphone pour la livraison de la valise"
           ]
         ]
       },
