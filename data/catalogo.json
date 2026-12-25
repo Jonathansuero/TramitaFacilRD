@@ -558,7 +558,7 @@
       "title": "Compramos tu vuelo por ti",
       "slug": "compra-de-vuelos-para-otras-personas",
       "tax": 0,
-      "fee": 3305,
+      "fee": 3390,
       "category": "viajes",
       "paises": [
         "rd",
@@ -567,52 +567,191 @@
         "ext",
         "mundo"
       ],
-      "desc": "Te enviamos precios de varias aerolíneas para que elijas y compramos tu vuelo o el de tu familiar.",
+      "desc": "Compramos tu vuelo por ti, o el de tu familiar, y te enviamos el boleto listo para viajar.",
       "incluye": [
-        "Envío de precios de varias aerolíneas para tu ruta y tus fechas, para que compares antes de decidir",
-        "Explicación clara de los beneficios entre una aerolínea y otra: equipaje, si permite cambios o cancelación, horarios y condiciones de cada tarifa",
+        "Búsqueda de opciones de vuelo según la ruta y las fechas que nos pidas",
         "Compra del boleto a nombre del pasajero que nos indiques",
         "Revisión de que el nombre coincida con su pasaporte o documento de viaje",
         "Boleto e itinerario enviados por WhatsApp y correo, listos para presentar",
-        "Gestión del paso rápido en el aeropuerto para el pasajero (sujeta a la disponibilidad y aprobación del aeropuerto)",
         "Orientación sobre equipaje, cambios y condiciones de la tarifa comprada",
+        "Gestoría: RD$ 4,000. El precio del vuelo se paga aparte, según la aerolínea",
         "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [],
       "digital": true,
       "seo_titulo": "Compramos tu vuelo por ti: para ti o un familiar",
-      "seo": "¿Quieres comprarle el vuelo a tu mamá, tu hijo o un familiar y no sabes cómo? Te enviamos precios de varias aerolíneas, te explicamos los beneficios de cada una y lo compramos por ti. Gestoría RD$ 3,900.",
-      "intro": "Comprar un boleto para otra persona parece fácil hasta que el nombre no coincide con el pasaporte, la tarifa no permite cambios o el pago es rechazado por no ser el titular quien viaja. Nosotros te enviamos los precios de varias aerolíneas, te explicamos los beneficios entre una y otra para que elijas bien, revisamos los datos del pasajero contigo y hacemos la compra para que tu familiar reciba su boleto sin errores. También gestionamos el paso rápido en el aeropuerto para el pasajero. Los RD$ 3,900 son por los gastos de gestoría; el precio del vuelo se paga aparte, según la aerolínea, la ruta y la fecha.",
+      "seo": "¿Quieres comprarle el vuelo a tu mamá, tu hijo o un familiar y no sabes cómo? Lo compramos por ti y te enviamos el boleto. Gestoría RD$ 4,000.",
+      "intro": "Comprar un boleto para otra persona parece fácil hasta que el nombre no coincide con el pasaporte, la tarifa no permite cambios o el pago es rechazado por no ser el titular quien viaja. Nosotros buscamos las opciones, revisamos los datos del pasajero contigo y hacemos la compra para que tu familiar reciba su boleto sin errores. Los RD$ 4,000 son por los gastos de gestoría; el precio del vuelo se paga aparte, según la aerolínea, la ruta y la fecha.",
       "como": [
         "Nos escribes por WhatsApp con la ruta, las fechas y los datos del pasajero tal como salen en su pasaporte.",
-        "Te enviamos los precios de varias aerolíneas y te explicamos los beneficios entre una y otra; eliges la opción que te convenga.",
-        "Confirmas y pagas el boleto más los RD$ 3,900 de gestoría; hacemos la compra a nombre del pasajero, gestionamos su paso rápido en el aeropuerto y te enviamos el boleto y el itinerario por WhatsApp y correo, con el equipaje y la hora de presentación."
+        "Te presentamos las opciones disponibles con el precio del vuelo y sus condiciones, y eliges la que te convenga.",
+        "Confirmas y pagas el boleto más los RD$ 4,000 de gestoría; hacemos la compra a nombre del pasajero.",
+        "Te enviamos el boleto y el itinerario por WhatsApp y correo, y te explicamos equipaje y hora de presentación."
       ],
-      "entrega": "Recibes el boleto comprado a nombre del pasajero, con su código de reserva e itinerario, por WhatsApp y correo electrónico, junto con la gestión del paso rápido en el aeropuerto.",
+      "entrega": "Recibes el boleto comprado a nombre del pasajero, con su código de reserva e itinerario, por WhatsApp y correo electrónico.",
       "faq": [
         {
           "q": "¿Cuánto cuesta en total?",
-          "a": "La gestoría cuesta RD$ 3,900 e incluye el envío de precios de varias aerolíneas, la explicación de los beneficios entre una y otra, la compra del boleto y la gestión del paso rápido en el aeropuerto. El precio del vuelo se paga aparte y depende de la aerolínea, la ruta, la fecha y la tarifa disponible al momento de comprar; te lo confirmamos antes de pagar."
+          "a": "La gestoría cuesta RD$ 4,000. El precio del vuelo se paga aparte y depende de la aerolínea, la ruta, la fecha y la tarifa disponible al momento de comprar; te lo confirmamos antes de pagar."
         },
         {
           "q": "¿Puedo comprar el vuelo para otra persona aunque yo no viaje?",
-          "a": "Sí. El boleto se emite a nombre del pasajero que nos indiques. Necesitamos su nombre completo tal como sale en el pasaporte, su fecha de nacimiento y, si la aerolínea lo pide, número de pasaporte y su vencimiento; también la ruta, las fechas y si lleva equipaje facturado. Tú solo confirmas la opción."
+          "a": "Sí. El boleto se emite a nombre del pasajero que nos indiques, con sus datos tal como aparecen en su pasaporte o documento de viaje. Tú solo nos das la ruta, las fechas y confirmas la opción."
+        },
+        {
+          "q": "¿Qué datos necesitas del pasajero?",
+          "a": "Nombre completo tal como sale en el pasaporte, fecha de nacimiento y, si la aerolínea lo pide, número de pasaporte y su vencimiento. También la ruta, las fechas y si lleva equipaje facturado."
         },
         {
           "q": "¿Garantizan el precio o la disponibilidad del vuelo?",
           "a": "No. Los precios y cupos los fija cada aerolínea y cambian hasta que el boleto se emite. Por eso te confirmamos la opción y el total antes de comprar, y la compra se hace al confirmar."
         },
         {
-          "q": "¿El paso rápido en el aeropuerto está incluido?",
-          "a": "Sí, la gestión del paso rápido en el aeropuerto para el pasajero está incluida en la gestoría. Su aprobación final depende de la disponibilidad y las reglas del aeropuerto, y te confirmamos el resultado antes del viaje."
+          "q": "¿Puedo cambiar o cancelar el boleto después?",
+          "a": "Depende de la tarifa comprada: algunas no permiten cambios ni reembolsos y otras cobran penalidad más diferencia de tarifa. Te explicamos las condiciones antes de pagar para que elijas con eso claro."
         }
       ],
       "relacionados": [
         "e_ticket",
         "pase_rapido_aeropuerto",
         "permiso_menores"
+      ]
+    },
+    "reserva_vuelos": {
+      "title": "Reserva de vuelos para fines consulares",
+      "slug": "reserva-de-vuelos-fines-consulares",
+      "tax": 0,
+      "fee": 839,
+      "category": "viajes",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "ext",
+        "mundo"
+      ],
+      "desc": "Te hacemos la reserva de vuelo con itinerario listo para presentar en tu cita consular o trámite, sin comprar el boleto todavía.",
+      "incluye": [
+        "Reserva de vuelo a tu nombre con ruta y fechas según tu trámite",
+        "Itinerario con código de reserva, listo para imprimir y presentar",
+        "Fechas coordinadas con tu cita consular o con el trámite que vayas a hacer",
+        "Revisión de que tu nombre coincida con el pasaporte",
+        "Aclaración por escrito de la vigencia de la reserva y de que no es un boleto pagado",
+        "Gestoría: RD$ 990 en total. No incluye el precio del boleto",
+        "Un asesor dedicado a tu caso, de principio a fin",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+      ],
+      "inst": [],
+      "digital": true,
+      "seo_titulo": "Reserva de vuelo para cita consular o trámite",
+      "seo": "¿Te piden itinerario de vuelo para tu cita consular y no quieres comprar el boleto aún? Te hacemos la reserva lista para presentar. RD$ 990.",
+      "intro": "En muchas citas consulares y trámites te piden mostrar un itinerario de vuelo, pero comprar el boleto antes de saber la respuesta es arriesgar tu dinero. Nosotros te hacemos una reserva real a tu nombre, con la ruta y las fechas de tu viaje, y te enviamos el itinerario listo para presentar. Ojo: es una reserva para fines consulares o de trámite, no un boleto pagado, y su vigencia es limitada según la aerolínea. Tampoco garantiza que te aprueben la visa o el trámite: eso lo decide el consulado o la institución.",
+      "como": [
+        "Nos escribes por WhatsApp con tu nombre tal como sale en el pasaporte, la ruta y las fechas tentativas de viaje.",
+        "Nos dices para qué trámite es y la fecha de tu cita, para coordinar la vigencia de la reserva.",
+        "Hacemos la reserva a tu nombre y revisamos contigo que los datos estén correctos.",
+        "Te enviamos el itinerario con su código de reserva por WhatsApp y correo, listo para imprimir y presentar."
+      ],
+      "entrega": "Recibes el itinerario de la reserva a tu nombre, con código de reserva, ruta y fechas, por WhatsApp y correo electrónico, listo para presentar en tu cita o trámite.",
+      "faq": [
+        {
+          "q": "¿La reserva es un boleto pagado?",
+          "a": "No. Es una reserva con itinerario para presentar en tu cita consular o trámite. El boleto se compra aparte, cuando tú decidas, y su precio depende de la aerolínea, la ruta y la fecha."
+        },
+        {
+          "q": "¿Cuánto cuesta en total?",
+          "a": "RD$ 990 en total por la gestoría de la reserva. No incluye el precio del boleto ni ningún pago a la aerolínea."
+        },
+        {
+          "q": "¿La reserva garantiza que me aprueben la visa?",
+          "a": "No. La decisión es del consulado o de la institución de tu trámite. La reserva solo cumple con el requisito de mostrar un itinerario de viaje sin comprar el boleto todavía."
+        },
+        {
+          "q": "¿Cuánto tiempo dura la reserva?",
+          "a": "La vigencia la fija cada aerolínea y suele ser de pocos días. Por eso coordinamos las fechas con tu cita: te decimos hasta cuándo estará vigente antes de que la presentes."
+        },
+        {
+          "q": "¿Qué datos necesitas?",
+          "a": "Tu nombre completo tal como sale en el pasaporte, fecha de nacimiento, ruta y fechas tentativas de viaje, y la fecha de tu cita consular o del trámite para el que la necesitas."
+        },
+        {
+          "q": "¿Y si después quiero comprar el vuelo?",
+          "a": "Te ayudamos con nuestro servicio de compra de vuelos: comparamos precios de varias aerolíneas y hacemos la compra por ti. La reserva no obliga a comprar con ninguna aerolínea."
+        }
+      ],
+      "relacionados": [
+        "compra_vuelos",
+        "asesoria_visa_americana",
+        "visa_ds160"
+      ]
+    },
+    "reporte_maletas": {
+      "title": "Reporte de maletas perdidas",
+      "slug": "reporte-de-maletas-perdidas",
+      "tax": 0,
+      "fee": 1432,
+      "category": "viajes",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "ext",
+        "mundo"
+      ],
+      "desc": "Reportamos tu maleta perdida ante la aerolínea y le damos seguimiento hasta que aparezca o te respondan por ella.",
+      "incluye": [
+        "Reporte formal de la maleta perdida o demorada ante la aerolínea",
+        "Ayuda para completar el formulario de reclamación (PIR) sin errores",
+        "Seguimiento del caso con la aerolínea y aviso de cada novedad",
+        "Orientación sobre qué gastos puedes reclamar y qué recibos guardar",
+        "Acompañamiento en la reclamación de compensación si la maleta no aparece",
+        "Gestoría: RD$ 1,690 en total",
+        "Un asesor dedicado a tu caso, de principio a fin",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+      ],
+      "inst": [],
+      "digital": true,
+      "seo_titulo": "Reporte de maleta perdida: reclamamos por ti",
+      "seo": "¿La aerolínea te perdió la maleta y no te responde? Hacemos el reporte, le damos seguimiento y te ayudamos a reclamar. RD$ 1,690.",
+      "intro": "Llegar y que tu maleta no salga por la cinta es de lo peor de un viaje, y peor aún es pelear solo con la aerolínea entre formularios, números de caso y esperas. Nosotros hacemos el reporte formal por ti, le damos seguimiento con la aerolínea y te orientamos sobre los gastos y la compensación que puedes reclamar. La recuperación de la maleta y cualquier compensación dependen de la aerolínea: no te prometemos que aparezca ni un monto, pero sí que tu caso queda reportado, documentado y perseguido.",
+      "como": [
+        "Nos escribes por WhatsApp con tu boleto, la etiqueta de equipaje y la descripción de la maleta.",
+        "Hacemos o completamos el reporte formal ante la aerolínea y guardamos tu número de caso.",
+        "Le damos seguimiento al caso y te avisamos por WhatsApp cada novedad de la aerolínea.",
+        "Si la maleta aparece, coordinamos su entrega; si no, te ayudamos a reclamar la compensación con tus recibos."
+      ],
+      "entrega": "Recibes la constancia del reporte con tu número de caso y el seguimiento por WhatsApp hasta que la aerolínea entregue la maleta o responda por la reclamación.",
+      "faq": [
+        {
+          "q": "¿Cuánto cuesta en total?",
+          "a": "RD$ 1,690 en total por la gestoría del reporte y el seguimiento. Si la aerolínea exige algún pago de un tercero, te lo confirmamos antes; no lo cobramos por sorpresa."
+        },
+        {
+          "q": "¿Garantizan que mi maleta va a aparecer?",
+          "a": "No. Encontrarla depende de la aerolínea y de dónde haya quedado. Lo que sí hacemos es reportarla bien, con todos los datos, y darle seguimiento constante para que el caso no se quede dormido."
+        },
+        {
+          "q": "¿Puedo reclamar compensación?",
+          "a": "Según el caso, las aerolíneas responden por equipaje demorado o perdido y por gastos de primera necesidad. Te orientamos sobre qué reclamar y qué recibos guardar; el monto final lo decide la aerolínea según sus reglas y la ley aplicable."
+        },
+        {
+          "q": "¿Qué datos necesitas?",
+          "a": "Tu boleto o código de reserva, la etiqueta de equipaje (el papelito con código de barras), descripción de la maleta y su contenido principal, y la dirección donde pueden entregarla."
+        },
+        {
+          "q": "¿Y si ya hice el reporte en el aeropuerto?",
+          "a": "Perfecto: con tu número de caso (PIR) tomamos el seguimiento desde ahí y te ayudamos con la reclamación de gastos o compensación."
+        },
+        {
+          "q": "¿Cuánto tiempo toma?",
+          "a": "Depende de la aerolínea: algunas maletas aparecen en 24 a 72 horas y otras tardan más. Te avisamos cada novedad y, si pasa el plazo de la aerolínea sin aparecer, pasamos a la reclamación formal."
+        }
+      ],
+      "relacionados": [
+        "compra_vuelos",
+        "reserva_vuelos",
+        "pase_rapido_aeropuerto"
       ]
     },
     "pase_rapido_aeropuerto": {
@@ -7343,6 +7482,28 @@
         "Fechas de ida y de regreso (o solo ida)",
         "Si lleva equipaje facturado y cuántas maletas",
         "Correo y WhatsApp donde enviar el boleto"
+      ]
+    },
+    "reserva_vuelos": {
+      "label": "Reserva de vuelos para fines consulares",
+      "items": [
+        "Nombre completo tal como sale en tu pasaporte",
+        "Fecha de nacimiento",
+        "Ruta: ciudad de salida y ciudad de llegada",
+        "Fechas tentativas de ida y regreso",
+        "Fecha de tu cita consular o del trámite para el que la necesitas",
+        "Correo y WhatsApp donde enviar el itinerario"
+      ]
+    },
+    "reporte_maletas": {
+      "label": "Reporte de maletas perdidas",
+      "items": [
+        "Boleto o código de reserva del vuelo",
+        "Etiqueta de equipaje (foto del papelito con código de barras)",
+        "Descripción de la maleta: color, tamaño y marca si la tiene",
+        "Contenido principal de la maleta",
+        "Número de caso (PIR) si ya reportaste en el aeropuerto",
+        "Dirección y teléfono donde pueden entregar la maleta"
       ]
     }
   },
