@@ -555,7 +555,7 @@
       ]
     },
     "compra_vuelos": {
-      "title": "Compra de vuelos para otras personas",
+      "title": "Compramos tu vuelo por ti",
       "slug": "compra-de-vuelos-para-otras-personas",
       "tax": 0,
       "fee": 3390,
@@ -567,7 +567,7 @@
         "ext",
         "mundo"
       ],
-      "desc": "Compramos el vuelo de tu familiar o de la persona que nos indiques y te enviamos su boleto listo para viajar.",
+      "desc": "Compramos tu vuelo por ti, o el de tu familiar, y te enviamos el boleto listo para viajar.",
       "incluye": [
         "Búsqueda de opciones de vuelo según la ruta y las fechas que nos pidas",
         "Compra del boleto a nombre del pasajero que nos indiques",
@@ -580,7 +580,7 @@
       ],
       "inst": [],
       "digital": true,
-      "seo_titulo": "Comprar un vuelo para otra persona sin complicarte",
+      "seo_titulo": "Compramos tu vuelo por ti: para ti o un familiar",
       "seo": "¿Quieres comprarle el vuelo a tu mamá, tu hijo o un familiar y no sabes cómo? Lo compramos por ti y te enviamos el boleto. Gestoría RD$ 4,000.",
       "intro": "Comprar un boleto para otra persona parece fácil hasta que el nombre no coincide con el pasaporte, la tarifa no permite cambios o el pago es rechazado por no ser el titular quien viaja. Nosotros buscamos las opciones, revisamos los datos del pasajero contigo y hacemos la compra para que tu familiar reciba su boleto sin errores. Los RD$ 4,000 son por los gastos de gestoría; el precio del vuelo se paga aparte, según la aerolínea, la ruta y la fecha.",
       "como": [
@@ -7338,7 +7338,7 @@
       ]
     },
     "compra_vuelos": {
-      "label": "Compra de vuelos para otras personas",
+      "label": "Compramos tu vuelo por ti",
       "items": [
         "Nombre del pasajero tal como sale en su pasaporte o documento de viaje",
         "Fecha de nacimiento del pasajero",
