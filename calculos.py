@@ -47,7 +47,9 @@ def anticipo(total: float, tasas: float, honorarios: float | None = None) -> flo
     - si las tasas son menores que los honorarios: todo menos los honorarios (tasas + ITBIS + extras);
       los honorarios se pagan al terminar;
     - si no: la mitad del total, o las tasas si son más (nunca se adelanta dinero propio a una institución).
-    Después se ajusta a 40 %–60 % para que los dos pagos no queden muy desiguales. Nunca más que el total."""
+    Después se ajusta a 40 %–60 % para que los dos pagos no queden muy desiguales (salvo una tasa mayor).
+    Y siempre alcanza para la tasa oficial y el ITBIS completo: lo que no es nuestro se paga hoy y el resto, al recibir.
+    Nunca más que el total."""
     if total is None:
         return None
     if honorarios is not None and (tasas or 0) < honorarios:
@@ -58,7 +60,17 @@ def anticipo(total: float, tasas: float, honorarios: float | None = None) -> flo
     # salvo que la tasa oficial sola pase del 60 % (esa siempre se cobra al iniciar)
     ini = max(ini, total * 0.4)
     ini = min(ini, max(total * 0.6, tasas or 0))
+    if honorarios is not None:
+        ini = max(ini, total - honorarios)   # tasa oficial + ITBIS completo (+ Express y courier, si los hay)
     return round(min(total, ini), 2)
+
+
+def pago_dividido(s: dict, cfg: dict) -> dict:
+    """Los dos pagos de un trámite (sin Express ni courier), en pesos enteros: lo que se paga hoy y lo que queda al recibir."""
+    final = precio(s, cfg)["final"]
+    hoy = anticipo(final, s["tax"], None if s.get("digital") else s["fee"])
+    hoy = int(hoy + 0.5)   # redondeo hacia arriba en .5, igual que el navegador (Math.round)
+    return {"total": final, "hoy": hoy, "resto": final - hoy}
 
 
 def composicion(tramites: list, servicios: dict, cfg: dict) -> dict:

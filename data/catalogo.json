@@ -234,6 +234,7 @@
         "Lo depositamos en la DGM y damos seguimiento hasta la resolución."
       ],
       "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el acompañamiento hasta el carné de residencia.",
+      "al_recibir": "cuando tengas tu carné en la mano",
       "faq": [
         {
           "q": "¿Qué documentos de mi país necesito?",
@@ -293,6 +294,7 @@
         "Te explicamos cómo enviarlo y qué viene después: el recibo, la cita de biométricos y los tiempos."
       ],
       "entrega": "Recibes el I-90 completo y revisado, el expediente con su lista de anexos y las instrucciones paso a paso para enviarlo y darle seguimiento.",
+      "al_recibir": "cuando recibas tu expediente listo",
       "faq": [
         {
           "q": "¿Ustedes son abogados de inmigración?",
@@ -354,6 +356,7 @@
         "Llenamos el formulario, subimos las evidencias al sistema y te acompañamos en el seguimiento."
       ],
       "entrega": "Recibes la petición presentada con su número de recibo, el expediente de evidencias organizado y la lista de lo que viene después.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Esto garantiza la visa o la residencia?",
@@ -414,6 +417,7 @@
         "Te la enviamos escaneada y, si la vas a usar fuera, apostillada (la apostilla se cotiza aparte)."
       ],
       "entrega": "Recibes la certificación en PDF, apostillada si la pediste (la apostilla se cotiza aparte). Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Tengo que ir yo a Migración?",
@@ -472,6 +476,7 @@
         "Revisamos contigo el expediente completo antes de la cita."
       ],
       "entrega": "Recibes el formulario presentado, la cita agendada y la carpeta de documentos ordenada en el orden en que te la van a pedir.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Garantizan el visado?",
@@ -530,6 +535,7 @@
         "Te mandamos el código QR listo para presentar en el aeropuerto."
       ],
       "entrega": "Recibes el E-Ticket en PDF con su código QR por correo o WhatsApp, listo para mostrar desde el teléfono o impreso.",
+      "al_recibir": "cuando recibas tu E-Ticket",
       "faq": [
         {
           "q": "¿Es obligatorio?",
@@ -591,6 +597,7 @@
         "Confirmas y pagas el boleto más los RD$ 3,900 de gestoría; hacemos la compra a nombre del pasajero, gestionamos su paso rápido en el aeropuerto y te enviamos el boleto y el itinerario por WhatsApp y correo, con el equipaje y la hora de presentación."
       ],
       "entrega": "Recibes el boleto comprado a nombre del pasajero, con su código de reserva e itinerario, por WhatsApp y correo electrónico, junto con la gestión del paso rápido en el aeropuerto.",
+      "al_recibir": "cuando recibas tu boleto",
       "faq": [
         {
           "q": "¿Cuánto cuesta en total?",
@@ -651,6 +658,7 @@
         "Te enviamos el itinerario con su código de reserva por WhatsApp y correo, listo para imprimir y presentar."
       ],
       "entrega": "Recibes el itinerario de la reserva a tu nombre, con código de reserva, ruta y fechas, por WhatsApp y correo electrónico, listo para presentar en tu cita o trámite.",
+      "al_recibir": "cuando recibas tu reserva",
       "faq": [
         {
           "q": "¿La reserva es un boleto pagado?",
@@ -719,6 +727,7 @@
         "Si la maleta aparece, coordinamos su entrega; si no, te ayudamos a reclamar la compensación con tus recibos."
       ],
       "entrega": "Recibes la constancia del reporte con tu número de caso y el seguimiento por WhatsApp hasta que la aerolínea entregue la maleta o responda por la reclamación.",
+      "al_recibir": "cuando recibas tu constancia",
       "faq": [
         {
           "q": "¿Cuánto cuesta en total?",
@@ -783,6 +792,7 @@
         "Te lo enviamos con las instrucciones para usarlo en el aeropuerto."
       ],
       "entrega": "Recibes tu pase rápido listo para usar, con las instrucciones del día del viaje, por correo o WhatsApp.",
+      "al_recibir": "cuando recibas tu pase rápido",
       "faq": [
         {
           "q": "¿Tiene costo el pase rápido?",
@@ -846,6 +856,7 @@
         "Depositamos, damos seguimiento y te entregamos el permiso antes del viaje."
       ],
       "entrega": "Recibes el permiso de salida emitido por Migración, escaneado y en original, a tiempo para el viaje.",
+      "al_recibir": "cuando tengas tu permiso en la mano",
       "faq": [
         {
           "q": "¿Hace falta si viaja con uno de los padres?",
@@ -907,6 +918,7 @@
         "Pagamos la tasa, lo depositamos en la DGM y damos seguimiento hasta que sale el carné."
       ],
       "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el acompañamiento hasta la entrega del carné de residencia.",
+      "al_recibir": "cuando tengas tu carné en la mano",
       "faq": [
         {
           "q": "¿Quién puede pedir la residencia permanente?",
@@ -966,6 +978,7 @@
         "Pagamos la tasa, depositamos lo que haga falta de forma física y damos seguimiento hasta tu carné renovado."
       ],
       "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando tu carné renovado esté listo.",
+      "al_recibir": "cuando tengas tu carné renovado en la mano",
       "faq": [
         {
           "q": "¿Cuándo debo renovar?",
@@ -1025,6 +1038,7 @@
         "Pagamos la tasa, depositamos y damos seguimiento hasta que recibas el carné renovado."
       ],
       "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando el carné esté listo.",
+      "al_recibir": "cuando tengas tu carné renovado en la mano",
       "faq": [
         {
           "q": "¿Cuándo debo renovarlo?",
@@ -1085,6 +1099,7 @@
         "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta tu carné."
       ],
       "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el acompañamiento hasta la entrega del carné.",
+      "al_recibir": "cuando tengas tu carné en la mano",
       "faq": [
         {
           "q": "¿Qué cuenta como renta o pensión?",
@@ -1145,6 +1160,7 @@
         "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta el carné."
       ],
       "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el acompañamiento hasta la entrega del carné.",
+      "al_recibir": "cuando tengas tu carné en la mano",
       "faq": [
         {
           "q": "¿Qué tipo de inversión sirve?",
@@ -1203,6 +1219,7 @@
         "Pagamos la tasa, depositamos y damos seguimiento hasta tu duplicado."
       ],
       "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando el duplicado esté listo.",
+      "al_recibir": "cuando tengas tu duplicado en la mano",
       "faq": [
         {
           "q": "¿Aplica a residencia permanente y temporal?",
@@ -1265,6 +1282,7 @@
         "Pagamos la tasa, depositamos y damos seguimiento hasta la aprobación."
       ],
       "entrega": "Recibes la solicitud depositada con su número y el permiso aprobado, escaneado y en original cuando la DGM lo emite.",
+      "al_recibir": "cuando tengas tu permiso en la mano",
       "faq": [
         {
           "q": "¿Quién lo necesita?",
@@ -1326,6 +1344,7 @@
         "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta que quede levantado."
       ],
       "entrega": "Recibes la constancia del levantamiento, o la solicitud depositada con su número y el seguimiento hasta que se resuelva.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Cómo sé si tengo un impedimento?",
@@ -1387,6 +1406,7 @@
         "Pagamos la tasa, depositamos y damos seguimiento hasta la aprobación."
       ],
       "entrega": "Recibes la solicitud depositada con su número y la extensión aprobada, cuando la DGM la emite.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Cuánto cuesta la tasa?",
@@ -1447,6 +1467,7 @@
         "Pagamos la tasa, depositamos en la DGM y damos seguimiento hasta tu carné."
       ],
       "entrega": "Recibes la solicitud depositada con su número, el seguimiento de cada etapa y el aviso cuando el carné esté listo.",
+      "al_recibir": "cuando tengas tu carné en la mano",
       "faq": [
         {
           "q": "¿Aplica a hijos de dominicanos nacidos en el exterior?",
@@ -1510,6 +1531,7 @@
         "Revisamos contigo los requisitos para que la cita no se pierda por un documento."
       ],
       "entrega": "Recibes la cita confirmada con fecha y hora, la lista de requisitos revisada y el acompañamiento hasta la entrega.",
+      "al_recibir": "cuando tengas tu pasaporte en la mano",
       "faq": [
         {
           "q": "¿Puedo evitar ir?",
@@ -1572,6 +1594,7 @@
         "Si estás fuera, te orientamos sobre el consulado que te corresponde y lo que puedes adelantar desde allá."
       ],
       "entrega": "Recibes la cita confirmada, la lista de requisitos revisada y el acompañamiento hasta que tengas el pasaporte en la mano.",
+      "al_recibir": "cuando tengas tu pasaporte en la mano",
       "faq": [
         {
           "q": "¿Pueden sacarlo sin que yo vaya?",
@@ -1637,6 +1660,7 @@
         "Si vives fuera, te decimos qué consulado te corresponde y qué puedes adelantar desde allá."
       ],
       "entrega": "Recibes la cita confirmada, la lista de requisitos revisada y el acompañamiento hasta que tengas la libreta en la mano.",
+      "al_recibir": "cuando tengas tu pasaporte en la mano",
       "faq": [
         {
           "q": "¿En qué se diferencia del pasaporte normal?",
@@ -1694,6 +1718,7 @@
         "Te preparamos para la entrevista: qué llevar y qué te van a preguntar."
       ],
       "entrega": "Recibes tu DS-160 enviado con su código de confirmación, la cita agendada y la guía de preparación para la entrevista.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Me garantizan la visa?",
@@ -1755,6 +1780,7 @@
         "Practicamos la entrevista con las preguntas más comunes y te dejamos la lista final de pendientes."
       ],
       "entrega": "Recibes tus 3 horas de asesoría, tu formulario y tus documentos revisados con las correcciones señaladas, la práctica de la entrevista y tu lista final de pendientes.",
+      "al_recibir": "cuando finalice tu asesoría",
       "faq": [
         {
           "q": "¿Me garantizan la visa?",
@@ -1814,6 +1840,7 @@
         "Te dejamos la lista de verificación final y te preparamos para el día de la entrega en el centro de visado."
       ],
       "entrega": "Recibes tus 3 horas de asesoría, tu formulario y tu expediente revisados con las correcciones señaladas y tu lista de verificación final.",
+      "al_recibir": "cuando finalice tu asesoría",
       "faq": [
         {
           "q": "¿Me garantizan la visa?",
@@ -1874,6 +1901,7 @@
         "Te dejamos la lista final de pendientes y te orientamos para el día de tu cita de huellas."
       ],
       "entrega": "Recibes tus 3 horas de asesoría, tus formularios y documentos revisados con las correcciones señaladas y tu lista final de pendientes.",
+      "al_recibir": "cuando finalice tu asesoría",
       "faq": [
         {
           "q": "¿Me garantizan la visa?",
@@ -1933,6 +1961,7 @@
         "Si la vas a usar fuera del país, la apostillamos en el MIREX antes de enviártela (la apostilla se cotiza aparte)."
       ],
       "entrega": "Recibes la certificación escaneada en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Es la que me piden para casarme fuera?",
@@ -1994,6 +2023,7 @@
         "Si la vas a usar fuera del país, la apostillamos en el MIREX antes de enviártela (la apostilla se cotiza aparte)."
       ],
       "entrega": "Te llega el acta escaneada en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu acta",
       "faq": [
         {
           "q": "¿Qué cambió con el formato único de la JCE?",
@@ -2055,6 +2085,7 @@
         "Lo firmas en el consulado dominicano de tu ciudad, o ante un notario de tu país y lo apostillas; nosotros lo recibimos en RD y lo usamos para la gestión."
       ],
       "entrega": "Recibes el poder redactado en PDF listo para firmar, con las instrucciones de qué llevar al consulado o al notario, y el seguimiento de la gestión para la que lo hiciste.",
+      "al_recibir": "cuando recibas tu poder",
       "faq": [
         {
           "q": "¿Lo firmo en el consulado o ante un notario?",
@@ -2115,6 +2146,7 @@
         "Hacemos el depósito, damos seguimiento y te entregamos el acta corregida."
       ],
       "entrega": "Recibes el acta corregida escaneada en PDF, apostillada si la necesitas para el exterior. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu acta corregida",
       "faq": [
         {
           "q": "¿Todos los errores se corrigen igual?",
@@ -2177,6 +2209,7 @@
         "Coordinamos la firma ante notario y te entregamos el contrato legalizado."
       ],
       "entrega": "Recibes el contrato firmado y notarizado, en PDF y en original, con copia para cada parte.",
+      "al_recibir": "cuando recibas tu contrato",
       "faq": [
         {
           "q": "¿Vale un contrato sin notario?",
@@ -2236,6 +2269,7 @@
         "Coordinamos la firma ante notario y te entregamos el documento legalizado."
       ],
       "entrega": "Recibes la declaración notarizada en PDF y en original, apostillada si la vas a usar fuera del país (la apostilla se cotiza aparte).",
+      "al_recibir": "cuando recibas tu declaración",
       "faq": [
         {
           "q": "¿Esto nos casa?",
@@ -2296,6 +2330,7 @@
         "Coordinamos la firma ante notario y te lo entregamos legalizado."
       ],
       "entrega": "Recibes la declaración notarizada en PDF y en original, apostillada si es para el exterior (la apostilla se cotiza aparte).",
+      "al_recibir": "cuando recibas tu declaración",
       "faq": [
         {
           "q": "¿Qué puedo declarar?",
@@ -2354,6 +2389,7 @@
         "Coordinamos la firma ante notario y entregamos copias legalizadas a cada uno."
       ],
       "entrega": "Recibes el contrato firmado y legalizado, en PDF y en original, con una copia para cada parte.",
+      "al_recibir": "cuando recibas tu contrato",
       "faq": [
         {
           "q": "¿Qué diferencia hay entre legalizar y notarizar?",
@@ -2417,6 +2453,7 @@
         "Depositamos en el tribunal, damos seguimiento y te entregamos la sentencia con su inscripción."
       ],
       "entrega": "Recibes la sentencia de divorcio y la constancia de su inscripción en el acta, escaneadas y en original, apostilladas si las necesitas fuera (la apostilla se cotiza aparte).",
+      "al_recibir": "cuando recibas tu sentencia",
       "faq": [
         {
           "q": "¿Tenemos que estar los dos en el país?",
@@ -2480,6 +2517,7 @@
         "Depositamos, damos seguimiento y te entregamos el título limpio o la carga inscrita."
       ],
       "entrega": "Recibes el certificado de título actualizado y la constancia de la inscripción o cancelación, en original y escaneado.",
+      "al_recibir": "cuando recibas tu certificado",
       "faq": [
         {
           "q": "Ya pagué el préstamo, ¿por qué sigue la hipoteca?",
@@ -2540,6 +2578,7 @@
         "Te la enviamos y te explicamos en palabras claras qué dice."
       ],
       "entrega": "Recibes la certificación oficial en PDF y en original, con una explicación de qué significa cada carga que aparezca.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Cuánto tarda?",
@@ -2599,6 +2638,7 @@
         "Pagamos y te enviamos el comprobante y la certificación al día."
       ],
       "entrega": "Recibes el comprobante del pago, la declaración presentada y la certificación de estar al día con la DGII.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Toda propiedad paga IPI?",
@@ -2657,6 +2697,7 @@
         "Te entregamos el comprobante y mantenemos el depósito al día cada mes si lo necesitas."
       ],
       "entrega": "Recibes el comprobante de cada depósito, con el respaldo que sirve como prueba de pago.",
+      "al_recibir": "cuando recibas tu comprobante",
       "faq": [
         {
           "q": "¿Cuándo tengo que depositar ahí?",
@@ -2714,6 +2755,7 @@
         "Te decimos exactamente qué llevar el día de la cita para que no te devuelvan."
       ],
       "entrega": "Recibes la cita confirmada, los impuestos pagados con su comprobante y la lista de requisitos revisada.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Tengo que ir yo?",
@@ -2772,6 +2814,7 @@
         "Depositamos, damos seguimiento y confirmamos que el vehículo quedó libre."
       ],
       "entrega": "Recibes la confirmación de que la oposición fue levantada y la consulta de la DGII mostrando el vehículo limpio.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "Terminé de pagar, ¿por qué sigue la oposición?",
@@ -2830,6 +2873,7 @@
         "Te la enviamos escaneada y, si es para el exterior, apostillada (la apostilla se cotiza aparte)."
       ],
       "entrega": "Recibes la certificación oficial en PDF, apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Cuánto tarda?",
@@ -2886,6 +2930,7 @@
         "Depositamos la solicitud en la DGII y retiramos la matrícula nueva."
       ],
       "entrega": "Recibes la matrícula nueva en original, más la denuncia y la publicación que respaldan el trámite.",
+      "al_recibir": "cuando tengas tu matrícula en la mano",
       "faq": [
         {
           "q": "¿Hace falta la publicación en el periódico?",
@@ -2947,6 +2992,7 @@
         "Redactamos y legalizamos el acto de venta, pagamos el impuesto y sacamos la matrícula nueva."
       ],
       "entrega": "Recibes la matrícula nueva a nombre del comprador y el acto de venta legalizado, en mano. Si necesitas que te lleguen a otro lugar, el envío por courier se cotiza aparte; si los recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando tengas tu matrícula en la mano",
       "faq": [
         {
           "q": "¿Qué pasa si el vehículo tiene oposición?",
@@ -3006,6 +3052,7 @@
         "Te enviamos los comprobantes y la certificación de estar al día."
       ],
       "entrega": "Recibes los comprobantes de pago y la certificación de la DGII al día, en PDF y en original si lo necesitas.",
+      "al_recibir": "cuando recibas tus comprobantes",
       "faq": [
         {
           "q": "¿Pueden pagar el marbete por mí desde el exterior?",
@@ -3060,6 +3107,7 @@
         "Te lo enviamos en PDF y te señalamos lo que conviene revisar antes de comprar."
       ],
       "entrega": "Recibes el reporte completo en PDF por correo, con los puntos de alerta señalados.",
+      "al_recibir": "cuando recibas tu reporte",
       "faq": [
         {
           "q": "¿Dónde consigo el VIN?",
@@ -3117,6 +3165,7 @@
         "Las pagamos y te enviamos el comprobante."
       ],
       "entrega": "Recibes el detalle de las multas y el comprobante de pago de cada una.",
+      "al_recibir": "cuando recibas tus comprobantes",
       "faq": [
         {
           "q": "¿Puedo pagarlas desde el exterior?",
@@ -3177,6 +3226,7 @@
         "Si lo vas a usar fuera, lo apostillamos en el MIREX antes de enviártelo (la apostilla se cotiza aparte)."
       ],
       "entrega": "Recibes el título legalizado escaneado, apostillado si lo pediste. Si lo necesitas en papel, el envío por courier se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu título legalizado",
       "faq": [
         {
           "q": "¿Cuánto tarda?",
@@ -3240,6 +3290,7 @@
         "Si va al exterior, lo apostillamos antes de enviártelo (la apostilla se cotiza aparte)."
       ],
       "entrega": "Recibes el récord legalizado escaneado, apostillado si lo pediste. Si lo necesitas en papel, el envío por courier se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu récord de notas",
       "faq": [
         {
           "q": "¿MINERD o MESCYT?",
@@ -3301,6 +3352,7 @@
         "La dejamos lista para legalizar o apostillar si la vas a usar fuera."
       ],
       "entrega": "Recibes la certificación escaneada, legalizada o apostillada si la pediste. Si la necesitas en papel, el envío por courier se cotiza aparte; si la recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Y si el colegio ya no existe?",
@@ -3359,6 +3411,7 @@
         "Te lo entregamos en PDF y en Word para que puedas actualizarlo después."
       ],
       "entrega": "Recibes tu currículum en PDF listo para enviar y en Word para editarlo tú mismo, en español o en inglés.",
+      "al_recibir": "cuando recibas tu currículum",
       "faq": [
         {
           "q": "¿Lo hacen en inglés?",
@@ -3417,6 +3470,7 @@
         "Depositamos y damos seguimiento hasta que salga el decreto o la resolución."
       ],
       "entrega": "Recibes el expediente depositado con su número, el seguimiento de cada etapa y el exequátur cuando sale.",
+      "al_recibir": "cuando finalice el proceso",
       "faq": [
         {
           "q": "¿Cuánto tarda?",
@@ -3476,6 +3530,7 @@
         "Lo depositamos en el MIREX, retiramos la apostilla y te la enviamos escaneada el mismo día que sale. Si necesitas el original en papel, el envío por courier se cotiza aparte."
       ],
       "entrega": "Recibes el documento apostillado escaneado en PDF por correo o WhatsApp. Si lo necesitas en papel, el envío por courier (dentro o fuera del país) se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu documento apostillado",
       "faq": [
         {
           "q": "¿La apostilla sirve en cualquier país?",
@@ -3540,6 +3595,7 @@
         "Si va al exterior, lo apostillamos en el MIREX y te lo enviamos (la apostilla se cotiza aparte)."
       ],
       "entrega": "Recibes el documento legalizado escaneado, apostillado si lo necesitas. Si lo necesitas en papel, el envío por courier se cotiza aparte; si lo recibe un familiar en RD, gestionamos la entrega (incluido en el precio).",
+      "al_recibir": "cuando recibas tu documento legalizado",
       "faq": [
         {
           "q": "¿Legalizar y apostillar es lo mismo?",
@@ -3600,6 +3656,7 @@
         "Si hace falta, lo legalizamos y lo apostillamos para que valga en el exterior; ese paso se cotiza aparte."
       ],
       "entrega": "Recibes la traducción firmada por el intérprete en PDF y en original, apostillada si la pediste (la apostilla se cotiza aparte).",
+      "al_recibir": "cuando recibas tu traducción",
       "faq": [
         {
           "q": "¿Qué idiomas hacen?",
@@ -3653,6 +3710,7 @@
         "Te mandamos el reporte en PDF con las coincidencias señaladas."
       ],
       "entrega": "Recibes el informe de similitud en PDF, con el porcentaje y las fuentes que coincidieron.",
+      "al_recibir": "cuando recibas tu informe",
       "faq": [
         {
           "q": "¿Por qué importa que no quede guardada?",
@@ -3716,6 +3774,7 @@
         "Inscribimos en el Registro Mercantil y sacamos el RNC en la DGII."
       ],
       "entrega": "Recibes tu empresa constituida: nombre registrado, Registro Mercantil, RNC y los estatutos firmados, en original y escaneados.",
+      "al_recibir": "cuando tu empresa esté constituida",
       "faq": [
         {
           "q": "¿Puedo constituirla viviendo fuera?",
@@ -3775,6 +3834,7 @@
         "Damos seguimiento hasta que sale el certificado."
       ],
       "entrega": "Recibes el certificado de registro de ONAPI en original y escaneado, con la fecha hasta la que está vigente.",
+      "al_recibir": "cuando recibas tu certificado de ONAPI",
       "faq": [
         {
           "q": "¿Y si el nombre ya está tomado?",
@@ -3835,6 +3895,7 @@
         "Pagamos la tasa, damos seguimiento y te entregamos el certificado cuando ONAPI lo emite."
       ],
       "entrega": "Recibes el certificado de registro de ONAPI en original y escaneado, a tu nombre como persona física, con una duración de 10 años que se puede renovar.",
+      "al_recibir": "cuando recibas tu certificado de ONAPI",
       "faq": [
         {
           "q": "¿Necesito constituir una empresa para registrarlo?",
@@ -3897,6 +3958,7 @@
         "La activamos en los buscadores de Google y te la entregamos funcionando, con el año de mantenimiento incluido."
       ],
       "entrega": "Recibes tu página web publicada en su propio dominio y activada en Google, en 5 a 7 días, con la dirección lista para compartirla con tus clientes.",
+      "al_recibir": "cuando tu página esté publicada",
       "faq": [
         {
           "q": "¿Qué tipo de página es?",
@@ -3963,6 +4025,7 @@
         "Lo activamos en Google y te entregamos todo funcionando, con el año de mantenimiento y las dos actualizaciones al mes."
       ],
       "entrega": "Recibes tu sitio web publicado y activado en Google, en 15 a 20 días, con el portal de seguimiento de clientes y los mensajes de WhatsApp ya configurados.",
+      "al_recibir": "cuando tu sitio esté publicado",
       "faq": [
         {
           "q": "¿Qué diferencia hay con el Plan Básico?",
@@ -4022,6 +4085,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4082,6 +4146,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4142,6 +4207,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4202,6 +4268,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4262,6 +4329,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4322,6 +4390,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4382,6 +4451,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4442,6 +4512,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es la certificación de cédula?",
@@ -4502,6 +4573,7 @@
         "Te avisamos en cada paso por tu rastreo y te entregamos la certificación lista."
       ],
       "entrega": "Recibes la certificación escaneada en PDF y te avisamos por tu rastreo cuando esté lista.",
+      "al_recibir": "cuando recibas tu certificación",
       "faq": [
         {
           "q": "¿Qué es el servicio VIP de la JCE?",
@@ -6401,6 +6473,7 @@
         "Lo solicitamos ante la DIDA y te avisamos por WhatsApp cuando tengamos el número."
       ],
       "entrega": "Te enviamos por WhatsApp el NSS asignado y te avisamos de cualquier observación de la DIDA.",
+      "al_recibir": "cuando recibas tu NSS",
       "faq": [
         {
           "q": "¿Qué es el NSS?",

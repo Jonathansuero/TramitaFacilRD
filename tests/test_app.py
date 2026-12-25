@@ -1213,7 +1213,20 @@ def test_pago_inicial_cubre_la_tasa_oficial():
     # pasaporte VIP: la tasa sola es el 64 % -> se cobra la tasa completa, aunque pase del 60 %
     vip = calculos.precio(srv["pasaporte_vip"], cfg)
     assert calculos.anticipo(vip["total"], vip["tax"]) == vip["tax"] > vip["total"] * 0.6
-    assert calculos.anticipo(pe["total"], 6700, 2900) == 6700      # tasa mayor que los honorarios: regla de siempre
+    # tasa mayor que los honorarios: hoy se paga la tasa y el ITBIS completo (antes, solo la tasa); queda el honorario
+    assert calculos.anticipo(pe["total"], 6700, 2900) == pe["total"] - 2900 == 6700 + pe["itbis"]
+    # hoy nunca baja de tasa + ITBIS completo (+ extras), en todo trámite con tasa y honorarios del catálogo
+    for sid, sv in srv.items():
+        if sv.get("digital") or sv.get("por_whatsapp"):
+            continue
+        pr = calculos.precio(sv, cfg)
+        hoy = calculos.anticipo(pr["total"], sv["tax"], sv["fee"])
+        assert hoy >= pr["total"] - sv["fee"] - 0.005 and hoy <= pr["total"], sid
+    # el reparto que se muestra en la ficha: hoy + restante = total, en pesos enteros
+    for sid in ("acta_nacimiento", "pasaporte_electronico", "e_ticket"):
+        if sid in srv:
+            d = calculos.pago_dividido(srv[sid], cfg)
+            assert d["hoy"] + d["resto"] == d["total"] and d["hoy"] == int(d["hoy"]) and d["resto"] > 0
     # composición: tasas e ITBIS de un expediente con precio del catálogo y uno puesto a mano
     comp = calculos.composicion([{"servicio_id": "pasaporte_electronico", "precio": pe["final"]},
                                  {"servicio_id": None, "precio": 1180}], srv, cfg)
@@ -1823,6 +1836,7 @@ def test_ficha_con_resumen_escrito_en_el_html(client):
     servicio = next(n for n in _nodos_ld(client, "/servicios/apostilla-de-documentos") if n["@type"] == "Service")
     assert servicio["offers"]["price"] == str(p["final"])
     assert "Express" not in caja and "courier" not in caja   # esa nota ya no va en la tarjeta: Express y courier se eligen al cotizar
+    assert caja.count('class="serv-pago"') == 2 and "Pagas hoy" in caja and "El restante" in caja
     for x in s["incluye"]:
         assert x in caja, x
     assert "Ministerio de Relaciones Exteriores (MIREX)" in caja and 'href="/instituciones#mirex"' in caja
@@ -1892,6 +1906,54 @@ def test_resumen_muestra_el_precio_arriba_con_selector_de_moneda(client):
     # el navegador escribe el precio en la moneda elegida y los botones la cambian para toda la página
     js = (Path(__file__).resolve().parents[1] / "assets" / "js" / "servicio.js").read_text(encoding="utf-8")
     assert "function pintarDivisas" in js and "#sResumen [data-dop][data-sel]" in js and "TF.setMoneda(b.dataset.cur)" in js
+
+
+def test_resumen_muestra_lo_que_pagas_hoy_y_el_restante_al_recibir(client, monkeypatch):
+    """Debajo de la franja, sin detalles: «Pagas hoy» y «El restante» con una frase corta de cuándo se paga, adaptada a cada
+    trámite («cuando recibas tu acta»); los dos montos siguen la moneda elegida y suman el total."""
+    import re as _re
+    import app as app_module
+    cfg = CAT["config"]
+
+    def caja_de(url):
+        return _re.search(r'<div[^>]*id="sResumen">.*?</dl></div>', client.get(url).get_data(as_text=True), _re.S).group(0)
+
+    def montos(caja):
+        return [(float(a), int(_re.sub(r"[^\d]", "", b))) for a, b in
+                _re.findall(r'<div class="serv-pago-t"><span>.*?</span><b data-dop="([\d.]+)" data-sel="1">RD\$ ([\d,]+)</b>', caja)]
+    s = CAT["servicios"]["acta_nacimiento"]
+    p = calculos.precio(s, cfg)
+    caja = caja_de("/servicios/acta-de-nacimiento")
+    (hoy_dop, hoy), (resto_dop, resto) = montos(caja)
+    assert hoy + resto == round(p["final"]) and hoy_dop == hoy and resto_dop == resto
+    assert hoy >= s["tax"] + p["itbis"] - 1     # la tasa y el ITBIS completo, siempre
+    assert "<span>Pagas hoy</span>" in caja and "<span>El restante</span>" in caja and "<p>Cuando recibas tu acta</p>" in caja
+    # sin explicaciones: ni lo que incluye el pago de hoy ni el texto largo de lo que recibe el cliente
+    bloque = caja.split("serv-pagos")[1].split("Dónde se gestiona")[0]
+    assert "Incluye el impuesto" not in caja and s["entrega"][:30] not in caja and bloque.count("<p>") == 1
+    assert caja.index("serv-franja") < caja.index("Pagas hoy") < caja.index("El restante") < caja.index("Dónde se gestiona")
+    d = calculos.pago_dividido(s, cfg)   # los mismos montos que «Cómo pagas» (que pinta el navegador con core.js)
+    assert (hoy, resto) == (d["hoy"], d["resto"])
+    # la frase se adapta a cada trámite
+    assert "Cuando tengas tu pasaporte en la mano" in caja_de("/servicios/pasaporte-electronico-dominicano")
+    assert "Cuando recibas tu boleto" in caja_de("/servicios/compra-de-vuelos-para-otras-personas")
+    assert "Cuando finalice el proceso" in caja_de("/servicios/extension-de-estadia")
+    # un trámite sin precio publicado no muestra pagos
+    legal = caja_de("/servicios/compra-segura-de-inmueble")
+    assert "serv-pago" not in legal and "Pagas hoy" not in legal
+    # los cambios de precio del panel cambian también los dos pagos
+    monkeypatch.setattr(app_module, "precios_guardados", lambda: {"apostilla_documentos": (1000, 2000)})
+    (h, _), (r, _) = montos(caja_de("/servicios/apostilla-de-documentos"))
+    assert (h, r) == (1540.0, 2000.0)   # total 3,540 = tasa 1,000 + ITBIS 540 hoy; honorarios 2,000 al recibir
+
+
+def test_todo_tramite_con_precio_dice_cuando_se_paga_el_restante():
+    """Cada trámite con precio trae su frase corta «cuando …» (campo al_recibir), corta y sin punto final."""
+    for sid, sv in CAT["servicios"].items():
+        if sv.get("por_whatsapp"):
+            continue
+        f = sv.get("al_recibir", "")
+        assert f.startswith("cuando ") and not f.endswith(".") and len(f) <= 50, sid
 
 
 def test_resumen_sigue_los_cambios_de_precio_del_panel(client, monkeypatch):

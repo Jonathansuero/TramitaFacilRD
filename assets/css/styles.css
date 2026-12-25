@@ -857,6 +857,14 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 /* franja al final de la lista: el proceso completo está dentro del precio */
 .serv-resumen dd .serv-franja { margin-top: .85rem; padding: .7rem 1rem; border-radius: .8rem; background: #002D62; color: #fff; font-size: .88rem; line-height: 1.4; }
 .serv-resumen dd .serv-franja strong { color: #FFD966; text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; }
+/* Los dos pagos, debajo de la franja: lo de hoy y lo que queda al recibir (con lo que recibe el cliente) */
+.serv-resumen dd .serv-pagos { margin-top: .75rem; border: 1px solid #E2E8F0; border-radius: .8rem; overflow: hidden; }
+.serv-resumen dd .serv-pago { padding: .8rem 1rem; }
+.serv-resumen dd .serv-pago + .serv-pago { border-top: 1px solid #E2E8F0; }
+.serv-resumen dd .serv-pago-t { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.serv-resumen dd .serv-pago-t span { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #002D62; }
+.serv-resumen dd .serv-pago-t b { font-size: 1.15rem; font-weight: 800; color: #CE1126; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.serv-resumen dd .serv-pago p { margin-top: .2rem; font-size: .88rem; line-height: 1.4; color: #64748B; }
 .serv-faq { border-top: 1px solid #E2E8F0; }
 .serv-faq:first-child { border-top: 0; }
 .serv-faq summary { cursor: pointer; list-style: none; padding: .85rem 1.6rem .85rem 0; font-weight: 700; font-size: .9rem; color: #0F172A; position: relative; }

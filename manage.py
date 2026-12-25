@@ -52,7 +52,7 @@ def cmd_build(_args):
         print(f"⚠ {len(problemas)} traducciones pendientes (se mostrará el español). Detalle: python manage.py i18n")
     # El contenido largo de cada trámite (seo, intro, cómo, entrega, preguntas) lo escribe el servidor en el
     # HTML y lo sirve en /api/servicio/<id>; mandarlo también en data.js engordaría cada carga del sitio.
-    FUERA = {"seo", "intro", "como", "entrega", "faq"}
+    FUERA = {"seo", "intro", "como", "entrega", "al_recibir", "faq"}
     datos = {**cat, "servicios": {k: {c: v for c, v in s.items() if c not in FUERA} for k, s in cat["servicios"].items()},
              "i18n": traducciones.cargar()}
     datos["i18n"].pop("_formato", None)
