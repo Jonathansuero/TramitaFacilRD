@@ -382,7 +382,7 @@
       "title": "Certificación de Movimientos Migratorios (DGM)",
       "slug": "certificacion-de-movimientos-migratorios",
       "tax": 1200,
-      "fee": 2000,
+      "fee": 1936,
       "category": "viajes",
       "paises": [
         "rd",
@@ -687,7 +687,7 @@
       "title": "Reporte de maletas perdidas",
       "slug": "reporte-de-maletas-perdidas",
       "tax": 0,
-      "fee": 1432,
+      "fee": 1356,
       "category": "viajes",
       "paises": [
         "rd",
@@ -703,14 +703,14 @@
         "Seguimiento del caso con la aerolínea y aviso de cada novedad",
         "Orientación sobre qué gastos puedes reclamar y qué recibos guardar",
         "Acompañamiento en la reclamación de compensación si la maleta no aparece",
-        "Gestoría: RD$ 1,690 en total",
+        "Gestoría: RD$ 1,600 en total",
         "Un asesor dedicado a tu caso, de principio a fin",
         "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
       ],
       "inst": [],
       "digital": true,
       "seo_titulo": "Reporte de maleta perdida: reclamamos por ti",
-      "seo": "¿La aerolínea te perdió la maleta y no te responde? Hacemos el reporte, le damos seguimiento y te ayudamos a reclamar. RD$ 1,690.",
+      "seo": "¿La aerolínea te perdió la maleta y no te responde? Hacemos el reporte, le damos seguimiento y te ayudamos a reclamar. RD$ 1,600.",
       "intro": "Llegar y que tu maleta no salga por la cinta es de lo peor de un viaje, y peor aún es pelear solo con la aerolínea entre formularios, números de caso y esperas. Nosotros hacemos el reporte formal por ti, le damos seguimiento con la aerolínea y te orientamos sobre los gastos y la compensación que puedes reclamar. La recuperación de la maleta y cualquier compensación dependen de la aerolínea: no te prometemos que aparezca ni un monto, pero sí que tu caso queda reportado, documentado y perseguido.",
       "como": [
         "Nos escribes por WhatsApp con tu boleto, la etiqueta de equipaje y la descripción de la maleta.",
@@ -722,7 +722,7 @@
       "faq": [
         {
           "q": "¿Cuánto cuesta en total?",
-          "a": "RD$ 1,690 en total por la gestoría del reporte y el seguimiento. Si la aerolínea exige algún pago de un tercero, te lo confirmamos antes; no lo cobramos por sorpresa."
+          "a": "RD$ 1,600 en total por la gestoría del reporte y el seguimiento. Si la aerolínea exige algún pago de un tercero, te lo confirmamos antes; no lo cobramos por sorpresa."
         },
         {
           "q": "¿Garantizan que mi maleta va a aparecer?",
@@ -1173,7 +1173,7 @@
       "title": "Duplicado de Carné de Residencia por Pérdida (DGM)",
       "slug": "duplicado-de-carne-de-residencia",
       "tax": 4900,
-      "fee": 2750,
+      "fee": 2727,
       "category": "viajes",
       "paises": [
         "ext",
@@ -1293,7 +1293,7 @@
       "title": "Levantamiento de Impedimento de Salida del País (DGM)",
       "slug": "levantamiento-de-impedimento-de-salida",
       "tax": 2000,
-      "fee": 2750,
+      "fee": 2746,
       "category": "viajes",
       "paises": [
         "rd",
@@ -1354,7 +1354,7 @@
       "title": "Extensión de Estadía de Turista o Visitante (DGM)",
       "slug": "extension-de-estadia",
       "tax": 3500,
-      "fee": 2750,
+      "fee": 2602,
       "category": "viajes",
       "paises": [
         "us",
@@ -1902,7 +1902,7 @@
       "title": "Certificación de Soltería (JCE)",
       "slug": "certificacion-de-solteria",
       "tax": 1500,
-      "fee": 1500,
+      "fee": 1466,
       "category": "legales",
       "paises": [
         "us",
@@ -1962,7 +1962,7 @@
       "title": "Acta de Nacimiento Dominicana (JCE)",
       "slug": "acta-de-nacimiento",
       "tax": 600,
-      "fee": 1500,
+      "fee": 1434,
       "category": "legales",
       "paises": [
         "us",
@@ -2023,7 +2023,7 @@
       "title": "Poderes Notariales Especiales",
       "slug": "poder-notarial-especial",
       "tax": 1500,
-      "fee": 2750,
+      "fee": 2737,
       "category": "legales",
       "paises": [
         "us",
@@ -2084,7 +2084,7 @@
       "title": "Rectificación de Actas de la JCE",
       "slug": "rectificacion-de-actas-jce",
       "tax": 1000,
-      "fee": 3850,
+      "fee": 3746,
       "category": "legales",
       "paises": [
         "us",
@@ -2144,7 +2144,7 @@
       "title": "Contrato de Alquiler Notarizado",
       "slug": "contrato-de-alquiler-notarizado",
       "tax": 1000,
-      "fee": 2200,
+      "fee": 2136,
       "category": "legales",
       "paises": [
         "rd",
@@ -2205,7 +2205,7 @@
       "title": "Declaración Jurada de Unión Libre",
       "slug": "declaracion-de-union-libre",
       "tax": 800,
-      "fee": 1650,
+      "fee": 1573,
       "category": "legales",
       "paises": [
         "rd",
@@ -2264,7 +2264,7 @@
       "title": "Declaración Jurada General (Ingresos, Soltería, etc.)",
       "slug": "declaracion-jurada",
       "tax": 800,
-      "fee": 1650,
+      "fee": 1573,
       "category": "legales",
       "paises": [
         "rd",
@@ -2324,7 +2324,7 @@
       "title": "Contrato Notarial o Legalizado General",
       "slug": "contrato-notarial",
       "tax": 1000,
-      "fee": 2200,
+      "fee": 2136,
       "category": "legales",
       "paises": [
         "rd",
@@ -2445,7 +2445,7 @@
       "title": "Inscripción / Cancelación de Hipotecas y Cargas",
       "slug": "inscripcion-y-cancelacion-de-hipotecas",
       "tax": 2500,
-      "fee": 4400,
+      "fee": 4364,
       "category": "inmobiliario",
       "paises": [
         "us",
@@ -2508,7 +2508,7 @@
       "title": "Certificación de Estado Jurídico del Inmueble (Libre de Cargas)",
       "slug": "certificacion-de-estado-juridico-del-inmueble",
       "tax": 1000,
-      "fee": 1650,
+      "fee": 1627,
       "category": "inmobiliario",
       "paises": [
         "us",
@@ -2568,7 +2568,7 @@
       "title": "IPI (Impuesto a la Propiedad Inmobiliaria - DGII)",
       "slug": "pago-del-ipi",
       "tax": 1500,
-      "fee": 2200,
+      "fee": 2144,
       "category": "inmobiliario",
       "paises": [
         "us",
@@ -2627,7 +2627,7 @@
       "title": "Depósito de Alquileres en el Banco Agrícola",
       "slug": "deposito-de-alquileres-banco-agricola",
       "tax": 500,
-      "fee": 1650,
+      "fee": 1619,
       "category": "inmobiliario",
       "paises": [
         "rd",
@@ -2685,7 +2685,7 @@
       "title": "Renovación y Duplicado de Licencia de Conducir (INTRANT)",
       "slug": "renovacion-de-licencia-de-conducir",
       "tax": 1900,
-      "fee": 1650,
+      "fee": 1490,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd",
@@ -2743,7 +2743,7 @@
       "title": "Levantamiento de Oposición de Vehículos (DGII)",
       "slug": "levantamiento-de-oposicion-de-vehiculos",
       "tax": 1500,
-      "fee": 2750,
+      "fee": 2737,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd"
@@ -2800,7 +2800,7 @@
       "title": "Certificación de Propiedad / No Registro de Vehículos",
       "slug": "certificacion-de-vehiculos-dgii",
       "tax": 600,
-      "fee": 1100,
+      "fee": 1095,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd",
@@ -2858,7 +2858,7 @@
       "title": "Duplicado de Matrícula por Pérdida (DGII)",
       "slug": "duplicado-de-matricula",
       "tax": 2000,
-      "fee": 3300,
+      "fee": 3254,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd"
@@ -2914,7 +2914,7 @@
       "title": "Traspaso Vehicular (DGII + Acto Venta)",
       "slug": "traspaso-de-vehiculo",
       "tax": 2500,
-      "fee": 3500,
+      "fee": 3432,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd",
@@ -2976,7 +2976,7 @@
       "title": "Gestión y Pago de Impuestos (DGII / Marbete)",
       "slug": "pago-de-impuestos-y-marbete",
       "tax": 1500,
-      "fee": 1600,
+      "fee": 1551,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd",
@@ -3034,7 +3034,7 @@
       "title": "Reporte Carfax de Vehículo Importado",
       "slug": "reporte-carfax",
       "tax": 1000,
-      "fee": 800,
+      "fee": 780,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd"
@@ -3088,7 +3088,7 @@
       "title": "Consulta y Pago de Multas de Tránsito (DIGESETT/PGR)",
       "slug": "pago-de-multas-de-transito",
       "tax": 1000,
-      "fee": 550,
+      "fee": 441,
       "category": "impuestos_vehiculos",
       "paises": [
         "rd",
@@ -3145,7 +3145,7 @@
       "title": "Legalización de Títulos Universitarios (MESCYT)",
       "slug": "legalizacion-de-titulos-mescyt",
       "tax": 1000,
-      "fee": 1850,
+      "fee": 1797,
       "category": "academicos",
       "paises": [
         "rd",
@@ -3206,7 +3206,7 @@
       "title": "Certificación de Récord de Notas (MINERD / MESCYT)",
       "slug": "record-de-notas-minerd-mescyt",
       "tax": 800,
-      "fee": 1450,
+      "fee": 1403,
       "category": "academicos",
       "paises": [
         "rd",
@@ -3268,7 +3268,7 @@
       "title": "Certificación de Estudios (Bachillerato / Universidad)",
       "slug": "certificacion-de-estudios",
       "tax": 500,
-      "fee": 1300,
+      "fee": 1280,
       "category": "academicos",
       "paises": [
         "rd",
@@ -3329,7 +3329,7 @@
       "title": "Creación de Currículum (CV) Profesional",
       "slug": "curriculum-profesional",
       "tax": 0,
-      "fee": 1650,
+      "fee": 1610,
       "category": "academicos",
       "paises": [
         "rd",
@@ -3445,7 +3445,7 @@
       "title": "Apostilla de Documentos (MIREX Cancillería)",
       "slug": "apostilla-de-documentos",
       "tax": 620,
-      "fee": 1900,
+      "fee": 1838,
       "category": "academicos",
       "paises": [
         "us",
@@ -3505,7 +3505,7 @@
       "title": "Legalización de Documentos Oficiales",
       "slug": "legalizacion-de-documentos",
       "tax": 500,
-      "fee": 1100,
+      "fee": 941,
       "category": "academicos",
       "paises": [
         "rd",
@@ -3568,7 +3568,7 @@
       "title": "Traducción Judicial Oficial (Por página)",
       "slug": "traduccion-judicial-oficial",
       "tax": 0,
-      "fee": 1320,
+      "fee": 1271,
       "category": "academicos",
       "paises": [
         "ext",
@@ -3628,7 +3628,7 @@
       "title": "Verificación Antiplagio Turnitin (Informe Tesis)",
       "slug": "verificacion-turnitin",
       "tax": 0,
-      "fee": 1950,
+      "fee": 1949,
       "category": "academicos",
       "paises": [
         "rd"
@@ -3744,7 +3744,7 @@
       "title": "Registro de Nombre Comercial (ONAPI)",
       "slug": "registro-de-nombre-comercial-onapi",
       "tax": 4755,
-      "fee": 2645,
+      "fee": 2618,
       "category": "empresas",
       "paises": [
         "rd",
@@ -3803,7 +3803,7 @@
       "title": "Nombre Comercial para Persona Física (ONAPI)",
       "slug": "nombre-comercial-persona-fisica-onapi",
       "tax": 4755,
-      "fee": 2645,
+      "fee": 2618,
       "category": "empresas",
       "paises": [
         "rd",
@@ -3991,7 +3991,7 @@
       "title": "Certificación de Cédula para Fines Legales (JCE)",
       "slug": "certificacion-cedula-fines-legales",
       "tax": 2500,
-      "fee": 2000,
+      "fee": 1907,
       "category": "legales",
       "paises": [
         "us",
@@ -4037,7 +4037,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Fines Legales, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 5,310, y lo ves en la cotización antes de pagar."
+          "a": "Para Fines Legales, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 1,907. Con el ITBIS (18 %), el total es RD$ 5,200, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para trámites y fines legales, con la tasa oficial que publica la JCE.",
@@ -4051,7 +4051,7 @@
       "title": "Certificación de Cédula para Fines Judiciales (JCE)",
       "slug": "certificacion-cedula-fines-judiciales",
       "tax": 2500,
-      "fee": 2000,
+      "fee": 1907,
       "category": "legales",
       "paises": [
         "us",
@@ -4097,7 +4097,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Fines Judiciales, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 5,310, y lo ves en la cotización antes de pagar."
+          "a": "Para Fines Judiciales, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 1,907. Con el ITBIS (18 %), el total es RD$ 5,200, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para tribunales y procesos judiciales, con la tasa oficial que publica la JCE.",
@@ -4111,7 +4111,7 @@
       "title": "Certificación de Cédula para Fiscalías (JCE)",
       "slug": "certificacion-cedula-fiscalias",
       "tax": 2500,
-      "fee": 2000,
+      "fee": 1907,
       "category": "legales",
       "paises": [
         "us",
@@ -4157,7 +4157,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Fiscalías, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 5,310, y lo ves en la cotización antes de pagar."
+          "a": "Para Fiscalías, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 1,907. Con el ITBIS (18 %), el total es RD$ 5,200, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para presentarla ante las fiscalías, con la tasa oficial que publica la JCE.",
@@ -4171,7 +4171,7 @@
       "title": "Certificación de Cédula para Dirección General de Impuestos Internos (JCE)",
       "slug": "certificacion-cedula-dgii",
       "tax": 2500,
-      "fee": 2000,
+      "fee": 1907,
       "category": "legales",
       "paises": [
         "us",
@@ -4217,7 +4217,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Dirección General de Impuestos Internos, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 5,310, y lo ves en la cotización antes de pagar."
+          "a": "Para Dirección General de Impuestos Internos, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 1,907. Con el ITBIS (18 %), el total es RD$ 5,200, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para presentarla ante la DGII, con la tasa oficial que publica la JCE.",
@@ -4231,7 +4231,7 @@
       "title": "Certificación de Cédula para Registro de Títulos, Jurisdicción Inmobiliaria e Instituciones Afines (JCE)",
       "slug": "certificacion-cedula-registro-de-titulos",
       "tax": 2500,
-      "fee": 2000,
+      "fee": 1907,
       "category": "legales",
       "paises": [
         "us",
@@ -4277,7 +4277,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Registro de Títulos, Jurisdicción Inmobiliaria e Instituciones Afines, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 5,310, y lo ves en la cotización antes de pagar."
+          "a": "Para Registro de Títulos, Jurisdicción Inmobiliaria e Instituciones Afines, la tasa oficial de la JCE es RD$ 2,500 y nuestros honorarios son RD$ 1,907. Con el ITBIS (18 %), el total es RD$ 5,200, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para el Registro de Títulos, la Jurisdicción Inmobiliaria e instituciones afines, con la tasa oficial que publica la JCE.",
@@ -4291,7 +4291,7 @@
       "title": "Certificación de Cédula para Bancos (JCE)",
       "slug": "certificacion-cedula-bancos",
       "tax": 2000,
-      "fee": 2000,
+      "fee": 1983,
       "category": "legales",
       "paises": [
         "us",
@@ -4337,7 +4337,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Bancos, la tasa oficial de la JCE es RD$ 2,000 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 4,720, y lo ves en la cotización antes de pagar."
+          "a": "Para Bancos, la tasa oficial de la JCE es RD$ 2,000 y nuestros honorarios son RD$ 1,983. Con el ITBIS (18 %), el total es RD$ 4,700, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para presentarla en bancos, con la tasa oficial que publica la JCE.",
@@ -4351,7 +4351,7 @@
       "title": "Certificación de Cédula para Dirección General de Pasaportes y/o Consulares (JCE)",
       "slug": "certificacion-cedula-pasaportes-consulados",
       "tax": 1500,
-      "fee": 2000,
+      "fee": 1890,
       "category": "legales",
       "paises": [
         "us",
@@ -4397,7 +4397,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Dirección General de Pasaportes y/o Consulares, la tasa oficial de la JCE es RD$ 1,500 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 4,130, y lo ves en la cotización antes de pagar."
+          "a": "Para Dirección General de Pasaportes y/o Consulares, la tasa oficial de la JCE es RD$ 1,500 y nuestros honorarios son RD$ 1,890. Con el ITBIS (18 %), el total es RD$ 4,000, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para la Dirección General de Pasaportes y/o los consulados, con la tasa oficial que publica la JCE.",
@@ -4411,7 +4411,7 @@
       "title": "Certificación de Cédula para Fines Correspondientes y Otras Instituciones (JCE)",
       "slug": "certificacion-cedula-otras-instituciones",
       "tax": 1500,
-      "fee": 2000,
+      "fee": 1890,
       "category": "legales",
       "paises": [
         "us",
@@ -4457,7 +4457,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "Para Fines Correspondientes y Otras Instituciones, la tasa oficial de la JCE es RD$ 1,500 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 4,130, y lo ves en la cotización antes de pagar."
+          "a": "Para Fines Correspondientes y Otras Instituciones, la tasa oficial de la JCE es RD$ 1,500 y nuestros honorarios son RD$ 1,890. Con el ITBIS (18 %), el total es RD$ 4,000, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La certificación de cédula es el documento con el que la Junta Central Electoral certifica los datos de tu cédula. Cada institución pide la suya: esta es la que corresponde para otras instituciones y fines correspondientes, con la tasa oficial que publica la JCE.",
@@ -4471,7 +4471,7 @@
       "title": "Certificación de Cédula VIP (Registro Electoral)",
       "slug": "certificacion-cedula-vip",
       "tax": 1000,
-      "fee": 2000,
+      "fee": 1966,
       "category": "legales",
       "paises": [
         "us",
@@ -4517,7 +4517,7 @@
         },
         {
           "q": "¿Cuánto cuesta?",
-          "a": "La tasa oficial de la JCE es RD$ 1,000 y nuestros honorarios son RD$ 2,000. Con el ITBIS (18 %), el total es RD$ 3,540, y lo ves en la cotización antes de pagar."
+          "a": "La tasa oficial de la JCE es RD$ 1,000 y nuestros honorarios son RD$ 1,966. Con el ITBIS (18 %), el total es RD$ 3,500, y lo ves en la cotización antes de pagar."
         }
       ],
       "intro": "La JCE publica un servicio VIP para certificaciones del Registro Electoral. Si lo necesitas, nosotros pagamos la tasa y lo gestionamos por ti, con el precio claro desde la cotización.",

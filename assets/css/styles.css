@@ -838,6 +838,25 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .serv-resumen dd li::before { content: "✓"; position: absolute; left: 0; color: #16A34A; font-weight: 800; }
 .serv-resumen dd a { color: #002D62; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 640px) { .serv-resumen > div { grid-template-columns: 11rem 1fr; gap: 1rem; } }
+/* Precio arriba del resumen: el total en la moneda que elija el cliente (pesos, dólares o euros) y el mismo botón para cambiarla */
+.serv-mon-fila { display: flex; flex-wrap: wrap; gap: .5rem; }
+.serv-mon { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .95rem; border: 1px solid #CBD5E1; border-radius: 999px; background: #fff; color: #002D62; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.serv-mon:hover { border-color: #002D62; background: #F1F5F9; }
+.serv-mon[aria-pressed="true"] { background: #002D62; border-color: #002D62; color: #fff; }
+.serv-mon:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.serv-mon-b { flex: none; width: 1.55rem; height: 1.05rem; border-radius: 3px; box-shadow: 0 0 0 1px rgba(15, 23, 42, .18); }
+.serv-mon-eur { display: inline-flex; align-items: center; justify-content: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #FFD966; color: #002D62; font-size: .8rem; font-weight: 800; line-height: 1; box-shadow: none; }
+@media (max-width: 479px) {   /* en el teléfono, los tres botones caben en una sola fila */
+    .serv-mon-fila { flex-wrap: nowrap; gap: .4rem; }
+    .serv-mon { flex: 1 1 0; min-width: 0; justify-content: center; gap: .35rem; padding: .55rem .3rem; font-size: .8rem; }
+    .serv-mon-b { width: 1.3rem; height: .9rem; }
+    .serv-mon-eur { width: 1.05rem; height: 1.05rem; font-size: .7rem; }
+}
+.serv-resumen dt .serv-dt-precio { display: block; margin-top: .25rem; font-size: 1.45rem; line-height: 1.15; font-weight: 800; letter-spacing: 0; text-transform: none; color: #CE1126; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.serv-resumen dt .serv-dt-todo { display: block; margin-top: .15rem; font-size: .72rem; font-weight: 800; letter-spacing: .08em; color: #CE1126; }
+/* franja al final de la lista: el proceso completo está dentro del precio */
+.serv-resumen dd .serv-franja { margin-top: .85rem; padding: .7rem 1rem; border-radius: .8rem; background: #002D62; color: #fff; font-size: .88rem; line-height: 1.4; }
+.serv-resumen dd .serv-franja strong { color: #FFD966; text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; }
 .serv-faq { border-top: 1px solid #E2E8F0; }
 .serv-faq:first-child { border-top: 0; }
 .serv-faq summary { cursor: pointer; list-style: none; padding: .85rem 1.6rem .85rem 0; font-weight: 700; font-size: .9rem; color: #0F172A; position: relative; }

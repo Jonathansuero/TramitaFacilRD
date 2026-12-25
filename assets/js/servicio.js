@@ -42,9 +42,23 @@
             return `<a href="/instituciones#${i}" class="flex items-start gap-3 p-3 rounded-2xl border border-slate-200 hover:border-domBlue hover:bg-sky-50 transition-colors">${TF.instBadge(i, 'sm')}<span><strong class="block text-sm text-slate-900">${esc(it.nombre)}</strong><span class="block text-xs text-slate-500">${esc(it.desc)}</span></span></a>`; }).join('')
             : `<p class="text-sm text-slate-500">${esc(t('serv.sininst'))}</p>`;
 
-        cotizar();
+        cotizar(); pintarDivisas();
         if (otros) otros.refrescar();   // «Otros servicios»: que no se liste la ficha abierta
     }
+
+    /** «En resumen»: el precio en la moneda que eligió el cliente (la misma del resto de la página) y el botón de esa moneda marcado. */
+    function pintarDivisas() {
+        document.querySelectorAll('#sResumen [data-dop][data-sel]').forEach(el => {
+            const dop = parseFloat(el.dataset.dop);
+            if (dop > 0 && state.rates[state.moneda]) el.textContent = money(dop, state.moneda);
+        });
+        document.querySelectorAll('#sResumen .serv-mon').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === state.moneda)));
+    }
+    // Los botones de moneda cambian la moneda de toda la página (y se recuerda): el resumen se vuelve a escribir al cambiar de trámite, por eso va delegado
+    document.addEventListener('click', e => {
+        const b = e.target.closest && e.target.closest('#sResumen .serv-mon');
+        if (b && b.dataset.cur) TF.setMoneda(b.dataset.cur);
+    });
 
     /** El botón Cotizar lleva a la página con el precio detallado y el formulario. */
     function cotizar() {
@@ -94,7 +108,7 @@
         const caja = $('sExtra'), faq = $('sFaq'); if (!caja) return;
         caja.hidden = faq.hidden = state.lang !== 'es';   // está escrito en español
         if (id === extraPuesto) return;             // ya está en pantalla (lo puso el servidor o una pasada anterior)
-        const poner = d => { const h = extraHtml(d); caja.innerHTML = h.arriba; faq.innerHTML = h.faq; };
+        const poner = d => { const h = extraHtml(d); caja.innerHTML = h.arriba; faq.innerHTML = h.faq; pintarDivisas(); };
         if (extraCache[id]) { poner(extraCache[id]); extraPuesto = id; return; }
         caja.innerHTML = ''; faq.innerHTML = '';    // que no se quede el del trámite anterior
         if (!state.api) return;
@@ -155,6 +169,6 @@
         }, true);
         window.addEventListener('popstate', e => { const nuevo = (e.state && e.state.id) || idDeUrl(); if (nuevo) irA(nuevo, { guardar: false }); });
         TF.on('lang', render); TF.on('pais', render);
-        TF.on('moneda', () => { const n = keys.length; keys = Object.keys(SERV); if (keys.length !== n && SERV[id]) render(); cotizar(); });
+        TF.on('moneda', () => { const n = keys.length; keys = Object.keys(SERV); if (keys.length !== n && SERV[id]) render(); cotizar(); pintarDivisas(); });
     });
 })();
