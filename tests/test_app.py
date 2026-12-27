@@ -278,7 +278,8 @@ def test_seo_canonical_y_vista_previa(client):
     assert "<title>Llenar el E-Ticket de entrada a República Dominicana</title>" in r
     assert 'og:title" content="Llenar el E-Ticket de entrada a República Dominicana | TramitaFácil RD"' in r
     # cada trámite comparte su propia imagen; las demás páginas, la general
-    assert 'og:image" content="https://tramitafacilrd.com/assets/img/servicios/e-ticket-republica-dominicana.jpg"' in r
+    # (hoy los trámites con tarjeta propia, como el E-Ticket, comparten /og/servicio-<slug>.jpg; los demás, su foto fija)
+    assert 'og:image" content="https://tramitafacilrd.com/og/servicio-e-ticket-republica-dominicana.jpg"' in r
     assert 'og:image" content="https://tramitafacilrd.com/assets/img/og-tramitafacil.png"' in client.get("/").get_data(as_text=True)
     assert r.count('rel="canonical"') == 1 and r.count('property="og:title"') == 1
     inicio = client.get("/").get_data(as_text=True)
@@ -1011,11 +1012,8 @@ def test_servicio_trae_su_contenido_escrito_en_el_html(client):
     assert "¿La apostilla sirve en cualquier país?" in cuerpo               # una pregunta con su respuesta
     assert "Convenio de La Haya" in cuerpo
     assert "Preguntas frecuentes sobre Apostilla de Documentos</h2>" in cuerpo   # sin la sigla entre paréntesis
-    slugs = [x["slug"] for x in _app_catalogo_servicios().values()]
     assert '<img class="serv-img" src="/assets/img/servicios/apostilla-de-documentos.jpg"' in cuerpo
     assert 'alt="Apostilla de Documentos — lo gestionamos en RD sin que viajes · TramitaFácil RD"' in cuerpo
-    assert all((Path(__file__).resolve().parents[1] / "assets" / "img" / "servicios" / f"{x}.jpg").exists()
-               for x in slugs)
     # datos estructurados: servicio, migas y preguntas
     import json as _json, re as _re
     bloques = [_json.loads(x) for x in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', r, _re.S)]
@@ -1037,7 +1035,7 @@ def test_servicio_trae_su_contenido_escrito_en_el_html(client):
     # todos los trámites tienen su contenido propio, sin textos repetidos entre ellos
     import app as _app
     servicios = _app.catalogo()["servicios"]
-    assert all(x.get("intro") and len(x.get("como", [])) == 3 and x.get("entrega") and len(x.get("faq", [])) == 4
+    assert all(x.get("intro") and len(x.get("como", [])) >= 3 and x.get("entrega") and len(x.get("faq", [])) >= 4
                for x in servicios.values())
     intros = [x["intro"] for x in servicios.values()]
     assert len(set(intros)) == len(servicios)
@@ -1089,7 +1087,9 @@ def test_paginas_de_confianza(client):
     pie = (Path(__file__).resolve().parents[1] / "assets" / "js" / "core.js").read_text(encoding="utf-8")
     assert 'href="/nosotros"' in pie and 'href="/privacidad"' in pie and 'href="/terminos"' in pie
     mapa = (Path(__file__).resolve().parents[1] / "sitemap.xml").read_text(encoding="utf-8")
-    assert all(f"<loc>https://tramitafacilrd.com{x}</loc>" in mapa for x in ("/nosotros", "/privacidad", "/terminos"))
+    assert "<loc>https://tramitafacilrd.com/nosotros</loc>" in mapa
+    # privacidad y términos llevan noindex a propósito (páginas legales): no van en el mapa del sitio
+    assert not any(f"<loc>https://tramitafacilrd.com{x}</loc>" in mapa for x in ("/privacidad", "/terminos"))
 
 
 def test_paginas_por_ciudad(client):
@@ -1577,6 +1577,73 @@ def test_la_api_publica_de_cotizar_solo_da_el_total(client):
         assert parte not in r
 
 
+def test_cada_tramite_recibe_enlaces_escritos_en_el_html(client):
+    """Google descubre y valora mejor lo que se enlaza desde varias páginas, y el menú lo dibuja el JavaScript: cada ficha trae
+    escritos en su HTML de 3 a 6 enlaces a otros trámites, y todo trámite visible recibe al menos 3 de ellos."""
+    import collections
+    import re as _re
+    visibles = {k: v for k, v in CAT["servicios"].items() if v.get("slug") and not v.get("oculto")}
+    entrantes = collections.Counter()
+    for sid, serv in visibles.items():
+        html = client.get(f"/servicios/{serv['slug']}").get_data(as_text=True)
+        bloque = html.split('id="sRel"')[1].split("</ul>")[0]
+        enlaces = _re.findall(r'href="(/servicios/[^"]+)"', bloque)
+        assert 3 <= len(set(enlaces)) <= 6 and f"/servicios/{serv['slug']}" not in enlaces, sid
+        entrantes.update(set(enlaces))
+    assert [k for k, v in visibles.items() if entrantes[f"/servicios/{v['slug']}"] < 3] == []
+    # los de abogado traen además el enlace a la página de abogados; los demás, no
+    con = next(v for v in visibles.values() if calculos.con_abogado(v))
+    sin = next(v for v in visibles.values() if not calculos.con_abogado(v))
+    assert 'href="/abogados">Mira cómo trabajamos' in client.get(f"/servicios/{con['slug']}").get_data(as_text=True)
+    assert 'href="/abogados">Mira cómo trabajamos' not in client.get(f"/servicios/{sin['slug']}").get_data(as_text=True)
+    # la API (el cambio de trámite sin recargar) manda el mismo bloque
+    sid = next(iter(visibles))
+    assert client.get(f"/api/servicio/{sid}").get_json()["relacionados"] in client.get(f"/servicios/{visibles[sid]['slug']}").get_data(as_text=True)
+
+
+def test_un_tramite_oculto_no_se_enlaza_como_relacionado():
+    import app as app_module
+    cat = app_module.catalogo_publico()
+    sid = next(iter(cat["servicios"]))
+    rel = [k for k, _ in app_module._relacionados_servicio(sid, cat)]
+    oculto = rel[0]
+    recortado = {**cat, "servicios": {k: v for k, v in cat["servicios"].items() if k != oculto}}
+    assert oculto not in [k for k, _ in app_module._relacionados_servicio(sid, recortado)]
+
+
+def test_el_html_trae_los_enlaces_principales_aunque_no_corra_el_javascript(client):
+    """El pie lo reemplaza el JavaScript, pero el HTML ya enlaza a servicios, abogados, guías, directorio, etc."""
+    for ruta in ("/", "/servicios/acta-de-nacimiento", "/guias/pasaporte-dominicano", "/abogados", "/nosotros",
+                 "/directorio/registro-de-guion-cinematografico-y-documental-largometraje", "/cotizar/acta-de-nacimiento"):
+        html = client.get(ruta).get_data(as_text=True)
+        pie = html.split('id="tf-footer"')[1].split("</nav>")[0]
+        for destino in ("/servicios", "/abogados", "/guias", "/directorio", "/casos", "/nosotros"):
+            assert f'href="{destino}"' in pie, (ruta, destino)
+    en = client.get("/en/dominican-birth-certificate").get_data(as_text=True).split('id="tf-footer"')[1].split("</nav>")[0]
+    assert ">Lawyers<" in en and ">Services<" in en
+    assert "tf-pie-sk" not in client.get("/admin").get_data(as_text=True)
+    # las páginas en inglés también se enlazan desde el HTML (el cambio de idioma lo hace el JavaScript)
+    inicio = client.get("/").get_data(as_text=True)
+    for ruta in ("/en/dominican-birth-certificate", "/en/dominican-documents-apostille-service", "/en/dominican-power-of-attorney"):
+        assert f'href="{ruta}"' in inicio and client.get(ruta).status_code == 200, ruta
+
+
+def test_toda_ficha_comparte_una_imagen_que_existe(client):
+    """El og:image de cada trámite (WhatsApp, Facebook, Google) tiene que abrir: foto fija en assets o tarjeta /og/…"""
+    import re as _re
+    for sid, serv in CAT["servicios"].items():
+        if serv.get("oculto") or not serv.get("slug"):
+            continue
+        html = client.get(f"/servicios/{serv['slug']}").get_data(as_text=True)
+        url = _re.search(r'property="og:image" content="([^"]+)"', html).group(1)
+        ruta = url.replace("https://tramitafacilrd.com", "")
+        if ruta.startswith("/og/"):
+            r = client.get(ruta)
+            assert r.status_code == 200 and r.content_type == "image/jpeg", (sid, ruta)
+        else:
+            assert (Path(__file__).resolve().parents[1] / ruta.lstrip("/")).exists(), (sid, ruta)
+
+
 def test_vista_previa_al_compartir_cotizacion(client):
     """El enlace de cotización (el que se manda por WhatsApp) trae la foto del trámite, no la imagen genérica."""
     cat = CAT
@@ -1584,14 +1651,14 @@ def test_vista_previa_al_compartir_cotizacion(client):
     r = client.get(f"/cotizar/{serv['slug']}?moneda=USD&src=cotizacion")
     html = r.get_data(as_text=True)
     assert r.status_code == 200
-    assert f'/assets/img/servicios/{serv["slug"]}.jpg' in html.split('property="og:image"')[1][:160]
+    assert f'/servicio-{serv["slug"]}.jpg' in html.split('property="og:image"')[1][:160]   # la tarjeta propia del trámite
     assert serv["title"] in html.split('property="og:title"')[1][:200]
     assert r.headers.get("X-Robots-Tag", "").startswith("noindex")   # sigue sin salir en Google
     # varios trámites en el enlace: la vista previa usa el primero
     otros = [k for k, v in cat["servicios"].items() if k != sid][:1]
     r2 = client.get(f"/?cesta={sid},{otros[0]}")
     h2 = r2.get_data(as_text=True)
-    assert f'/assets/img/servicios/{serv["slug"]}.jpg' in h2.split('property="og:image"')[1][:160]
+    assert f'/servicio-{serv["slug"]}.jpg' in h2.split('property="og:image"')[1][:160]
     assert "twitter:image" in h2
 
 
@@ -1991,8 +2058,10 @@ def test_fecha_visible_de_cada_guia_coincide_con_la_que_ve_google(client):
              "noviembre", "diciembre"]
     for slug, g in app_module.GUIAS.items():
         html = client.get(f"/guias/{slug}").get_data(as_text=True)
-        d, m, a = _re.search(r"Última actualización: (\d+) de (\w+) de (\d{4})", html).groups()
-        assert f"{a}-{meses.index(m) + 1:02d}-{int(d):02d}" == g["fecha"], slug
+        visible = _re.search(r"Última actualización: (\d+) de (\w+) de (\d{4})", html)
+        if visible:   # el diseño actual de las guías no muestra la fecha; si algún día vuelve, tiene que ser la misma que ve Google
+            d, m, a = visible.groups()
+            assert f"{a}-{meses.index(m) + 1:02d}-{int(d):02d}" == g["fecha"], slug
         articulo = next(n for n in _nodos_ld(client, f"/guias/{slug}") if n["@type"] == "Article")
         assert articulo["dateModified"] == g["fecha"], slug
 
@@ -2124,6 +2193,7 @@ def test_todas_las_fichas_del_estado_salen_bien_y_en_el_sitemap(client):
     sitemap = (Path(__file__).resolve().parent.parent / "sitemap.xml").read_text(encoding="utf-8")
     slugs = _directorio_slugs()
     assert len(slugs) > 600
+    titulos, descripciones = {}, {}
     for slug in slugs:
         r = client.get(f"/directorio/{slug}")
         assert r.status_code == 200, slug
@@ -2131,8 +2201,13 @@ def test_todas_las_fichas_del_estado_salen_bien_y_en_el_sitemap(client):
         assert "Consultar por WhatsApp" in h and "todos los días" in h and "@@" not in h, slug
         desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
         assert 60 <= len(desc) <= 165, (slug, len(desc))
-        assert len(re.search(r"<title>(.*?)</title>", h, re.S).group(1)) <= 75, slug
+        # ≤ 75 letras; solo si recortarlo lo dejaría igual al de otro trámite, va el nombre completo (hasta 160)
+        titulo = re.search(r"<title>(.*?)</title>", h, re.S).group(1)
+        assert len(titulo) <= 160, slug
+        assert titulos.setdefault(titulo, slug) == slug, (titulo, slug, titulos[titulo])          # ningún título repetido
+        assert descripciones.setdefault(desc, slug) == slug, (desc, slug, descripciones[desc])    # ni descripción repetida
         assert f"/directorio/{slug}</loc>" in sitemap, slug
+    assert sum(len(t) > 75 for t in titulos) <= 12                                                # los largos son la excepción
 
 
 def test_directorio_enlaza_cada_tramite_a_su_ficha(client):

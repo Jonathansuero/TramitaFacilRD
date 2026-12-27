@@ -101,7 +101,8 @@
         if (d.entrega) html += caja('Qué recibes', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.entrega)}</p>`);
         const faq = (d.faq || []).length ? caja(`Preguntas frecuentes sobre ${corto}`,
             `<div class="mt-4">${d.faq.map(f => `<details class="serv-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`) : '';
-        return { arriba: html ? `<div class="space-y-6">${html}</div>` : '', faq };
+        const faqYRel = faq + (d.relacionados || '');   // las preguntas y, debajo, los trámites relacionados (los arma el servidor)
+        return { arriba: html ? `<div class="space-y-6">${html}</div>` : '', faq: faqYRel ? `<div class="space-y-6">${faqYRel}</div>` : '' };
     }
 
     async function pintarExtra() {

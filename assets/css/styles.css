@@ -1625,3 +1625,17 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .lg-nos { margin-bottom: 0; }
 
 #checklistBar { transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+
+/* Trámites relacionados (al final de cada ficha): enlaces reales para Google y atajo para el visitante */
+.serv-rel { display: grid; gap: .6rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+@media (min-width: 640px) { .serv-rel { grid-template-columns: 1fr 1fr; } }
+.serv-rel a { display: block; height: 100%; padding: .8rem 1rem; border: 1px solid #E2E8F0; border-radius: .9rem; text-decoration: none; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.serv-rel a:hover, .serv-rel a:focus-visible { border-color: #002D62; box-shadow: 0 4px 14px rgba(0, 45, 98, .08); }
+.serv-rel b { display: block; font-size: .92rem; font-weight: 800; color: #002D62; }
+.serv-rel span { display: block; margin-top: .2rem; font-size: .8rem; font-weight: 500; line-height: 1.4; color: #64748B; }
+.serv-rel-ab { margin-top: 1rem; font-size: .85rem; color: #475569; }
+.serv-rel-ab a { font-weight: 700; color: #002D62; text-decoration: underline; }
+
+/* Pie provisional con los enlaces principales: está en el HTML y lo reemplaza el pie completo cuando carga el JavaScript */
+.tf-pie-sk { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; padding: 1.5rem 1rem; background: #0F172A; }
+.tf-pie-sk a { color: #CBD5E1; font-size: .85rem; text-decoration: none; }

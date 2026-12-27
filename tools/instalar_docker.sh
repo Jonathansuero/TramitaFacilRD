@@ -98,8 +98,9 @@ avisar_buscadores() {
   r="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.indexnow.org/IndexNow \
     -H 'Content-Type: application/json; charset=utf-8' \
     -d "{\"host\":\"$DOMINIO\",\"key\":\"33200d87b13a122cdb2087cad4e581ff\",\"keyLocation\":\"https://$DOMINIO/33200d87b13a122cdb2087cad4e581ff.txt\",\"urlList\":[$urls]}" || echo "sin conexión")"
-  # El site de abogados es otro «host» para los buscadores: se avisa aparte (solo si ya existe en el DNS)
-  if [ -n "$(getent ahostsv4 "$sub" 2>/dev/null)" ]; then
+  # El site de abogados es otro «host» para los buscadores: se avisa aparte, pero solo si ya existe en el DNS Y está encendido
+  # (config.abogados_activo = true). Apagado, todo el subdominio responde 404, también la clave de IndexNow: avisar daría error.
+  if [ -n "$(getent ahostsv4 "$sub" 2>/dev/null)" ] && grep -Eq '"abogados_activo": *true' "$APP/data/catalogo.json" 2>/dev/null; then
     r="$r · abogados: $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.indexnow.org/IndexNow \
       -H 'Content-Type: application/json; charset=utf-8' \
       -d "{\"host\":\"$sub\",\"key\":\"33200d87b13a122cdb2087cad4e581ff\",\"keyLocation\":\"https://$sub/33200d87b13a122cdb2087cad4e581ff.txt\",\"urlList\":[\"https://$sub/\"]}" || echo "sin conexión")"

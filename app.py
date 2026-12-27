@@ -790,7 +790,8 @@ def api_servicio(sid: str):
         return error("Ese trámite no existe.", 404)
     return jsonify({"ok": True, "id": sid, "titulo": serv["title"], "intro": serv.get("intro", ""),
                     "como": serv.get("como", []), "entrega": serv.get("entrega", ""), "faq": serv.get("faq", []),
-                    "resumen": _resumen_servicio(serv, catalogo_publico())})
+                    "resumen": _resumen_servicio(serv, catalogo_publico()),
+                    "relacionados": _bloque_relacionados(sid, serv, catalogo_publico())})
 
 
 @app.get("/api/tasas")
@@ -3176,6 +3177,34 @@ def _leer_html(nombre: str) -> str:
     return _html_cache[nombre][1]
 
 
+_PIE_ES = [("/servicios", "Servicios"), ("/casos", "Casos reales"), ("/calculadora", "Calculadoras"), ("/rastreo", "Rastrear mi trámite"),
+           ("/preguntas", "Preguntas frecuentes"), ("/abogados", "Abogados"), ("/guias", "Guías"), ("/directorio", "Directorio de trámites"),
+           ("/instituciones", "Instituciones"), ("/diaspora", "Dominicanos en el exterior"), ("/nosotros", "Quiénes somos"),
+           ("/datos-legales", "Datos legales")]
+_PIE_EN = ["Services", "Real cases", "Calculators", "Track my request", "FAQ", "Lawyers", "Guides", "Directory", "Institutions",
+           "Dominicans abroad", "About us", "Legal data"]
+
+
+def _con_pie_de_enlaces(html: str, nombre: str = "") -> str:
+    """El menú y el pie los dibuja el JavaScript. Para quien lee el HTML sin ejecutarlo (el primer paso de Google, otros
+    buscadores y asistentes) el pie ya lleva los enlaces principales; el JavaScript lo reemplaza por el pie completo al cargar."""
+    marca = '<div id="tf-footer"></div>'
+    if marca not in html:
+        return html
+    cfg = catalogo()["config"]
+    host = _host_abogados(cfg)
+    ab = f"https://{host}/" if host and cfg.get("abogados_activo") else "/abogados"
+    en = nombre.startswith("en-")
+    enlaces = "".join(
+        f'<a href="{ab if u == "/abogados" else u}">{_atr(_PIE_EN[i] if en else t)}</a>' for i, (u, t) in enumerate(_PIE_ES))
+    # las tres páginas en inglés: el cambio de idioma lo hace el JavaScript, así que sin él nadie las enlazaba
+    ingles = "".join(f'<a href="{r}" hreflang="en" lang="en">{t}</a>' for r, t in (
+        ("/en/dominican-birth-certificate", "Dominican birth certificate"),
+        ("/en/dominican-documents-apostille-service", "Apostille for Dominican documents"),
+        ("/en/dominican-power-of-attorney", "Dominican power of attorney")))
+    return html.replace(marca, f'<div id="tf-footer"><nav class="tf-pie-sk" aria-label="{"Main links" if en else "Enlaces principales"}">{enlaces}{ingles}</nav></div>', 1)
+
+
 def _atr(texto: str) -> str:
     return (texto or "").replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -3298,6 +3327,55 @@ def _visibilidad(html: str, elemento_id: str, visible: bool) -> str:
     return patron.sub(cambiar, html, count=1)
 
 
+def _relacionados_servicio(sid: str, cat_: dict, maximo: int = 6) -> list[tuple[str, dict]]:
+    """Trámites que se enlazan desde la ficha: primero los que eligió Jonathan (campo «relacionados» del catálogo) y luego los
+    siguientes de su misma categoría, en círculo. Así cada trámite recibe enlaces de otras fichas, y Google lo descubre y lo
+    valora mejor que si solo apareciera en la lista de servicios. Los ocultos no están en `cat_`, así que no se enlazan."""
+    todos = cat_["servicios"]
+    serv = todos.get(sid)
+    if not serv:
+        return []
+    ids = [r for r in serv.get("relacionados", []) if r in todos and r != sid]
+    misma = [k for k, x in todos.items() if x.get("category") == serv.get("category")]
+    if sid in misma:
+        pos = misma.index(sid)
+        for paso in range(1, len(misma)):
+            if len(ids) >= maximo:
+                break
+            k = misma[(pos + paso) % len(misma)]
+            if k not in ids:
+                ids.append(k)
+    return [(k, todos[k]) for k in ids[:maximo]]
+
+
+def _bloque_relacionados(sid: str, serv: dict, cat_: dict) -> str:
+    """«Trámites relacionados»: enlaces reales (con el nombre del trámite y una línea que lo explica) escritos en el HTML."""
+    rel = _relacionados_servicio(sid, cat_)
+    if not rel:
+        return ""
+    items = "".join(
+        f'<li><a href="{_atr(ruta_servicio(k, x))}"><b>{_atr(_sin_sigla(x["title"]))}</b>'
+        f'<span>{_atr(_corto(x.get("desc", ""), 110))}</span></a></li>' for k, x in rel)
+    abogado = ('<p class="serv-rel-ab">¿Buscas un abogado en República Dominicana? '
+               '<a href="/abogados">Mira cómo trabajamos con abogados aliados</a>.</p>') if calculos.con_abogado(serv) else ""
+    return ('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sRel">'
+            '<h2 class="text-lg font-extrabold text-slate-900">Trámites relacionados</h2>'
+            f'<ul class="serv-rel mt-4">{items}</ul>{abogado}</div>')
+
+
+def _sin_sigla(titulo: str) -> str:
+    """El nombre del trámite sin la sigla entre paréntesis: «Apostilla de Documentos (MIREX…)» → «Apostilla de Documentos»."""
+    return re.sub(r"\s*\([^)]*\)", "", titulo).strip()
+
+
+def _corto(texto: str, largo: int) -> str:
+    """Recorta en una palabra completa, con puntos suspensivos."""
+    t = " ".join(str(texto or "").split())
+    if len(t) <= largo:
+        return t
+    return t[:largo].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+
+
 def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") -> str:
     """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen, resumen, qué es, cómo lo
     hacemos, qué recibes; parte="faq": preguntas frecuentes (van al final de la página)."""
@@ -3331,6 +3409,10 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       f'<h2 class="text-lg font-extrabold text-slate-900">Preguntas frecuentes sobre {_atr(corto)}</h2>'
                       f'<div class="mt-4">{preguntas}</div></div>')
+    if parte == "faq":   # trámites relacionados: enlaces escritos en el HTML (la API los manda también, para el cambio sin recargar)
+        rel = _bloque_relacionados(sid, serv, cat_)
+        if rel:
+            partes.append(rel)
     return '<div class="space-y-6">' + "".join(partes) + "</div>" if partes else ""
 
 
@@ -3703,12 +3785,48 @@ def _dir_wa_url(cfg: dict, texto: str) -> str:
     return f"https://api.whatsapp.com/send?phone={cfg.get('whatsapp', '')}&text={quote(texto)}"
 
 
+_dir_choques_cache: dict = {}
+
+
+def _dir_nombres_que_chocan(disponible: int) -> set:
+    """Nombres del directorio que, recortados a `disponible` letras, quedarían iguales al recorte de otro trámite."""
+    datos = _directorio_datos_crudos()
+    if _dir_choques_cache.get("datos") is not datos:   # el directorio cambió (o es la primera vez): se vuelve a calcular
+        _dir_choques_cache.clear()
+        _dir_choques_cache["datos"] = datos
+    if disponible not in _dir_choques_cache:
+        vistos: dict = {}
+        for f in datos.get("servicios", []):
+            vistos.setdefault(_recortar_nombre(f["n"], disponible), []).append(f["n"])
+        _dir_choques_cache[disponible] = {n for lista in vistos.values() if len(lista) > 1 for n in lista}
+    return _dir_choques_cache[disponible]
+
+
+def _recortar_nombre(nombre: str, disponible: int) -> str:
+    """Nombre del trámite que cabe en `disponible` letras. Si no cabe, conserva el principio Y el final: en el directorio lo que
+    distingue un trámite de otro casi siempre está al final («… Largometraje» / «… Cortometraje»), y dos títulos iguales
+    se canibalizan entre sí en Google."""
+    if len(nombre) <= disponible:
+        return nombre
+    palabras = nombre.split()
+    for cola in (2, 3, 4):
+        fin = " ".join(palabras[-cola:])
+        cabe = disponible - len(fin) - 2
+        if cabe >= 18:
+            ini = nombre[:cabe].rsplit(" ", 1)[0].rstrip(" ,;:")
+            if ini and len(ini) + len(fin) + 2 <= disponible and ini != nombre[:len(ini)] + "x":
+                return f"{ini}… {fin}"
+    return nombre[:disponible - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def _dir_titulo_ficha(f: dict, det: dict) -> tuple[str, str]:
     """(título, descripción) pensados para Google: nombre del trámite + lo que se busca (requisitos, costo) + nuestra oferta."""
     sigla = det.get("ac") or f["i"]
     nombre = f["n"]
     sufijo = ": requisitos y costo"
-    corto = nombre if len(nombre) + len(sufijo) <= 70 else nombre[:70 - len(sufijo) - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    corto = _recortar_nombre(nombre, 70 - len(sufijo))
+    if nombre in _dir_nombres_que_chocan(70 - len(sufijo)):
+        corto = nombre   # recortado quedaría igual al de otro trámite; con el nombre completo cada título es único
     base = f"{corto}{sufijo}"
     titulo = f"{base} ({sigla})" if len(base) + len(sigla) + 3 <= 62 else base
     if len(titulo) + 18 <= 68:
@@ -3722,7 +3840,9 @@ def _dir_titulo_ficha(f: dict, det: dict) -> tuple[str, str]:
         f"{nombre}: costo {costo}, requisitos y dónde se hace. {cierre}todos los días.",
         f"{nombre}: requisitos y costo. {cierre}todos los días.")
     resto = f": requisitos y costo. {cierre}todos los días."
-    recortado = nombre if len(nombre) + len(resto) <= 160 else nombre[:160 - len(resto) - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    recortado = _recortar_nombre(nombre, 160 - len(resto))
+    if recortado != nombre and nombre in _dir_nombres_que_chocan(160 - len(resto)):
+        recortado = nombre
     desc = next((v for v in variantes if len(v) <= 160), f"{recortado}{resto}")
     return titulo, desc
 
@@ -3957,7 +4077,7 @@ def _directorio_ficha(slug: str):
     <meta name="twitter:image" content="{imagen}">
     <meta name="twitter:image:alt" content="{_atr(og_titulo)}">
     <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/")}</script>"""
-    html = _leer_html("directorio-tramite")
+    html = _con_pie_de_enlaces(_leer_html("directorio-tramite"))
     html = html.replace("@@TITULO@@", _atr(titulo), 1).replace("@@DESC@@", _atr(desc), 1)
     html = html.replace("</title>", "</title>" + etiquetas, 1).replace("@@MAIN@@", main, 1)
     return Response(html, mimetype="text/html")
@@ -4063,6 +4183,8 @@ def og_imagen(slug: str):
 def pagina(nombre: str, sid: str = ""):
     """Sirve una página pública con canonical y Open Graph ya puestos (sin esperar al JavaScript)."""
     html = _leer_html(nombre)
+    if not (nombre == "abogados" and _en_sitio_abogados(catalogo()["config"])):   # el site aparte no lleva el pie del principal
+        html = _con_pie_de_enlaces(html, nombre)
     if nombre not in SEO_PAGINAS:
         return Response(html, mimetype="text/html")
     cat = catalogo_publico()
@@ -4361,7 +4483,7 @@ def pagina_cotizar(slug: str):
                 return redirect(ruta_servicio(sid, serv), 302)
             cat = catalogo_publico()
             sitio = cat["config"].get("sitio", "").rstrip("/")
-            html = _leer_html("cotizar")
+            html = _con_pie_de_enlaces(_leer_html("cotizar"))
             # Al compartir la cotización (WhatsApp, Facebook) sale la foto y el nombre del trámite, no la imagen genérica
             desc = " ".join((serv.get("desc") or "").split())[:200] or "Precio detallado de tu trámite en RD y formulario para enviar tus datos."
             html = html.replace("</title>", "</title>" + _vista_previa(
