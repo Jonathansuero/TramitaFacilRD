@@ -4298,6 +4298,31 @@ def pagina_servicio(slug: str):
     return redirect("/servicios", 301)
 
 
+# Direcciones viejas que Google todavía conoce y hoy dan 404 (Search Console, 2026-12-27):
+# se desvían de forma permanente a la página actual equivalente, sin crear páginas nuevas.
+# Solo se aplican cuando la dirección no es una página viva: una ficha real del directorio
+# o una página del catálogo siempre gana y nunca queda tapada por una redirección.
+DIRECTORIO_LEGACY = {
+    "abogados": "/abogados",
+    "firmas": "/abogados",
+    "bufetes": "/abogados",
+    "notarios": "/poder-notarial-dominicano-desde-el-exterior",
+    "notarias": "/poder-notarial-dominicano-desde-el-exterior",
+}
+LANDINGS_LEGACY = {
+    "apostillar-documentos-dominicanos-desde-usa": "/apostilla-documentos-dominicanos-desde-estados-unidos",
+    "apostillar-documentos-dominicanos-desde-eeuu": "/apostilla-documentos-dominicanos-desde-estados-unidos",
+    "apostilla-documentos-dominicanos-desde-usa": "/apostilla-documentos-dominicanos-desde-estados-unidos",
+    "apostilla-documentos-dominicanos-desde-eeuu": "/apostilla-documentos-dominicanos-desde-estados-unidos",
+    "apostillar-documentos-dominicanos-desde-espana": "/apostilla-documentos-dominicanos-desde-espana",
+    "acta-nacimiento-dominicana-desde-usa": "/acta-de-nacimiento-dominicana-desde-estados-unidos",
+    "acta-nacimiento-dominicana-desde-eeuu": "/acta-de-nacimiento-dominicana-desde-estados-unidos",
+    "acta-de-nacimiento-dominicana-desde-usa": "/acta-de-nacimiento-dominicana-desde-estados-unidos",
+    "acta-de-nacimiento-dominicana-desde-eeuu": "/acta-de-nacimiento-dominicana-desde-estados-unidos",
+    "acta-nacimiento-dominicana-desde-espana": "/acta-de-nacimiento-dominicana-desde-espana",
+}
+
+
 @app.get("/directorio/<slug>")
 def pagina_directorio_tramite(slug: str):
     """Ficha informativa de un trámite del Estado: /directorio/solicitud-de-contrato-de-agua-potable-y-alcantarillado."""
@@ -4306,8 +4331,25 @@ def pagina_directorio_tramite(slug: str):
         propia = _directorio_enlaces().get(slug)   # un trámite que ya ofrecemos: va a nuestra página, no a una ficha del Estado
         if propia:
             return redirect(propia, 301)
+        if slug in DIRECTORIO_LEGACY:   # categorías viejas del directorio: /directorio/abogados → /abogados
+            return redirect(_con_busqueda(DIRECTORIO_LEGACY[slug]), 301)
         abort(404)
     return resp
+
+
+@app.get("/directorio/<categoria>/<path:resto>")
+def pagina_directorio_legacy(categoria: str, resto: str):
+    """Categorías viejas con subruta: /directorio/abogados/santo-domingo → /abogados."""
+    if categoria in DIRECTORIO_LEGACY:
+        return redirect(_con_busqueda(DIRECTORIO_LEGACY[categoria]), 301)
+    abort(404)
+
+
+@app.get("/abogados/<path:resto>")
+def pagina_abogados_legacy(resto: str):
+    """Abogados por ciudad de la estructura vieja: /abogados/la-romana/… → /abogados (la única página actual).
+    En el subdominio abogados.tramitafacilrd.com no se llega aquí: sitio_abogados() responde 404 antes."""
+    return redirect(_con_busqueda("/abogados"), 301)
 
 
 @app.get("/cotizar/<slug>")
@@ -4572,6 +4614,8 @@ def archivo_raiz(nombre: str):
         return redirect(ruta_servicio(request.args.get("id", ""), serv) if serv else "/servicios", 301)
     if nombre in PAGINAS:
         return pagina(nombre)
+    if nombre in LANDINGS_LEGACY:   # landings viejas: /apostillar-…-desde-usa → la página actual por país
+        return redirect(_con_busqueda(LANDINGS_LEGACY[nombre]), 301)
     if nombre.endswith(".html"):
         # enlaces viejos (servicios.html, index.html…) → dirección limpia, permanente
         limpio = nombre[:-5]
@@ -4582,6 +4626,8 @@ def archivo_raiz(nombre: str):
             return redirect(ruta_servicio(request.args.get("id", ""), serv) if serv else "/servicios", 301)
         if limpio in PAGINAS:
             return redirect(_con_busqueda(f"/{limpio}"), 301)
+        if limpio in LANDINGS_LEGACY:   # la misma landing vieja con .html, directo a la página actual
+            return redirect(_con_busqueda(LANDINGS_LEGACY[limpio]), 301)
         abort(404)
     if nombre in ARCHIVOS_RAIZ:
         return send_from_directory(BASE_DIR, nombre)
