@@ -266,6 +266,9 @@ def test_el_instalador_docker_sirve_el_subdominio_solo_si_existe_en_el_dns():
     assert subprocess.run(["bash", "-n"], input=tramita.encode(), capture_output=True).returncode == 0
     # el aviso a Bing (IndexNow) también cubre el site de abogados, con su propia dirección de clave
     assert 'keyLocation\\":\\"https://$sub/33200d87b13a122cdb2087cad4e581ff.txt' in t
+    # …pero solo con el site encendido: apagado responde 404 hasta en la clave de IndexNow, y el aviso daría error (403/422)
+    assert t.index('"abogados_activo": *true') < t.index('keyLocation\\":\\"https://$sub/')
+    assert 'grep -Eq \'"abogados_activo": *true\' "$APP/data/catalogo.json"' in t
 
 
 def test_el_script_nginx_avisa_si_el_servidor_usa_docker():
