@@ -6,17 +6,17 @@
    - /api/ nunca se guarda (solicitudes y rastreo siempre en vivo).
    VERSION la actualiza `python manage.py build`; al cambiar, los teléfonos reciben la nueva versión.
    ========================================================== */
-const VERSION = 'a13d4ba06b';
+const VERSION = '4dd6cc1936';
 const CACHE = `tramitafacil-${VERSION}`;
 const CACHE_EXT = 'tramitafacil-externos';
 
 const PRECACHE = [
-    './', './servicios', './casos', './instituciones', './directorio', './diaspora',
-    './rastreo', './preguntas', './calculadora', './offline', './site.webmanifest',
+    // Solo lo esencial: precargar todo (data.js, mapa y cada script) competía
+    // por ancho de banda en la primera visita y hacía lenta la página.
+    // El resto se guarda solo al visitarse (recurso()).
+    './', './offline', './site.webmanifest',
     './assets/css/tailwind.css', './assets/css/styles.css',
-    './assets/js/data.js', './assets/js/core.js', './assets/js/imagen.js', './assets/js/cotizador.js', './assets/js/script.js', './assets/js/mapa-data.js', './assets/js/mapa.js',
-    './assets/js/servicio.js', './assets/js/servicios.js', './assets/js/catalogo.js', './assets/js/casos.js', './assets/js/carrusel.js', './assets/js/instituciones.js', './assets/js/directorio.js', './assets/js/diaspora.js',
-    './assets/js/rastreo.js', './assets/js/preguntas.js', './assets/js/calculadora.js',
+    './assets/js/data.js', './assets/js/core.js',
     './assets/img/favicon.svg', './assets/img/favicon-32.png',
     './assets/img/app/icon-192.png', './assets/img/app/icon-512.png', './assets/img/app/apple-touch-icon.png'
 ];
@@ -92,14 +92,17 @@ async function pagina(req) {
 /** Recursos: copia guardada al instante y actualización en segundo plano. */
 async function recurso(req, nombre) {
     const cache = await caches.open(nombre);
-    const guardado = await cache.match(req, { ignoreSearch: nombre === CACHE });
+    const guardado = await cache.match(req); // sin ignoreSearch: cada ?v= es su propia copia
     const guardar = resp => { if (resp && (resp.ok || resp.type === 'opaque')) cache.put(req, resp.clone()); return resp; };
-    // Scripts, estilos y datos del sitio: primero la red (hasta 3 s) para que NUNCA se mezclen versiones viejas y nuevas
-    // (eso dejaba textos como «cnf.t» a la vista). Si la red tarda o falla, la copia guardada.
+    // Scripts, estilos y datos con ?v= en la dirección: copia guardada al instante
+    // y actualización en segundo plano. Antes se esperaba a la red hasta 3 s en cada
+    // navegación (ese era el delay al cambiar de página); con la huella ?v= una
+    // versión nueva tiene otra dirección, así que nunca se mezclan versiones.
     if (nombre === CACHE && /\.(js|css|json)$/.test(new URL(req.url).pathname)) {
         const red = fetch(req).then(guardar);
         if (!guardado) return red.catch(() => Response.error());
-        return Promise.race([red, new Promise(r => setTimeout(() => r(guardado), 3000))]).catch(() => guardado);
+        red.catch(() => {});
+        return guardado;
     }
     const red = fetch(req).then(guardar).catch(() => guardado || Response.error());
     return guardado || red;
