@@ -7259,6 +7259,298 @@
         "declaracion_jurada",
         "legalizacion_documentos"
       ]
+    },
+    "auditoria_inmobiliaria_antes_de_enviar_dinero": {
+      "title": "Auditoría Inmobiliaria Antes de Enviar Dinero",
+      "slug": "auditoria-inmobiliaria-antes-de-enviar-dinero",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "¿Compras casa, apartamento o solar en RD desde el exterior? Revisamos título, contrato, vendedor y señales de riesgo antes de que pagues. Rango estimado en propuesta, a confirmar por WhatsApp antes de empezar; no es un precio firme.",
+      "incluye": [
+        "Revisión de título o constancia, cédula del vendedor, contrato o promesa y poder si vende un tercero",
+        "Informe con semáforo de riesgo: verde, amarillo o rojo, con los próximos pasos en lenguaje claro",
+        "Lista de documentos faltantes y preguntas que debes hacer antes de pagar",
+        "Auditoría básica: rango estimado en propuesta de US$149–299, a confirmar por WhatsApp",
+        "Con acompañamiento hasta registro: rango estimado en propuesta de US$499–899, a confirmar por WhatsApp",
+        "Abogado aliado cuando el caso requiere opinión legal, contrato o acto de venta; su costo se informa antes",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas oficiales y terceros por separado",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+      ],
+      "inst": [
+        "ji"
+      ],
+      "seo_titulo": "Auditoría inmobiliaria en RD antes de enviar dinero",
+      "seo": "¿Compras casa, apartamento o solar en República Dominicana desde el exterior? Revisamos título, contrato, vendedor y señales de riesgo antes de que pagues el inicial. Escríbenos por WhatsApp.",
+      "intro": "¿Vas a comprar casa, apartamento o solar en República Dominicana desde el exterior? Revisemos primero y envía el dinero después. Verificamos los documentos y las señales de riesgo de la propiedad antes de que entregues un inicial, firmes un contrato o hagas una transferencia difícil de recuperar. Rango estimado en propuesta: auditoría básica US$149–299 y con acompañamiento hasta registro US$499–899, a confirmar por WhatsApp según el caso; no es un precio firme. Tasas oficiales, certificaciones, impuestos y honorarios de abogado o notario aliado se cotizan aparte. No garantizamos título limpio ni aprobación del registro.",
+      "como": [
+        "Nos escribes por WhatsApp al +1 849-243-1206: dónde está la propiedad, precio, si ya enviaste dinero y qué documentos te entregaron.",
+        "Envías título o constancia, contrato o promesa, cédula del vendedor y poder si vende un tercero.",
+        "Te confirmamos por WhatsApp el alcance y el precio final antes de empezar, separando honorarios, tasas y terceros.",
+        "Revisamos consistencia, faltantes y alertas; si hace falta un abogado aliado, te lo decimos antes de seguir.",
+        "Recibes el informe con semáforo de riesgo y una llamada o conversación para explicártelo."
+      ],
+      "entrega": "Recibes un informe breve con semáforo verde, amarillo o rojo y la lista exacta de próximos pasos antes de pagar.",
+      "faq": [
+        {
+          "q": "¿Cuánto cuesta la auditoría inmobiliaria?",
+          "a": "Rango estimado en propuesta: US$149–299 la auditoría básica y US$499–899 con acompañamiento hasta registro, a confirmar por WhatsApp según documentos y alcance. No es un precio firme; tasas, certificaciones e impuestos van aparte."
+        },
+        {
+          "q": "¿Puedo pedirla si ya envié un inicial?",
+          "a": "Sí. Revisamos lo firmado y lo pagado e identificamos riesgos y documentos a pedir de inmediato. No podemos prometer recuperar un dinero ya entregado; eso depende del contrato, la otra parte y, si hace falta, un abogado aliado."
+        },
+        {
+          "q": "¿Esto reemplaza a un abogado?",
+          "a": "No. Es una revisión de gestoría y prevención. Si el caso requiere opinión legal, contrato, poder o acto de venta, interviene un abogado o notario aliado y te informamos su costo antes."
+        },
+        {
+          "q": "¿Garantizan que el título está limpio?",
+          "a": "No. Te decimos qué se pudo verificar, qué falta por certificar oficialmente ante el Registro de Títulos y qué riesgo queda. El semáforo existe para no venderte una falsa seguridad."
+        },
+        {
+          "q": "¿Sirve para solares y proyectos en planos?",
+          "a": "Sí. En solares revisamos la identificación de la parcela y los documentos del vendedor; en proyectos, documentos del desarrollador, contrato, penalidades y fecha de entrega."
+        },
+        {
+          "q": "¿Tengo que viajar a República Dominicana?",
+          "a": "En muchos casos no para la auditoría. Si luego compras, te explicamos qué puede hacerse con poder y qué pasos podrían exigir tu presencia o la de un representante."
+        }
+      ],
+      "relacionados": [
+        "compra_segura_inmueble",
+        "estado_juridico_inmueble",
+        "ipi_impuesto",
+        "poderes_especiales"
+      ]
+    },
+    "vehiculo_seguro_rd": {
+      "title": "Vehículo Seguro RD: Carfax + DGII + Inspección",
+      "slug": "vehiculo-seguro-rd",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "impuestos_vehiculos",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Antes de comprar un carro en RD, verifica VIN, historial Carfax, documentos DGII y estado visible con inspección. Informe: comprar, negociar o no comprar. Rango estimado en propuesta, a confirmar por WhatsApp antes de empezar; no es un precio firme.",
+      "incluye": [
+        "Revisión del VIN/chasis y de matrícula, título, acto de venta y datos del vendedor que nos envíes",
+        "Historial tipo Carfax cuando aplique y esté disponible para ese VIN, explicado en español",
+        "Informe con semáforo: comprar con precauciones, negociar o no comprar, con razones concretas",
+        "Verificación documental: rango estimado en propuesta de US$79–129, a confirmar por WhatsApp",
+        "Con inspección presencial: rango estimado en propuesta de US$199–299, a confirmar por WhatsApp según zona",
+        "El reporte Carfax solo, como servicio aparte, está publicado hoy en RD$2,100; al cotizar te confirmamos si va incluido o aparte",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas de la DGII y terceros por separado",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+      ],
+      "inst": [
+        "carfax",
+        "dgii"
+      ],
+      "seo_titulo": "Verificar vehículo en RD: Carfax, DGII e inspección",
+      "seo": "Antes de comprar un carro en República Dominicana, verifica VIN, historial Carfax, documentos DGII y estado visible con inspección. Informe claro: comprar, negociar o no comprar.",
+      "intro": "¿Te venden un carro «recién importado» o «sin detalles»? Verifícalo antes de soltar el dinero. Cruzamos el historial tipo Carfax, los datos documentales en República Dominicana y, si lo necesitas, una inspección presencial. Rango estimado en propuesta: verificación documental US$79–129 y con inspección presencial US$199–299, a confirmar por WhatsApp según zona y alcance; no es un precio firme. El reporte Carfax solo está publicado hoy en RD$2,100 como servicio aparte; al cotizar te confirmamos si va incluido o aparte. Un reporte limpio no garantiza que el vehículo nunca haya chocado ni su estado mecánico.",
+      "como": [
+        "Nos envías por WhatsApp al +1 849-243-1206 marca, modelo, año, precio, ciudad, VIN/chasis y fotos de la matrícula o documentos.",
+        "Confirmamos alcance y precio final antes de empezar: documental o con inspección, zona y qué va aparte.",
+        "Pedimos el historial cuando aplique y revisamos la consistencia del VIN y los pendientes documentales.",
+        "Si contratas inspección, coordinamos visita con fotos, video y revisión visual con permiso del vendedor.",
+        "Recibes el informe con semáforo: comprar, negociar o no comprar, con alertas explicadas en español."
+      ],
+      "entrega": "Recibes un informe en español cruzando historial, documentos e inspección si la contrataste, antes de que pagues.",
+      "faq": [
+        {
+          "q": "¿Cuánto cuesta verificar el vehículo?",
+          "a": "Rango estimado en propuesta: US$79–129 la verificación documental y US$199–299 con inspección presencial, a confirmar por WhatsApp según zona y alcance. No es un precio firme. El reporte Carfax solo está publicado hoy en RD$2,100; al cotizar te confirmamos si va incluido o aparte."
+        },
+        {
+          "q": "¿Solo con la placa pueden revisarlo?",
+          "a": "La placa ayuda, pero el dato clave es el VIN/chasis. Sin VIN, la revisión de historial puede ser limitada o imposible. Pide al vendedor foto clara del VIN y de la matrícula antes de apartar."
+        },
+        {
+          "q": "¿Carfax sirve para carros importados de Estados Unidos?",
+          "a": "Es donde más aporta: puede mostrar historial de título, accidentes reportados, millas, dueños e inundaciones según lo reportado por terceros. Lo explicamos en español y lo cruzamos con los documentos dominicanos."
+        },
+        {
+          "q": "¿La inspección garantiza que el carro está bueno?",
+          "a": "No. Reduce el riesgo y detecta señales visibles, pero ningún vehículo usado se puede garantizar al 100 %. Si quieres diagnóstico mecánico profundo, lo cotizamos con un taller o mecánico aliado."
+        },
+        {
+          "q": "¿Puedo pedirlo si estoy fuera y el carro es para mi familia?",
+          "a": "Sí. Tú recibes el informe y decides antes de enviar el dinero, aunque el vehículo esté en República Dominicana."
+        },
+        {
+          "q": "¿Qué pasa si el vendedor no quiere dar el VIN o permitir inspección?",
+          "a": "Es una señal de alerta. Te lo diremos tal cual en el informe: sin VIN ni acceso, no recomendamos enviar dinero."
+        }
+      ],
+      "relacionados": [
+        "carfax_vehicular",
+        "traspaso_vehicular",
+        "certificacion_no_registro_vehicular",
+        "multas_transito"
+      ]
+    },
+    "sucesiones_transfronterizas_diagnostico": {
+      "title": "Sucesiones Transfronterizas: Diagnóstico y Ruta de 90 Días",
+      "slug": "sucesiones-transfronterizas-diagnostico",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "legal_abogado",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "¿Hay una herencia en RD y vives fuera? Diagnóstico de herederos, bienes y documentos con ruta por etapas y seguimiento. Rango estimado en propuesta, a confirmar por WhatsApp antes de empezar; no es un precio firme.",
+      "incluye": [
+        "Diagnóstico inicial: mapa de herederos, bienes y documentos, con faltantes y riesgos",
+        "Ruta por etapas con responsables y orden sugerido, explicada sin lenguaje técnico innecesario",
+        "Coordinación con abogado o notario aliado para los actos que legalmente lo requieran",
+        "Diagnóstico: rango estimado en propuesta de US$249 acreditables a la gestión si continúas en el plazo acordado por escrito, a confirmar por WhatsApp",
+        "Gestión de sucesión sencilla: rango estimado en propuesta de US$1,200–2,500 más tasas, a confirmar por WhatsApp",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, impuestos, tasas y terceros por separado",
+        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+      ],
+      "inst": [
+        "dgii",
+        "jce",
+        "ji"
+      ],
+      "seo_titulo": "Sucesión y herencia en RD desde el exterior: diagnóstico",
+      "seo": "¿Hay una herencia en República Dominicana y vives fuera? Diagnóstico sucesoral, ruta por etapas y seguimiento para herederos, actas, impuestos y traspasos. Escríbenos por WhatsApp.",
+      "intro": "¿Falleció un familiar y hay casa, solar, cuenta o vehículo en República Dominicana? Ordenemos la herencia sin que tengas que mudarte a resolverla. Empezamos con un diagnóstico de herederos, bienes y documentos y te damos una ruta por etapas. Rango estimado en propuesta: diagnóstico US$249 acreditables a la gestión si continúas dentro del plazo acordado por escrito, y gestión de sucesión sencilla US$1,200–2,500 más tasas, a confirmar por WhatsApp según el caso; no es un precio firme. La ruta objetivo de 90 días aplica a casos sencillos y no garantiza plazos de tribunales, Registro de Títulos, DGII o bancos.",
+      "como": [
+        "Nos cuentas por WhatsApp al +1 849-243-1206 quién falleció, cuándo, qué bienes hay en RD y en qué países viven los herederos.",
+        "Envías lo que tengas: acta de defunción, actas de nacimiento o matrimonio, cédulas, títulos o matrículas.",
+        "Ordenamos herederos, bienes y documentos; te decimos si el caso es sencillo o complejo y qué falta.",
+        "Definimos quién firma, quién representa a los que están fuera y qué debe apostillarse o legalizarse.",
+        "Gestionamos por etapas con abogado o notario aliado y seguimiento por WhatsApp en los hitos acordados."
+      ],
+      "entrega": "Recibes el diagnóstico con mapa de herederos, bienes y documentos, la ruta por etapas y copias ordenadas de lo gestionado.",
+      "faq": [
+        {
+          "q": "¿Cuánto cuesta ordenar la sucesión?",
+          "a": "Rango estimado en propuesta: diagnóstico US$249 acreditables a la gestión si continúas en el plazo acordado por escrito, y gestión sencilla US$1,200–2,500 más tasas, a confirmar por WhatsApp según herederos, bienes y documentos. No es un precio firme."
+        },
+        {
+          "q": "¿De verdad se resuelve en 90 días?",
+          "a": "En una sucesión sencilla, con herederos localizables y sin conflicto, trabajamos con una ruta objetivo de 90 días para las etapas bajo nuestro control. Lo que dependa de instituciones, bancos, firmas desde el exterior o correcciones de actas puede tardar más; te lo decimos desde el diagnóstico. No es una garantía."
+        },
+        {
+          "q": "¿Tengo que viajar a República Dominicana?",
+          "a": "En muchos casos se puede avanzar con poderes y documentos desde el exterior. En el diagnóstico te decimos qué pasos podrían requerir presencia y cuáles no."
+        },
+        {
+          "q": "¿Qué pasa si un hermano no quiere firmar?",
+          "a": "El caso deja de ser sencillo. Te explicamos opciones y, si hace falta, lo evalúa un abogado aliado. No prometemos obligar a nadie ni resolver un conflicto familiar por gestoría."
+        },
+        {
+          "q": "¿Sirve si el fallecido vivía fuera de RD pero tenía bienes en RD?",
+          "a": "Sí. Es el caso transfronterizo típico: documentos del exterior que deben apostillarse, traducirse o legalizarse según corresponda, y bienes en RD por ordenar."
+        },
+        {
+          "q": "¿Pueden vender la casa de la herencia?",
+          "a": "Primero hay que ordenar quiénes son los herederos y qué se puede traspasar. La venta puede evaluarse después, con abogado aliado y acuerdo de los herederos; no está incluida en la gestión sencilla."
+        }
+      ],
+      "relacionados": [
+        "determinacion_herederos",
+        "sucesion_impuesto",
+        "particion_bienes_herencia",
+        "acta_defuncion"
+      ]
+    },
+    "empresa_diaspora_cumplimiento_mensual": {
+      "title": "Empresa para la Diáspora + Cumplimiento Mensual",
+      "slug": "empresa-diaspora-cumplimiento-mensual",
+      "tax": 0,
+      "fee": 0,
+      "por_whatsapp": true,
+      "category": "empresas",
+      "paises": [
+        "rd",
+        "us",
+        "es",
+        "mundo"
+      ],
+      "desc": "Constituye tu empresa en RD viviendo fuera y mantén tu cumplimiento mensual DGII en orden: ruta, registros, RNC, facturación y recordatorios. Rango estimado en propuesta, a confirmar por WhatsApp antes de empezar; no es un precio firme.",
+      "incluye": [
+        "Sesión inicial: actividad, nombre, socios, domicilio y si te conviene empresa o persona física",
+        "Ruta de constitución y coordinación de registros según alcance: nombre comercial, registro mercantil y RNC",
+        "Calendario de obligaciones y recordatorios antes de los vencimientos acordados",
+        "Constitución: rango estimado en propuesta de US$499–899 más tasas, a confirmar por WhatsApp",
+        "Cumplimiento mensual: rango estimado en propuesta de US$79–149 al mes, a confirmar por WhatsApp según actividad",
+        "Contador aliado para el criterio tributario y las declaraciones que lo requieran; abogado aliado para estatutos",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas oficiales y terceros por separado",
+        "Resumen mensual breve: qué se presentó, qué quedó pendiente y qué viene el próximo mes"
+      ],
+      "inst": [
+        "onapi",
+        "dgii",
+        "camara"
+      ],
+      "seo_titulo": "Crear empresa en República Dominicana desde el exterior",
+      "seo": "Constituye tu empresa en RD viviendo fuera y mantén tu cumplimiento mensual DGII en orden: ruta, registros, RNC, facturación y recordatorios. Cotiza por WhatsApp.",
+      "intro": "¿Quieres facturar, contratar o invertir en República Dominicana desde el exterior sin que la DGII te agarre desprevenido? Constituimos tu empresa con ruta clara y te acompañamos mes a mes para que no se te venzan declaraciones ni comprobantes. Rango estimado en propuesta: constitución US$499–899 más tasas y cumplimiento mensual US$79–149 al mes, a confirmar por WhatsApp según tipo de entidad, socios, actividad y volumen; no es un precio firme. No garantizamos aprobación de nombre comercial, registro mercantil, RNC, cuenta bancaria ni comprobantes fiscales.",
+      "como": [
+        "Nos cuentas por WhatsApp al +1 849-243-1206 qué quieres hacer, en qué país vives, si tendrás socios y si ya tienes nombre pensado.",
+        "Definimos si te conviene empresa, el tipo de entidad, socios, domicilio y las obligaciones que nacerán con ella.",
+        "Te damos la lista exacta de documentos, incluyendo qué debe firmarse o apostillarse desde el exterior.",
+        "Coordinamos la constitución y los registros hasta dejar la empresa lista según el alcance cotizado.",
+        "Cada mes recibes recordatorio, envías documentos, se presenta lo acordado y recibes el resumen de pendientes."
+      ],
+      "entrega": "Recibes la empresa constituida según alcance, checklist de arranque con facturación y calendario de obligaciones, y resumen mensual de cumplimiento.",
+      "faq": [
+        {
+          "q": "¿Cuánto cuesta constituir y mantener la empresa?",
+          "a": "Rango estimado en propuesta: constitución US$499–899 más tasas y cumplimiento mensual US$79–149 al mes, a confirmar por WhatsApp según entidad, socios, actividad y volumen de facturación. No es un precio firme; impuestos y terceros van aparte."
+        },
+        {
+          "q": "¿Puedo constituir una empresa en RD viviendo en Estados Unidos, España o Canadá?",
+          "a": "En muchos casos sí, con documentos y poderes según la estructura de socios. En la sesión inicial te decimos qué puedes firmar desde fuera y qué requiere representante o presencia."
+        },
+        {
+          "q": "¿Qué tipo de empresa me conviene?",
+          "a": "Depende de socios, actividad, riesgo, impuestos y planes de crecimiento. Te explicamos opciones y, si hace falta criterio legal o tributario, interviene abogado o contador aliado."
+        },
+        {
+          "q": "¿Qué pasa si la empresa no factura al principio?",
+          "a": "Igual puede tener obligaciones de declaración o mantenimiento según su régimen. Por eso existe el cumplimiento mensual: para que «no facturé» no se convierta en multas."
+        },
+        {
+          "q": "¿El plan mensual incluye contador?",
+          "a": "Incluye coordinación y seguimiento; cuando la preparación o firma tributaria requiera contador aliado, se incluye o se cotiza según el alcance escrito del plan. Antes de contratar sabrás qué declaraciones cubre tu nivel."
+        },
+        {
+          "q": "¿Pueden abrirme la cuenta bancaria?",
+          "a": "Te preparamos el checklist y te orientamos con los documentos que suelen pedir los bancos, pero la aprobación y apertura dependen del banco."
+        },
+        {
+          "q": "¿Puedo cancelar el cumplimiento mensual?",
+          "a": "Sí, según las condiciones acordadas por escrito: aviso previo, entrega de documentos y cierre de obligaciones del mes en curso."
+        }
+      ],
+      "relacionados": [
+        "constitucion_empresas",
+        "registro_empresa_onapi",
+        "pagos_impuestos",
+        "contrato_notarial"
+      ]
     }
   },
   "checklists": {
