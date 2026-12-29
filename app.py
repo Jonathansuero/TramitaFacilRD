@@ -3180,94 +3180,6 @@ GUIAS = {
 }
 
 
-# Guías que se enlazan entre sí al final de cada guía (en el resumen): el lector sigue
-# por el tema que le trajo y Google descubre las guías nuevas también desde las de siempre,
-# no solo desde el índice /guias. Cada guía nueva recibe enlaces de guías anteriores y de
-# sus hermanas de tema (las 4 de choques/Carfax se enlazan entre ellas y con el traspaso).
-GUIAS_RELACIONADAS = {
-    "pasaporte-dominicano": ["cedula-dominicana-desde-el-exterior", "acta-de-nacimiento-desde-el-exterior",
-                             "visa-americana-b1-b2-desde-republica-dominicana", "visa-schengen-para-dominicanos"],
-    "apostilla-de-documentos": ["acta-de-matrimonio-dominicana", "certificado-de-no-antecedentes-penales",
-                                "legalizacion-de-titulo-universitario-mescyt", "poder-notarial-desde-el-exterior"],
-    "poder-notarial-desde-el-exterior": ["divorcio-en-republica-dominicana-desde-el-exterior",
-                                         "ipi-propiedad-desde-el-exterior", "traspaso-de-vehiculo-en-republica-dominicana",
-                                         "residencia-dominicana-para-extranjeros"],
-    "error-en-acta-de-nacimiento": ["acta-de-nacimiento-desde-el-exterior", "cedula-dominicana-desde-el-exterior",
-                                    "acta-de-matrimonio-dominicana"],
-    "acta-de-nacimiento-desde-el-exterior": ["pasaporte-dominicano", "error-en-acta-de-nacimiento",
-                                             "acta-de-matrimonio-dominicana", "apostilla-de-documentos"],
-    "licencia-de-conducir-desde-el-exterior": ["traspaso-de-vehiculo-en-republica-dominicana",
-                                               "verificar-choques-antes-de-comprar-vehiculo-importado",
-                                               "cedula-dominicana-desde-el-exterior"],
-    "ipi-propiedad-desde-el-exterior": ["poder-notarial-desde-el-exterior",
-                                        "divorcio-en-republica-dominicana-desde-el-exterior",
-                                        "vivir-en-espana-siendo-dominicano"],
-    "visa-schengen-para-dominicanos": ["visa-americana-b1-b2-desde-republica-dominicana", "pasaporte-dominicano",
-                                       "vivir-en-espana-siendo-dominicano"],
-    "vivir-en-espana-siendo-dominicano": ["legalizacion-de-titulo-universitario-mescyt",
-                                          "certificado-de-no-antecedentes-penales",
-                                          "acta-de-nacimiento-desde-el-exterior", "apostilla-de-documentos"],
-    "cedula-dominicana-desde-el-exterior": ["pasaporte-dominicano", "acta-de-nacimiento-desde-el-exterior",
-                                            "error-en-acta-de-nacimiento", "certificado-de-no-antecedentes-penales"],
-    "acta-de-matrimonio-dominicana": ["divorcio-en-republica-dominicana-desde-el-exterior",
-                                      "residencia-dominicana-para-extranjeros", "apostilla-de-documentos",
-                                      "acta-de-nacimiento-desde-el-exterior"],
-    "divorcio-en-republica-dominicana-desde-el-exterior": ["acta-de-matrimonio-dominicana",
-                                                          "poder-notarial-desde-el-exterior",
-                                                          "ipi-propiedad-desde-el-exterior",
-                                                          "cedula-dominicana-desde-el-exterior"],
-    "residencia-dominicana-para-extranjeros": ["certificado-de-no-antecedentes-penales",
-                                               "acta-de-matrimonio-dominicana", "apostilla-de-documentos",
-                                               "constituir-una-empresa-srl-en-republica-dominicana",
-                                               "registrar-nombre-comercial-y-marca-onapi"],
-    "visa-americana-b1-b2-desde-republica-dominicana": ["pasaporte-dominicano", "visa-schengen-para-dominicanos",
-                                                        "cedula-dominicana-desde-el-exterior",
-                                                        "acta-de-nacimiento-desde-el-exterior"],
-    "legalizacion-de-titulo-universitario-mescyt": ["apostilla-de-documentos", "vivir-en-espana-siendo-dominicano",
-                                                    "residencia-dominicana-para-extranjeros"],
-    "traspaso-de-vehiculo-en-republica-dominicana": ["verificar-choques-antes-de-comprar-vehiculo-importado",
-                                                     "verificar-vin-odometro-e-historial-vehiculo-importado",
-                                                     "titulo-salvage-y-rebuilt-que-significa",
-                                                     "licencia-de-conducir-desde-el-exterior"],
-    "constituir-una-empresa-srl-en-republica-dominicana": ["registrar-nombre-comercial-y-marca-onapi",
-                                                           "residencia-dominicana-para-extranjeros",
-                                                           "certificado-de-no-antecedentes-penales"],
-    "registrar-nombre-comercial-y-marca-onapi": ["constituir-una-empresa-srl-en-republica-dominicana",
-                                                "certificado-de-no-antecedentes-penales", "apostilla-de-documentos"],
-    "certificado-de-no-antecedentes-penales": ["residencia-dominicana-para-extranjeros",
-                                               "vivir-en-espana-siendo-dominicano", "apostilla-de-documentos",
-                                               "visa-americana-b1-b2-desde-republica-dominicana"],
-    "verificar-choques-antes-de-comprar-vehiculo-importado": ["como-leer-reporte-carfax-vehiculo-importado",
-                                                              "titulo-salvage-y-rebuilt-que-significa",
-                                                              "verificar-vin-odometro-e-historial-vehiculo-importado",
-                                                              "traspaso-de-vehiculo-en-republica-dominicana"],
-    "como-leer-reporte-carfax-vehiculo-importado": ["verificar-choques-antes-de-comprar-vehiculo-importado",
-                                                    "titulo-salvage-y-rebuilt-que-significa",
-                                                    "verificar-vin-odometro-e-historial-vehiculo-importado",
-                                                    "traspaso-de-vehiculo-en-republica-dominicana"],
-    "titulo-salvage-y-rebuilt-que-significa": ["verificar-choques-antes-de-comprar-vehiculo-importado",
-                                               "como-leer-reporte-carfax-vehiculo-importado",
-                                               "verificar-vin-odometro-e-historial-vehiculo-importado",
-                                               "traspaso-de-vehiculo-en-republica-dominicana"],
-    "verificar-vin-odometro-e-historial-vehiculo-importado": ["verificar-choques-antes-de-comprar-vehiculo-importado",
-                                                              "como-leer-reporte-carfax-vehiculo-importado",
-                                                              "titulo-salvage-y-rebuilt-que-significa",
-                                                              "traspaso-de-vehiculo-en-republica-dominicana"],
-    # Las 12 guías del PR de las 12 nuevas
-    "certificacion-de-solteria-dominicana": ["casarse-en-republica-dominicana", "acta-de-matrimonio-dominicana", "cambiar-estado-civil-en-la-cedula-dominicana", "apostilla-de-documentos"],
-    "declaracion-tardia-de-nacimiento": ["acta-de-nacimiento-desde-el-exterior", "error-en-acta-de-nacimiento", "cedula-dominicana-desde-el-exterior", "poder-notarial-desde-el-exterior"],
-    "casarse-en-republica-dominicana": ["certificacion-de-solteria-dominicana", "acta-de-matrimonio-dominicana", "acta-de-divorcio-dominicana", "acta-de-nacimiento-desde-el-exterior"],
-    "permiso-de-salida-de-menores": ["acta-de-nacimiento-desde-el-exterior", "poder-notarial-desde-el-exterior", "apostilla-de-documentos", "pasaporte-dominicano"],
-    "renovar-residencia-temporal-republica-dominicana": ["residencia-dominicana-para-extranjeros", "certificado-de-no-antecedentes-penales", "apostilla-de-documentos"],
-    "menaje-y-vehiculo-al-regresar-a-republica-dominicana": ["traspaso-de-vehiculo-en-republica-dominicana", "acta-de-matrimonio-dominicana", "verificar-choques-antes-de-comprar-vehiculo-importado"],
-    "deposito-de-alquileres-banco-agricola": ["poder-notarial-desde-el-exterior", "ipi-propiedad-desde-el-exterior", "certificacion-de-estado-juridico-del-inmueble"],
-    "cambiar-estado-civil-en-la-cedula-dominicana": ["cedula-dominicana-desde-el-exterior", "certificacion-de-solteria-dominicana", "acta-de-divorcio-dominicana", "acta-de-matrimonio-dominicana"],
-    "certificacion-de-estado-juridico-del-inmueble": ["ipi-propiedad-desde-el-exterior", "impuesto-sobre-sucesiones-en-republica-dominicana", "deposito-de-alquileres-banco-agricola", "poder-notarial-desde-el-exterior"],
-    "impuesto-sobre-sucesiones-en-republica-dominicana": ["certificacion-de-estado-juridico-del-inmueble", "poder-notarial-desde-el-exterior", "ipi-propiedad-desde-el-exterior", "apostilla-de-documentos"],
-    "acta-de-divorcio-dominicana": ["divorcio-en-republica-dominicana-desde-el-exterior", "acta-de-matrimonio-dominicana", "cambiar-estado-civil-en-la-cedula-dominicana", "apostilla-de-documentos"],
-    "levantar-oposicion-de-vehiculo-dgii": ["traspaso-de-vehiculo-en-republica-dominicana", "verificar-choques-antes-de-comprar-vehiculo-importado", "poder-notarial-desde-el-exterior"],
-}
-
 # Páginas de servicio por país (P2) y en inglés indexables (P1), del análisis de competencia 2026-12-22.
 # archivo .html (sin extensión) -> dirección pública, idioma y versiones en el otro idioma (hreflang)
 LANDINGS = {
@@ -3664,81 +3576,116 @@ def _servicios_guia(slug: str, cat_: dict) -> str:
 
 
 # Oferta al final de cada guía: el servicio más básico para empezar + 10 % si se paga el total el mismo día (detalles por WhatsApp).
-# Se cambia aquí: slug de la guía → (trámite que se ofrece, título del bloque, por qué conviene empezar ya).
-# Reglas: el motivo de «ya» debe ser verdad y salir de lo que dice la guía; nada de cupos ni cuentas regresivas inventadas.
+# Se cambia aquí: slug de la guía → (trámite que se ofrece, título del bloque, texto que le vende la solución).
+# El texto parte del problema que el lector acaba de leer y dice qué hacemos nosotros por él. Reglas: todo lo que se afirma sale
+# de lo que dice la guía o de lo que incluye el trámite en el catálogo; nada de cupos, cuentas regresivas ni promesas de resultado.
 DESCUENTO_GUIA = 10
 OFERTAS_GUIA = {
-    "pasaporte-dominicano": ("pasaporte_electronico", "Empieza hoy con tu pasaporte electrónico",
-                             "Revisamos tus documentos antes de presentarlos, para que no te devuelvan la solicitud por un detalle, y te acompañamos en cada paso."),
-    "apostilla-de-documentos": ("apostilla_documentos", "Apostilla tu documento sin viajar a RD",
-                                "Un documento sin la legalización previa que le toca se rechaza. Nosotros lo revisamos antes de presentarlo."),
-    "poder-notarial-desde-el-exterior": ("poderes_especiales", "Que alguien de confianza resuelva por ti en RD",
-                                         "Sin un poder, tu familiar no puede hacer trámites a tu nombre. Con el poder correcto, te ahorras el viaje."),
-    "error-en-acta-de-nacimiento": ("rectificacion_actas_jce", "Corrige el error de tu acta",
-                                    "Un error en el acta se arrastra a la cédula, al pasaporte y a la visa. Mientras antes se corrige, antes dejas de cargarlo."),
-    "acta-de-nacimiento-desde-el-exterior": ("acta_nacimiento", "Pide tu acta de nacimiento hoy",
-                                             "De ella salen la cédula, el pasaporte, el matrimonio y casi todos los trámites migratorios. Con el acta lista, ningún otro trámite se queda esperando."),
-    "licencia-de-conducir-desde-el-exterior": ("renovacion_licencia", "Renueva tu licencia sin ir a RD",
-                                               "Nos encargamos del pago y de conseguirte la cita, y te decimos exactamente qué llevar ese día."),
-    "ipi-propiedad-desde-el-exterior": ("ipi_impuesto", "Ponte al día con el IPI de tu propiedad",
-                                        "Revisamos tu propiedad en la DGII y te decimos si hay declaración, exención o deuda, antes de que se acumule."),
-    "visa-schengen-para-dominicanos": ("visa_europea", "Prepara tu visa Schengen con tiempo",
-                                       "Revisamos tu formulario y tus documentos antes de la cita, para que no te falte ningún papel."),
-    "vivir-en-espana-siendo-dominicano": ("acta_nacimiento", "Empieza por el documento que todo lo pide",
-                                          "El acta de nacimiento suele ser el primer papel que piden, y los demás trámites dependen de ella."),
-    "certificacion-de-solteria-dominicana": ("certificacion_solteria", "Pide tu certificación de soltería hoy",
-                                             "Si vas a casarte, es de los primeros papeles que te van a pedir. Te la conseguimos sin que viajes."),
-    "declaracion-tardia-de-nacimiento": ("declaracion_tardia_nacimiento", "Declara el nacimiento y destraba lo demás",
-                                         "Sin acta de nacimiento no hay cédula ni pasaporte. Revisamos tu caso antes de presentar nada, porque los requisitos cambian según quién declara."),
-    "casarse-en-republica-dominicana": ("acta_nacimiento", "Empieza por el acta de nacimiento",
-                                        "Es uno de los documentos que la JCE pide para el matrimonio civil. Pedirla ahora te deja avanzar con el resto."),
-    "permiso-de-salida-de-menores": ("permiso_menores", "Que tu hijo viaje sin contratiempos",
-                                     "El permiso hay que tenerlo antes del viaje y puede tardar hasta 24 horas hábiles. No lo dejes para el último día."),
-    "renovar-residencia-temporal-republica-dominicana": ("renovacion_residencia_temporal", "Renueva antes de que se te venza",
-                                                         "La DGM pide hacerlo con 45 días de antelación, y cada mes de atraso suma un recargo de RD$700."),
-    "menaje-y-vehiculo-al-regresar-a-republica-dominicana": ("menaje_casa_retorno", "Regresa a RD con tu menaje en regla",
-                                                             "Revisamos si cumples las condiciones de Aduanas y te decimos qué hacer antes de embarcar la mudanza."),
-    "deposito-de-alquileres-banco-agricola": ("deposito_banco_agricola", "Deposita el alquiler en regla",
-                                              "La ley da 15 días para registrar el depósito, y pasarse trae penalización."),
-    "cambiar-estado-civil-en-la-cedula-dominicana": ("certificacion_solteria", "Que tus documentos digan lo mismo",
-                                                     "Un estado civil desactualizado frena otros trámites. Empieza por el papel que pide la JCE."),
-    "certificacion-de-estado-juridico-del-inmueble": ("estado_juridico_inmueble", "Mira el título antes de pagar",
-                                                      "Antes de entregar dinero por un inmueble, conviene saber a nombre de quién está y si tiene cargas."),
-    "impuesto-sobre-sucesiones-en-republica-dominicana": ("acta_defuncion", "Empieza por el acta de defunción",
-                                                          "La declaración de la herencia tiene 90 días desde el fallecimiento y el recargo sube cada mes. El acta de defunción es el primer documento que pide la DGII."),
-    "acta-de-divorcio-dominicana": ("acta_divorcio", "Pide tu acta de divorcio sin viajar",
-                                    "Si vas a casarte otra vez o a actualizar tu estado civil, la JCE te la pide. Nosotros la solicitamos y la retiramos."),
-    "levantar-oposicion-de-vehiculo-dgii": ("levantamiento_oposicion", "Libera tu vehículo",
-                                            "Mientras la oposición siga en la matrícula, es un obstáculo para traspasarlo. Nosotros verificamos quién la puso y damos seguimiento."),
-    # Guías que entraron a main el 29 dic (PR #97 y #98)
-    "cedula-dominicana-desde-el-exterior": ("cert_cedula_pasaportes", "Pide la certificación de tu cédula",
-                                            "Consulados, bancos y trámites legales piden una certificación de la cédula. Nosotros la solicitamos en la JCE y te la enviamos en PDF."),
-    "divorcio-en-republica-dominicana-desde-el-exterior": ("acta_divorcio", "Empieza por el acta de divorcio",
-                                                           "Si vas a casarte otra vez o a actualizar tu estado civil, la JCE te la pide. Nosotros la solicitamos y la retiramos."),
-    "residencia-dominicana-para-extranjeros": ("antecedentes_penales", "Arranca tu residencia por el primer documento",
-                                               "La residencia se pide con un expediente completo. Empezar por los documentos te adelanta camino."),
-    "visa-americana-b1-b2-desde-republica-dominicana": ("asesoria_visa_americana", "Prepara tu entrevista de visa",
-                                                        "Nadie puede garantizar la visa, pero sí puedes llegar con tu formulario revisado y tus respuestas practicadas."),
-    "legalizacion-de-titulo-universitario-mescyt": ("legalizacion_mescyt", "Legaliza tu título en el MESCYT",
-                                                    "Es el paso que va antes de la apostilla del MIREX. Nosotros depositamos el documento y te orientamos sobre lo que sigue."),
-    "traspaso-de-vehiculo-en-republica-dominicana": ("traspaso_vehicular", "Traspasa tu vehículo a tiempo",
-                                                     "El traspaso tiene 90 días para hacerse; pasado ese plazo, la DGII cobra recargos."),
-    "constituir-una-empresa-srl-en-republica-dominicana": ("registro_empresa_onapi", "Empieza tu empresa por el nombre",
-                                                           "El nombre comercial es uno de los pasos para constituir una SRL. Empezar por ahí te adelanta lo demás."),
-    "registrar-nombre-comercial-y-marca-onapi": ("registro_empresa_onapi", "Registra el nombre de tu negocio",
-                                                 "Es el primer paso para tener tu negocio en regla. Verificamos que el nombre esté disponible antes de pagar."),
-    "certificado-de-no-antecedentes-penales": ("antecedentes_penales", "Pide tu certificado de no antecedentes penales",
-                                               "Es uno de los papeles que piden, por ejemplo, para la residencia. Sin él, el expediente no avanza."),
-    "acta-de-matrimonio-dominicana": ("acta_matrimonio", "Pide tu acta de matrimonio sin viajar",
-                                      "Nosotros la solicitamos y la retiramos en la oficialía, y la recibes en PDF donde estés."),
-    "verificar-choques-antes-de-comprar-vehiculo-importado": ("carfax_vehicular", "Revisa el historial antes de pagar",
-                                                              "Antes de pagar por un vehículo importado, conviene saber si tiene accidentes en su historial."),
-    "como-leer-reporte-carfax-vehiculo-importado": ("carfax_vehicular", "Pide el reporte Carfax del vehículo",
-                                                    "El reporte trae el historial de accidentes, millaje y robos, y nosotros te señalamos los puntos de alerta antes de que compres."),
-    "titulo-salvage-y-rebuilt-que-significa": ("carfax_vehicular", "Confirma el historial antes de comprar",
-                                               "Un título salvage o rebuilt aparece en el historial del vehículo. Revísalo antes de pagar."),
-    "verificar-vin-odometro-e-historial-vehiculo-importado": ("carfax_vehicular", "Verifica el historial de tu vehículo",
-                                                              "El reporte del VIN muestra el historial de accidentes, millaje y robos. Pídelo antes de pagar."),
+    "pasaporte-dominicano": ("pasaporte_electronico",
+        "Consigue tu pasaporte sin dar vueltas",
+        "Lo complicado no es llenar la solicitud: es conseguir la cita y que no te la devuelvan por un detalle. Nosotros te conseguimos la cita, revisamos tus documentos antes de presentarlos y te acompañamos el día de la gestión. La foto y las huellas te las toman a ti en persona; de todo lo demás nos encargamos nosotros."),
+    "apostilla-de-documentos": ("apostilla_documentos",
+        "Apostilla tu documento sin pisar la Cancillería",
+        "Un documento sin la legalización previa que le toca se devuelve, y eso es tiempo perdido. Nosotros conseguimos la certificación previa, subimos la solicitud, pagamos la tasa y te mandamos el documento apostillado, listo para usarlo donde lo necesites."),
+    "poder-notarial-desde-el-exterior": ("poderes_especiales",
+        "Un poder bien hecho te ahorra el viaje",
+        "Sin un poder, tu familiar no puede hacer trámites a tu nombre; y con uno mal redactado, gastas una cita del consulado para que te devuelvan el papel. Redactamos el poder con el texto que te van a pedir, te decimos qué datos del apoderado y del bien hacen falta y te lo dejamos revisado antes de que lo firmes."),
+    "error-en-acta-de-nacimiento": ("rectificacion_actas_jce",
+        "Corrige el error de tu acta de una vez",
+        "Un error en el acta se arrastra a la cédula, al pasaporte y a la visa, y cada trámite que hagas con él puede terminar devuelto. Revisamos tu acta, te decimos si tu caso es administrativo o judicial antes de pagar nada, reunimos los documentos de sustento y damos seguimiento hasta que salga corregida."),
+    "acta-de-nacimiento-desde-el-exterior": ("acta_nacimiento",
+        "Tu acta de nacimiento, sin viajar a RD",
+        "De ella salen la cédula, el pasaporte, el matrimonio y casi todos los trámites migratorios: sin el acta, lo demás espera. La pedimos en la JCE en el formato vigente, la retiramos y te la enviamos escaneada; si la necesitas fuera del país, también la apostillamos."),
+    "licencia-de-conducir-desde-el-exterior": ("renovacion_licencia",
+        "Renueva tu licencia en una sola visita",
+        "Si vienes a RD por pocos días, lo último que quieres es perderlos en vueltas. Nosotros pagamos los impuestos, te conseguimos la cita en el INTRANT y te enviamos la lista de lo que debes llevar, para que tu visita sea de una sola vez."),
+    "ipi-propiedad-desde-el-exterior": ("ipi_impuesto",
+        "Ponte al día con el IPI de tu propiedad",
+        "Tu propiedad en RD sigue generando obligaciones aunque vivas fuera, y una deuda sin revisar solo se acumula. Revisamos cuánto debes de IPI, presentamos la declaración, hacemos el pago y te mandamos el comprobante, sin que viajes ni le des la clave de tu cuenta a nadie."),
+    "visa-schengen-para-dominicanos": ("visa_europea",
+        "Llega a tu cita de visa con el expediente listo",
+        "Llegar a la cita con un papel de menos es lo que más conviene evitar. Armamos tu expediente: la lista exacta de documentos que te toca, el formulario, las reservas, el seguro de viaje y tu cita en BLS, y lo revisamos contigo antes de presentarlo. La visa la decide el consulado y no la prometemos; sí te ayudamos a llegar preparado."),
+    "vivir-en-espana-siendo-dominicano": ("acta_nacimiento",
+        "Deja lista tu parte dominicana del expediente",
+        "Para vivir en España te van a pedir papeles dominicanos, y casi todos parten del acta de nacimiento. Nosotros resolvemos la parte dominicana: acta, pasaporte, legalización de títulos, apostilla y poderes. El visado y el permiso de España los decide el Gobierno español y no los tramitamos."),
+    "certificacion-de-solteria-dominicana": ("certificacion_solteria",
+        "Pide la certificación correcta a la primera",
+        "Para casarte, tramitar una residencia o hacer otro trámite te piden un documento específico, y pedir el equivocado es pagar dos veces. Cuéntanos para qué la necesitas y en qué país la vas a usar: te decimos qué documento conviene, la solicitamos en la JCE, la legalizamos y apostillamos si hace falta y te la enviamos donde estés."),
+    "declaracion-tardia-de-nacimiento": ("declaracion_tardia_nacimiento",
+        "Declara el nacimiento y destraba tus demás trámites",
+        "Sin acta de nacimiento no hay cédula ni pasaporte, y los requisitos cambian según quién declara. Revisamos tu caso, preparamos el expediente y damos seguimiento ante la JCE; si hace falta un abogado, te lo decimos desde el principio, antes de que pagues."),
+    "casarse-en-republica-dominicana": ("acta_nacimiento",
+        "Llega a la oficialía con todo listo",
+        "Con la fecha del matrimonio encima, lo último que quieres es descubrir que falta un acta o una apostilla. Empieza por el acta de nacimiento: la pedimos en la JCE, la retiramos y te la enviamos, y te ayudamos a armar el resto de la lista (certificación de soltería, apostillas y traducciones)."),
+    "permiso-de-salida-de-menores": ("permiso_menores",
+        "Que tu hijo viaje sin sorpresas en el aeropuerto",
+        "El permiso hay que tenerlo antes del viaje y puede tardar hasta 24 horas hábiles, así que no conviene dejarlo para el último día. Revisamos los datos y las firmas que hacen falta, damos seguimiento al trámite y te avisamos por WhatsApp en cada paso."),
+    "renovar-residencia-temporal-republica-dominicana": ("renovacion_residencia_temporal",
+        "Renueva tu residencia antes de que venza",
+        "La DGM pide hacerlo con 45 días de antelación y cada mes de atraso suma un recargo. Revisamos tu categoría, dejamos tus documentos listos, depositamos tu renovación en la DGM y te recordamos la fecha de vencimiento para que no se te pase."),
+    "menaje-y-vehiculo-al-regresar-a-republica-dominicana": ("menaje_casa_retorno",
+        "Regresa a RD con tu mudanza en regla",
+        "Embarcar la mudanza sin saber si cumples las condiciones de Aduanas es la forma más cara de enterarte. Revisamos si cumples, armamos la lista de documentos y te orientamos con los formularios y con tu cita, antes de que embarques nada."),
+    "deposito-de-alquileres-banco-agricola": ("deposito_banco_agricola",
+        "Deposita el alquiler en regla, aunque vivas fuera",
+        "La Ley 17-88 da 15 días para registrar el depósito y pasarse trae penalización. Revisamos el contrato, hacemos el depósito a nombre de quien corresponde y te damos el comprobante, para que tu propiedad esté al día sin que tengas que estar en RD."),
+    "cambiar-estado-civil-en-la-cedula-dominicana": ("certificacion_solteria",
+        "Que todos tus documentos digan lo mismo",
+        "Un estado civil desactualizado frena otros trámites, y el primer paso es tener el papel que pide la JCE. Te conseguimos las actas y certificaciones que necesitas, con apostilla si hace falta, y te las enviamos en PDF."),
+    "certificacion-de-estado-juridico-del-inmueble": ("estado_juridico_inmueble",
+        "Mira el título antes de pagar por el inmueble",
+        "Antes de entregar dinero, conviene saber a nombre de quién está el inmueble y si tiene cargas. Pagamos la tasa, solicitamos la certificación por ti, te la enviamos en PDF y te explicamos cada carga que aparezca."),
+    "impuesto-sobre-sucesiones-en-republica-dominicana": ("acta_defuncion",
+        "Empieza la sucesión por el documento que todo lo pide",
+        "La declaración de la herencia tiene 90 días desde el fallecimiento y el recargo sube cada mes. El acta de defunción es el primer documento que pide la DGII: nosotros la conseguimos y ordenamos tus papeles, y el abogado aliado revisa tu caso y presenta la declaración ante la DGII."),
+    "acta-de-divorcio-dominicana": ("acta_divorcio",
+        "Tu acta de divorcio, sin viajar",
+        "Si vas a casarte otra vez o a actualizar tu estado civil, la JCE te la pide. Pedimos tu acta en la JCE, revisamos los datos de los dos excónyuges y te la enviamos escaneada, con apostilla si hace falta."),
+    "levantar-oposicion-de-vehiculo-dgii": ("levantamiento_oposicion",
+        "Libera tu vehículo para poder traspasarlo",
+        "Mientras la oposición siga en la matrícula, el vehículo no se puede traspasar. Verificamos quién la puso, gestionamos la carta de saldo y damos seguimiento ante la DGII en cada paso."),
+    "cedula-dominicana-desde-el-exterior": ("cert_cedula_pasaportes",
+        "Pide la certificación de tu cédula sin viajar",
+        "Consulados, bancos y trámites legales piden una certificación de la cédula. La solicitamos y la retiramos en la JCE, revisamos antes que tus datos estén correctos y, si hace falta, la apostillamos y te la enviamos a donde estés."),
+    "divorcio-en-republica-dominicana-desde-el-exterior": ("acta_divorcio",
+        "Divorcio desde el exterior, con quien te guíe",
+        "Hacerlo desde otro país exige coordinar poderes, firmas y documentos. Somos una gestoría, no un despacho: te orientamos, preparamos los documentos y coordinamos con un abogado aliado que lleva el proceso. Te mostramos el acuerdo completo antes de firmar y, al final, te entregamos el acta de divorcio."),
+    "residencia-dominicana-para-extranjeros": ("antecedentes_penales",
+        "Empieza tu residencia por el certificado de antecedentes",
+        "Entre los documentos que pide la DGM está el certificado de no antecedentes penales, y un papel sin apostillar detiene el expediente. Armamos y depositamos tu expediente en la DGM y le damos seguimiento hasta tu carné; la decisión es de la DGM y no la prometemos."),
+    "visa-americana-b1-b2-desde-republica-dominicana": ("asesoria_visa_americana",
+        "Llega preparado a tu entrevista de visa",
+        "Nadie puede garantizar la visa, pero sí puedes llegar con el formulario bien llenado y con tus respuestas practicadas. Te ayudamos a llenar y revisar tu DS-160, agendamos tu cita y te preparamos para la entrevista, sin prometer lo que no podemos prometer."),
+    "legalizacion-de-titulo-universitario-mescyt": ("legalizacion_mescyt",
+        "Deja tu título listo para usarlo en el exterior",
+        "El MESCYT legaliza el título y solo después se puede apostillar para usarlo fuera. Nosotros pagamos la tasa, depositamos el documento, te orientamos sobre la apostilla y te enviamos el título donde estés."),
+    "traspaso-de-vehiculo-en-republica-dominicana": ("traspaso_vehicular",
+        "Traspasa tu vehículo dentro del plazo",
+        "El traspaso tiene 90 días para hacerse y, pasado ese plazo, la DGII cobra recargos. Verificamos que el vehículo no tenga deudas ni oposiciones, redactamos el acto de venta y tramitamos la matrícula nueva, aunque alguna de las partes viva fuera."),
+    "constituir-una-empresa-srl-en-republica-dominicana": ("registro_empresa_onapi",
+        "Empieza tu empresa por el nombre",
+        "El nombre comercial es uno de los primeros pasos para constituir una SRL, y tenerlo registrado te deja avanzar con lo demás. Nosotros pagamos las tasas y registramos el nombre en ONAPI, y te acompañamos con el resto: estatutos, registro mercantil y RNC, con seguimiento por WhatsApp."),
+    "registrar-nombre-comercial-y-marca-onapi": ("registro_empresa_onapi",
+        "Registra el nombre de tu negocio antes de invertir en él",
+        "Imprimir tarjetas, letreros o redes con un nombre que no puedes registrar es perder dinero. Nosotros verificamos que el nombre esté disponible antes de pagar, pagamos la tasa de ONAPI, depositamos la solicitud y te entregamos el certificado en PDF. Tú solo nos dices el nombre y a qué te dedicas."),
+    "certificado-de-no-antecedentes-penales": ("antecedentes_penales",
+        "Pide tu certificado una sola vez y bien",
+        "Según el trámite, te lo piden con cierta antigüedad y a veces apostillado o traducido. Lo pedimos en la PGR, pagamos la tasa oficial y te lo enviamos en PDF; dinos para qué país o trámite lo necesitas y te decimos si lleva apostilla o traducción."),
+    "acta-de-matrimonio-dominicana": ("acta_matrimonio",
+        "Tu acta de matrimonio, sin viajar",
+        "Pídela con el formato y las legalizaciones correctas desde el principio. Nosotros la pedimos en la JCE, la retiramos en la oficialía, la apostillamos si hace falta y la recibes en PDF, vivas donde vivas."),
+    "verificar-choques-antes-de-comprar-vehiculo-importado": ("carfax_vehicular",
+        "Conoce el historial del carro antes de pagarlo",
+        "Un vehículo importado puede traer accidentes que no se ven a simple vista. Pedimos tu reporte Carfax con el VIN, te lo entregamos en PDF y te señalamos los accidentes, las marcas de título y las alertas de millaje, antes de que pagues."),
+    "como-leer-reporte-carfax-vehiculo-importado": ("carfax_vehicular",
+        "Que alguien te explique tu reporte Carfax",
+        "Un reporte Carfax trae mucha información y no toda pesa igual. Pedimos el reporte con el VIN, te lo enviamos en PDF y te señalamos en español qué alertas importan y cuáles no, antes de que decidas la compra."),
+    "titulo-salvage-y-rebuilt-que-significa": ("carfax_vehicular",
+        "Confirma la marca de título antes de comprar",
+        "Un título salvage o rebuilt aparece en el historial del vehículo, y conviene verlo antes de pagar. Hacemos la verificación con el reporte Carfax por el VIN y te señalamos la marca de título y los demás puntos de alerta antes de que decidas."),
+    "verificar-vin-odometro-e-historial-vehiculo-importado": ("carfax_vehicular",
+        "Verifica el VIN y el millaje antes de pagar",
+        "El reporte por VIN muestra el historial de accidentes, millaje y robos. Pedimos el Carfax, te lo entregamos en PDF con las alertas de odómetro e historial señaladas, y te apoyamos con la certificación, las multas y el traspaso en la DGII."),
 }
 _WA_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>')
 _CSS_OFERTA = (
@@ -3759,6 +3706,11 @@ _CSS_OFERTA = (
     "color:#fff;font-weight:800;font-size:1.05rem;padding:.95rem 1.6rem;border-radius:.9rem;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.28)}"
     ".oferta-guia .og-btn:hover{filter:brightness(1.06)}.oferta-guia .og-btn svg{width:1.35rem;height:1.35rem;flex-shrink:0}"
     ".oferta-guia .og-nota{margin:.8rem 0 0;color:#a9bbd3;font-size:.8rem;line-height:1.45}"
+    ".oferta-guia .og-precio strong.og-precio-wa{font-size:1.05rem}"
+    ".oferta-guia .og-monedas{margin:.75rem 0 0}.oferta-guia .og-monedas .otras-divisas{margin:.6rem 0 0}"
+    ".oferta-guia .serv-mon{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}"
+    ".oferta-guia .serv-mon:hover{background:rgba(255,255,255,.2);border-color:#fff}"
+    ".oferta-guia .serv-mon[aria-pressed=\"true\"]{background:#f5c542;border-color:#f5c542;color:#06203f}"
     "@media(max-width:640px){.oferta-guia{padding:1.4rem 1.15rem}.oferta-guia h2{font-size:1.3rem}.oferta-guia .og-btn{width:100%;justify-content:center;padding:1rem 1rem}}")
 
 
@@ -3775,10 +3727,12 @@ def _oferta_guia(slug: str, cat_: dict) -> str:
     cuerpo = [x for x in sv.get("incluye", []) if "honorario" not in x.lower() and "cotización te llega" not in x.lower()][:3]
     lista = "".join(f"<li>{_atr(x)}</li>" for x in cuerpo)
     if sv.get("por_whatsapp"):
-        precio = '<p class="og-precio">Te cotizamos por WhatsApp, <strong>sin compromiso</strong>, antes de empezar.</p>'
+        precio = '<p class="og-precio">Te cotizamos por WhatsApp, <strong class="og-precio-wa">sin compromiso</strong>, antes de empezar.</p>'
     else:
-        final = calculos.precio({"tax": _entero(sv.get("tax", 0)), "fee": _entero(sv.get("fee", 0))}, cat_["config"])["final"]
-        precio = f'<p class="og-precio">Desde <strong>RD$ {final:,.0f}</strong>, todo incluido.</p>'
+        final = calculos.precio(sv, cat_["config"])["final"]
+        # va escrito en pesos (para Google y para quien no tiene JavaScript); el navegador lo pasa a la moneda del cliente
+        precio = (f'<p class="og-precio">Desde <strong data-dop="{final:.2f}" data-sel="1">{_dop(final)}</strong>, todo incluido.</p>'
+                  f'<div class="og-monedas">{_selector_moneda()}<p class="otras-divisas" data-dop-otras="{final:.2f}"></p></div>')
     msg = (f"Hola, leí la guía «{titulo}» y quiero {nombre}. "
            f"Quiero aprovechar el {DESCUENTO_GUIA}% de descuento pagando el total hoy. ¿Me dan los detalles?")
     wa = f"https://api.whatsapp.com/send?phone={cat_['config'].get('whatsapp', '')}&text={quote(msg)}"
@@ -3791,30 +3745,6 @@ def _oferta_guia(slug: str, cat_: dict) -> str:
             f'<a class="og-btn" id="guiaOfertaWa" href="{_atr(wa)}" target="_blank" rel="noopener" '
             f'data-oferta-guia="{_atr(slug)}" data-servicio="{_atr(sid)}">{_WA_SVG}Quiero mi {DESCUENTO_GUIA}% por WhatsApp</a>'
             f'<p class="og-nota">Sin compromiso. Te respondemos las 24 horas. Las condiciones del descuento te las confirmamos por WhatsApp antes de pagar.</p></aside>')
-
-
-_CHIP = ('style="display:inline-block;border:1px solid #dbeafe;background:#eff6ff;color:#002D62;'
-         'border-radius:999px;padding:.45rem .8rem;font-size:.85rem;font-weight:700;text-decoration:none"')
-
-
-def _enlaces_guia(slug: str, cat_: dict) -> str:
-    """Enlaces internos al final de la guía, dentro de «En resumen» (clases .rg-rel que ya
-    trae cada guía): los trámites que resuelven lo que la guía cuenta y las guías del mismo
-    tema. Escritos en el HTML, sin tarjetas ni botón de cotizar: el formato no cambia."""
-    bloques = []
-    servs = [(sid, cat_["servicios"][sid]) for sid in GUIAS.get(slug, {}).get("servicios", [])
-             if sid in cat_["servicios"]][:3]
-    if servs:
-        chips = "".join(f'<a {_CHIP} href="{ruta_servicio(sid, sv)}">{_atr(_sin_sigla(sv["title"]))}</a>'
-                        for sid, sv in servs)
-        bloques.append(f'<div class="rg-rel"><span>Trámites que lo resuelven</span>'
-                       f'<div class="rg-rel-links">{chips}</div></div>')
-    rel = [g for g in GUIAS_RELACIONADAS.get(slug, []) if g in GUIAS and g != slug]
-    if rel:
-        chips = "".join(f'<a {_CHIP} href="/guias/{g}">{_atr(_titulo_guia(g))}</a>' for g in rel)
-        bloques.append(f'<div class="rg-rel"><span>Guías relacionadas</span>'
-                       f'<div class="rg-rel-links">{chips}</div></div>')
-    return "".join(bloques)
 
 
 def _guias_del_servicio(sid: str) -> list:
@@ -3834,6 +3764,74 @@ def _catalogo_estatico(cat_: dict) -> str:
         grupos.append(f'<section class="mb-6"><h2 class="text-lg font-extrabold text-slate-900">{_atr(c.get("label", ""))}</h2>'
                       f'<p class="text-sm text-slate-500 mb-2">{_atr(c.get("resumen", ""))}</p><ul>{lis}</ul></section>')
     return '<div class="cat-page">' + "".join(grupos) + "</div>"
+
+
+# Catálogo de guías (/guias): mismas tarjetas y filtros que el catálogo de servicios. Los datos de cada tarjeta (tema, título,
+# resumen, minutos de lectura) viven en data/guias_tarjetas.json; la fecha de revisión sale de GUIAS y el trámite que se ofrece
+# (con su precio y sus instituciones) de OFERTAS_GUIA, así nada se escribe dos veces.
+GUIAS_TARJETAS_PATH = BASE_DIR / "data" / "guias_tarjetas.json"
+_TEMAS_GUIA = {"documentos": ("Documentos", "📄", "fa-file-lines"), "viajes": ("Viajes", "✈️", "fa-passport"),
+               "legal": ("Legal", "⚖️", "fa-scale-balanced"), "vehiculos": ("Vehículos", "🚘", "fa-car"),
+               "propiedad": ("Propiedad", "🏠", "fa-house-lock"), "empresas": ("Empresas", "🏢", "fa-briefcase")}
+_MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def _tarjetas_guias() -> dict:
+    try:
+        return json.loads(GUIAS_TARJETAS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _fecha_corta(iso: str) -> str:
+    try:
+        a, m, d = iso.split("-")
+        return f"{int(d)} {_MESES_CORTOS[int(m) - 1]} {a}"
+    except (ValueError, IndexError):
+        return iso
+
+
+def _tarjeta_guia(slug: str, d: dict, cat_: dict) -> str:
+    etiqueta, _emoji, icono = _TEMAS_GUIA.get(d.get("tema"), _TEMAS_GUIA["documentos"])
+    oferta = OFERTAS_GUIA.get(slug)
+    sv = cat_["servicios"].get(oferta[0]) if oferta else None
+    siglas = [cat_["instituciones"][i].get("sigla", "") for i in (sv or {}).get("inst", []) if i in cat_.get("instituciones", {})]
+    insts = ""
+    if sv and sv.get("inst"):
+        insts = '<div class="cat-insts flex flex-wrap gap-1 mt-3">' + "".join(
+            f'<a href="/instituciones#{_atr(i)}" class="inst-tag">{_atr(cat_["instituciones"][i].get("sigla", ""))}</a>'
+            for i in sv["inst"] if i in cat_.get("instituciones", {}) and cat_["instituciones"][i].get("sigla")) + "</div>"
+    ficha = ""
+    if not sv:
+        precio = ""
+    elif sv.get("por_whatsapp"):
+        precio = '<div class="cat-precio cat-precio-wa"><strong>A determinar por WhatsApp</strong></div>'
+        ficha = f'<a class="cat-btn cat-btn-ghost" href="{ruta_servicio(oferta[0], sv)}">Ver trámite</a>'
+    else:
+        final = calculos.precio(sv, cat_["config"])["final"]
+        precio = f'<div class="cat-precio">Trámite desde<strong data-dop="{final:.2f}" data-sel="1">{_dop(final)}</strong></div>'
+        ficha = f'<a class="cat-btn cat-btn-ghost" href="{ruta_servicio(oferta[0], sv)}">Ver trámite</a>'
+    buscar = " ".join([d.get("titulo", ""), d.get("resumen", ""), etiqueta, sv["title"] if sv else "", *siglas]).lower()
+    fecha = _fecha_corta(GUIAS.get(slug, {}).get("fecha", ""))
+    return (f'<article class="cat-card gd-item" data-tema="{_atr(d.get("tema", ""))}" data-buscar="{_atr(buscar)}">'
+            f'<div class="cat-top flex items-start justify-between gap-2 mb-2">'
+            f'<span class="text-[10px] font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid {icono} mr-1 text-domBlue" aria-hidden="true"></i>{etiqueta}</span>'
+            f'<span class="gd-rev" title="Fecha de la última revisión">Revisada {fecha}</span></div>'
+            f'<h3><a href="/guias/{slug}" class="hover:text-domBlue">{_atr(d.get("titulo", slug))}</a></h3><p>{_atr(d.get("resumen", ""))}</p>'
+            f'<div class="tiempo-chip"><i class="fa-regular fa-clock" aria-hidden="true"></i>{int(d.get("minutos", 5))} min de lectura</div>{insts}'
+            f'<div class="cat-bottom flex items-end justify-between gap-2 mt-4">{precio}'
+            f'<div class="flex gap-1.5">{ficha}<a class="cat-btn cat-btn-primary" href="/guias/{slug}">Leer guía</a></div></div></article>')
+
+
+def _catalogo_guias(cat_: dict) -> tuple[str, str]:
+    """(botones de tema, tarjetas) de /guias, escritos en el HTML para que Google los lea; el navegador los ordena en páginas."""
+    datos = _tarjetas_guias()
+    slugs = [g for g in GUIAS if g in datos]
+    usados = [t for t in _TEMAS_GUIA if any(datos[g].get("tema") == t for g in slugs)]
+    chips = '<button type="button" class="chip is-active" data-cat="todos">Todas</button>' + "".join(
+        f'<button type="button" class="chip" data-cat="{t}">{_TEMAS_GUIA[t][1]} {_TEMAS_GUIA[t][0]}</button>' for t in usados)
+    tarjetas = "".join(_tarjeta_guia(g, datos[g], cat_) for g in slugs)
+    return chips, '<div class="cat-page grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-pagina="0">' + tarjetas + "</div>"
 
 
 def _host_abogados(cfg: dict) -> str:
@@ -4541,6 +4539,10 @@ def pagina(nombre: str, sid: str = ""):
     # Contenido escrito en el HTML (no solo pintado por JavaScript): lo leen Bing y Google aunque no ejecuten el script
     if nombre == "servicios":
         html = _rellenar(html, "catGrid", _catalogo_estatico(cat))
+    if nombre == "guias":
+        chips_guias, tarjetas_guias = _catalogo_guias(cat)
+        html = _rellenar(html, "catChips", chips_guias)
+        html = _rellenar(html, "catGrid", tarjetas_guias)
     elif nombre == "preguntas":
         html = _rellenar(html, "faqContainer", _preguntas_estaticas(cat))
     elif nombre == "instituciones":
@@ -4600,9 +4602,6 @@ def pagina(nombre: str, sid: str = ""):
         html = _rellenar(html, "gServicios", _servicios_guia(nombre[len("guia-"):], cat))
         html = _rellenar(html, "gOferta", _oferta_guia(nombre[len("guia-"):], cat))
         html = html.replace("</title>", "</title>" + _datos_guia(nombre[len("guia-"):], titulo, desc, url, sitio, html, imagen), 1)
-        # enlaces internos dentro de «En resumen», justo antes del cierre de WhatsApp
-        html = html.replace('</div><div class="cierre-wa">',
-                            _enlaces_guia(nombre[len("guia-"):], cat) + '</div><div class="cierre-wa">', 1)
     if aparte:
         # El site aparte es una portada propia: su WebSite, su página y la empresa de siempre como editora (sin migas de pan)
         grafo_ab = [{"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD · Abogados", "url": sitio + "/",

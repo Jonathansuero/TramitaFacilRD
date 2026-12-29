@@ -3,7 +3,7 @@ Crea guías con el mismo formato que las que ya existen (guia-<slug>.html) a par
 
     python3 tools/crear_guias.py                 # genera/actualiza todas las de tools/guias_contenido/
     python3 tools/crear_guias.py <slug> [...]    # solo esas
-    python3 tools/crear_guias.py --registrar     # además: línea en GUIAS (app.py), tarjeta en guias.html e imagen para compartir
+    python3 tools/crear_guias.py --registrar     # además: línea en GUIAS (app.py), tarjeta en data/guias_tarjetas.json e imagen para compartir
     python3 tools/crear_guias.py <slug> --actualizar   # guía ya publicada: rehace el texto y el tiempo de lectura de su tarjeta
 
 Cada guía es un archivo tools/guias_contenido/<slug>.py con un diccionario G (ver las que ya están como modelo).
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import html as _html
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -209,15 +210,25 @@ def minutos(texto_html: str) -> int:
     return max(3, round(palabras / 260))
 
 
+TARJETAS = BASE / "data" / "guias_tarjetas.json"
+
+
+def _leer_tarjetas() -> dict:
+    return json.loads(TARJETAS.read_text(encoding="utf-8")) if TARJETAS.exists() else {}
+
+
+def _guardar_tarjetas(datos: dict) -> None:
+    TARJETAS.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def actualizar_tarjeta(slug: str, html: str) -> None:
-    """Guía ya publicada con texto nuevo: la tarjeta de /guias conserva su título y su descripción; solo cambia el tiempo de lectura."""
-    gh = (BASE / "guias.html").read_text(encoding="utf-8")
-    m = re.search(r'<article class="cat-card gd-item"[^>]*>(?:(?!</article>).)*?href="/guias/%s".*?</article>' % re.escape(slug), gh, re.S)
-    if not m:
-        print("  (sin tarjeta en guias.html)")
+    """Guía ya publicada con texto nuevo: su tarjeta de /guias (data/guias_tarjetas.json) conserva título y descripción; solo cambia el tiempo de lectura."""
+    datos = _leer_tarjetas()
+    if slug not in datos:
+        print("  (sin tarjeta en data/guias_tarjetas.json)")
         return
-    nueva = re.sub(r"\d+ min de lectura", f"{minutos(html)} min de lectura", m.group(0), count=1)
-    (BASE / "guias.html").write_text(gh.replace(m.group(0), nueva, 1), encoding="utf-8")
+    datos[slug]["minutos"] = minutos(html)
+    _guardar_tarjetas(datos)
 
 
 def registrar(slug: str, g: dict, html: str) -> None:
@@ -230,35 +241,12 @@ def registrar(slug: str, g: dict, html: str) -> None:
         assert marca in app, "no encuentro el final de GUIAS"
         app = app.replace(marca, "\n" + linea.rstrip("\n") + marca, 1)
         (BASE / "app.py").write_text(app, encoding="utf-8")
-    # 2) tarjeta en guias.html
-    gh = (BASE / "guias.html").read_text(encoding="utf-8")
-    if f'href="/guias/{slug}"' not in gh:
-        tema = g["tema"]
-        etiqueta, icono = {"viajes": ("Viajes", "fa-passport"), "documentos": ("Documentos", "fa-file-lines"), "legal": ("Legal", "fa-scale-balanced"),
-                           "vehiculos": ("Vehículos", "fa-car"), "propiedad": ("Propiedad", "fa-house-lock"),
-                           "empresas": ("Empresas", "fa-briefcase")}[tema]
-        d = g["fecha"].split("-")
-        corta = f"{int(d[2])} {MESES[int(d[1]) - 1][:3]} {d[0]}"
-        buscar = f'{g["h1"]} {g["resumen_tarjeta"]} {tema}'.lower()
-        tarjeta = f'''            <article class="cat-card gd-item" data-tema="{tema}" data-buscar="{_html.escape(buscar)}">
-                <div class="cat-top gd-top">
-                    <span class="gd-tema"><i class="fa-solid {icono}" aria-hidden="true"></i>{etiqueta}</span>
-                </div>
-                <h3><a href="/guias/{slug}" class="hover:text-domBlue">{esc(g["h1"])}</a></h3>
-                <p>{esc(g["resumen_tarjeta"])}</p>
-                <div class="tiempo-chip"><i class="fa-regular fa-clock" aria-hidden="true"></i>{minutos(html)} min de lectura</div>
-                <div class="cat-bottom gd-bottom">
-                    <div class="cat-precio">Revisada el<strong>{corta}</strong></div>
-                    <a class="cat-btn cat-btn-primary" href="/guias/{slug}">Leer guía</a>
-                </div>
-            </article>
-'''
-        k = gh.rindex("</article>\n") + len("</article>\n")
-        gh = gh[:k] + tarjeta + gh[k:]
-        if tema == "empresas" and 'data-f="empresas"' not in gh:
-            gh = gh.replace('<button type="button" class="chip" data-f="propiedad">🏠 Propiedad</button>',
-                            '<button type="button" class="chip" data-f="propiedad">🏠 Propiedad</button>\n                    <button type="button" class="chip" data-f="empresas">🏢 Empresas</button>', 1)
-        (BASE / "guias.html").write_text(gh, encoding="utf-8")
+    # 2) tarjeta en el catálogo /guias: una entrada en data/guias_tarjetas.json (la fecha sale de GUIAS; el precio y las
+    #    instituciones, del trámite que ofrece la guía en OFERTAS_GUIA; el servidor arma la tarjeta como las de servicios)
+    datos = _leer_tarjetas()
+    if slug not in datos:
+        datos[slug] = {"tema": g["tema"], "titulo": g["h1"], "resumen": g["resumen_tarjeta"], "minutos": minutos(html)}
+        _guardar_tarjetas(datos)
     # 3) imagen para compartir
     jpg = BASE / "assets" / "img" / "guias" / f"{slug}.jpg"
     if not jpg.exists():
