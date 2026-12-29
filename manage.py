@@ -83,7 +83,7 @@ def cmd_sitemap(_args):
     sitio = cat["config"]["sitio"].rstrip("/")
     urls = [("/", "1.0"), ("/instituciones", "0.8"), ("/directorio", "0.7"), ("/diaspora", "0.8"),
             ("/servicios", "0.9"), ("/casos", "0.8"), ("/calculadora", "0.8"), ("/preguntas", "0.7"), ("/rastreo", "0.5"),
-            ("/nosotros", "0.7"), ("/datos-legales", "0.7")]
+            ("/nosotros", "0.7"), ("/datos-legales", "0.7"), ("/planes", "0.8"), ("/para-tu-familia", "0.7"), ("/aliados", "0.6")]
     # /abogados solo va en el mapa principal mientras el site aparte esté apagado:
     # al activarlo, esa dirección redirige 301 al subdominio (que tiene su propio mapa)
     if not cat["config"].get("abogados_activo"):

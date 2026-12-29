@@ -4655,6 +4655,21 @@
       "vivas donde vivas.",
       "wherever you live.",
       "où que vous viviez."
+    ],
+    "nav.planes": [
+      "Planes por situación",
+      "Plans by situation",
+      "Formules par situation"
+    ],
+    "foot.familia": [
+      "Para tu familia en RD",
+      "For your family in DR",
+      "Pour votre famille en RD"
+    ],
+    "foot.aliados": [
+      "Para aliados",
+      "For partners",
+      "Pour les partenaires"
     ]
   },
   "contenido": {

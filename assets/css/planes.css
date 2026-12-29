@@ -1,0 +1,106 @@
+/* Páginas de planes por situación (/planes), «para tu familia» (/para-tu-familia) y aliados (/aliados).
+   Clases propias con prefijo pl-: no dependen de utilidades de Tailwind que quizá no estén compiladas. */
+.pl-wrap{max-width:80rem;margin:0 auto;padding:0 1rem}
+@media(min-width:640px){.pl-wrap{padding:0 1.5rem}}
+.pl-narrow{max-width:56rem;margin:0 auto;padding:0 1rem}
+
+/* ---- portada */
+.pl-hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:2.75rem 0 6.5rem;
+  background:linear-gradient(180deg,#0f172a 0%,#002D62 55%,#002D62 100%)}
+.pl-hero .pl-narrow{position:relative}
+.pl-eyebrow{display:inline-flex;align-items:center;gap:.45rem;margin-top:1.25rem;padding:.35rem .9rem;border-radius:999px;
+  background:rgba(255,255,255,.15);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pl-hero h1{margin:.85rem 0 0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;line-height:1.12;font-size:2rem}
+@media(min-width:640px){.pl-hero h1{font-size:3rem}}
+.pl-hero h1 em{font-style:normal;color:#FFC72C}
+.pl-hero p.pl-lead{margin:1rem auto 0;max-width:42rem;color:#cbd5e1;font-size:1.05rem;line-height:1.6}
+.pl-hero .serv-mon-fila{justify-content:center;margin-top:1.4rem}
+.pl-hero .serv-mon{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.pl-hero .serv-mon:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.pl-hero .serv-mon[aria-pressed="true"]{background:#FFC72C;border-color:#FFC72C;color:#06203f}
+.pl-hero-nota{margin-top:.6rem;font-size:.78rem;color:#94a3b8}
+
+/* ---- bloque blanco que sube sobre la portada */
+.pl-panel{position:relative;z-index:1;margin-top:-4.5rem;padding-bottom:3.5rem}
+.pl-caja{background:#fff;border:1px solid #e2e8f0;border-radius:1.75rem;box-shadow:0 18px 40px rgba(15,23,42,.14);padding:1.25rem}
+@media(min-width:640px){.pl-caja{padding:2rem}}
+
+/* ---- cómo funciona */
+.pl-pasos{display:grid;gap:.9rem;margin:0 0 1.6rem;padding:0;list-style:none}
+@media(min-width:720px){.pl-pasos{grid-template-columns:repeat(3,1fr)}.pl-pasos.pl-pasos-4{grid-template-columns:repeat(4,1fr)}}
+.pl-paso{display:flex;gap:.8rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:1.1rem;background:#fff8e6;border:1px solid #f5e3b0}
+.pl-paso .pl-paso-n{flex:none;width:2rem;height:2rem;border-radius:50%;background:#002D62;color:#FFC72C;display:flex;align-items:center;justify-content:center;font-weight:900}
+.pl-paso b{display:block;color:#0f172a;font-size:.95rem}
+.pl-paso div span{display:block;margin-top:.15rem;color:#475569;font-size:.85rem;line-height:1.45}
+
+/* ---- tarjetas de planes */
+.pl-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
+.pl-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:1.4rem;
+  transition:box-shadow .2s,transform .2s,border-color .2s}
+.pl-card:hover{box-shadow:0 14px 30px rgba(0,45,98,.14);transform:translateY(-2px);border-color:#c7d6ea}
+.pl-top{display:flex;gap:.85rem;align-items:center}
+.pl-ico{flex:none;width:3rem;height:3rem;border-radius:1rem;background:#002D62;color:#FFC72C;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.pl-sit{margin:0;font-size:.78rem;font-weight:700;color:#CE1126}
+.pl-card h3{margin:.1rem 0 0;font-size:1.2rem;font-weight:800;color:#0f172a;line-height:1.2}
+.pl-gancho{margin:.9rem 0 0;color:#475569;font-size:.92rem;line-height:1.55}
+.pl-lista{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.1rem;border-top:1px solid #eef2f7}
+.pl-lista li{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.6rem 0;border-bottom:1px solid #eef2f7;font-size:.9rem}
+.pl-lista a{color:#0f172a;font-weight:600;text-decoration:none}
+.pl-lista a:hover{color:#002D62;text-decoration:underline}
+.pl-p{flex:none;font-weight:800;color:#002D62;font-size:.9rem;white-space:nowrap}
+.pl-p-wa{flex:none;font-size:.72rem;font-weight:800;color:#047857;background:#d1fae5;border-radius:999px;padding:.2rem .6rem;white-space:nowrap}
+.pl-total{margin-top:1rem;padding:.9rem 1rem;border-radius:1rem;background:#f1f5f9;display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.pl-total span{font-size:.78rem;font-weight:700;color:#475569;line-height:1.3}
+.pl-total strong{font-size:1.35rem;font-weight:900;color:#CE1126;white-space:nowrap}
+.pl-total.pl-total-wa{background:#ecfdf5}.pl-total.pl-total-wa strong{font-size:1rem;color:#047857}
+.pl-acc{display:grid;gap:.55rem;margin-top:1rem}
+.pl-btn,.pl-btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1rem;border-radius:.9rem;font-weight:800;font-size:.92rem;text-decoration:none;text-align:center}
+.pl-btn{background:#002D62;color:#fff}.pl-btn:hover{background:#00204a}
+.pl-btn-wa{background:#00c853;color:#fff}.pl-btn-wa:hover{filter:brightness(1.07)}
+.pl-btn-wa svg{width:1.15rem;height:1.15rem;flex:none}
+.pl-btn-sec{background:#fff;color:#002D62;border:2px solid #002D62}.pl-btn-sec:hover{background:#eef4fb}
+.pl-nota{margin:.85rem 0 0;font-size:.76rem;line-height:1.5;color:#64748b;flex:1 1 auto}
+.pl-card .pl-lista{margin-bottom:0}
+.pl-card .pl-total{margin-top:1rem}
+.pl-extra{margin:1.1rem 0 0;font-size:.8rem;color:#64748b;text-align:center}
+
+/* ---- franja de confianza */
+.pl-confianza{display:grid;gap:.8rem;margin-top:1.75rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.pl-conf{display:flex;gap:.7rem;align-items:flex-start;padding:1rem;border-radius:1.1rem;background:#f8fafc;border:1px solid #e2e8f0}
+.pl-conf i{flex:none;color:#047857;margin-top:.15rem}
+.pl-conf b{display:block;font-size:.9rem;color:#0f172a}.pl-conf span{display:block;font-size:.8rem;color:#64748b;margin-top:.1rem;line-height:1.4}
+
+/* ---- secciones sobre fondo claro */
+.pl-sec{padding:3rem 0}
+.pl-sec h2{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:1.6rem;font-weight:800;color:#0f172a;text-align:center}
+.pl-sec .pl-sub{margin:.6rem auto 0;max-width:40rem;text-align:center;color:#64748b;font-size:.95rem;line-height:1.55}
+.pl-sec .pl-pasos{margin-top:1.6rem}
+.pl-faq{margin-top:1.4rem;display:grid;gap:.6rem}
+
+/* ---- cierre con WhatsApp */
+.pl-cierre{border-radius:1.75rem;background:linear-gradient(135deg,#002D62,#0f172a);color:#fff;padding:1.6rem;display:flex;flex-direction:column;gap:1rem;align-items:center;text-align:center}
+@media(min-width:720px){.pl-cierre{flex-direction:row;justify-content:space-between;text-align:left;padding:1.8rem 2rem}}
+.pl-cierre h2{margin:0;font-size:1.3rem;font-weight:800;color:#fff;text-align:inherit}
+.pl-cierre p{margin:.35rem 0 0;font-size:.88rem;color:#cbd5e1;max-width:34rem}
+.pl-cierre .pl-btn-wa{white-space:nowrap;padding:.95rem 1.5rem}
+
+/* ---- aliados: beneficios y formulario */
+.pl-ben{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.6rem}
+.pl-ben-i{padding:1.25rem;border-radius:1.25rem;background:#fff;border:1px solid #e2e8f0}
+.pl-ben-i i{width:2.6rem;height:2.6rem;border-radius:.9rem;background:#fff8e6;color:#002D62;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.pl-ben-i h3{margin:.8rem 0 0;font-size:1rem;font-weight:800;color:#0f172a}
+.pl-ben-i p{margin:.35rem 0 0;font-size:.86rem;color:#475569;line-height:1.5}
+.pl-quien{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.2rem}
+.pl-quien span{padding:.45rem .9rem;border-radius:999px;background:#eef4fb;color:#002D62;font-size:.82rem;font-weight:700}
+.pl-form{display:grid;gap:.85rem;margin-top:1.4rem}
+@media(min-width:720px){.pl-form{grid-template-columns:1fr 1fr}.pl-form .pl-full{grid-column:1/-1}}
+.pl-form label{display:block;font-size:.78rem;font-weight:700;color:#334155;margin-bottom:.3rem}
+.pl-form input,.pl-form select,.pl-form textarea{width:100%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:.8rem;padding:.7rem .85rem;font-size:.92rem;font-family:inherit;color:#0f172a}
+.pl-form input:focus,.pl-form select:focus,.pl-form textarea:focus{outline:2px solid #002D62;outline-offset:1px}
+.pl-form .is-invalid{border-color:#CE1126;background:#fff5f5}
+.pl-form-aviso{font-size:.76rem;color:#64748b;line-height:1.5}
+.pl-lista-tr{display:grid;gap:.4rem;margin:1.2rem 0 0;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.pl-lista-tr li{display:flex;gap:.55rem;align-items:flex-start;font-size:.88rem;color:#334155}
+.pl-lista-tr i{color:#047857;margin-top:.25rem;font-size:.8rem}
+.pl-lista-tr a{color:#002D62;font-weight:700;text-decoration:none}.pl-lista-tr a:hover{text-decoration:underline}
+@media(min-width:900px){.pl-grid-2{grid-template-columns:repeat(2,1fr)}}

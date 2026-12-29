@@ -3211,7 +3211,8 @@ LANDINGS = {
 }
 
 PAGINAS = set(LANDINGS) | {"promo", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas", "calculadora",
-           "nosotros", "privacidad", "terminos", "offline", "admin", "guias", "datos-legales", "abogados"} | {f"guia-{g}" for g in GUIAS}
+           "nosotros", "privacidad", "terminos", "offline", "admin", "guias", "datos-legales", "abogados",
+           "planes", "para-tu-familia", "aliados"} | {f"guia-{g}" for g in GUIAS}
 # 33200d87b13a122cdb2087cad4e581ff.txt: clave de IndexNow (Bing, Yandex…) para avisar a los buscadores de páginas nuevas
 INDEXNOW_KEY = "33200d87b13a122cdb2087cad4e581ff"
 ARCHIVOS_RAIZ = {"sw.js", "robots.txt", "sitemap.xml", "BingSiteAuth.xml", "site.webmanifest", f"{INDEXNOW_KEY}.txt", "9d50825e306b4b0487bb2751161266d3.txt"}
@@ -3226,7 +3227,8 @@ def _con_busqueda(destino: str) -> str:
 # Cada página sale del servidor con su dirección oficial (canonical) y su vista previa para
 # WhatsApp/Facebook/Google (Open Graph). La página de cada servicio lleva su propio título y descripción.
 SEO_PAGINAS = set(LANDINGS) | {"index", "servicios", "servicio", "casos", "instituciones", "directorio", "diaspora", "rastreo", "preguntas",
-               "calculadora", "nosotros", "privacidad", "terminos", "datos-legales", "abogados"} | {f"diaspora-{c}" for c in
+               "calculadora", "nosotros", "privacidad", "terminos", "datos-legales", "abogados", "planes", "para-tu-familia",
+               "aliados"} | {f"diaspora-{c}" for c in
                ("nueva-york", "madrid", "miami", "boston", "barcelona")} | {"guias"} | {f"guia-{g}" for g in GUIAS}
 _html_cache: dict = {}
 
@@ -3242,9 +3244,10 @@ def _leer_html(nombre: str) -> str:
 _PIE_ES = [("/servicios", "Servicios"), ("/casos", "Casos reales"), ("/calculadora", "Calculadoras"), ("/rastreo", "Rastrear mi trámite"),
            ("/preguntas", "Preguntas frecuentes"), ("/abogados", "Abogados"), ("/guias", "Guías"), ("/directorio", "Directorio de trámites"),
            ("/instituciones", "Instituciones"), ("/diaspora", "Dominicanos en el exterior"), ("/nosotros", "Quiénes somos"),
-           ("/datos-legales", "Datos legales")]
+           ("/datos-legales", "Datos legales"), ("/planes", "Planes por situación"),
+           ("/para-tu-familia", "Para tu familia en RD"), ("/aliados", "Para aliados")]
 _PIE_EN = ["Services", "Real cases", "Calculators", "Track my request", "FAQ", "Lawyers", "Guides", "Directory", "Institutions",
-           "Dominicans abroad", "About us", "Legal data"]
+           "Dominicans abroad", "About us", "Legal data", "Plans by situation", "For your family in DR", "For partners"]
 
 
 def _con_pie_de_enlaces(html: str, nombre: str = "") -> str:
@@ -3766,6 +3769,129 @@ def _oferta_guia(slug: str, cat_: dict) -> str:
             f'<a class="og-btn" id="guiaOfertaWa" href="{_atr(wa)}" target="_blank" rel="noopener" '
             f'data-oferta-guia="{_atr(slug)}" data-servicio="{_atr(sid)}">{_WA_SVG}Quiero mi {DESCUENTO_GUIA}% por WhatsApp</a>'
             f'<p class="og-nota">Sin compromiso. Te respondemos las 24 horas. Las condiciones del descuento te las confirmamos por WhatsApp antes de pagar.</p></aside>')
+
+
+# ---------------------------------------------------------------- Planes por situación, «para tu familia» y aliados
+# Cada plan junta trámites del catálogo que casi siempre van juntos. «items» se separan solos según el catálogo:
+# los de precio cerrado van en la cotización con un solo código; los «por WhatsApp» se cotizan aparte. Si un trámite se
+# oculta desde el panel, deja de salir en el plan. Nada de esto inventa precios: salen de calculos.precio().
+PLANES = [
+    {"id": "regreso", "icono": "fa-house-circle-check", "situacion": "Me mudo de vuelta a mi país", "titulo": "Regreso a vivir a RD",
+     "gancho": "Volver ya es bastante trabajo. Dejamos listos los papeles que se piden primero y revisamos contigo si tu mudanza "
+               "califica para la exoneración de menaje de Aduanas.",
+     "items": ["renovacion_licencia", "acta_nacimiento", "menaje_casa_retorno"],
+     "nota": "La exoneración de menaje depende de que cumplas las condiciones de Aduanas: la revisamos contigo antes de empezar."},
+    {"id": "viaje", "icono": "fa-plane-arrival", "situacion": "Viajo a RD pocos días", "titulo": "Citas listas antes de aterrizar",
+     "gancho": "Si tienes dos semanas, no las gastes en oficinas. Te conseguimos las citas del pasaporte y de la licencia, "
+               "y tú vas solo a lo que tiene que hacerse en persona.",
+     "items": ["pasaporte_electronico", "renovacion_licencia"],
+     "nota": "La foto y las huellas del pasaporte se toman en persona: te decimos qué llevar y cuándo ir. La fecha de cada cita la da la institución."},
+    {"id": "fallecimiento", "icono": "fa-dove", "situacion": "Murió un familiar en RD", "titulo": "Fallecimiento y herencia",
+     "gancho": "Lo último que necesitas ahora son filas. Nos encargamos del acta de defunción y, si hay bienes, "
+               "un abogado aliado revisa tu caso para la determinación de herederos y la sucesión.",
+     "items": ["acta_defuncion", "determinacion_herederos", "sucesion_impuesto"],
+     "nota": "Herederos y sucesión los hace un abogado aliado: TramitaFácil RD es una gestoría. Los plazos los fijan el tribunal y la DGII, y no los prometemos."},
+    {"id": "boda", "icono": "fa-ring", "situacion": "Me voy a casar", "titulo": "Papeles dominicanos para tu boda",
+     "gancho": "Tu acta de nacimiento, tu certificación de soltería y la apostilla, listas antes de la fecha, "
+               "para que no se te complique el trámite del matrimonio.",
+     "items": ["acta_nacimiento", "certificacion_solteria", "apostilla_documentos"],
+     "nota": "La lista exacta la fija la oficialía o el consulado donde te casas, y la apostilla solo hace falta si el documento se usará fuera de RD. "
+             "Si tu pareja es extranjera, sus documentos los emite su país."},
+    {"id": "propiedad", "icono": "fa-house", "situacion": "Voy a comprar casa o terreno", "titulo": "Compra de un inmueble en RD",
+     "gancho": "Antes de pagar, comprueba que el inmueble esté libre de cargas y deja listo el poder para que alguien firme por ti. "
+               "Si quieres, un abogado aliado revisa la compra.",
+     "items": ["estado_juridico_inmueble", "poderes_especiales", "compra_segura_inmueble"],
+     "nota": "La revisión legal y el contrato los hace un abogado aliado y se cotizan por WhatsApp. TramitaFácil RD es una gestoría, no una firma de abogados."},
+    {"id": "vehiculo", "icono": "fa-car", "situacion": "Compro o vendo un vehículo", "titulo": "Vehículo: revisar y traspasar",
+     "gancho": "Si es importado, el Carfax te muestra accidentes, millaje y robos antes de pagar. "
+               "El traspaso en la DGII, con el acto de venta y la verificación de oposición, queda en nuestras manos.",
+     "items": ["carfax_vehicular", "traspaso_vehicular"],
+     "nota": "El Carfax aplica a vehículos importados de EE.UU. y Canadá. Si el vehículo tiene una oposición, agrega «Levantamiento de oposición» al cotizar."},
+]
+# Trámites que más se piden para un familiar en RD (la página «para tu familia»)
+FAMILIA = [("pasaporte_electronico", "fa-passport", "Que viaje con su pasaporte al día"),
+           ("renovacion_licencia", "fa-id-card", "Que su licencia no se venza"),
+           ("acta_nacimiento", "fa-file-lines", "El acta que necesita para sus trámites"),
+           ("ipi_impuesto", "fa-house-chimney", "Que la casa familiar esté al día con la DGII")]
+
+
+def _nombre_corto(sv: dict) -> str:
+    return re.sub(r"\s*\(.*$", "", sv["title"]).strip()
+
+
+def _wa_url(cat_: dict, mensaje: str) -> str:
+    return f"https://api.whatsapp.com/send?phone={cat_['config'].get('whatsapp', '')}&text={quote(mensaje)}"
+
+
+def _enlace_cotizar(ids: list, servicios: dict) -> str:
+    primero = servicios[ids[0]].get("slug", "")
+    return f"/cotizar/{primero}" + (f"?cesta={','.join(ids)}" if len(ids) > 1 else "")
+
+
+def _planes_html(cat_: dict) -> str:
+    sv, cfg, tarjetas = cat_["servicios"], cat_["config"], []
+    for p in PLANES:
+        ids = [k for k in p["items"] if k in sv]
+        cesta = [k for k in ids if not sv[k].get("por_whatsapp")]
+        por_wa = [k for k in ids if sv[k].get("por_whatsapp")]
+        if not ids:
+            continue   # todos los trámites del plan están ocultos
+        filas = "".join(
+            f'<li><a href="{ruta_servicio(k, sv[k])}">{_atr(_nombre_corto(sv[k]))}</a>'
+            f'<span class="pl-p" data-dop="{calculos.precio(sv[k], cfg)["final"]:.2f}" data-sel="1">{_dop(calculos.precio(sv[k], cfg)["final"])}</span></li>'
+            for k in cesta)
+        filas += "".join(f'<li><a href="{ruta_servicio(k, sv[k])}">{_atr(_nombre_corto(sv[k]))}</a><span class="pl-p-wa">Por WhatsApp</span></li>' for k in por_wa)
+        total = sum(calculos.precio(sv[k], cfg)["final"] for k in cesta)
+        if cesta:
+            etiqueta = "Lo que ya tiene precio, junto" if por_wa else "Todo el plan, junto"
+            caja = f'<div class="pl-total"><span>{etiqueta}</span><strong data-dop="{total:.2f}" data-sel="1">{_dop(total)}</strong></div>'
+        else:
+            caja = '<div class="pl-total pl-total-wa"><span>Te cotizamos por WhatsApp</span><strong>Sin compromiso</strong></div>'
+        nombres = ", ".join(_nombre_corto(sv[k]) for k in ids)
+        wa = _wa_url(cat_, f"Hola, quiero el plan «{p['titulo']}» de TramitaFácil RD. Incluye: {nombres}. ¿Me ayudan a armarlo?")
+        boton_cot = (f'<a class="pl-btn" href="{_atr(_enlace_cotizar(cesta, sv))}" data-plan="{p["id"]}" data-destino="cotizar">Cotizar este plan</a>'
+                     if cesta else "")
+        texto_wa = ("Consultar lo de WhatsApp" if por_wa else "Preguntar por WhatsApp") if cesta else "Armar mi plan por WhatsApp"
+        tarjetas.append(
+            f'<article class="pl-card" id="plan-{p["id"]}"><div class="pl-top"><span class="pl-ico"><i class="fa-solid {p["icono"]}" aria-hidden="true"></i></span>'
+            f'<div><p class="pl-sit">«{_atr(p["situacion"])}»</p><h3>{_atr(p["titulo"])}</h3></div></div>'
+            f'<p class="pl-gancho">{_atr(p["gancho"])}</p><ul class="pl-lista">{filas}</ul><p class="pl-nota">{_atr(p["nota"])}</p>{caja}'
+            f'<div class="pl-acc">{boton_cot}<a class="pl-btn-wa" href="{_atr(wa)}" target="_blank" rel="noopener" data-plan="{p["id"]}" data-destino="whatsapp">'
+            f'{_WA_SVG}{texto_wa}</a></div></article>')
+    return "".join(tarjetas)
+
+
+def _familia_html(cat_: dict) -> str:
+    sv, cfg, tarjetas = cat_["servicios"], cat_["config"], []
+    for k, icono, situacion in FAMILIA:
+        s = sv.get(k)
+        if not s or s.get("por_whatsapp"):
+            continue
+        final = calculos.precio(s, cfg)["final"]
+        incluye = [x for x in s.get("incluye", []) if "honorario" not in x.lower() and "cotización te llega" not in x.lower()][:3]
+        filas = "".join(f"<li><span>{_atr(x)}</span></li>" for x in incluye)
+        wa = _wa_url(cat_, f"Hola, quiero pagar desde el exterior el trámite «{_nombre_corto(s)}» para un familiar mío en RD. ¿Me ayudan?")
+        tarjetas.append(
+            f'<article class="pl-card" id="fam-{k}"><div class="pl-top"><span class="pl-ico"><i class="fa-solid {icono}" aria-hidden="true"></i></span>'
+            f'<div><p class="pl-sit">«{_atr(situacion)}»</p><h3>{_atr(_nombre_corto(s))}</h3></div></div>'
+            f'<p class="pl-gancho">{_atr(s.get("desc", ""))}</p><ul class="pl-lista" style="flex:1 1 auto">{filas}</ul>'
+            f'<div class="pl-total"><span>Todo incluido</span><strong data-dop="{final:.2f}" data-sel="1">{_dop(final)}</strong></div>'
+            f'<div class="pl-acc"><a class="pl-btn" href="{_atr(_enlace_cotizar([k], sv))}" data-plan="familia-{k}" data-destino="cotizar">Pagar para mi familiar</a>'
+            f'<a class="pl-btn-wa" href="{_atr(wa)}" target="_blank" rel="noopener" data-plan="familia-{k}" data-destino="whatsapp">{_WA_SVG}Preguntar por WhatsApp</a></div></article>')
+    return "".join(tarjetas)
+
+
+def _pagina_planes(nombre: str, html: str, cat_: dict) -> str:
+    """Rellena /planes, /para-tu-familia y /aliados en el servidor: tarjetas, precios y enlaces de WhatsApp ya escritos en el HTML."""
+    if nombre == "planes":
+        html = _rellenar(html, "plGrid", _planes_html(cat_))
+    elif nombre == "para-tu-familia":
+        html = _rellenar(html, "famGrid", _familia_html(cat_))
+    if nombre in ("planes", "para-tu-familia"):
+        html = _rellenar(html, "plMonedas", _selector_moneda())
+    general = _wa_url(cat_, "Hola, quiero que me armen un plan de trámites en República Dominicana. Mi situación es: ")
+    familia = _wa_url(cat_, "Hola, quiero pagar desde el exterior un trámite para un familiar mío en RD. Es: ")
+    return (html.replace("%%WA_SVG%%", _WA_SVG).replace("%%WA_GENERAL%%", _atr(general)).replace("%%WA_FAMILIA%%", _atr(familia)))
 
 
 def _guias_del_servicio(sid: str) -> list:
@@ -4564,6 +4690,8 @@ def pagina(nombre: str, sid: str = ""):
         chips_guias, tarjetas_guias = _catalogo_guias(cat)
         html = _rellenar(html, "catChips", chips_guias)
         html = _rellenar(html, "catGrid", tarjetas_guias)
+    elif nombre in ("planes", "para-tu-familia", "aliados"):
+        html = _pagina_planes(nombre, html, cat)
     elif nombre == "preguntas":
         html = _rellenar(html, "faqContainer", _preguntas_estaticas(cat))
     elif nombre == "instituciones":
@@ -4645,7 +4773,7 @@ def pagina(nombre: str, sid: str = ""):
         if nombre in ("nosotros", "datos-legales"):   # las páginas sobre la empresa: aquí va su ficha completa (con el RNC)
             pagina_ld["about"] = {"@id": sitio + "/#organizacion"}
             grafo_pag.append(_org_completa(cat["config"], sitio))
-        if nombre in LANDINGS or nombre == "abogados":   # las preguntas escritas en la página, también para Google
+        if nombre in LANDINGS or nombre in ("abogados", "planes", "para-tu-familia"):   # las preguntas escritas en la página, también para Google
             preguntas = re.findall(r'<details class="serv-faq"><summary[^>]*>(.*?)</summary><p[^>]*>(.*?)</p></details>', html, re.S)
             if preguntas:
                 limpio = lambda x: html_lib.unescape(re.sub(r"<[^>]+>", "", x)).strip()
@@ -4672,7 +4800,7 @@ def pagina(nombre: str, sid: str = ""):
 # Páginas públicas que llevan migas de pan y WebPage (las fichas y las guías ya tienen sus propios datos)
 PAGINAS_CON_MIGAS = set(LANDINGS) | {"calculadora", "casos", "diaspora", "directorio", "diaspora-nueva-york", "diaspora-madrid", "diaspora-miami",
                      "diaspora-boston", "diaspora-barcelona", "guias", "instituciones", "nosotros", "preguntas",
-                     "privacidad", "rastreo", "servicios", "terminos", "datos-legales", "abogados"}
+                     "privacidad", "rastreo", "servicios", "terminos", "datos-legales", "abogados", "planes", "para-tu-familia", "aliados"}
 
 
 @app.before_request
