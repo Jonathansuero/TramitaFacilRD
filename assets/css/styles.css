@@ -1647,7 +1647,7 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
      desde el CSS bloqueante para que el texto no se mueva.
    - Los contenedores que llena el JS reservan su espacio.
    ========================================================== */
-.fa-solid, .fa-regular, .fa-brands { display: inline-block; width: 1.25em; text-align: center; }
+:where(.fa-solid, .fa-regular, .fa-brands) { display: inline-block; width: 1.25em; text-align: center; } /* :where = sin peso: si el icono trae su propio tamaño (.paso-i, w-10…) ese manda */
 #heroPitch { min-height: 3.5rem; }
 #heroPaises { min-height: 2.4rem; }
 #heroQuick { min-height: 13rem; }

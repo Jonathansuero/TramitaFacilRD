@@ -19,7 +19,9 @@ def test_reveal_no_oculta_ni_desplaza():
 
 
 def test_iconos_reservan_ancho():
-    assert ".fa-solid, .fa-regular, .fa-brands { display: inline-block; width: 1.25em;" in CSS
+    # con :where() la regla no pesa: un icono que trae su propio tamaño (.paso-i, w-10…) conserva el suyo
+    assert ":where(.fa-solid, .fa-regular, .fa-brands) { display: inline-block; width: 1.25em;" in CSS
+    assert ".fa-solid, .fa-regular, .fa-brands { display" not in CSS
 
 
 def test_contenedores_js_reservan_espacio():
