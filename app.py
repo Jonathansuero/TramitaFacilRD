@@ -105,6 +105,7 @@ from og_imagenes import OG_IMAGENES
 from og_tramites import OG_EXTRA, OG_SECTORES, OG_TRAMITES
 from og_compra_vuelos import OG_COMPRA_VUELOS
 from og_reserva_maletas import OG_RESERVA_MALETAS
+from og_guias import OG_GUIAS
 import push
 import calculos
 import cotizacion_pdf
@@ -3179,6 +3180,94 @@ GUIAS = {
 }
 
 
+# Guías que se enlazan entre sí al final de cada guía (en el resumen): el lector sigue
+# por el tema que le trajo y Google descubre las guías nuevas también desde las de siempre,
+# no solo desde el índice /guias. Cada guía nueva recibe enlaces de guías anteriores y de
+# sus hermanas de tema (las 4 de choques/Carfax se enlazan entre ellas y con el traspaso).
+GUIAS_RELACIONADAS = {
+    "pasaporte-dominicano": ["cedula-dominicana-desde-el-exterior", "acta-de-nacimiento-desde-el-exterior",
+                             "visa-americana-b1-b2-desde-republica-dominicana", "visa-schengen-para-dominicanos"],
+    "apostilla-de-documentos": ["acta-de-matrimonio-dominicana", "certificado-de-no-antecedentes-penales",
+                                "legalizacion-de-titulo-universitario-mescyt", "poder-notarial-desde-el-exterior"],
+    "poder-notarial-desde-el-exterior": ["divorcio-en-republica-dominicana-desde-el-exterior",
+                                         "ipi-propiedad-desde-el-exterior", "traspaso-de-vehiculo-en-republica-dominicana",
+                                         "residencia-dominicana-para-extranjeros"],
+    "error-en-acta-de-nacimiento": ["acta-de-nacimiento-desde-el-exterior", "cedula-dominicana-desde-el-exterior",
+                                    "acta-de-matrimonio-dominicana"],
+    "acta-de-nacimiento-desde-el-exterior": ["pasaporte-dominicano", "error-en-acta-de-nacimiento",
+                                             "acta-de-matrimonio-dominicana", "apostilla-de-documentos"],
+    "licencia-de-conducir-desde-el-exterior": ["traspaso-de-vehiculo-en-republica-dominicana",
+                                               "verificar-choques-antes-de-comprar-vehiculo-importado",
+                                               "cedula-dominicana-desde-el-exterior"],
+    "ipi-propiedad-desde-el-exterior": ["poder-notarial-desde-el-exterior",
+                                        "divorcio-en-republica-dominicana-desde-el-exterior",
+                                        "vivir-en-espana-siendo-dominicano"],
+    "visa-schengen-para-dominicanos": ["visa-americana-b1-b2-desde-republica-dominicana", "pasaporte-dominicano",
+                                       "vivir-en-espana-siendo-dominicano"],
+    "vivir-en-espana-siendo-dominicano": ["legalizacion-de-titulo-universitario-mescyt",
+                                          "certificado-de-no-antecedentes-penales",
+                                          "acta-de-nacimiento-desde-el-exterior", "apostilla-de-documentos"],
+    "cedula-dominicana-desde-el-exterior": ["pasaporte-dominicano", "acta-de-nacimiento-desde-el-exterior",
+                                            "error-en-acta-de-nacimiento", "certificado-de-no-antecedentes-penales"],
+    "acta-de-matrimonio-dominicana": ["divorcio-en-republica-dominicana-desde-el-exterior",
+                                      "residencia-dominicana-para-extranjeros", "apostilla-de-documentos",
+                                      "acta-de-nacimiento-desde-el-exterior"],
+    "divorcio-en-republica-dominicana-desde-el-exterior": ["acta-de-matrimonio-dominicana",
+                                                          "poder-notarial-desde-el-exterior",
+                                                          "ipi-propiedad-desde-el-exterior",
+                                                          "cedula-dominicana-desde-el-exterior"],
+    "residencia-dominicana-para-extranjeros": ["certificado-de-no-antecedentes-penales",
+                                               "acta-de-matrimonio-dominicana", "apostilla-de-documentos",
+                                               "constituir-una-empresa-srl-en-republica-dominicana",
+                                               "registrar-nombre-comercial-y-marca-onapi"],
+    "visa-americana-b1-b2-desde-republica-dominicana": ["pasaporte-dominicano", "visa-schengen-para-dominicanos",
+                                                        "cedula-dominicana-desde-el-exterior",
+                                                        "acta-de-nacimiento-desde-el-exterior"],
+    "legalizacion-de-titulo-universitario-mescyt": ["apostilla-de-documentos", "vivir-en-espana-siendo-dominicano",
+                                                    "residencia-dominicana-para-extranjeros"],
+    "traspaso-de-vehiculo-en-republica-dominicana": ["verificar-choques-antes-de-comprar-vehiculo-importado",
+                                                     "verificar-vin-odometro-e-historial-vehiculo-importado",
+                                                     "titulo-salvage-y-rebuilt-que-significa",
+                                                     "licencia-de-conducir-desde-el-exterior"],
+    "constituir-una-empresa-srl-en-republica-dominicana": ["registrar-nombre-comercial-y-marca-onapi",
+                                                           "residencia-dominicana-para-extranjeros",
+                                                           "certificado-de-no-antecedentes-penales"],
+    "registrar-nombre-comercial-y-marca-onapi": ["constituir-una-empresa-srl-en-republica-dominicana",
+                                                "certificado-de-no-antecedentes-penales", "apostilla-de-documentos"],
+    "certificado-de-no-antecedentes-penales": ["residencia-dominicana-para-extranjeros",
+                                               "vivir-en-espana-siendo-dominicano", "apostilla-de-documentos",
+                                               "visa-americana-b1-b2-desde-republica-dominicana"],
+    "verificar-choques-antes-de-comprar-vehiculo-importado": ["como-leer-reporte-carfax-vehiculo-importado",
+                                                              "titulo-salvage-y-rebuilt-que-significa",
+                                                              "verificar-vin-odometro-e-historial-vehiculo-importado",
+                                                              "traspaso-de-vehiculo-en-republica-dominicana"],
+    "como-leer-reporte-carfax-vehiculo-importado": ["verificar-choques-antes-de-comprar-vehiculo-importado",
+                                                    "titulo-salvage-y-rebuilt-que-significa",
+                                                    "verificar-vin-odometro-e-historial-vehiculo-importado",
+                                                    "traspaso-de-vehiculo-en-republica-dominicana"],
+    "titulo-salvage-y-rebuilt-que-significa": ["verificar-choques-antes-de-comprar-vehiculo-importado",
+                                               "como-leer-reporte-carfax-vehiculo-importado",
+                                               "verificar-vin-odometro-e-historial-vehiculo-importado",
+                                               "traspaso-de-vehiculo-en-republica-dominicana"],
+    "verificar-vin-odometro-e-historial-vehiculo-importado": ["verificar-choques-antes-de-comprar-vehiculo-importado",
+                                                              "como-leer-reporte-carfax-vehiculo-importado",
+                                                              "titulo-salvage-y-rebuilt-que-significa",
+                                                              "traspaso-de-vehiculo-en-republica-dominicana"],
+    # Las 12 guías del PR de las 12 nuevas
+    "certificacion-de-solteria-dominicana": ["casarse-en-republica-dominicana", "acta-de-matrimonio-dominicana", "cambiar-estado-civil-en-la-cedula-dominicana", "apostilla-de-documentos"],
+    "declaracion-tardia-de-nacimiento": ["acta-de-nacimiento-desde-el-exterior", "error-en-acta-de-nacimiento", "cedula-dominicana-desde-el-exterior", "poder-notarial-desde-el-exterior"],
+    "casarse-en-republica-dominicana": ["certificacion-de-solteria-dominicana", "acta-de-matrimonio-dominicana", "acta-de-divorcio-dominicana", "acta-de-nacimiento-desde-el-exterior"],
+    "permiso-de-salida-de-menores": ["acta-de-nacimiento-desde-el-exterior", "poder-notarial-desde-el-exterior", "apostilla-de-documentos", "pasaporte-dominicano"],
+    "renovar-residencia-temporal-republica-dominicana": ["residencia-dominicana-para-extranjeros", "certificado-de-no-antecedentes-penales", "apostilla-de-documentos"],
+    "menaje-y-vehiculo-al-regresar-a-republica-dominicana": ["traspaso-de-vehiculo-en-republica-dominicana", "acta-de-matrimonio-dominicana", "verificar-choques-antes-de-comprar-vehiculo-importado"],
+    "deposito-de-alquileres-banco-agricola": ["poder-notarial-desde-el-exterior", "ipi-propiedad-desde-el-exterior", "certificacion-de-estado-juridico-del-inmueble"],
+    "cambiar-estado-civil-en-la-cedula-dominicana": ["cedula-dominicana-desde-el-exterior", "certificacion-de-solteria-dominicana", "acta-de-divorcio-dominicana", "acta-de-matrimonio-dominicana"],
+    "certificacion-de-estado-juridico-del-inmueble": ["ipi-propiedad-desde-el-exterior", "impuesto-sobre-sucesiones-en-republica-dominicana", "deposito-de-alquileres-banco-agricola", "poder-notarial-desde-el-exterior"],
+    "impuesto-sobre-sucesiones-en-republica-dominicana": ["certificacion-de-estado-juridico-del-inmueble", "poder-notarial-desde-el-exterior", "ipi-propiedad-desde-el-exterior", "apostilla-de-documentos"],
+    "acta-de-divorcio-dominicana": ["divorcio-en-republica-dominicana-desde-el-exterior", "acta-de-matrimonio-dominicana", "cambiar-estado-civil-en-la-cedula-dominicana", "apostilla-de-documentos"],
+    "levantar-oposicion-de-vehiculo-dgii": ["traspaso-de-vehiculo-en-republica-dominicana", "verificar-choques-antes-de-comprar-vehiculo-importado", "poder-notarial-desde-el-exterior"],
+}
+
 # Páginas de servicio por país (P2) y en inglés indexables (P1), del análisis de competencia 2026-12-22.
 # archivo .html (sin extensión) -> dirección pública, idioma y versiones en el otro idioma (hreflang)
 LANDINGS = {
@@ -3410,9 +3499,13 @@ def _bloque_relacionados(sid: str, serv: dict, cat_: dict) -> str:
         f'<span>{_atr(_corto(x.get("desc", ""), 110))}</span></a></li>' for k, x in rel)
     abogado = ('<p class="serv-rel-ab">¿Buscas un abogado en República Dominicana? '
                '<a href="/abogados">Mira cómo trabajamos con abogados aliados</a>.</p>') if calculos.con_abogado(serv) else ""
+    guias = "".join(f'<li><a href="/guias/{g}"><b>{_atr(_titulo_guia(g))}</b>'
+                    f'<span>{_atr(_corto(_descripcion_guia(g), 110))}</span></a></li>' for g in _guias_del_servicio(sid))
+    bloque_guias = (f'<h2 class="text-lg font-extrabold text-slate-900 mt-6">Guías que lo explican</h2>'
+                    f'<ul class="serv-rel mt-4">{guias}</ul>') if guias else ""
     return ('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sRel">'
             '<h2 class="text-lg font-extrabold text-slate-900">Trámites relacionados</h2>'
-            f'<ul class="serv-rel mt-4">{items}</ul>{abogado}</div>')
+            f'<ul class="serv-rel mt-4">{items}</ul>{bloque_guias}{abogado}</div>')
 
 
 def _sin_sigla(titulo: str) -> str:
@@ -3525,23 +3618,26 @@ def _datos_servicio(serv: dict, sid: str, cat_: dict, sitio: str) -> str:
     return '\n    <script type="application/ld+json">' + json.dumps(datos, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
-def _datos_guia(slug: str, titulo: str, desc: str, url: str, sitio: str, html: str) -> str:
+def _datos_guia(slug: str, titulo: str, desc: str, url: str, sitio: str, html: str, imagen: str = "") -> str:
     """Para Google: artículo con su fecha, migas de pan y las preguntas que ya están escritas en la página."""
     fecha = GUIAS.get(slug, {}).get("fecha", "")
     nombre = re.sub(r"\s*[:·|].*$", "", titulo).strip() or titulo
-    grafo = [{"@type": "Article", "headline": titulo[:110], "description": desc, "url": url,
+    grafo = [{"@type": "Article", "@id": url + "#articulo", "headline": titulo[:110], "description": desc,
+              "abstract": desc, "url": url,
               "inLanguage": "es-DO", "datePublished": fecha, "dateModified": fecha,
+              **({"image": {"@type": "ImageObject", "url": imagen, "width": 1200, "height": 630}} if imagen else {}),
+              "isPartOf": {"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD", "url": sitio + "/"},
               "mainEntityOfPage": {"@type": "WebPage", "@id": url},
               "author": _org_ref(sitio),
               "publisher": {**_org_ref(sitio), "logo": {"@type": "ImageObject", "url": f"{sitio}/assets/img/og-tramitafacil.png"}}},
-             {"@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "BreadcrumbList", "@id": url + "#migas", "itemListElement": [
                  {"@type": "ListItem", "position": 1, "name": "Inicio", "item": sitio + "/"},
                  {"@type": "ListItem", "position": 2, "name": "Guías", "item": sitio + "/guias"},
                  {"@type": "ListItem", "position": 3, "name": nombre, "item": url}]}]
     preguntas = re.findall(r"<details class=\"serv-faq\"><summary>(.*?)</summary><p>(.*?)</p></details>", html, re.S)
     if preguntas:
         limpio = lambda t: html_lib.unescape(re.sub(r"<[^>]+>", "", t)).strip()
-        grafo.append({"@type": "FAQPage", "mainEntity": [
+        grafo.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
             {"@type": "Question", "name": limpio(q),
              "acceptedAnswer": {"@type": "Answer", "text": limpio(r)}} for q, r in preguntas]})
     datos = {"@context": "https://schema.org", "@graph": grafo}
@@ -3695,6 +3791,35 @@ def _oferta_guia(slug: str, cat_: dict) -> str:
             f'<a class="og-btn" id="guiaOfertaWa" href="{_atr(wa)}" target="_blank" rel="noopener" '
             f'data-oferta-guia="{_atr(slug)}" data-servicio="{_atr(sid)}">{_WA_SVG}Quiero mi {DESCUENTO_GUIA}% por WhatsApp</a>'
             f'<p class="og-nota">Sin compromiso. Te respondemos las 24 horas. Las condiciones del descuento te las confirmamos por WhatsApp antes de pagar.</p></aside>')
+
+
+_CHIP = ('style="display:inline-block;border:1px solid #dbeafe;background:#eff6ff;color:#002D62;'
+         'border-radius:999px;padding:.45rem .8rem;font-size:.85rem;font-weight:700;text-decoration:none"')
+
+
+def _enlaces_guia(slug: str, cat_: dict) -> str:
+    """Enlaces internos al final de la guía, dentro de «En resumen» (clases .rg-rel que ya
+    trae cada guía): los trámites que resuelven lo que la guía cuenta y las guías del mismo
+    tema. Escritos en el HTML, sin tarjetas ni botón de cotizar: el formato no cambia."""
+    bloques = []
+    servs = [(sid, cat_["servicios"][sid]) for sid in GUIAS.get(slug, {}).get("servicios", [])
+             if sid in cat_["servicios"]][:3]
+    if servs:
+        chips = "".join(f'<a {_CHIP} href="{ruta_servicio(sid, sv)}">{_atr(_sin_sigla(sv["title"]))}</a>'
+                        for sid, sv in servs)
+        bloques.append(f'<div class="rg-rel"><span>Trámites que lo resuelven</span>'
+                       f'<div class="rg-rel-links">{chips}</div></div>')
+    rel = [g for g in GUIAS_RELACIONADAS.get(slug, []) if g in GUIAS and g != slug]
+    if rel:
+        chips = "".join(f'<a {_CHIP} href="/guias/{g}">{_atr(_titulo_guia(g))}</a>' for g in rel)
+        bloques.append(f'<div class="rg-rel"><span>Guías relacionadas</span>'
+                       f'<div class="rg-rel-links">{chips}</div></div>')
+    return "".join(bloques)
+
+
+def _guias_del_servicio(sid: str) -> list:
+    """Las guías que explican este trámite (GUIAS → servicios), para enlazarlas desde su ficha."""
+    return [slug for slug, g in GUIAS.items() if sid in g.get("servicios", [])][:4]
 
 
 def _catalogo_estatico(cat_: dict) -> str:
@@ -4249,7 +4374,7 @@ def _directorio_ficha(slug: str):
     <meta property="og:description" content="{_atr(desc)}">
     <meta property="og:image" content="{imagen}">
     <meta property="og:image:secure_url" content="{imagen}">
-    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "jpeg"}">
+    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "svg+xml" if imagen.endswith(".svg") else "jpeg"}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{_atr(og_titulo)}">
@@ -4317,7 +4442,7 @@ def _vista_previa(url: str, titulo: str, desc: str, imagen: str, alt: str) -> st
     <meta property="og:description" content="{_atr(desc)}">
     <meta property="og:image" content="{_atr(imagen)}">
     <meta property="og:image:secure_url" content="{_atr(imagen)}">
-    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "jpeg"}">
+    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "svg+xml" if imagen.endswith(".svg") else "jpeg"}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{_atr(alt)}">
@@ -4354,6 +4479,8 @@ def og_imagen(slug: str):
         datos = OG_TRAMITES.get(slug[len("servicio-"):]) or OG_COMPRA_VUELOS.get(slug[len("servicio-"):]) or OG_RESERVA_MALETAS.get(slug[len("servicio-"):])
     if not datos and slug.startswith("sector-"):
         datos = OG_SECTORES.get(slug[len("sector-"):])
+    if not datos and slug.startswith("guia-"):
+        datos = OG_GUIAS.get(slug[len("guia-"):])
     if not datos:
         datos = OG_EXTRA.get(slug)
     if not datos:
@@ -4433,7 +4560,10 @@ def pagina(nombre: str, sid: str = ""):
         imagen = _imagen_servicio(serv, sitio)
     if nombre in OG_EXTRA:
         imagen = f"{sitio}/og/{nombre}.jpg"
-    if nombre.startswith("guia-") and (BASE_DIR / "assets" / "img" / "guias" / f'{nombre[len("guia-"):]}.jpg').exists():
+    if nombre.startswith("guia-") and nombre[len("guia-"):] in OG_GUIAS:
+        # tarjeta propia 1200x630 de la guía (og_guias.py): las nuevas no tienen .jpg en assets
+        imagen = f'{sitio}/og/guia-{nombre[len("guia-"):]}.jpg'
+    elif nombre.startswith("guia-") and (BASE_DIR / "assets" / "img" / "guias" / f'{nombre[len("guia-"):]}.jpg').exists():
         imagen = f'{sitio}/assets/img/guias/{nombre[len("guia-"):]}.jpg'
     elif nombre.startswith("guia-") and (BASE_DIR / "assets" / "img" / "guias" / f'{nombre[len("guia-"):]}.svg').exists():
         imagen = f'{sitio}/assets/img/guias/{nombre[len("guia-"):]}.svg'
@@ -4449,7 +4579,7 @@ def pagina(nombre: str, sid: str = ""):
     <meta property="og:description" content="{_atr(desc)}">
     <meta property="og:image" content="{imagen}">
     <meta property="og:image:secure_url" content="{imagen}">
-    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "jpeg"}">
+    <meta property="og:image:type" content="image/{"png" if imagen.endswith(".png") else "svg+xml" if imagen.endswith(".svg") else "jpeg"}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{_atr(og_titulo)}">
@@ -4469,7 +4599,10 @@ def pagina(nombre: str, sid: str = ""):
     if nombre.startswith("guia-"):
         html = _rellenar(html, "gServicios", _servicios_guia(nombre[len("guia-"):], cat))
         html = _rellenar(html, "gOferta", _oferta_guia(nombre[len("guia-"):], cat))
-        html = html.replace("</title>", "</title>" + _datos_guia(nombre[len("guia-"):], titulo, desc, url, sitio, html), 1)
+        html = html.replace("</title>", "</title>" + _datos_guia(nombre[len("guia-"):], titulo, desc, url, sitio, html, imagen), 1)
+        # enlaces internos dentro de «En resumen», justo antes del cierre de WhatsApp
+        html = html.replace('</div><div class="cierre-wa">',
+                            _enlaces_guia(nombre[len("guia-"):], cat) + '</div><div class="cierre-wa">', 1)
     if aparte:
         # El site aparte es una portada propia: su WebSite, su página y la empresa de siempre como editora (sin migas de pan)
         grafo_ab = [{"@type": "WebSite", "@id": sitio + "/#sitio", "name": "TramitaFácil RD · Abogados", "url": sitio + "/",
@@ -4761,6 +4894,15 @@ def sitemap():
     return Response(texto, mimetype="application/xml")
 
 
+def _descripcion_guia(slug: str) -> str:
+    """La descripción escrita en la guía (meta description), sin precios: respuesta directa
+    citable para asistentes de IA en llms.txt y en los enlaces desde las fichas."""
+    m = re.search(r'<meta name="description" content="([^"]*)"', _leer_html(f"guia-{slug}"))
+    desc = html_lib.unescape(m.group(1)).strip() if m else ""
+    desc = re.sub(r"\s*(desde\s+)?RD\$\s?[\d.,]+", "", desc, flags=re.I)
+    return " ".join(desc.split()).strip(" :;,.")
+
+
 def _titulo_guia(slug: str) -> str:
     """El título (h1) escrito en el archivo de la guía."""
     m = re.search(r"<h1[^>]*>(.*?)</h1>", _leer_html(f"guia-{slug}"), re.S)
@@ -4850,7 +4992,9 @@ def llms_txt():
         "## Guías",
     ]
     for slug, g in GUIAS.items():
-        L.append(f"- [{_titulo_guia(slug)}]({sitio}/guias/{slug}): actualizada el {g['fecha']}")
+        # título, fecha y la respuesta directa de la guía: así el asistente puede citarla sin abrirla
+        L.append(f"- [{_titulo_guia(slug)}]({sitio}/guias/{slug}): actualizada el {g['fecha']}. "
+                 f"{_descripcion_guia(slug)}")
     L += ["", "## Preguntas frecuentes"]
     for f in cat.get("faq", []):
         L.append(f"- **{f['q']}** {' '.join(f['a'].split())}")
