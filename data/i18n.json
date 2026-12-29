@@ -5248,6 +5248,22 @@
         "reporte_maletas": [
           "Lost Baggage Report",
           "We report your lost suitcase to the airline and follow up until it shows up or they answer for it."
+        ],
+        "auditoria_inmobiliaria_antes_de_enviar_dinero": [
+          "Real Estate Audit Before You Send Money",
+          "Buying a house, apartment or lot in the Dominican Republic from abroad? We review title, contract, seller and risk signals before you pay. Estimated range to confirm on WhatsApp."
+        ],
+        "vehiculo_seguro_rd": [
+          "Safe Vehicle RD: Carfax + DGII + Inspection",
+          "Before buying a car in the Dominican Republic, check the VIN, Carfax history, DGII documents and visible condition with an inspection. Estimated range to confirm on WhatsApp."
+        ],
+        "sucesiones_transfronterizas_diagnostico": [
+          "Cross-Border Inheritance: Diagnosis and 90-Day Route",
+          "Inheritance in the Dominican Republic while you live abroad? Diagnosis of heirs, assets and documents with a step-by-step route. Estimated range to confirm on WhatsApp."
+        ],
+        "empresa_diaspora_cumplimiento_mensual": [
+          "Company for the Diaspora + Monthly Compliance",
+          "Set up your company in the Dominican Republic while living abroad and keep monthly DGII compliance in order. Estimated range to confirm on WhatsApp."
         ]
       },
       "checklists": {
@@ -6318,6 +6334,22 @@
         "reporte_maletas": [
           "Signalement de bagages perdus",
           "Nous signalons votre valise perdue auprès de la compagnie aérienne et suivons le dossier jusqu'à ce qu'elle réapparaisse ou qu'elle réponde."
+        ],
+        "auditoria_inmobiliaria_antes_de_enviar_dinero": [
+          "Audit immobilier avant d'envoyer l'argent",
+          "Vous achetez une maison, un appartement ou un terrain en République dominicaine depuis l'étranger ? Nous vérifions titre, contrat, vendeur et signaux de risque avant le paiement. Fourchette estimée à confirmer sur WhatsApp."
+        ],
+        "vehiculo_seguro_rd": [
+          "Véhicule sûr RD : Carfax + DGII + inspection",
+          "Avant d'acheter une voiture en République dominicaine, vérifiez le VIN, l'historique Carfax, les documents DGII et l'état visible. Fourchette estimée à confirmer sur WhatsApp."
+        ],
+        "sucesiones_transfronterizas_diagnostico": [
+          "Succession transfrontalière : diagnostic et parcours de 90 jours",
+          "Un héritage en République dominicaine alors que vous vivez à l'étranger ? Diagnostic des héritiers, biens et documents avec un parcours par étapes. Fourchette estimée à confirmer sur WhatsApp."
+        ],
+        "empresa_diaspora_cumplimiento_mensual": [
+          "Entreprise pour la diaspora + conformité mensuelle",
+          "Créez votre entreprise en République dominicaine depuis l'étranger et gardez votre conformité mensuelle DGII en ordre. Fourchette estimée à confirmer sur WhatsApp."
         ]
       },
       "checklists": {
