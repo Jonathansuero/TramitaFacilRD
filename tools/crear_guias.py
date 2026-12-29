@@ -4,6 +4,7 @@ Crea guías con el mismo formato que las que ya existen (guia-<slug>.html) a par
     python3 tools/crear_guias.py                 # genera/actualiza todas las de tools/guias_contenido/
     python3 tools/crear_guias.py <slug> [...]    # solo esas
     python3 tools/crear_guias.py --registrar     # además: línea en GUIAS (app.py), tarjeta en guias.html e imagen para compartir
+    python3 tools/crear_guias.py <slug> --actualizar   # guía ya publicada: rehace el texto y el tiempo de lectura de su tarjeta
 
 Cada guía es un archivo tools/guias_contenido/<slug>.py con un diccionario G (ver las que ya están como modelo).
 El esqueleto (cabeza, estilos, scripts) se copia de guia-licencia-de-conducir-desde-el-exterior.html, así que si ese
@@ -186,7 +187,12 @@ def render(slug: str, g: dict) -> str:
         filas.append(f'<div class="rg-row"><span class="rg-ico" aria-hidden="true">{ico}</span><div><dt>{esc(dt)}</dt><dd>{inline(dd)}</dd></div></div>')
     filas.append(f'<div class="rg-row rg-destacada"><span class="rg-ico" aria-hidden="true">{RG_EQUIPO}</span><div><dt>Con nosotros</dt><dd>{inline(g["con_nosotros"])}</dd></div></div>')
     wa = "https://api.whatsapp.com/send?phone=18492431206&text=" + quote(g["wa"], safe="")
-    resumen = (f'<article class="legal-card texto-legal">{estilo}<div class="resumen-guia"><div class="rg-head"><h2>En resumen</h2></div><dl>{"".join(filas)}</dl>'
+    foto = ""
+    if g.get("foto"):   # foto alusiva (SVG con fotografía) que llevan las guías del formato final
+        src, alt = g["foto"]
+        foto = (f'<img src="{_html.escape(src)}" alt="{_html.escape(alt)}" width="960" height="540" loading="lazy" decoding="async" '
+                f'class="w-full rounded-xl border border-slate-200">')
+    resumen = (f'<article class="legal-card texto-legal">{estilo}{foto}<div class="resumen-guia"><div class="rg-head"><h2>En resumen</h2></div><dl>{"".join(filas)}</dl>'
                f'<p class="rg-aviso">{RG_AVISO}<span>{esc(g["aviso_gestoria"])} con WhatsApp 24 horas en el +1 (849) 243-1206.</span></p></div>'
                f'<div class="cierre-wa"><div><h2>¿Pregunta, dudas o sugerencias?</h2><p>Escríbenos por WhatsApp. Atendemos las 24 horas.</p></div>'
                f'<a class="cierre-wa-btn" href="{wa}" target="_blank" rel="noopener">{WA_SVG}Escribir por WhatsApp</a></div></article>')
@@ -201,6 +207,17 @@ def minutos(texto_html: str) -> int:
     t = re.sub(r"<(style|script)[^>]*>.*?</(style|script)>", "", texto_html, flags=re.S)
     palabras = len(re.sub(r"<[^>]+>", " ", t).split())
     return max(3, round(palabras / 260))
+
+
+def actualizar_tarjeta(slug: str, html: str) -> None:
+    """Guía ya publicada con texto nuevo: la tarjeta de /guias conserva su título y su descripción; solo cambia el tiempo de lectura."""
+    gh = (BASE / "guias.html").read_text(encoding="utf-8")
+    m = re.search(r'<article class="cat-card gd-item"[^>]*>(?:(?!</article>).)*?href="/guias/%s".*?</article>' % re.escape(slug), gh, re.S)
+    if not m:
+        print("  (sin tarjeta en guias.html)")
+        return
+    nueva = re.sub(r"\d+ min de lectura", f"{minutos(html)} min de lectura", m.group(0), count=1)
+    (BASE / "guias.html").write_text(gh.replace(m.group(0), nueva, 1), encoding="utf-8")
 
 
 def registrar(slug: str, g: dict, html: str) -> None:
@@ -254,6 +271,7 @@ def registrar(slug: str, g: dict, html: str) -> None:
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     reg = "--registrar" in sys.argv
+    actualizar = "--actualizar" in sys.argv   # guía ya publicada: solo cambia el texto y el tiempo de lectura en su tarjeta
     slugs = args or sorted(p.stem for p in CONTENIDO.glob("*.py") if not p.stem.startswith("_"))
     for slug in slugs:
         g = cargar(slug)
@@ -264,7 +282,9 @@ def main() -> None:
         h = render(slug, g)
         (BASE / f"guia-{slug}.html").write_text(h, encoding="utf-8")
         print("✓", f"guia-{slug}.html", f"({minutos(h)} min)")
-        if reg:
+        if actualizar:
+            actualizar_tarjeta(slug, h)
+        elif reg:
             registrar(slug, g, h)
 
 
