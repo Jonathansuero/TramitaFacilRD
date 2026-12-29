@@ -3144,6 +3144,14 @@ GUIAS = {
                                                 "servicios": ["registro_empresa_onapi", "nombre_comercial_persona_fisica_onapi", "constitucion_empresas"]},
     "certificado-de-no-antecedentes-penales": {"fecha": "2026-12-29",
                                               "servicios": ["antecedentes_penales", "apostilla_documentos", "traduccion_documentos", "residencia_dominicana"]},
+    "verificar-choques-antes-de-comprar-vehiculo-importado": {"fecha": "2026-12-29",
+                                                             "servicios": ["carfax_vehicular", "certificacion_no_registro_vehicular", "traspaso_vehicular", "levantamiento_oposicion"]},
+    "como-leer-reporte-carfax-vehiculo-importado": {"fecha": "2026-12-29",
+                                                   "servicios": ["carfax_vehicular", "certificacion_no_registro_vehicular", "traspaso_vehicular", "multas_transito"]},
+    "titulo-salvage-y-rebuilt-que-significa": {"fecha": "2026-12-29",
+                                              "servicios": ["carfax_vehicular", "certificacion_no_registro_vehicular", "traspaso_vehicular", "levantamiento_oposicion"]},
+    "verificar-vin-odometro-e-historial-vehiculo-importado": {"fecha": "2026-12-29",
+                                                             "servicios": ["carfax_vehicular", "certificacion_no_registro_vehicular", "multas_transito", "traspaso_vehicular"]},
 }
 
 
@@ -4273,6 +4281,8 @@ def pagina(nombre: str, sid: str = ""):
         imagen = f"{sitio}/og/{nombre}.jpg"
     if nombre.startswith("guia-") and (BASE_DIR / "assets" / "img" / "guias" / f'{nombre[len("guia-"):]}.jpg').exists():
         imagen = f'{sitio}/assets/img/guias/{nombre[len("guia-"):]}.jpg'
+    elif nombre.startswith("guia-") and (BASE_DIR / "assets" / "img" / "guias" / f'{nombre[len("guia-"):]}.svg').exists():
+        imagen = f'{sitio}/assets/img/guias/{nombre[len("guia-"):]}.svg'
     # Al compartir el enlace (WhatsApp, Facebook) sí se ve la marca, aunque el título de Google no la lleve
     og_titulo = titulo if "TramitaFácil RD" in titulo else f"{titulo} | TramitaFácil RD"
     etiquetas = f"""
