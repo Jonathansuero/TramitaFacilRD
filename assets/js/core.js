@@ -881,6 +881,29 @@ ${ES_APP ? renderTabbar() : ''}`;
         // El encabezado vuelve a dibujarse parcialmente al cambiar el país o el idioma: se corrigen también esos enlaces nuevos.
         ['tf-header', 'tf-footer'].forEach(id => { const h = $(id); if (h) new MutationObserver(enlacesAlPrincipal).observe(h, { childList: true, subtree: true }); });
     }
+    // ---------------- guías: el precio en la moneda del cliente (la misma del resto del sitio, se recuerda)
+    // Las guías llevan escrito en el HTML el precio en pesos (para Google y para quien no tiene JavaScript);
+    // aquí se pasa a la moneda elegida y se muestran las otras dos al lado, igual que en la página de cada trámite.
+    if (PAGE.startsWith('guia-')) {
+        const pintarGuia = () => {
+            document.querySelectorAll('[data-dop][data-sel]').forEach(el => {
+                const dop = parseFloat(el.dataset.dop);
+                if (dop > 0 && state.rates[state.moneda]) el.textContent = money(dop, state.moneda);
+            });
+            document.querySelectorAll('[data-dop-otras]').forEach(el => {
+                const dop = parseFloat(el.dataset.dopOtras);
+                if (dop > 0 && state.rates[state.moneda]) el.innerHTML = otrasDivisas(dop);
+            });
+            document.querySelectorAll('.serv-mon').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === state.moneda)));
+        };
+        document.addEventListener('click', e => {
+            const b = e.target.closest && e.target.closest('.serv-mon');
+            if (b && b.dataset.cur) setMoneda(b.dataset.cur);
+        });
+        on('moneda', pintarGuia);
+        on('pais', pintarGuia);   // al cambiar de país (encabezado «Estoy en») también cambia la moneda
+        document.addEventListener('DOMContentLoaded', pintarGuia);
+    }
     applyI18n();
     renderHeaderDinamico();
     initHeaderEventos();

@@ -76,27 +76,15 @@ def test_og_guias_son_jpeg_1200x630_en_el_modulo():
             raise AssertionError(f"sin SOF: {slug}")
 
 
-def test_cada_guia_enlaza_tramites_y_guias_relacionadas(client):
+def test_las_guias_ya_no_llevan_los_chips_de_enlaces_del_final(client):
     import app as app_module
     for slug in app_module.GUIAS:
         html = client.get(f"/guias/{slug}").get_data(as_text=True)
-        assert "Trámites que lo resuelven" in html, slug
-        assert "Guías relacionadas" in html, slug
-        enlaces = set(re.findall(r'href="(/guias/[^"]+)"', html))
-        assert enlaces - {"/guias"}, slug  # al menos una guía hermana, no solo el índice
-        assert f"/guias/{slug}" not in enlaces, slug  # sin enlazarse a sí misma
-        assert re.search(r'href="/servicios/[^"]+"', html), slug
-
-
-def test_cada_guia_nueva_recibe_enlaces_de_otras_guias(client):
-    import app as app_module
-    recibidos = {slug: 0 for slug in GUIAS_NUEVAS}
-    for slug in app_module.GUIAS:
-        html = client.get(f"/guias/{slug}").get_data(as_text=True)
-        for destino in set(re.findall(r'href="/guias/([^"]+)"', html)):
-            if destino in recibidos and destino != slug:
-                recibidos[destino] += 1
-    assert all(n >= 2 for n in recibidos.values()), recibidos
+        # se quitaron los dos grupos de chips del final de «En resumen»; el aviso de gestoría se conserva
+        assert "Trámites que lo resuelven" not in html, slug
+        assert "Guías relacionadas" not in html, slug
+        assert 'class="rg-rel"' not in html, slug
+        assert "rg-aviso" in html, slug
 
 
 def test_las_fichas_de_tramite_enlazan_sus_guias(client):

@@ -1662,3 +1662,7 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
     #catViewport { min-height: 30rem; }
     #cotizadorApp { min-height: 34rem; }
 }
+
+/* Catálogo de guías: fecha de revisión en la esquina de la tarjeta (donde los servicios llevan las banderas) */
+.gd-rev { font-size: .62rem; font-weight: 600; color: #94A3B8; white-space: nowrap; }
+.v-cuadricula .gd-rev { display: none; }

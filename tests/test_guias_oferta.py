@@ -53,4 +53,30 @@ def test_los_tramites_por_whatsapp_no_publican_precio_en_la_oferta(client):
         if cat["servicios"][sid].get("por_whatsapp"):
             assert "RD$" not in re.sub(r"<style>.*?</style>", "", bloque, flags=re.S), slug
         else:
-            assert "Desde <strong>RD$" in bloque, slug
+            assert re.search(r'Desde <strong data-dop="[\d.]+" data-sel="1">RD\$', bloque), slug
+
+
+def test_cada_oferta_vende_la_solucion_con_su_propio_texto(client):
+    """El texto de cada guía es distinto y dice qué hacemos nosotros por el cliente (no es un recordatorio genérico)."""
+    titulos = [t for _s, t, _g in app.OFERTAS_GUIA.values()]
+    ganchos = [g for _s, _t, g in app.OFERTAS_GUIA.values()]
+    assert len(set(titulos)) == len(titulos) and len(set(ganchos)) == len(ganchos)
+    verbos = ("pedimos", "pagamos", "revisamos", "te ayudamos", "armamos", "redactamos", "conseguimos", "solicitamos",
+              "verificamos", "preparamos", "lo gestionamos", "dejamos", "depositamos", "hacemos", "te enviamos",
+              "damos seguimiento", "te orientamos", "te acompañamos", "coordinamos", "somos una gestoría", "resolvemos",
+              "hacemos la verificación", "lo pedimos", "la pedimos", "la solicitamos", "la retiramos", "te explicamos")
+    for slug, (_sid, _t, g) in app.OFERTAS_GUIA.items():
+        assert any(v in g.lower() for v in verbos), f"{slug}: el texto no dice qué hacemos por el cliente"
+
+
+def test_el_precio_de_la_oferta_se_puede_ver_en_otra_moneda(client):
+    """Como la ficha del trámite: precio en pesos escrito en el HTML, botones de moneda y las otras divisas al lado."""
+    cat = app.catalogo()
+    for slug, (sid, _t, _g) in app.OFERTAS_GUIA.items():
+        h = client.get(f"/guias/{slug}").get_data(as_text=True)
+        if cat["servicios"][sid].get("por_whatsapp"):
+            assert 'class="serv-mon"' not in h, slug
+            continue
+        for d in ("DOP", "USD", "EUR"):
+            assert f'data-cur="{d}"' in h, (slug, d)
+        assert "data-dop-otras=" in h, slug
