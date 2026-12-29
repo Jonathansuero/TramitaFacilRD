@@ -106,6 +106,7 @@ from og_tramites import OG_EXTRA, OG_SECTORES, OG_TRAMITES
 from og_compra_vuelos import OG_COMPRA_VUELOS
 from og_reserva_maletas import OG_RESERVA_MALETAS
 from og_guias import OG_GUIAS
+from og_oceanos_azules import OG_OCEANOS_AZULES
 import push
 import calculos
 import cotizacion_pdf
@@ -3177,6 +3178,14 @@ GUIAS = {
                                    "servicios": ["acta_divorcio", "apostilla_documentos", "traduccion_documentos", "acta_matrimonio"]},
     "levantar-oposicion-de-vehiculo-dgii": {"fecha": "2026-12-29",
                                            "servicios": ["levantamiento_oposicion", "traspaso_vehicular", "certificacion_no_registro_vehicular", "poderes_especiales"]},
+    "auditoria-inmobiliaria-antes-de-enviar-dinero": {"fecha": "2026-12-29",
+                                                     "servicios": ["auditoria_inmobiliaria_antes_de_enviar_dinero", "compra_segura_inmueble", "estado_juridico_inmueble", "poderes_especiales"]},
+    "vehiculo-seguro-rd": {"fecha": "2026-12-29",
+                          "servicios": ["vehiculo_seguro_rd", "carfax_vehicular", "traspaso_vehicular", "certificacion_no_registro_vehicular"]},
+    "sucesiones-transfronterizas-diagnostico": {"fecha": "2026-12-29",
+                                               "servicios": ["sucesiones_transfronterizas_diagnostico", "determinacion_herederos", "sucesion_impuesto", "acta_defuncion"]},
+    "empresa-diaspora-cumplimiento-mensual": {"fecha": "2026-12-29",
+                                             "servicios": ["empresa_diaspora_cumplimiento_mensual", "constitucion_empresas", "registro_empresa_onapi", "pagos_impuestos"]},
 }
 
 
@@ -3686,6 +3695,18 @@ OFERTAS_GUIA = {
     "verificar-vin-odometro-e-historial-vehiculo-importado": ("carfax_vehicular",
         "Verifica el VIN y el millaje antes de pagar",
         "El reporte por VIN muestra el historial de accidentes, millaje y robos. Pedimos el Carfax, te lo entregamos en PDF con las alertas de odómetro e historial señaladas, y te apoyamos con la certificación, las multas y el traspaso en la DGII."),
+    "auditoria-inmobiliaria-antes-de-enviar-dinero": ("auditoria_inmobiliaria_antes_de_enviar_dinero",
+        "Revisemos la propiedad antes de que envíes el dinero",
+        "El inicial es el paso difícil de deshacer. Revisamos título, vendedor, contrato y señales de riesgo, te entregamos un semáforo verde, amarillo o rojo y te explicamos los próximos pasos antes de pagar. Si el caso requiere opinión legal, coordinamos con un abogado aliado y te informamos su costo antes."),
+    "vehiculo-seguro-rd": ("vehiculo_seguro_rd",
+        "Verifica el carro antes de soltar el dinero",
+        "Las fotos no muestran choques, millas alteradas ni un VIN que no coincide. Verificamos el historial tipo Carfax cuando aplique, revisamos los documentos dominicanos y, si lo necesitas, coordinamos la inspección presencial. Te entregamos un informe en español: comprar, negociar o no comprar."),
+    "sucesiones-transfronterizas-diagnostico": ("sucesiones_transfronterizas_diagnostico",
+        "Ordena la herencia sin mudarte a resolverla",
+        "Hermanos en distintos países y papeles por todas partes: así se bloquea una herencia. Revisamos herederos, bienes y documentos, te damos una ruta por etapas y coordinamos con abogado aliado los actos legales, con seguimiento por WhatsApp en cada hito."),
+    "empresa-diaspora-cumplimiento-mensual": ("empresa_diaspora_cumplimiento_mensual",
+        "Crea tu empresa en RD y no la dejes abandonada",
+        "Constituir es solo el primer paso; lo que trae multas es olvidar las obligaciones. Definimos si te conviene empresa, coordinamos registros y RNC según alcance y te acompañamos cada mes con recordatorios, presentación acordada y resumen, con contador aliado cuando corresponda."),
 }
 _WA_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>')
 _CSS_OFERTA = (
@@ -4422,7 +4443,7 @@ def _datos_legales_pagina(html: str, cfg: dict) -> str:
 def _imagen_servicio(serv: dict | None, sitio: str) -> str:
     """Tarjeta del trámite para compartir: foto alusiva a su familia de trámite con su
     nombre (og_tramites.py); si no tiene, su foto y, en último caso, la imagen de marca."""
-    if serv and serv.get("slug") in {**OG_TRAMITES, **OG_COMPRA_VUELOS, **OG_RESERVA_MALETAS}:
+    if serv and serv.get("slug") in {**OG_TRAMITES, **OG_COMPRA_VUELOS, **OG_RESERVA_MALETAS, **OG_OCEANOS_AZULES}:
         return f'{sitio}/og/servicio-{serv["slug"]}.jpg'
     if serv and serv.get("slug") and (BASE_DIR / "assets" / "img" / "servicios" / f'{serv["slug"]}.jpg').exists():
         return f'{sitio}/assets/img/servicios/{serv["slug"]}.jpg'
@@ -4474,11 +4495,11 @@ def og_imagen(slug: str):
     """Sirve la tarjeta Open Graph 1200x630 de una página (JPEG guardado en og_imagenes.py)."""
     datos = OG_IMAGENES.get(slug)
     if not datos and slug.startswith("servicio-"):
-        datos = OG_TRAMITES.get(slug[len("servicio-"):]) or OG_COMPRA_VUELOS.get(slug[len("servicio-"):]) or OG_RESERVA_MALETAS.get(slug[len("servicio-"):])
+        datos = OG_TRAMITES.get(slug[len("servicio-"):]) or OG_COMPRA_VUELOS.get(slug[len("servicio-"):]) or OG_RESERVA_MALETAS.get(slug[len("servicio-"):]) or OG_OCEANOS_AZULES.get(slug[len("servicio-"):])
     if not datos and slug.startswith("sector-"):
         datos = OG_SECTORES.get(slug[len("sector-"):])
     if not datos and slug.startswith("guia-"):
-        datos = OG_GUIAS.get(slug[len("guia-"):])
+        datos = OG_GUIAS.get(slug[len("guia-"):]) or OG_OCEANOS_AZULES.get(slug[len("guia-"):])
     if not datos:
         datos = OG_EXTRA.get(slug)
     if not datos:
@@ -4562,7 +4583,7 @@ def pagina(nombre: str, sid: str = ""):
         imagen = _imagen_servicio(serv, sitio)
     if nombre in OG_EXTRA:
         imagen = f"{sitio}/og/{nombre}.jpg"
-    if nombre.startswith("guia-") and nombre[len("guia-"):] in OG_GUIAS:
+    if nombre.startswith("guia-") and nombre[len("guia-"):] in {**OG_GUIAS, **OG_OCEANOS_AZULES}:
         # tarjeta propia 1200x630 de la guía (og_guias.py): las nuevas no tienen .jpg en assets
         imagen = f'{sitio}/og/guia-{nombre[len("guia-"):]}.jpg'
     elif nombre.startswith("guia-") and (BASE_DIR / "assets" / "img" / "guias" / f'{nombre[len("guia-"):]}.jpg').exists():

@@ -208,5 +208,29 @@
   "titulo": "Levantar una oposición de vehículo en la DGII: requisitos y costo",
   "resumen": "Qué piden la DGII y la entidad financiera para quitar la oposición de tu matrícula después de saldar el préstamo.",
   "minutos": 5
+ },
+ "auditoria-inmobiliaria-antes-de-enviar-dinero": {
+  "tema": "propiedad",
+  "titulo": "Antes de enviar el dinero: auditoría inmobiliaria en RD",
+  "resumen": "Qué revisar del título, el vendedor y el contrato antes de pagar un inicial por una propiedad en RD viviendo fuera.",
+  "minutos": 4
+ },
+ "vehiculo-seguro-rd": {
+  "tema": "vehiculos",
+  "titulo": "Vehículo Seguro RD: Carfax + DGII + inspección antes de comprar",
+  "resumen": "Cómo cruzar VIN, historial Carfax, documentos DGII e inspección presencial antes de pagar por un carro en RD.",
+  "minutos": 4
+ },
+ "sucesiones-transfronterizas-diagnostico": {
+  "tema": "legal",
+  "titulo": "Herencia sin viajar: sucesiones transfronterizas con ruta de 90 días",
+  "resumen": "Cómo ordenar una herencia con bienes en RD cuando los herederos viven en distintos países, empezando por un diagnóstico.",
+  "minutos": 4
+ },
+ "empresa-diaspora-cumplimiento-mensual": {
+  "tema": "empresas",
+  "titulo": "Tu empresa en RD sin vivir en RD: constitución + cumplimiento mensual",
+  "resumen": "Cómo constituir una empresa en RD desde el exterior y no abandonarla después: obligaciones, comprobantes y seguimiento mensual.",
+  "minutos": 4
  }
 }
