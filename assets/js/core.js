@@ -333,6 +333,7 @@
     document.addEventListener('click', e => {
         const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
         const h = a.getAttribute('href') || '';
+        if (a.dataset && a.dataset.ofertaGuia) evento('clic_oferta_guia', { guia: a.dataset.ofertaGuia.slice(0, 80), servicio: (a.dataset.servicio || '').slice(0, 60) });   // la oferta del 10 % al final de cada guía
         if (/api\.whatsapp\.com|wa\.me/.test(h)) evento('clic_whatsapp', { destino: a.id || (a.closest('[id]') || {}).id || 'enlace' });
         else if (/#cotizar=|#datos$/.test(h)) { const m = h.match(/#cotizar=([^&]+)/); evento('clic_cotizar', { servicio: m ? decodeURIComponent(m[1]).slice(0, 60) : (new URLSearchParams(location.search).get('id') || '') }); }
     });
