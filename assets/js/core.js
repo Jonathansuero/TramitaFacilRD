@@ -333,6 +333,7 @@
     document.addEventListener('click', e => {
         const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
         const h = a.getAttribute('href') || '';
+        if (a.dataset && a.dataset.plan) evento('clic_plan', { plan: a.dataset.plan.slice(0, 60), destino: (a.dataset.destino || '').slice(0, 20) });   // /planes y /para-tu-familia
         if (a.dataset && a.dataset.ofertaGuia) evento('clic_oferta_guia', { guia: a.dataset.ofertaGuia.slice(0, 80), servicio: (a.dataset.servicio || '').slice(0, 60) });   // la oferta del 10 % al final de cada guía
         if (/api\.whatsapp\.com|wa\.me/.test(h)) evento('clic_whatsapp', { destino: a.id || (a.closest('[id]') || {}).id || 'enlace' });
         else if (/#cotizar=|#datos$/.test(h)) { const m = h.match(/#cotizar=([^&]+)/); evento('clic_cotizar', { servicio: m ? decodeURIComponent(m[1]).slice(0, 60) : (new URLSearchParams(location.search).get('id') || '') }); }
@@ -499,12 +500,15 @@
         <li><a href="/calculadora" data-i18n="nav.calculadoras"></a></li>
         <li><a href="/diaspora" data-i18n="nav.diaspora"></a></li>
         <li><a href="/guias" data-i18n="nav.guias"></a></li>
+        <li><a href="/planes" data-i18n="nav.planes"></a></li>
+        <li><a href="/para-tu-familia" data-i18n="foot.familia"></a></li>
         <li><a href="${ABOGADOS_URL}" data-i18n="nav.abogados"></a></li>
         <li><a href="/rastreo" data-i18n="m.rastreo"></a></li>
         <li><a href="/preguntas" data-i18n="m.faq"></a></li>
         <li><a href="${homeLink('app')}" data-i18n="tuto.pie"></a></li>
         <li><a href="/nosotros" data-i18n="foot.nosotros"></a></li>
         <li><a href="/datos-legales" data-i18n="foot.datoslegales"></a></li>
+        <li><a href="/aliados" data-i18n="foot.aliados"></a></li>
         <li><a href="${servUrl('apostilla_documentos')}" data-i18n="foot.ejemplo"></a></li></ul></div>
       <div><h4 class="foot-h" data-i18n="foot.navega"></h4><ul class="foot-ul">
         <li><a href="/servicios" data-i18n="m.servicios"></a></li>
@@ -884,7 +888,7 @@ ${ES_APP ? renderTabbar() : ''}`;
     // ---------------- guías: el precio en la moneda del cliente (la misma del resto del sitio, se recuerda)
     // Las guías llevan escrito en el HTML el precio en pesos (para Google y para quien no tiene JavaScript);
     // aquí se pasa a la moneda elegida y se muestran las otras dos al lado, igual que en la página de cada trámite.
-    if (PAGE.startsWith('guia-')) {
+    if (PAGE.startsWith('guia-') || ['planes', 'para-tu-familia'].includes(PAGE)) {   // guías, planes y «para tu familia»
         const pintarGuia = () => {
             document.querySelectorAll('[data-dop][data-sel]').forEach(el => {
                 const dop = parseFloat(el.dataset.dop);
