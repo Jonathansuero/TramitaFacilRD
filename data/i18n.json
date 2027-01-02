@@ -4681,55 +4681,35 @@
       "Free extras with these processes",
       "Bonus offerts avec ces démarches"
     ],
-    "bl.aria": [
-      "Secciones del trámite",
-      "Sections of the procedure",
-      "Sections de la démarche"
+    "serv.faq.t": [
+      "Preguntas frecuentes sobre {n}",
+      "Frequently asked questions about {n}",
+      "Questions fréquentes sur {n}"
     ],
-    "bl.como.t": [
-      "Cómo lo hacemos",
-      "How we do it",
-      "Comment nous procédons"
+    "faq.fun.q": [
+      "¿Cómo funciona de principio a fin?",
+      "How does it work, from start to finish?",
+      "Comment ça marche, du début à la fin ?"
     ],
-    "bl.como.s": [
-      "{n} pasos, estés donde estés",
-      "{n} steps, wherever you are",
-      "{n} étapes, où que vous soyez"
+    "faq.fun.a": [
+      "Son 4 pasos, de la revisión a la entrega:",
+      "There are 4 steps, from review to delivery:",
+      "Il y a 4 étapes, de l'examen à la remise :"
     ],
-    "bl.rec.t": [
-      "Qué recibes",
-      "What you get",
-      "Ce que vous recevez"
+    "faq.pag.q": [
+      "¿Cuánto cuesta y cómo se paga?",
+      "How much does it cost and how do I pay?",
+      "Combien ça coûte et comment payer ?"
     ],
-    "bl.rec.s": [
-      "Lo que te entregamos",
-      "What we deliver to you",
-      "Ce que nous vous remettons"
+    "faq.pag.a": [
+      "El precio total es {total}, todo incluido: cotizas gratis y ves el total antes de decidir. Pagas {hoy} hoy para empezar y {fin} al entregar, no antes. Cada paso queda en tu rastreo y te llega por WhatsApp.",
+      "The total price is {total}, everything included: you get a free quote and see the total before you decide. You pay {hoy} today to start and {fin} on delivery, not before. Every step is tracked and sent to you by WhatsApp.",
+      "Le prix total est de {total}, tout compris : vous obtenez un devis gratuit et voyez le total avant de décider. Vous payez {hoy} aujourd'hui pour commencer et {fin} à la livraison, pas avant. Chaque étape est suivie et vous est envoyée par WhatsApp."
     ],
-    "bl.fun.t": [
-      "¿Cómo funciona?",
-      "How it works",
-      "Comment ça marche ?"
-    ],
-    "bl.fun.s": [
-      "{n} pasos, de la revisión a la entrega",
-      "{n} steps, from review to delivery",
-      "{n} étapes, de l'analyse à la remise"
-    ],
-    "bl.pag.t": [
-      "Cómo pagas",
-      "How you pay",
-      "Comment vous payez"
-    ],
-    "bl.pag.s": [
-      "{hoy} hoy y {fin} al entregar",
-      "{hoy} today and {fin} on delivery",
-      "{hoy} aujourd'hui et {fin} à la remise"
-    ],
-    "bl.ins.t": [
-      "Dónde lo gestionamos",
-      "Where we handle it",
-      "Où nous le gérons"
+    "faq.ins.q": [
+      "¿Dónde lo gestionamos?",
+      "Where do we handle it?",
+      "Où le gérons-nous ?"
     ]
   },
   "contenido": {

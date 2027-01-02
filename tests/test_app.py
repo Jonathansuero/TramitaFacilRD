@@ -1003,19 +1003,63 @@ def _app_catalogo_servicios():
     return _app.catalogo()["servicios"]
 
 
-def test_detalle_del_tramite_se_agrupa_en_pestanas(client):
-    """Las cinco partes del trámite viven en un solo bloque con pestañas; el texto sigue en el HTML para Google."""
-    r = client.get("/servicios/pasaporte-electronico-dominicano").get_data(as_text=True)
+def _preguntas_de_la_ficha(client, ruta):
+    """Las preguntas escritas en la ficha (html) y las de los datos para Google (FAQPage), en el mismo orden."""
+    import json as _json, html as _h, re as _re
+    r = client.get(ruta).get_data(as_text=True)
+    visibles = [_h.unescape(x) for x in _re.findall(r'<details class="serv-faq"[^>]*><summary>(.*?)</summary>', r)]
+    bloques = [_json.loads(x) for x in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', r, _re.S)]
+    ld = [q["name"] for b in bloques for n in b.get("@graph", []) if n["@type"] == "FAQPage" for q in n["mainEntity"]]
+    return r, visibles, ld
+
+
+def test_preguntas_frecuentes_juntan_la_ficha_del_tramite_y_las_del_catalogo(client):
+    """«¿Qué es…?» y las pestañas pasaron a ser preguntas frecuentes: van en el HTML y en los datos para Google."""
+    import app as _app
+    cat = _app.catalogo()
+    r, visibles, ld = _preguntas_de_la_ficha(client, "/servicios/pasaporte-electronico-dominicano")
+    assert 'id="sBloques"' not in r and 'data-bl=' not in r and 'id="sIntro"' not in r     # ya no hay tarjeta aparte ni pestañas
+    base = ["¿Qué es y cuándo te lo piden?", "¿Cómo lo hacemos, estés donde estés?", "¿Cómo funciona de principio a fin?",
+            "¿Qué recibes al terminar?", "¿Cuánto cuesta y cómo se paga?", "¿Dónde lo gestionamos?"]
+    serv = cat["servicios"]["pasaporte_electronico"]
+    assert visibles == base + [f["q"] for f in serv["faq"]]       # primero las de la ficha, luego las del catálogo
+    assert ld == visibles                                           # Google ve las mismas preguntas que el cliente
+    assert '<details class="serv-faq" open><summary>¿Qué es y cuándo te lo piden?' in r   # la primera sale abierta
     cuerpo = r.split("<body", 1)[1]
-    assert 'id="sBloques"' in cuerpo and 'id="sBlqTabs"' in cuerpo
-    for k in ("como", "rec", "fun", "pag", "ins"):
-        assert cuerpo.count(f'data-bl="{k}"') == 1                      # cada parte una sola vez
-    assert "Cómo lo hacemos" in cuerpo and "Qué recibes" in cuerpo      # Google lee el texto sin JavaScript
-    # los títulos de las pestañas existen en los tres idiomas
+    assert serv["intro"][:80] in cuerpo and serv["entrega"] in cuerpo and all(x[:40] in cuerpo for x in serv["como"])
+    assert "Dirección General de Pasaportes (DGP)" in cuerpo
+    p = _app.calculos.pago_dividido(serv, cat["config"])
+    assert f"El precio total es RD$ {p['total']:,.0f}" in cuerpo and f"Pagas RD$ {p['hoy']:,.0f} hoy" in cuerpo and f"RD$ {p['resto']:,.0f} cuando tengas tu pasaporte en la mano" in cuerpo
+    assert "1. Revisión de tu caso" in cuerpo and "3. Gestión en la institución: Depositamos y damos seguimiento ante: DGP." in cuerpo
+    # 100 % digital: sin «cómo funciona» ni institución, y el pago no inventa una tasa del Estado
+    r, visibles, ld = _preguntas_de_la_ficha(client, "/servicios/asesoria-visa-americana")
+    assert "¿Cómo funciona de principio a fin?" not in visibles and "¿Dónde lo gestionamos?" not in visibles
+    assert "¿Cuánto cuesta y cómo se paga?" in visibles and ld == visibles
+    assert "tasa oficial" not in r.split("¿Cuánto cuesta y cómo se paga?", 1)[1].split("</details>", 1)[0]
+    # «a determinar por WhatsApp»: sin «cómo funciona» ni pago (mantiene su línea de cotización), pero sí la institución
+    r, visibles, ld = _preguntas_de_la_ficha(client, "/servicios/compra-segura-de-inmueble")
+    assert not {"¿Cómo funciona de principio a fin?", "¿Cuánto cuesta y cómo se paga?", "¿Cómo se paga?"} & set(visibles)
+    assert "¿Dónde lo gestionamos?" in visibles and ld == visibles
+    assert "Jurisdicción Inmobiliaria" in r.split("¿Dónde lo gestionamos?", 1)[1].split("</details>", 1)[0]
+    # si el trámite ya pregunta «¿Cuánto cuesta…?», no se repite el total: solo se explica cómo se paga
+    r, visibles, ld = _preguntas_de_la_ficha(client, "/servicios/compra-de-vuelos-para-otras-personas")
+    assert "¿Cuánto cuesta en total?" in visibles and "¿Cómo se paga?" in visibles and "¿Cuánto cuesta y cómo se paga?" not in visibles
+    assert "El precio total es" not in r.split("¿Cómo se paga?", 1)[1].split("</details>", 1)[0]
+    # todos los trámites: preguntas sin repetir, la de «qué es» primero y las mismas en la API (cambio de trámite sin recargar)
+    for sid, s in cat["servicios"].items():
+        preguntas = _app._faq_servicio(s, sid, cat)
+        qs = [f["q"] for f in preguntas]
+        assert qs[0] == "¿Qué es y cuándo te lo piden?" and len(qs) == len(set(qs)) and len(qs) >= 4 + 2, sid
+        assert all(f["a"].strip() for f in preguntas), sid
+    assert client.get("/api/servicio/pasaporte_electronico").json["faq"] == _app._faq_servicio(serv, "pasaporte_electronico", cat)
+    # las preguntas generales de inglés y francés existen en los tres idiomas
     ui = json.loads((Path(__file__).resolve().parent.parent / "data" / "i18n.json").read_text(encoding="utf-8"))["ui"]
-    for k in ("bl.aria", "bl.como.t", "bl.como.s", "bl.rec.t", "bl.rec.s", "bl.fun.t", "bl.fun.s",
-              "bl.pag.t", "bl.pag.s", "bl.ins.t"):
+    for k in ("serv.faq.t", "faq.fun.q", "faq.fun.a", "faq.pag.q", "faq.pag.a", "faq.ins.q"):
         assert len(ui[k]) == 3 and all(ui[k]), k
+    # al abrir una pregunta se cierran las demás (acordeón)
+    js = (Path(__file__).resolve().parents[1] / "assets" / "js" / "servicio.js").read_text(encoding="utf-8")
+    assert "addEventListener('toggle'" in js and "#sFaq details.serv-faq" in js and "#sFaqGen details.serv-faq" in js
+    assert "{total}" in ui["faq.pag.a"][1] and "{hoy}" in ui["faq.pag.a"][2] and "{fin}" in ui["faq.pag.a"][0]
 
 
 def test_servicio_trae_su_contenido_escrito_en_el_html(client):
@@ -1023,7 +1067,7 @@ def test_servicio_trae_su_contenido_escrito_en_el_html(client):
     r = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
     cuerpo = r.split("<body", 1)[1]
     assert "Apostilla de Documentos (MIREX Cancillería)" in cuerpo          # el h1, no solo el <title>
-    assert "Cómo lo hacemos" in cuerpo and "Qué recibes" in cuerpo
+    assert "¿Cómo lo hacemos, estés donde estés?" in cuerpo and "¿Qué recibes al terminar?" in cuerpo
     assert "¿La apostilla sirve en cualquier país?" in cuerpo               # una pregunta con su respuesta
     assert "Convenio de La Haya" in cuerpo
     assert "Preguntas frecuentes sobre Apostilla de Documentos</h2>" in cuerpo   # sin la sigla entre paréntesis
@@ -1058,11 +1102,12 @@ def test_servicio_trae_su_contenido_escrito_en_el_html(client):
     assert len(set(respuestas)) == len(respuestas) and all(len(r) >= 40 for r in respuestas)
     # al cambiar de trámite sin recargar, la página pide el contenido del nuevo
     d = client.get("/api/servicio/poderes_especiales").json
-    assert d["titulo"].startswith("Poderes") and len(d["como"]) == 3 and len(d["faq"]) == 4
+    assert d["titulo"].startswith("Poderes") and d["faq"][0]["q"] == "¿Qué es y cuándo te lo piden?" and len(d["faq"]) >= 4 + 2
+    assert "intro" not in d and "como" not in d and "entrega" not in d
     assert client.get("/api/servicio/no_existe").status_code == 404
     # ese contenido no viaja en data.js: engordaría cada carga del sitio
     datos = (Path(__file__).resolve().parents[1] / "assets" / "js" / "data.js").read_text(encoding="utf-8")
-    assert "¿Qué es y cuándo te lo piden?" not in datos and d["intro"][:60] not in datos
+    assert "¿Qué es y cuándo te lo piden?" not in datos and d["faq"][0]["a"][:60] not in datos
 
 
 def test_direcciones_con_palabras_y_enlaces_internos(client):
@@ -1965,13 +2010,14 @@ def test_ficha_con_resumen_escrito_en_el_html(client):
 
 
 def test_orden_de_la_ficha_resumen_listo_para_empezar_y_preguntas(client):
-    """Resumen → «¿Listo para empezar?» → preguntas frecuentes → qué es → pestañas; sin «¿Vives fuera de RD?»."""
+    """Resumen → «¿Listo para empezar?» → preguntas frecuentes (con lo que era «¿Qué es…?» y las pestañas) → aviso y confianza."""
     html = client.get("/servicios/pasaporte-electronico-dominicano").get_data(as_text=True)
-    orden = [html.index(x) for x in ('id="sExtra"', 'class="serv-cta"', 'id="sFaq"', 'id="sIntro"', 'id="sBloques"')]
+    orden = [html.index(x) for x in ('id="sExtra"', 'class="serv-cta"', 'id="sFaq"', 'id="sCnf"', 'id="catGrid"', 'id="sGuias"')]
     assert orden == sorted(orden)
     assert "sExterior" not in html and "¿Vives fuera de RD?" not in html
     cuerpo = html.split("<body", 1)[1]
-    assert cuerpo.index("Preguntas frecuentes sobre") < cuerpo.index("¿Qué es y cuándo te lo piden?") < cuerpo.index("Cómo lo hacemos")
+    assert cuerpo.index("Preguntas frecuentes sobre") < cuerpo.index("¿Qué es y cuándo te lo piden?") < cuerpo.index("¿Cómo lo hacemos, estés donde estés?")
+    assert cuerpo.count("¿Qué es y cuándo te lo piden?") == 1 and html.count("¿Qué es y cuándo te lo piden?") == 2   # en la lista y en los datos para Google; ya no hay tarjeta aparte
 
 
 def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
