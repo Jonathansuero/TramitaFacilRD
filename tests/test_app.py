@@ -1841,7 +1841,7 @@ def test_llms_txt_cuenta_quienes_somos_y_sus_limites(client):
         assert seccion in t, seccion
     assert "not a law firm" in t and "No somos un despacho de abogados" in t     # lo que no somos, dicho claro
     assert "No garantizamos visas" in t and "único número oficial" in t
-    assert "lunes a viernes de 8:00 a 18:00" in t and "sábado de 9:00 a 13:00" in t   # el horario sale de la configuración
+    assert "WhatsApp las 24 horas, todos los días" in t   # atencion 24/7, igual que Google y Quienes somos
     # cada guía con su título real y su fecha de revisión
     for slug, g in app_module.GUIAS.items():
         titulo = client.get(f"/guias/{slug}").get_data(as_text=True)

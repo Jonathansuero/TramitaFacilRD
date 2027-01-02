@@ -15,14 +15,7 @@
     },
     "tasas_fecha": "octubre 2026",
     "horario": {
-      "lun_vie": [
-        8,
-        18
-      ],
-      "sabado": [
-        9,
-        13
-      ]
+      "siempre": true
     },
     "sitio": "https://tramitafacilrd.com",
     "idiomas": [

@@ -3499,6 +3499,10 @@ def _org_completa(cfg: dict, sitio: str) -> dict:
     """Ficha completa de la empresa (portada y Quiénes somos): qué hace, dónde opera, cómo contactarla y en qué idiomas."""
     h = cfg.get("horario", {})
     horas = []
+    if h.get("siempre"):
+        horas.append({"@type": "OpeningHoursSpecification",
+                      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                      "opens": "00:00", "closes": "23:59"})
     if h.get("lun_vie"):
         horas.append({"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                       "opens": f"{h['lun_vie'][0]:02d}:00", "closes": f"{h['lun_vie'][1]:02d}:00"})
@@ -5100,7 +5104,9 @@ def llms_txt():
         *([f"- RNC (DGII): {cfg['rnc']}; nombre comercial «{cfg.get('nombre_comercial', 'Tramita Fácil RD')}». "
            f"Datos legales y cómo verificarlos en la DGII y la ONAPI: {sitio}/datos-legales"] if cfg.get("rnc") else []),
     ]
-    if h.get("lun_vie") and h.get("sabado"):
+    if h.get("siempre"):
+        L.append("- Horario de atención: WhatsApp las 24 horas, todos los días")
+    elif h.get("lun_vie") and h.get("sabado"):
         L.append(f"- Horario de atención (hora de República Dominicana): lunes a viernes de {h['lun_vie'][0]}:00 a {h['lun_vie'][1]}:00; "
                  f"sábado de {h['sabado'][0]}:00 a {h['sabado'][1]}:00")
     L += [
