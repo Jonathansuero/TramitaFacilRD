@@ -4680,6 +4680,56 @@
       "Extras gratis con estos trámites",
       "Free extras with these processes",
       "Bonus offerts avec ces démarches"
+    ],
+    "bl.aria": [
+      "Secciones del trámite",
+      "Sections of the procedure",
+      "Sections de la démarche"
+    ],
+    "bl.como.t": [
+      "Cómo lo hacemos",
+      "How we do it",
+      "Comment nous procédons"
+    ],
+    "bl.como.s": [
+      "{n} pasos, estés donde estés",
+      "{n} steps, wherever you are",
+      "{n} étapes, où que vous soyez"
+    ],
+    "bl.rec.t": [
+      "Qué recibes",
+      "What you get",
+      "Ce que vous recevez"
+    ],
+    "bl.rec.s": [
+      "Lo que te entregamos",
+      "What we deliver to you",
+      "Ce que nous vous remettons"
+    ],
+    "bl.fun.t": [
+      "¿Cómo funciona?",
+      "How it works",
+      "Comment ça marche ?"
+    ],
+    "bl.fun.s": [
+      "{n} pasos, de la revisión a la entrega",
+      "{n} steps, from review to delivery",
+      "{n} étapes, de l'analyse à la remise"
+    ],
+    "bl.pag.t": [
+      "Cómo pagas",
+      "How you pay",
+      "Comment vous payez"
+    ],
+    "bl.pag.s": [
+      "{hoy} hoy y {fin} al entregar",
+      "{hoy} today and {fin} on delivery",
+      "{hoy} aujourd'hui et {fin} à la remise"
+    ],
+    "bl.ins.t": [
+      "Dónde lo gestionamos",
+      "Where we handle it",
+      "Où nous le gérons"
     ]
   },
   "contenido": {
