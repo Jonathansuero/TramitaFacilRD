@@ -164,17 +164,17 @@
         if (d.entrega) bloques += caja('Qué recibes', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.entrega).replace(/^Recibes\b/, '<b class="rb">Recibes</b>')}</p>`, 'rec');
         const faq = (d.faq || []).length ? caja(`Preguntas frecuentes sobre ${corto}`,
             `<div class="mt-4">${d.faq.map(f => `<details class="serv-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`) : '';
-        const faqYRel = faq + (d.relacionados || '');   // las preguntas y, debajo, los trámites relacionados (los arma el servidor)
-        return { arriba: html ? `<div class="space-y-6">${html}</div>` : '', bloques, faq: faqYRel ? `<div class="space-y-6">${faqYRel}</div>` : '' };
+        return { arriba: html ? `<div class="space-y-6">${html}</div>` : '', bloques, faq: faq ? `<div class="space-y-6">${faq}</div>` : '', guias: d.guias || '' };   // las guías las arma el servidor
     }
 
     async function pintarExtra() {
-        const caja = $('sExtra'), faq = $('sFaq'), blq = $('sBlqExtra'); if (!caja) return;
+        const caja = $('sExtra'), faq = $('sFaq'), blq = $('sBlqExtra'), gui = $('sGuias'); if (!caja) return;
         caja.hidden = faq.hidden = blq.hidden = state.lang !== 'es';   // está escrito en español
+        if (gui) gui.hidden = state.lang !== 'es' || !gui.innerHTML.trim();
         if (id === extraPuesto) return;             // ya está en pantalla (lo puso el servidor o una pasada anterior)
-        const poner = d => { const h = extraHtml(d); caja.innerHTML = h.arriba; blq.innerHTML = h.bloques; faq.innerHTML = h.faq; pintarDivisas(); pintarBloques(); };
+        const poner = d => { const h = extraHtml(d); caja.innerHTML = h.arriba; blq.innerHTML = h.bloques; faq.innerHTML = h.faq; if (gui) { gui.innerHTML = h.guias; gui.hidden = state.lang !== 'es' || !h.guias; } pintarDivisas(); pintarBloques(); };
         if (extraCache[id]) { poner(extraCache[id]); extraPuesto = id; return; }
-        caja.innerHTML = ''; faq.innerHTML = ''; blq.innerHTML = '';    // que no se quede el del trámite anterior
+        caja.innerHTML = ''; faq.innerHTML = ''; blq.innerHTML = ''; if (gui) { gui.innerHTML = ''; gui.hidden = true; }    // que no se quede el del trámite anterior
         if (!state.api) return;
         const pedido = id;
         try {

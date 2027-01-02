@@ -1606,7 +1606,8 @@ def test_cada_tramite_recibe_enlaces_escritos_en_el_html(client):
     entrantes = collections.Counter()
     for sid, serv in visibles.items():
         html = client.get(f"/servicios/{serv['slug']}").get_data(as_text=True)
-        bloque = html.split('id="sRel"')[1].split("</ul>")[0]
+        assert 'id="sRel"' not in html and "Trámites relacionados" not in html      # ya no hay tarjeta aparte
+        bloque = html.split('id="catGrid">')[1].split("</ul>")[0]                 # los enlaces viven dentro de «Otros servicios"
         enlaces = _re.findall(r'href="(/servicios/[^"]+)"', bloque)
         assert 3 <= len(set(enlaces)) <= 6 and f"/servicios/{serv['slug']}" not in enlaces, sid
         entrantes.update(set(enlaces))
@@ -1616,9 +1617,18 @@ def test_cada_tramite_recibe_enlaces_escritos_en_el_html(client):
     sin = next(v for v in visibles.values() if not calculos.con_abogado(v))
     assert 'href="/abogados">Mira cómo trabajamos' in client.get(f"/servicios/{con['slug']}").get_data(as_text=True)
     assert 'href="/abogados">Mira cómo trabajamos' not in client.get(f"/servicios/{sin['slug']}").get_data(as_text=True)
-    # la API (el cambio de trámite sin recargar) manda el mismo bloque
-    sid = next(iter(visibles))
-    assert client.get(f"/api/servicio/{sid}").get_json()["relacionados"] in client.get(f"/servicios/{visibles[sid]['slug']}").get_data(as_text=True)
+    # las guías van en su propia tarjeta, debajo de «Otros servicios»; la API (cambio de trámite sin recargar) manda el mismo bloque
+    import app as _app
+    sid = next(k for k in visibles if _app._guias_del_servicio(k))
+    pagina = client.get(f"/servicios/{visibles[sid]['slug']}").get_data(as_text=True)
+    guias = client.get(f"/api/servicio/{sid}").get_json()["guias"]
+    assert "Guías que lo explican" in guias and guias in pagina and "()" not in guias     # sin paréntesis vacíos al quitar precios
+    assert pagina.index('id="catGrid"') < pagina.index("Guías que lo explican")          # después de «Otros servicios»
+    assert 'id="sGuias" class="mt-6" hidden' not in pagina
+    assert all("()" not in _app._descripcion_guia(g) for g in _app.GUIAS)                    # ninguna guía deja paréntesis vacíos
+    # sin guías ni abogado, la tarjeta queda oculta
+    sin_guias = next(k for k, v in visibles.items() if not _app._guias_del_servicio(k) and not calculos.con_abogado(v))
+    assert 'id="sGuias" class="mt-6" hidden>' in client.get(f"/servicios/{visibles[sin_guias]['slug']}").get_data(as_text=True)
 
 
 def test_un_tramite_oculto_no_se_enlaza_como_relacionado():
