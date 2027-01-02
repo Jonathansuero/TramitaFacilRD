@@ -146,6 +146,7 @@
         </form>
       </section>`;
     document.body.appendChild(raiz);
+    const lite = document.getElementById('tfChatLite'); if (lite) lite.remove();   // el botón liviano del celular cede su lugar al del chat
     const $ = id => document.getElementById(id);
     const msgs = $('tfcMsgs'), entrada = $('tfcIn'), panel = $('tfChatPanel'), boton = $('tfChatBtn');
 

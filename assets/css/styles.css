@@ -1206,6 +1206,7 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 #tfChat { position: fixed; right: 0; bottom: 0; z-index: 60; font-family: Inter, system-ui, sans-serif; }
 .tfc-btn { position: fixed; right: 5.4rem; bottom: 1.3rem; display: inline-flex; align-items: center; gap: .6rem; background: #002D62; color: #fff; border: 0; border-radius: 999px; padding: .5rem 1.1rem .5rem .5rem; box-shadow: 0 10px 30px rgba(0,45,98,.35); cursor: pointer; font-weight: 700; font-size: .85rem; transition: transform .15s; }
 .tfc-btn:hover { transform: translateY(-2px); }
+#tfChatLite { z-index: 60; }   /* botón liviano del celular (fuera de #tfChat): misma capa que el chat */
 .tfc-btn:focus-visible, .tfc-chip:focus-visible, .tfc-ic:focus-visible, .tfc-send:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 .tfc-av { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #CE1126; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .85rem; letter-spacing: .02em; flex: none; }
 .tfc-av-g { width: 2.6rem; height: 2.6rem; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
@@ -1258,7 +1259,7 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 html.is-app .tfc-btn { bottom: 5.4rem; right: 1.1rem; }
 @media (min-width: 1024px) { html.is-app .tfc-btn { bottom: 1.3rem; right: 5.4rem; } }
 @media (max-width: 639px) {
-  .tfc-btn { padding: .4rem; right: .9rem; bottom: .9rem; }
+  .tfc-btn { padding: .4rem; right: 1.35rem; bottom: 5.6rem; }   /* encima del botón de WhatsApp, sin taparlo */
   .tfc-btn-txt { display: none; }
   html.is-app .tfc-btn { bottom: 5.4rem; }
   .tfc-panel { inset: 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; left: 0; right: 0; bottom: 0; }
@@ -1270,7 +1271,6 @@ html.is-app .tfc-btn { bottom: 5.4rem; right: 1.1rem; }
 .tfc-card li::marker { color: #CE1126; }
 body:has(#tfChat.is-open) .lang-hint { display: none; }
 #tfChat ~ .lang-hint, .lang-hint { bottom: 5rem; }
-@media (max-width: 767px) { #tfChat { display: none !important; } }
 
 /* Página de información del trámite: cierre con el botón Cotizar */
 .serv-cta { background: linear-gradient(150deg, #002D62 0%, #0b2347 60%, #0f172a 100%); color: #fff; border-radius: 1.75rem; padding: 2.5rem 1.5rem; text-align: center; box-shadow: 0 24px 50px -28px rgba(0,45,98,.6); }

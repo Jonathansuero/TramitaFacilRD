@@ -849,7 +849,7 @@ ${ES_APP ? renderTabbar() : ''}`;
         let chatPedido = false;
         const cargarChat = () => {
             if (chatPedido) return; chatPedido = true;
-            const s = document.createElement('script'); s.src = '/assets/js/chat.js?v=30650a65'; s.defer = true; document.head.appendChild(s);
+            const s = document.createElement('script'); s.src = '/assets/js/chat.js?v=1f5b5bd7'; s.defer = true; document.head.appendChild(s);
         };
         const abrirAsistente = () => {
             cargarChat();
@@ -868,10 +868,19 @@ ${ES_APP ? renderTabbar() : ''}`;
             abrirAsistente();
         });
         if (location.hash === '#chat' || location.hash === '#asistente') abrirAsistente();
-        else if (!matchMedia('(max-width: 767px)').matches) {
+        else {
             let hayChat = false; try { hayChat = !!sessionStorage.getItem('tf_chat_v1'); } catch (e) { /* sin almacenamiento */ }
-            if (hayChat) cargarChat();
-            else window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(cargarChat, { timeout: 2500 }) : setTimeout(cargarChat, 1200)));
+            if (hayChat) cargarChat();   // conversación en curso: vuelve enseguida al cambiar de página
+            else if (!matchMedia('(max-width: 767px)').matches) window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(cargarChat, { timeout: 2500 }) : setTimeout(cargarChat, 1200)));
+            else {   // celular: botón redondo liviano, sin descargar el chat; al tocarlo se baja chat.js (que quita este botón y pone el suyo)
+                const lite = document.createElement('button');
+                lite.type = 'button'; lite.id = 'tfChatLite'; lite.className = 'tfc-btn';
+                lite.setAttribute('data-i18n-aria', 'm.asistente'); lite.setAttribute('aria-label', t('m.asistente'));
+                lite.innerHTML = `<span class="tfc-av" aria-hidden="true">TF</span><span class="tfc-btn-txt" data-i18n="m.asistente">${esc(t('m.asistente'))}</span>`;
+                lite.addEventListener('click', abrirAsistente);
+                const poner = () => document.body.appendChild(lite);
+                if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
+            }
         }
     }
 
