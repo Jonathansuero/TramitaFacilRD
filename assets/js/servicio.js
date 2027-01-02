@@ -58,7 +58,7 @@
         if (!dig && s.inst.length) preg.push([t('faq.ins.q'), [t('serv.ante.t') + ': ' + s.inst.map(i => `${tc('instituciones', i).nombre} (${D.instituciones[i].sigla})`).join('; ')]]);
         const corto = String(tc('servicios', id).title || '').replace(/\s*\([^)]*\)/g, '').trim();
         box.hidden = !preg.length;
-        box.innerHTML = preg.length ? `<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8"><h2 class="text-lg font-extrabold text-slate-900">${esc(t('serv.faq.t', { n: corto }))}</h2><div class="mt-4">${preg.map(([q, a], n) => `<details class="serv-faq"${n === 0 ? ' open' : ''}><summary>${esc(q)}</summary>${a.map(x => `<p>${esc(x)}</p>`).join('')}</details>`).join('')}</div></div>` : '';
+        box.innerHTML = preg.length ? `<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8"><h2 class="text-lg font-extrabold text-slate-900">${esc(t('serv.faq.t', { n: corto }))}</h2><div class="mt-4">${preg.map(([q, a]) => `<details class="serv-faq"><summary>${esc(q)}</summary>${a.map(x => `<p>${esc(x)}</p>`).join('')}</details>`).join('')}</div></div>` : '';
     }
 
     /** «En resumen»: el precio en la moneda que eligió el cliente (la misma del resto de la página) y el botón de esa moneda marcado. */
@@ -108,7 +108,7 @@
         const corto = String(d.titulo || '').replace(/\s*\([^)]*\)/g, '').trim();
         const html = d.resumen || '';   // «En resumen»: lo arma el servidor (precio, qué incluye, dónde se gestiona)
         // Preguntas frecuentes: el servidor ya las manda juntas (qué es, cómo lo hacemos, cómo funciona, qué recibes, precio, institución y las propias del trámite)
-        const preg = (d.faq || []).map((f, n) => `<details class="serv-faq"${n === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary>${String(f.a).split('\n').filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('')}</details>`).join('');
+        const preg = (d.faq || []).map(f => `<details class="serv-faq"><summary>${esc(f.q)}</summary>${String(f.a).split('\n').filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('')}</details>`).join('');
         const faq = preg ? `<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8"><h2 class="text-lg font-extrabold text-slate-900">Preguntas frecuentes sobre ${esc(corto)}</h2><div class="mt-4">${preg}</div></div>` : '';
         return { arriba: html ? `<div class="space-y-6">${html}</div>` : '', faq: faq ? `<div class="space-y-6">${faq}</div>` : '', guias: d.guias || '' };   // las guías las arma el servidor
     }

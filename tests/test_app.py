@@ -1024,7 +1024,7 @@ def test_preguntas_frecuentes_juntan_la_ficha_del_tramite_y_las_del_catalogo(cli
     serv = cat["servicios"]["pasaporte_electronico"]
     assert visibles == base + [f["q"] for f in serv["faq"]]       # primero las de la ficha, luego las del catálogo
     assert ld == visibles                                           # Google ve las mismas preguntas que el cliente
-    assert '<details class="serv-faq" open><summary>¿Qué es y cuándo te lo piden?' in r   # la primera sale abierta
+    assert '<details class="serv-faq"><summary>¿Qué es y cuándo te lo piden?' in r and "<details class=\"serv-faq\" open" not in r   # todas salen cerradas
     cuerpo = r.split("<body", 1)[1]
     assert serv["intro"][:80] in cuerpo and serv["entrega"] in cuerpo and all(x[:40] in cuerpo for x in serv["como"])
     assert "Dirección General de Pasaportes (DGP)" in cuerpo

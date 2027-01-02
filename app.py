@@ -3551,8 +3551,8 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         if preguntas:
             corto = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()   # sin la sigla entre paréntesis, para el título
             lista = "".join(
-                f'<details class="serv-faq"{" open" if n == 0 else ""}><summary>{_atr(f["q"])}</summary>{_respuesta_html(f["a"])}</details>'
-                for n, f in enumerate(preguntas))
+                f'<details class="serv-faq"><summary>{_atr(f["q"])}</summary>{_respuesta_html(f["a"])}</details>'
+                for f in preguntas)
             partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                           f'<h2 class="text-lg font-extrabold text-slate-900">Preguntas frecuentes sobre {_atr(corto)}</h2>'
                           f'<div class="mt-4">{lista}</div></div>')
