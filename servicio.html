@@ -26,7 +26,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20218aa9">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=f51095a7">
 </head>
 <body data-page="servicio" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 <!-- Google Tag Manager (noscript) -->
@@ -52,12 +52,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
             <!-- Arriba: qué es, cómo lo hacemos, qué recibes (lo escribe el servidor para que Google lo lea sin JavaScript) -->
             <div id="sExtra"></div>
-            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sPasosBox">
+            <!-- Pestañas: cómo lo hacemos, qué recibes, cómo funciona, cómo pagas y la institución, en una sola tarjeta.
+                 Todo el texto está en la página (Google lo lee); sin JavaScript se ven las cajas una tras otra. servicio.js arma los botones. -->
+            <section id="sBloques" class="bloques">
+                <div class="bl-tabs" id="sBlqTabs" role="tablist" hidden></div>
+                <div id="sBlqExtra"></div>
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sPasosBox" data-bl="fun">
                     <h2 class="text-lg font-extrabold text-slate-900" data-i18n="serv.incluye">¿Qué incluye?</h2>
                     <ol class="serv-steps mt-5" id="sSteps"></ol>
                 </div>
-            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sPagoBox">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sPagoBox" data-bl="pag">
                     <h2 class="text-lg font-extrabold text-slate-900" data-i18n="pago.t">Cómo pagas y qué pasa después</h2>
+                    <div class="pago-barra mt-5" id="sPagoBarra" aria-hidden="true"><span class="a" id="sPagoBarraHoy"></span><span class="r" id="sPagoBarraFin"></span></div>
                     <ol class="pago-pasos mt-5">
                         <li><span>1</span><div><strong data-i18n="pago.1.t">Cotizas gratis</strong><p data-i18n="pago.1.d">Ves el total antes de decidir, con todo incluido.</p></div></li>
                         <li><span>2</span><div><strong data-i18n="pago.2.t">Haces el pago inicial para empezar</strong><p data-i18n="pago.2.d">Cubre la tasa oficial del trámite y el ITBIS completo, así la gestión arranca sin esperas. Recibes tu código de expediente en ese momento.</p><b class="pago-monto" id="sPagoHoy"></b></div></li>
@@ -65,10 +71,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <li><span class="pago-ult">4</span><div><strong data-i18n="pago.4.t">Recibes tu trámite y pagas el resto</strong><p data-i18n="pago.4.d">El resto se paga al entregar, no antes.</p><b class="pago-monto" id="sPagoFin"></b></div></li>
                     </ol>
                 </div>
-            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sInstBox">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sInstBox" data-bl="ins">
                     <h2 class="text-lg font-extrabold text-slate-900" data-i18n="serv.ante.t">Institución donde lo gestionamos</h2>
                     <div id="sInst" class="grid sm:grid-cols-2 gap-3 mt-4"></div>
                 </div>
+            </section>
             <div id="sFaq"></div>
             <div id="sExterior" class="bg-white rounded-3xl border border-slate-200 p-5 text-xs text-slate-600 space-y-2">
                     <div class="font-bold text-slate-900 text-sm" data-i18n="serv.exterior.t">¿Vives fuera de RD?</div>
@@ -122,9 +129,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 </main>
 <div id="tf-footer"></div>
-<script src="/assets/js/data.js?v=bd84944e" defer></script>
+<script src="/assets/js/data.js?v=15ebf5df" defer></script>
 <script src="/assets/js/core.js?v=a501f0ad" defer></script>
 <script src="/assets/js/catalogo.js?v=58360637" defer></script>
-<script src="/assets/js/servicio.js?v=ec6eec5e" defer></script>
+<script src="/assets/js/servicio.js?v=f88ce395" defer></script>
 </body>
 </html>

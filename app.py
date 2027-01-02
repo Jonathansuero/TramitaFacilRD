@@ -3450,8 +3450,9 @@ def _corto(texto: str, largo: int) -> str:
 
 
 def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") -> str:
-    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen, resumen, qué es, cómo lo
-    hacemos, qué recibes; parte="faq": preguntas frecuentes (van al final de la página)."""
+    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen, resumen, qué es;
+    parte="bloques": cómo lo hacemos y qué recibes (van dentro de las pestañas, con cómo funciona, cómo pagas y la
+    institución); parte="faq": preguntas frecuentes (van al final de la página)."""
     partes = []
     slug = serv.get("slug", "")
     if parte == "arriba" and slug and (BASE_DIR / "assets" / "img" / "servicios" / f"{slug}.jpg").exists():
@@ -3465,13 +3466,13 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       '<h2 class="text-lg font-extrabold text-slate-900">¿Qué es y cuándo te lo piden?</h2>'
                       f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{_atr(serv["intro"])}</p></div>')
-    if parte == "arriba" and serv.get("como"):
+    if parte == "bloques" and serv.get("como"):   # va en las pestañas (data-bl lo usa servicio.js para armarlas)
         pasos = "".join(f"<li>{_atr(x)}</li>" for x in serv["como"])
-        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
+        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" data-bl="como">'
                       f'<h2 class="text-lg font-extrabold text-slate-900">Cómo lo hacemos, estés donde estés</h2>'
                       f'<ol class="serv-como mt-4">{pasos}</ol></div>')
-    if parte == "arriba" and serv.get("entrega"):
-        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
+    if parte == "bloques" and serv.get("entrega"):
+        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" data-bl="rec">'
                       '<h2 class="text-lg font-extrabold text-slate-900">Qué recibes</h2>'
                       f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{_atr(serv["entrega"])}</p></div>')
     if parte == "faq" and serv.get("faq"):
@@ -3486,6 +3487,8 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         rel = _bloque_relacionados(sid, serv, cat_)
         if rel:
             partes.append(rel)
+    if parte == "bloques":   # cada caja va suelta: la cuadrícula de pestañas las acomoda
+        return "".join(partes)
     return '<div class="space-y-6">' + "".join(partes) + "</div>" if partes else ""
 
 
@@ -4678,6 +4681,7 @@ def pagina(nombre: str, sid: str = ""):
             html = _rellenar(html, "sDesc", _atr(serv.get("desc", "")))
             html = _rellenar(html, "bcCat", _atr((cat["categorias"].get(serv["category"], {}) or {}).get("label", "")))
             html = _rellenar(html, "sExtra", _bloque_servicio(serv, sid, cat))
+            html = _rellenar(html, "sBlqExtra", _bloque_servicio(serv, sid, cat, "bloques"))
             html = _rellenar(html, "sFaq", _bloque_servicio(serv, sid, cat, "faq"))
             # El precio y el bloque que corresponde ya vienen en el HTML (el JavaScript hace lo mismo al cargar)
             por_wa = bool(serv.get("por_whatsapp"))

@@ -1003,6 +1003,21 @@ def _app_catalogo_servicios():
     return _app.catalogo()["servicios"]
 
 
+def test_detalle_del_tramite_se_agrupa_en_pestanas(client):
+    """Las cinco partes del trámite viven en un solo bloque con pestañas; el texto sigue en el HTML para Google."""
+    r = client.get("/servicios/pasaporte-electronico-dominicano").get_data(as_text=True)
+    cuerpo = r.split("<body", 1)[1]
+    assert 'id="sBloques"' in cuerpo and 'id="sBlqTabs"' in cuerpo
+    for k in ("como", "rec", "fun", "pag", "ins"):
+        assert cuerpo.count(f'data-bl="{k}"') == 1                      # cada parte una sola vez
+    assert "Cómo lo hacemos" in cuerpo and "Qué recibes" in cuerpo      # Google lee el texto sin JavaScript
+    # los títulos de las pestañas existen en los tres idiomas
+    ui = json.loads((Path(__file__).resolve().parent.parent / "data" / "i18n.json").read_text(encoding="utf-8"))["ui"]
+    for k in ("bl.aria", "bl.como.t", "bl.como.s", "bl.rec.t", "bl.rec.s", "bl.fun.t", "bl.fun.s",
+              "bl.pag.t", "bl.pag.s", "bl.ins.t"):
+        assert len(ui[k]) == 3 and all(ui[k]), k
+
+
 def test_servicio_trae_su_contenido_escrito_en_el_html(client):
     """Google debe leer el trámite sin ejecutar JavaScript: título, requisitos, cómo funciona y preguntas."""
     r = client.get("/servicios/apostilla-de-documentos").get_data(as_text=True)
