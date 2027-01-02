@@ -1709,8 +1709,9 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .bl-js .serv-como { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .7rem; margin-top: 1rem; }
 .bl-js .serv-como li { display: flex; flex-direction: column; gap: .7rem; padding: .95rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; font-size: .9rem; color: #334155; }
 .bl-js .serv-como li::before { position: static; flex: none; background: #002D62; color: #fff; width: 1.7rem; height: 1.7rem; }
-.bl-js [data-bl="rec"] > p { position: relative; margin-top: 1rem; padding: 1.3rem 1.4rem 1.3rem 5rem; border-radius: 1.2rem; background: linear-gradient(150deg, #002D62, #0b2347); color: #e6edf7; font-size: 1.05rem; line-height: 1.6; }
-.bl-js [data-bl="rec"] > p::before { content: "\f49e"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 1.4rem; top: 1.25rem; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: .9rem; background: rgba(212, 175, 55, .2); color: #D4AF37; font-size: 1.15rem; }
+.bl-js [data-bl="rec"] > p { position: relative; margin-top: 1rem; padding: 1.3rem 1.5rem 1.3rem 5.3rem; border-radius: 1.2rem; background: linear-gradient(#D4AF37, #D4AF37) left / 6px 100% no-repeat border-box, linear-gradient(180deg, #fffdf6, #fff); border: 1px solid #efe3b8; color: #0f2747; font-size: 1.05rem; line-height: 1.65; font-weight: 500; box-shadow: 0 8px 22px -16px rgba(0, 45, 98, .4); }
+.bl-js [data-bl="rec"] > p .rb { font-weight: 800; color: #002D62; }
+.bl-js [data-bl="rec"] > p::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 1.4rem; top: 1.25rem; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: #D4AF37; color: #002D62; font-size: 1.15rem; box-shadow: 0 0 0 6px rgba(212, 175, 55, .2); }
 .bl-js .serv-steps, .bl-js .pago-pasos { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .7rem; margin-top: 1rem; }
 .bl-js .serv-steps li, .bl-js .pago-pasos li { flex-direction: column; gap: .6rem; padding: .95rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; }
 .bl-js .serv-steps li > span, .bl-js .pago-pasos li > span { background: #002D62; width: 1.7rem; height: 1.7rem; }
@@ -1728,7 +1729,7 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .bl-js #sInst a > :first-child { zoom: 1.3; flex: none; }
 .bl-js #sInst a strong { font-size: 1.02rem; }
 .bl-js #sInst a::after { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-left: auto; color: #94a3b8; font-size: .8rem; }
-@media (max-width: 520px) { .bl-js [data-bl="rec"] > p { padding: 1.1rem 1.1rem 1.1rem 4.2rem; font-size: 1rem; } .bl-js [data-bl="rec"] > p::before { left: 1rem; top: 1.05rem; width: 2.4rem; height: 2.4rem; font-size: 1rem; } }
+@media (max-width: 520px) { .bl-js [data-bl="rec"] > p { padding: 1.15rem 1.1rem 1.15rem 1.5rem; font-size: 1rem; } .bl-js [data-bl="rec"] > p::before { position: static; float: left; margin: .05rem .85rem .2rem 0; width: 2.4rem; height: 2.4rem; font-size: 1rem; } }
 /* barra de las dos partes del pago */
 .pago-barra { display: flex; gap: .3rem; border-radius: 1rem; overflow: hidden; }
 .pago-barra:not(:has(b)) { display: none; }

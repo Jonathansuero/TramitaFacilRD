@@ -161,7 +161,7 @@
         // «Cómo lo hacemos» y «Qué recibes» van dentro de las pestañas (con cómo funciona, cómo pagas y la institución)
         let bloques = '';
         if ((d.como || []).length) bloques += caja('Cómo lo hacemos, estés donde estés', `<ol class="serv-como mt-4">${d.como.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`, 'como');
-        if (d.entrega) bloques += caja('Qué recibes', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.entrega)}</p>`, 'rec');
+        if (d.entrega) bloques += caja('Qué recibes', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.entrega).replace(/^Recibes\b/, '<b class="rb">Recibes</b>')}</p>`, 'rec');
         const faq = (d.faq || []).length ? caja(`Preguntas frecuentes sobre ${corto}`,
             `<div class="mt-4">${d.faq.map(f => `<details class="serv-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`) : '';
         const faqYRel = faq + (d.relacionados || '');   // las preguntas y, debajo, los trámites relacionados (los arma el servidor)
