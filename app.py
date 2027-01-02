@@ -790,8 +790,7 @@ def api_servicio(sid: str):
     serv = catalogo_publico()["servicios"].get(sid)
     if not serv:
         return error("Ese trámite no existe.", 404)
-    return jsonify({"ok": True, "id": sid, "titulo": serv["title"], "intro": serv.get("intro", ""),
-                    "como": serv.get("como", []), "entrega": serv.get("entrega", ""), "faq": serv.get("faq", []),
+    return jsonify({"ok": True, "id": sid, "titulo": serv["title"], "faq": _faq_servicio(serv, sid, catalogo_publico()),
                     "resumen": _resumen_servicio(serv, catalogo_publico()),
                     "guias": _bloque_guias(sid, serv)})
 
@@ -3472,10 +3471,72 @@ def _corto(texto: str, largo: int) -> str:
     return t[:largo].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
 
 
+_TEXTOS_ES: dict = {}
+
+
+def _textos_es() -> dict:
+    """Los textos de la interfaz en español (data/i18n.json), para escribir en el HTML las mismas frases que pone el navegador."""
+    if not _TEXTOS_ES:
+        ui = json.loads((BASE_DIR / "data" / "i18n.json").read_text(encoding="utf-8"))["ui"]
+        _TEXTOS_ES.update({k: v[0] for k, v in ui.items()})
+    return _TEXTOS_ES
+
+
+def _faq_servicio(serv: dict, sid: str, cat_: dict) -> list[dict]:
+    """Las preguntas frecuentes de un trámite, en una sola lista: primero las que salen de la ficha del propio trámite (qué es y
+    cuándo te lo piden, cómo lo hacemos, cómo funciona, qué recibes, cuánto cuesta y cómo se paga, dónde se gestiona) y después las
+    que ya tenía en el catálogo. Todo queda escrito en el HTML y en los datos para Google (FAQPage), así el texto del trámite
+    sigue saliendo en los buscadores. Mismas reglas que tenían las pestañas: los trámites 100 % digitales no llevan «cómo funciona»
+    ni institución, y los de «a determinar por WhatsApp» no llevan «cómo funciona» ni pago (mantienen su línea de cotización)."""
+    ui = _textos_es()
+    digital, por_wa = bool(serv.get("digital")), bool(serv.get("por_whatsapp"))
+    propias = [f for f in serv.get("faq", []) if f.get("q") and f.get("a")]
+    nuevas = []
+    if serv.get("intro"):
+        nuevas.append({"q": "¿Qué es y cuándo te lo piden?", "a": str(serv["intro"]).strip()})
+    como = [str(x).strip() for x in serv.get("como", []) if str(x).strip()]
+    if como:
+        nuevas.append({"q": "¿Cómo lo hacemos, estés donde estés?",
+                       "a": f"Son {len(como)} pasos, estés donde estés:\n" + "\n".join(f"{n}. {x}" for n, x in enumerate(como, 1))})
+    insts = [x for x in (cat_.get("instituciones", {}).get(i) for i in serv.get("inst", [])) if x]
+    if not digital and not por_wa:
+        siglas = ", ".join(x.get("sigla", "") for x in insts)
+        pasos = []
+        for n in (1, 2, 3, 4):
+            k = f"serv.p{n}" + ("b" if n == 3 and not insts else "")
+            pasos.append(f"{n}. {ui[k + '.t']}: {ui[k + '.d'].replace('{inst}', siglas)}")
+        nuevas.append({"q": ui["faq.fun.q"], "a": ui["faq.fun.a"] + "\n" + "\n".join(pasos)})
+    if str(serv.get("entrega") or "").strip():
+        nuevas.append({"q": "¿Qué recibes al terminar?", "a": str(serv["entrega"]).strip()})
+    if not por_wa:
+        p = calculos.pago_dividido(serv, cat_["config"])
+        cuando = str(serv.get("al_recibir") or "").strip() or "cuando finalice el proceso"
+        cubre = " (cubre la tasa oficial del trámite y el ITBIS completo)" if (serv.get("tax") or 0) > 0 else ""
+        # si el trámite ya tiene su propia pregunta de «cuánto cuesta», no se repite el total: solo se explica el pago
+        ya_precio = any(re.match(r"¿cuánto (cuesta|vale)\b", f["q"], re.I) and "tasa" not in f["q"].lower() for f in propias)
+        total = "" if ya_precio else f"El precio total es {_dop(p['total'])}, todo incluido: cotizas gratis y ves el total antes de decidir. "
+        if p["resto"] > 0:
+            cobro = (f"Pagas {_dop(p['hoy'])} hoy para empezar{cubre} y {_dop(p['resto'])} {cuando}, no antes. "
+                     "Al hacer el pago inicial recibes tu código de seguimiento y cada paso te llega por WhatsApp.")
+        else:
+            cobro = (f"Pagas {_dop(p['hoy'])} para empezar{cubre}. "
+                     "Al hacer el pago inicial recibes tu código de seguimiento y cada paso te llega por WhatsApp.")
+        nuevas.append({"q": "¿Cómo se paga?" if ya_precio else ui["faq.pag.q"], "a": total + cobro})
+    if not digital and insts:
+        lineas = [f"{x.get('nombre', '')} ({x.get('sigla', '')}). {x.get('desc', '')}".strip() for x in insts]
+        nuevas.append({"q": ui["faq.ins.q"], "a": ui["serv.ante.t"] + ":\n" + "\n".join(lineas) if len(lineas) > 1
+                       else f"{ui['serv.ante.t']}: {lineas[0]}"})
+    return nuevas + propias
+
+
+def _respuesta_html(texto: str) -> str:
+    """Una respuesta con varias líneas (los pasos) se escribe como varios párrafos."""
+    return "".join(f"<p>{_atr(x)}</p>" for x in str(texto).split("\n") if x.strip())
+
+
 def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") -> str:
-    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen y resumen; parte="intro": qué es y cuándo te lo piden;
-    parte="bloques": cómo lo hacemos y qué recibes (van dentro de las pestañas, con cómo funciona, cómo pagas y la
-    institución); parte="faq": preguntas frecuentes (van al final de la página)."""
+    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen y resumen;
+    parte="faq": preguntas frecuentes, con lo que antes eran «¿Qué es…?» y las pestañas (van después del botón de cotizar)."""
     partes = []
     slug = serv.get("slug", "")
     if parte == "arriba" and slug and (BASE_DIR / "assets" / "img" / "servicios" / f"{slug}.jpg").exists():
@@ -3485,30 +3546,16 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
                       f' alt="{_atr(titulo_img)} — {"con abogado aliado, por WhatsApp" if calculos.con_abogado(serv) else "cotización por WhatsApp" if serv.get("por_whatsapp") else "lo gestionamos en RD sin que viajes"} · TramitaFácil RD">')
     if parte == "arriba":
         partes.append(_resumen_servicio(serv, cat_))
-    if parte == "intro" and serv.get("intro"):
-        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
-                      '<h2 class="text-lg font-extrabold text-slate-900">¿Qué es y cuándo te lo piden?</h2>'
-                      f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{_atr(serv["intro"])}</p></div>')
-    if parte == "bloques" and serv.get("como"):   # va en las pestañas (data-bl lo usa servicio.js para armarlas)
-        pasos = "".join(f"<li>{_atr(x)}</li>" for x in serv["como"])
-        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" data-bl="como">'
-                      f'<h2 class="text-lg font-extrabold text-slate-900">Cómo lo hacemos, estés donde estés</h2>'
-                      f'<ol class="serv-como mt-4">{pasos}</ol></div>')
-    if parte == "bloques" and serv.get("entrega"):
-        entrega = re.sub(r"^Recibes\b", '<b class="rb">Recibes</b>', _atr(serv["entrega"]))   # «Recibes» en negrita
-        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" data-bl="rec">'
-                      '<h2 class="text-lg font-extrabold text-slate-900">Qué recibes</h2>'
-                      f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{entrega}</p></div>')
-    if parte == "faq" and serv.get("faq"):
-        corto = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()   # sin la sigla entre paréntesis, para el título
-        preguntas = "".join(
-            f'<details class="serv-faq"><summary>{_atr(f["q"])}</summary><p>{_atr(f["a"])}</p></details>'
-            for f in serv["faq"])
-        partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
-                      f'<h2 class="text-lg font-extrabold text-slate-900">Preguntas frecuentes sobre {_atr(corto)}</h2>'
-                      f'<div class="mt-4">{preguntas}</div></div>')
-    if parte == "bloques":   # cada caja va suelta: la cuadrícula de pestañas las acomoda
-        return "".join(partes)
+    if parte == "faq":
+        preguntas = _faq_servicio(serv, sid, cat_)
+        if preguntas:
+            corto = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()   # sin la sigla entre paréntesis, para el título
+            lista = "".join(
+                f'<details class="serv-faq"{" open" if n == 0 else ""}><summary>{_atr(f["q"])}</summary>{_respuesta_html(f["a"])}</details>'
+                for n, f in enumerate(preguntas))
+            partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
+                          f'<h2 class="text-lg font-extrabold text-slate-900">Preguntas frecuentes sobre {_atr(corto)}</h2>'
+                          f'<div class="mt-4">{lista}</div></div>')
     return '<div class="space-y-6">' + "".join(partes) + "</div>" if partes else ""
 
 
@@ -3565,10 +3612,11 @@ def _datos_servicio(serv: dict, sid: str, cat_: dict, sitio: str) -> str:
     if not serv.get("por_whatsapp"):   # los trámites «a determinar por WhatsApp» no publican un precio
         grafo[0]["offers"] = {"@type": "Offer", "url": url, "price": str(calculos.precio({"tax": _entero(tax), "fee": _entero(fee)}, cat_["config"])["final"]),
                               "priceCurrency": "DOP", "availability": "https://schema.org/InStock"}
-    if serv.get("faq"):
+    preguntas = _faq_servicio(serv, sid, cat_)   # las mismas que se ven escritas en la página
+    if preguntas:
         grafo.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f["q"],
-             "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in serv["faq"]]})
+             "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in preguntas]})
     datos = {"@context": "https://schema.org", "@graph": grafo}
     return '\n    <script type="application/ld+json">' + json.dumps(datos, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -4701,9 +4749,7 @@ def pagina(nombre: str, sid: str = ""):
             html = _rellenar(html, "sDesc", _atr(serv.get("desc", "")))
             html = _rellenar(html, "bcCat", _atr((cat["categorias"].get(serv["category"], {}) or {}).get("label", "")))
             html = _rellenar(html, "sExtra", _bloque_servicio(serv, sid, cat))
-            html = _rellenar(html, "sBlqExtra", _bloque_servicio(serv, sid, cat, "bloques"))
             html = _rellenar(html, "sFaq", _bloque_servicio(serv, sid, cat, "faq"))
-            html = _rellenar(html, "sIntro", _bloque_servicio(serv, sid, cat, "intro"))
             # las instituciones, escritas en el HTML (el JavaScript pinta los mismos botones al cargar)
             html = _rellenar(html, "sInstHero", "".join(
                 f'<a href="/instituciones#{_atr(i)}" class="inst-chip-dark">{_atr(x.get("sigla", ""))} · {_atr(x.get("nombre", ""))}</a>'

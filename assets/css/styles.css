@@ -328,11 +328,6 @@ mark { background: #fef08a; padding: 0 .1em; border-radius: 2px; }
 .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .75rem; color: #cbd5e1; }
 .breadcrumb a { color: #fff; font-weight: 600; }
 .breadcrumb a:hover { color: var(--oro); }
-.serv-steps { display: grid; gap: 1rem; counter-reset: s; }
-.serv-steps li { display: flex; gap: .9rem; align-items: flex-start; }
-.serv-steps li > span { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 999px; background: linear-gradient(135deg, var(--azul), #1e40af); color: #fff; font-weight: 800; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
-.serv-steps strong { font-size: .9rem; color: #0f172a; }
-.serv-steps p { font-size: .8rem; color: #64748b; margin-top: .15rem; }
 .pager { width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: var(--azul); transition: all .2s; }
 .pager:hover { background: var(--azul); color: #fff; border-color: var(--azul); }
 
@@ -823,9 +818,6 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .track-espera.hidden { display: none; }
 
 /* Página de servicio: contenido propio escrito desde el servidor */
-.serv-como { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; counter-reset: paso; }
-.serv-como li { position: relative; padding-left: 2.4rem; font-size: .9rem; color: #475569; line-height: 1.55; counter-increment: paso; }
-.serv-como li::before { content: counter(paso); position: absolute; left: 0; top: -.1rem; width: 1.65rem; height: 1.65rem; border-radius: 999px; background: #EAF2FF; color: #002D62; font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
 /* «En resumen» de cada trámite: precio, qué incluye, dónde se gestiona */
 .serv-resumen { display: grid; gap: 0; margin: 0; }
 .serv-resumen > div { display: grid; gap: .25rem; padding: .85rem 0; border-top: 1px solid #E2E8F0; }
@@ -872,6 +864,7 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .serv-faq summary::after { content: "+"; position: absolute; right: .2rem; top: .75rem; font-size: 1.1rem; color: #94A3B8; font-weight: 700; }
 .serv-faq[open] summary::after { content: "−"; }
 .serv-faq p { margin: 0 0 .9rem; font-size: .87rem; color: #475569; line-height: 1.6; }
+.serv-faq p + p { margin-top: -.5rem; }   /* las respuestas de varias líneas (los pasos) van más juntas */
 .req-estatico { font-size: .88rem; color: #475569; padding-left: 1.1rem; position: relative; }
 .req-estatico::before { content: "•"; position: absolute; left: .2rem; color: #94A3B8; }
 .serv-rel { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
@@ -1015,12 +1008,6 @@ button.track-items-t[aria-expanded="true"] .ti-f { transform: rotate(180deg); }
 .mensaje-quieto-final{margin-bottom:0}
 
 /* ---- Ficha: cómo pagas y qué pasa después ---- */
-.pago-pasos { display: grid; gap: 1.1rem; }
-.pago-pasos li { display: flex; gap: .9rem; align-items: flex-start; }
-.pago-pasos li > span { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 999px; background: #002D62; color: #fff; font-weight: 800; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
-.pago-pasos li > span.pago-ult { background: #CE1126; }
-.pago-pasos strong { font-size: .95rem; color: #0f172a; }
-.pago-pasos p { font-size: .85rem; color: #64748b; margin-top: .15rem; }
 .pago-mitades { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .9rem; }
 .pago-mitades > div { background: rgba(255,255,255,.08); border-radius: .75rem; padding: .6rem .75rem; }
 .pago-mitades span { display: block; font-size: .7rem; color: #94a3b8; }
@@ -1319,7 +1306,6 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .otras-inline { display: inline-flex; margin: 0 0 0 .5rem; }
 .otras-centro { justify-content: center; margin-top: .2rem; }
 
-.pago-pasos .pago-monto { display: inline-block; margin-top: .4rem; padding: .15rem .6rem; border-radius: 999px; background: #eef3fa; color: #0b2a5b; font-size: .8rem; font-weight: 800; }
 
 .track-pagar { margin-top: 1rem; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 1rem; padding: .75rem 1rem; text-align: left; }
 .track-pagar summary { cursor: pointer; font-weight: 800; font-size: .9rem; color: #0B2A5B; }
@@ -1679,67 +1665,6 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .gd-rev { font-size: .62rem; font-weight: 600; color: #94A3B8; white-space: nowrap; }
 .v-cuadricula .gd-rev { display: none; }
 
-/* ---------- Pestañas del detalle del trámite (servicio.js → pintarBloques) ----------
-   Las cajas «Cómo lo hacemos», «Qué recibes», «¿Cómo funciona?», «Cómo pagas» y la institución pasan a ser una sola tarjeta con botones
-   arriba; se ve una caja a la vez. Sin la clase .bl-js (sin JavaScript, o con una sola caja) todo se ve como antes, una caja tras otra. */
-.bloques { display: grid; gap: 1.5rem; }
-#sBlqExtra { display: contents; }
-#sBlqExtra[hidden] { display: none; }
-.bloques.bl-js { gap: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 1.6rem; overflow: hidden; }
-.bl-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; padding: 1rem; }
-.bl-tabs[hidden] { display: none; }
-.bl-tab { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: .35rem; padding: .85rem .9rem; min-height: 6.6rem; border: 1.5px solid #e2e8f0; border-radius: 1.1rem; background: #fff; transition: border-color .15s, transform .15s; }
-.bl-tab:last-child:nth-child(odd) { grid-column: span 2; }
-.bl-tab:hover { border-color: #002D62; }
-.bl-tab:focus-visible { outline: 3px solid #D4AF37; outline-offset: 2px; }
-.bl-ic { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .7rem; background: #EAF0F8; color: #002D62; font-size: .85rem; }
-.bl-tab b { font-size: .86rem; line-height: 1.25; color: #0f172a; }
-.bl-tab small { font-size: .72rem; line-height: 1.35; color: #64748b; }
-.bl-tab[aria-selected="true"] { background: #002D62; border-color: #002D62; box-shadow: 0 14px 26px -16px rgba(0, 45, 98, .9); }
-.bl-tab[aria-selected="true"] b { color: #fff; }
-.bl-tab[aria-selected="true"] small { color: #b6c4d8; }
-.bl-tab[aria-selected="true"] .bl-ic { background: rgba(212, 175, 55, .22); color: #D4AF37; }
-@media (min-width: 760px) {
-  .bl-tabs { grid-template-columns: repeat(var(--n, 5), 1fr); padding: 1.1rem; }
-  .bl-tab:last-child:nth-child(odd) { grid-column: auto; }
-}
-/* la caja elegida es el panel: sin tarjeta propia, dentro de la grande */
-.bl-js [data-bl] { background: #FBFCFE; border: 0; border-top: 1px solid #e2e8f0; border-radius: 0; padding: 1.4rem 1.3rem 1.5rem; scroll-margin-top: 4.5rem; }
-.bl-js [data-bl].bl-off { display: none; }
-.bl-js [data-bl] > h2 { font-size: 1.05rem; }
-.bl-js .serv-como { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .7rem; margin-top: 1rem; }
-.bl-js .serv-como li { display: flex; flex-direction: column; gap: .7rem; padding: .95rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; font-size: .9rem; color: #334155; }
-.bl-js .serv-como li::before { position: static; flex: none; background: #002D62; color: #fff; width: 1.7rem; height: 1.7rem; }
-.bl-js [data-bl="rec"] > p { position: relative; margin-top: 1rem; padding: 1.3rem 1.5rem 1.3rem 5.3rem; border-radius: 1.2rem; background: linear-gradient(#D4AF37, #D4AF37) left / 6px 100% no-repeat border-box, linear-gradient(180deg, #fffdf6, #fff); border: 1px solid #efe3b8; color: #0f2747; font-size: 1.05rem; line-height: 1.65; font-weight: 500; box-shadow: 0 8px 22px -16px rgba(0, 45, 98, .4); }
-.bl-js [data-bl="rec"] > p .rb { font-weight: 800; color: #002D62; }
-.bl-js [data-bl="rec"] > p::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 1.4rem; top: 1.25rem; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: #D4AF37; color: #002D62; font-size: 1.15rem; box-shadow: 0 0 0 6px rgba(212, 175, 55, .2); }
-.bl-js .serv-steps, .bl-js .pago-pasos { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .7rem; margin-top: 1rem; }
-.bl-js .serv-steps li, .bl-js .pago-pasos li { flex-direction: column; gap: .6rem; padding: .95rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; }
-.bl-js .serv-steps li > span, .bl-js .pago-pasos li > span { background: #002D62; width: 1.7rem; height: 1.7rem; }
-.bl-js .serv-steps strong, .bl-js .pago-pasos strong { display: block; font-size: .9rem; line-height: 1.3; color: #002D62; }
-.bl-js .serv-steps p, .bl-js .pago-pasos p { font-size: .8rem; line-height: 1.45; }
-.bl-js .pago-pasos li > div { display: flex; flex-direction: column; flex: 1; }
-.bl-js .pago-pasos li:nth-child(2) { box-shadow: inset 0 4px 0 #002D62; }
-.bl-js .pago-pasos li:last-child { box-shadow: inset 0 4px 0 #CE1126; }
-.bl-js .pago-pasos .pago-monto { align-self: flex-start; margin-top: .7rem; border-radius: .9rem; padding: .3rem .7rem; line-height: 1.3; }
-.nw { white-space: nowrap; }
-.bl-js .pago-pasos li:nth-child(2) .pago-monto { background: #002D62; color: #FFD966; }
-.bl-js .pago-pasos li:last-child .pago-monto { background: #FDECEE; color: #CE1126; }
-.bl-js #sInst { grid-template-columns: 1fr; }
-.bl-js #sInst a { align-items: center; padding: 1.1rem 1.2rem; background: #fff; border-radius: 1.2rem; }
-.bl-js #sInst a > :first-child { zoom: 1.3; flex: none; }
-.bl-js #sInst a strong { font-size: 1.02rem; }
-.bl-js #sInst a::after { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-left: auto; color: #94a3b8; font-size: .8rem; }
-@media (max-width: 520px) { .bl-js [data-bl="rec"] > p { padding: 1.15rem 1.1rem 1.15rem 1.5rem; font-size: 1rem; } .bl-js [data-bl="rec"] > p::before { position: static; float: left; margin: .05rem .85rem .2rem 0; width: 2.4rem; height: 2.4rem; font-size: 1rem; } }
-/* barra de las dos partes del pago */
-.pago-barra { display: flex; gap: .3rem; border-radius: 1rem; overflow: hidden; }
-.pago-barra:not(:has(b)) { display: none; }
-.pago-barra span { display: block; padding: .6rem .9rem; font-size: .76rem; line-height: 1.3; color: #fff; }
-.pago-barra .a { background: #002D62; }
-.pago-barra .r { background: #CE1126; }
-.pago-barra b { font-weight: 800; }
-.pago-barra span[hidden] { display: none; }
-@media (max-width: 600px) { .pago-barra b { display: block; } .pago-barra .r { flex: none !important; min-width: 8.6rem; } }
 
 /* «Guías que lo explican»: portada + título. En celular, fila con miniatura; desde 640px, tarjetas (2 por fila, 4 en pantalla ancha) */
 .serv-guias { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .7rem; }
