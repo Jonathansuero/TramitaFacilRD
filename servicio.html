@@ -52,6 +52,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
             <!-- Arriba: qué es, cómo lo hacemos, qué recibes (lo escribe el servidor para que Google lo lea sin JavaScript) -->
             <div id="sExtra"></div>
+            <!-- Justo debajo del resumen: pasa a la cotización con el precio y sus datos -->
+            <div class="serv-cta">
+              <div id="sCtaNormal">
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold" data-i18n="serv.cta.t">¿Listo para empezar?</h2>
+                <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="serv.cta.d">Ve el precio detallado y deja tus datos en un solo paso. Sin compromiso hasta que confirmes.</p>
+                <p class="serv-desde-cta"><span data-i18n="serv.desde">Desde</span> <strong id="sDesde2"></strong></p>
+                <p id="sDesdeOtras2" class="otras-divisas otras-centro"></p>
+                <p class="text-xs text-slate-300 mt-1" data-i18n="serv.desde.nota">Precio total estimado.</p>
+                <a id="sCotizar" href="/servicios" class="serv-cta-btn" data-i18n="serv.cotizar">Cotizar este trámite</a>
+                <a id="sPdf" href="/cotizacion.pdf" target="_blank" rel="noopener" class="block mt-4 text-sm font-bold text-sky-200 hover:text-white underline"><i class="fa-solid fa-file-pdf mr-1" aria-hidden="true"></i> <span data-i18n="cot.pdf">Descargar cotización en PDF</span></a>
+                <a id="sWa" href="#" target="_blank" rel="noopener" class="block mt-2 text-sm font-bold text-sky-200 hover:text-white underline"><i class="fa-brands fa-whatsapp mr-1"></i> <span data-i18n="serv.wa">Consultar por WhatsApp</span></a>
+              </div>
+              <div id="sCtaWa" class="hidden">
+                <h2 id="sCtaWaT" class="font-display text-2xl sm:text-3xl font-extrabold" data-i18n="serv.cta.wa.t">¿Quieres que revisemos tu caso?</h2>
+                <p id="sCtaWaD" class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="serv.cta.wa.d">Cuéntanos tu situación por WhatsApp. Un abogado aliado la revisa y te decimos el costo antes de empezar. Sin compromiso.</p>
+                <p class="serv-desde-cta serv-desde-cta-wa"><strong data-i18n="precio.wa">A determinar por WhatsApp</strong></p>
+                <a id="sWaBtn" href="#" target="_blank" rel="noopener" class="serv-cta-btn serv-cta-btn-wa"><i class="fa-brands fa-whatsapp mr-1" aria-hidden="true"></i> <span data-i18n="serv.wa">Consultar por WhatsApp</span></a>
+              </div>
+            </div>
+            <div id="sFaq"></div>
+            <div id="sIntro"></div>
             <!-- Pestañas: cómo lo hacemos, qué recibes, cómo funciona, cómo pagas y la institución, en una sola tarjeta.
                  Todo el texto está en la página (Google lo lee); sin JavaScript se ven las cajas una tras otra. servicio.js arma los botones. -->
             <section id="sBloques" class="bloques">
@@ -76,12 +97,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div id="sInst" class="grid sm:grid-cols-2 gap-3 mt-4"></div>
                 </div>
             </section>
-            <div id="sFaq"></div>
-            <div id="sExterior" class="bg-white rounded-3xl border border-slate-200 p-5 text-xs text-slate-600 space-y-2">
-                    <div class="font-bold text-slate-900 text-sm" data-i18n="serv.exterior.t">¿Vives fuera de RD?</div>
-                    <p data-i18n="serv.exterior.d">Podemos representarte con un poder firmado en el consulado dominicano o ante notario con apostilla en tu país.</p>
-                    <a href="/diaspora" class="font-bold text-domBlue hover:underline" data-i18n="pres.guia">Ver la guía para la diáspora</a>
-                </div>
             <div id="sAvisoLegal" class="serv-aviso-legal hidden"><strong data-i18n="serv.legal.t">Cómo funciona un trámite con abogado</strong><span data-i18n="serv.legal.d">TramitaFácil RD es una gestoría, no un despacho de abogados: la representación legal la ejerce un abogado aliado. El costo de cada caso se determina por WhatsApp, con los honorarios del abogado y las tasas del Estado por separado. No prometemos resultados ni plazos: los deciden el tribunal o la institución.</span></div>
             <div class="cnf-caja cnf-caja-claro" id="sCnf"><ul class="cnf-franja" aria-label="Por qué confiar en TramitaFácil RD">
                 <li><i class="fa-solid fa-stamp" aria-hidden="true"></i><span data-i18n="cnf.s1">Marca registrada en ONAPI</span></li>
@@ -89,25 +104,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <li><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i><span data-i18n="cnf.s3">Código de seguimiento para ver tu trámite en todo momento</span></li>
                 <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span data-i18n="cnf.s4">Si el error es nuestro, repetimos sin cobrar honorarios</span></li>
             </ul></div>
-            <!-- Al final: cuando ya leyó todo, pasa a la cotización con el precio y sus datos -->
-            <div class="serv-cta">
-              <div id="sCtaNormal">
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold" data-i18n="serv.cta.t">¿Listo para empezar?</h2>
-                <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="serv.cta.d">Ve el precio detallado y deja tus datos en un solo paso. Sin compromiso hasta que confirmes.</p>
-                <p class="serv-desde-cta"><span data-i18n="serv.desde">Desde</span> <strong id="sDesde2"></strong></p>
-                <p id="sDesdeOtras2" class="otras-divisas otras-centro"></p>
-                <p class="text-xs text-slate-300 mt-1" data-i18n="serv.desde.nota">Precio total estimado.</p>
-                <a id="sCotizar" href="/servicios" class="serv-cta-btn" data-i18n="serv.cotizar">Cotizar este trámite</a>
-                <a id="sPdf" href="/cotizacion.pdf" target="_blank" rel="noopener" class="block mt-4 text-sm font-bold text-sky-200 hover:text-white underline"><i class="fa-solid fa-file-pdf mr-1" aria-hidden="true"></i> <span data-i18n="cot.pdf">Descargar cotización en PDF</span></a>
-                <a id="sWa" href="#" target="_blank" rel="noopener" class="block mt-2 text-sm font-bold text-sky-200 hover:text-white underline"><i class="fa-brands fa-whatsapp mr-1"></i> <span data-i18n="serv.wa">Consultar por WhatsApp</span></a>
-              </div>
-              <div id="sCtaWa" class="hidden">
-                <h2 id="sCtaWaT" class="font-display text-2xl sm:text-3xl font-extrabold" data-i18n="serv.cta.wa.t">¿Quieres que revisemos tu caso?</h2>
-                <p id="sCtaWaD" class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto" data-i18n="serv.cta.wa.d">Cuéntanos tu situación por WhatsApp. Un abogado aliado la revisa y te decimos el costo antes de empezar. Sin compromiso.</p>
-                <p class="serv-desde-cta serv-desde-cta-wa"><strong data-i18n="precio.wa">A determinar por WhatsApp</strong></p>
-                <a id="sWaBtn" href="#" target="_blank" rel="noopener" class="serv-cta-btn serv-cta-btn-wa"><i class="fa-brands fa-whatsapp mr-1" aria-hidden="true"></i> <span data-i18n="serv.wa">Consultar por WhatsApp</span></a>
-              </div>
-            </div>
         </div>
     </section>
 
@@ -134,6 +130,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/assets/js/data.js?v=15ebf5df" defer></script>
 <script src="/assets/js/core.js?v=a501f0ad" defer></script>
 <script src="/assets/js/catalogo.js?v=58360637" defer></script>
-<script src="/assets/js/servicio.js?v=ce5bb626" defer></script>
+<script src="/assets/js/servicio.js?v=7b9daf23" defer></script>
 </body>
 </html>

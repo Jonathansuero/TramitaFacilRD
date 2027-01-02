@@ -3328,7 +3328,7 @@ def _pagos_del_servicio(serv: dict, cfg: dict) -> str:
 
 
 def _resumen_servicio(serv: dict, cat_: dict) -> str:
-    """«En resumen»: precio, qué incluye y dónde se gestiona, escritos en el HTML. Los asistentes de IA (ChatGPT, Claude,
+    """«En resumen»: precio y qué incluye, escritos en el HTML. Los asistentes de IA (ChatGPT, Claude,
     Perplexity) leen la página sin ejecutar JavaScript: sin esto no verían ni el precio ni lo que incluye."""
     filas = []
     precio_total = None
@@ -3360,17 +3360,10 @@ def _resumen_servicio(serv: dict, cat_: dict) -> str:
             lista += '<div class="serv-franja"><strong>Todo incluido:</strong> el proceso completo, de principio a fin.</div>'
             lista += _pagos_del_servicio(serv, cat_["config"])
         filas.append(("Este precio incluye" if not serv.get("por_whatsapp") else "El servicio incluye", lista))
-    insts = [(i, cat_["instituciones"][i]) for i in serv.get("inst", []) if i in cat_.get("instituciones", {})]
-    if insts:
-        filas.append(("Dónde se gestiona", "<p>" + ", ".join(
-            f'<a href="/instituciones#{_atr(i)}">{_atr(x.get("nombre", ""))}{" (" + _atr(x["sigla"]) + ")" if x.get("sigla") else ""}</a>'
-            for i, x in insts) + "</p>"))
     if calculos.con_abogado(serv):
         filas.append(("Quién lo hace", "<p>TramitaFácil RD es una gestoría, no un despacho de abogados: la representación "
                                        "legal la ejerce un abogado aliado. No prometemos resultados ni plazos: los decide "
                                        "el tribunal o la institución.</p>"))
-    filas.append(("Cómo lo pides", "<p>En línea o por WhatsApp, desde cualquier país. Cada expediente tiene un código "
-                                   "para seguir tu trámite en la página.</p>"))
     dl = "".join(f"<div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in filas)
     return ('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sResumen">'
             '<h2 class="text-lg font-extrabold text-slate-900">En resumen</h2>'
@@ -3480,7 +3473,7 @@ def _corto(texto: str, largo: int) -> str:
 
 
 def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") -> str:
-    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen, resumen, qué es;
+    """Lo propio del trámite escrito en el HTML, no por el navegador. parte="arriba": imagen y resumen; parte="intro": qué es y cuándo te lo piden;
     parte="bloques": cómo lo hacemos y qué recibes (van dentro de las pestañas, con cómo funciona, cómo pagas y la
     institución); parte="faq": preguntas frecuentes (van al final de la página)."""
     partes = []
@@ -3492,7 +3485,7 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
                       f' alt="{_atr(titulo_img)} — {"con abogado aliado, por WhatsApp" if calculos.con_abogado(serv) else "cotización por WhatsApp" if serv.get("por_whatsapp") else "lo gestionamos en RD sin que viajes"} · TramitaFácil RD">')
     if parte == "arriba":
         partes.append(_resumen_servicio(serv, cat_))
-    if parte == "arriba" and serv.get("intro"):
+    if parte == "intro" and serv.get("intro"):
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       '<h2 class="text-lg font-extrabold text-slate-900">¿Qué es y cuándo te lo piden?</h2>'
                       f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{_atr(serv["intro"])}</p></div>')
@@ -4710,6 +4703,11 @@ def pagina(nombre: str, sid: str = ""):
             html = _rellenar(html, "sExtra", _bloque_servicio(serv, sid, cat))
             html = _rellenar(html, "sBlqExtra", _bloque_servicio(serv, sid, cat, "bloques"))
             html = _rellenar(html, "sFaq", _bloque_servicio(serv, sid, cat, "faq"))
+            html = _rellenar(html, "sIntro", _bloque_servicio(serv, sid, cat, "intro"))
+            # las instituciones, escritas en el HTML (el JavaScript pinta los mismos botones al cargar)
+            html = _rellenar(html, "sInstHero", "".join(
+                f'<a href="/instituciones#{_atr(i)}" class="inst-chip-dark">{_atr(x.get("sigla", ""))} · {_atr(x.get("nombre", ""))}</a>'
+                for i, x in ((i, cat["instituciones"][i]) for i in serv.get("inst", []) if i in cat.get("instituciones", {}))))
             guias = _bloque_guias(sid, serv)
             if guias:   # la tarjeta sale oculta en la plantilla; solo se muestra si este trámite tiene guías (o el aviso de abogados)
                 html = _rellenar(html, "sGuias", guias).replace('id="sGuias" class="mt-6" hidden>', 'id="sGuias" class="mt-6">', 1)

@@ -20,7 +20,7 @@
         document.title = (state.lang === 'es' && s.seo_titulo) || tr.title;
         // Trámite 100 % digital: sin Express, courier, institución ni poder. Se adapta la página.
         const dig = !!s.digital, wa = TF.porWa(s);
-        ['sPasosBox', 'sInstBox', 'sExterior'].forEach(x => $(x).classList.toggle('hidden', dig));
+        ['sPasosBox', 'sInstBox'].forEach(x => $(x).classList.toggle('hidden', dig));
         // Trámite legal con abogado: el precio se determina por WhatsApp, así que no hay pasos de pago ni garantía de repetir
         ['sPasosBox', 'sPagoBox', 'sCnf'].forEach(x => $(x).classList.toggle('hidden', wa || (x === 'sPasosBox' && dig)));
         $('sInstBox').classList.toggle('hidden', dig || (wa && !s.inst.length));
@@ -157,24 +157,24 @@
         const caja = (titulo, dentro, bl) => `<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8"${bl ? ` data-bl="${bl}"` : ''}><h2 class="text-lg font-extrabold text-slate-900">${esc(titulo)}</h2>${dentro}</div>`;
         const corto = String(d.titulo || '').replace(/\s*\([^)]*\)/g, '').trim();
         let html = d.resumen || '';   // «En resumen»: lo arma el servidor (precio, qué incluye, dónde se gestiona)
-        if (d.intro) html += caja('¿Qué es y cuándo te lo piden?', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.intro)}</p>`);
+        const intro = d.intro ? caja('¿Qué es y cuándo te lo piden?', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.intro)}</p>`) : '';   // va después de las preguntas
         // «Cómo lo hacemos» y «Qué recibes» van dentro de las pestañas (con cómo funciona, cómo pagas y la institución)
         let bloques = '';
         if ((d.como || []).length) bloques += caja('Cómo lo hacemos, estés donde estés', `<ol class="serv-como mt-4">${d.como.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`, 'como');
         if (d.entrega) bloques += caja('Qué recibes', `<p class="mt-3 text-slate-600 text-sm leading-relaxed">${esc(d.entrega).replace(/^Recibes\b/, '<b class="rb">Recibes</b>')}</p>`, 'rec');
         const faq = (d.faq || []).length ? caja(`Preguntas frecuentes sobre ${corto}`,
             `<div class="mt-4">${d.faq.map(f => `<details class="serv-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`) : '';
-        return { arriba: html ? `<div class="space-y-6">${html}</div>` : '', bloques, faq: faq ? `<div class="space-y-6">${faq}</div>` : '', guias: d.guias || '' };   // las guías las arma el servidor
+        return { arriba: html ? `<div class="space-y-6">${html}</div>` : '', intro: intro ? `<div class="space-y-6">${intro}</div>` : '', bloques, faq: faq ? `<div class="space-y-6">${faq}</div>` : '', guias: d.guias || '' };   // las guías las arma el servidor
     }
 
     async function pintarExtra() {
-        const caja = $('sExtra'), faq = $('sFaq'), blq = $('sBlqExtra'), gui = $('sGuias'); if (!caja) return;
-        caja.hidden = faq.hidden = blq.hidden = state.lang !== 'es';   // está escrito en español
+        const caja = $('sExtra'), faq = $('sFaq'), blq = $('sBlqExtra'), gui = $('sGuias'), intro = $('sIntro'); if (!caja) return;
+        caja.hidden = faq.hidden = blq.hidden = intro.hidden = state.lang !== 'es';   // está escrito en español
         if (gui) gui.hidden = state.lang !== 'es' || !gui.innerHTML.trim();
         if (id === extraPuesto) return;             // ya está en pantalla (lo puso el servidor o una pasada anterior)
-        const poner = d => { const h = extraHtml(d); caja.innerHTML = h.arriba; blq.innerHTML = h.bloques; faq.innerHTML = h.faq; if (gui) { gui.innerHTML = h.guias; gui.hidden = state.lang !== 'es' || !h.guias; } pintarDivisas(); pintarBloques(); };
+        const poner = d => { const h = extraHtml(d); caja.innerHTML = h.arriba; intro.innerHTML = h.intro; blq.innerHTML = h.bloques; faq.innerHTML = h.faq; if (gui) { gui.innerHTML = h.guias; gui.hidden = state.lang !== 'es' || !h.guias; } pintarDivisas(); pintarBloques(); };
         if (extraCache[id]) { poner(extraCache[id]); extraPuesto = id; return; }
-        caja.innerHTML = ''; faq.innerHTML = ''; blq.innerHTML = ''; if (gui) { gui.innerHTML = ''; gui.hidden = true; }    // que no se quede el del trámite anterior
+        caja.innerHTML = ''; intro.innerHTML = ''; faq.innerHTML = ''; blq.innerHTML = ''; if (gui) { gui.innerHTML = ''; gui.hidden = true; }    // que no se quede el del trámite anterior
         if (!state.api) return;
         const pedido = id;
         try {

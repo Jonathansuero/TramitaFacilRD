@@ -1939,12 +1939,24 @@ def test_ficha_con_resumen_escrito_en_el_html(client):
     assert caja.count('class="serv-pago"') == 2 and "Pagas hoy" in caja and "El restante" in caja
     for x in s["incluye"]:
         assert x in caja, x
-    assert "Ministerio de Relaciones Exteriores (MIREX)" in caja and 'href="/instituciones#mirex"' in caja
+    # «Dónde se gestiona» y «Cómo lo pides» ya no van en el resumen; la institución sigue escrita en el HTML (botones del encabezado)
+    assert "Dónde se gestiona" not in caja and "Cómo lo pides" not in caja
+    assert _re.search(r'id="sInstHero"[^>]*><a href="/instituciones#mirex" class="inst-chip-dark">MIREX · Ministerio de Relaciones Exteriores', html)
     assert "despacho de abogados" not in caja   # ese aviso es solo de los trámites con abogado
     # el precio ya viene escrito en los lugares donde el JavaScript lo pinta, y lo que no corresponde sale oculto
     assert f'<strong id="sDesde">RD$ {p["final"]:,.0f}</strong>' in html and f'<strong id="sDesde2">RD$ {p["final"]:,.0f}</strong>' in html
     assert _re.search(r'id="sPrecioWa"[^>]* hidden>', html) and _re.search(r'id="sCtaWa"[^>]* hidden>', html)
     assert not _re.search(r'id="sDesdeHero"[^>]*hidden', html) and not _re.search(r'id="sCtaNormal"[^>]*hidden', html)
+
+
+def test_orden_de_la_ficha_resumen_listo_para_empezar_y_preguntas(client):
+    """Resumen → «¿Listo para empezar?» → preguntas frecuentes → qué es → pestañas; sin «¿Vives fuera de RD?»."""
+    html = client.get("/servicios/pasaporte-electronico-dominicano").get_data(as_text=True)
+    orden = [html.index(x) for x in ('id="sExtra"', 'class="serv-cta"', 'id="sFaq"', 'id="sIntro"', 'id="sBloques"')]
+    assert orden == sorted(orden)
+    assert "sExterior" not in html and "¿Vives fuera de RD?" not in html
+    cuerpo = html.split("<body", 1)[1]
+    assert cuerpo.index("Preguntas frecuentes sobre") < cuerpo.index("¿Qué es y cuándo te lo piden?") < cuerpo.index("Cómo lo hacemos")
 
 
 def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
@@ -1957,8 +1969,9 @@ def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
     # un trámite con abogado no publica precio: lo dice y explica quién representa
     legal = caja("/servicios/compra-segura-de-inmueble")
     assert "A determinar por WhatsApp" in legal and "RD$" not in legal
-    assert "no un despacho de abogados" in legal and "Jurisdicción Inmobiliaria" in legal
+    assert "no un despacho de abogados" in legal
     html = client.get("/servicios/compra-segura-de-inmueble").get_data(as_text=True)
+    assert "Jurisdicción Inmobiliaria" in html.split('id="sInstHero"')[1].split("</div>")[0]   # la institución, en los botones del encabezado
     assert _re.search(r'id="sDesdeHero"[^>]* hidden>', html) and _re.search(r'id="sCtaNormal"[^>]* hidden>', html)
     assert not _re.search(r'id="sPrecioWa"[^>]*hidden', html) and not _re.search(r'id="sCtaWa"[^>]*hidden', html)
 
@@ -2029,9 +2042,9 @@ def test_resumen_muestra_lo_que_pagas_hoy_y_el_restante_al_recibir(client, monke
     assert hoy >= s["tax"] + p["itbis"] - 1     # la tasa y el ITBIS completo, siempre
     assert "<span>Pagas hoy</span>" in caja and "<span>El restante</span>" in caja and "<p>Cuando recibas tu acta</p>" in caja
     # sin explicaciones: ni lo que incluye el pago de hoy ni el texto largo de lo que recibe el cliente
-    bloque = caja.split("serv-pagos")[1].split("Dónde se gestiona")[0]
+    bloque = caja.split("serv-pagos")[1].split("</dl>")[0]
     assert "Incluye el impuesto" not in caja and s["entrega"][:30] not in caja and bloque.count("<p>") == 1
-    assert caja.index("serv-franja") < caja.index("Pagas hoy") < caja.index("El restante") < caja.index("Dónde se gestiona")
+    assert caja.index("serv-franja") < caja.index("Pagas hoy") < caja.index("El restante") < caja.index("</dl>")
     d = calculos.pago_dividido(s, cfg)   # los mismos montos que «Cómo pagas» (que pinta el navegador con core.js)
     assert (hoy, resto) == (d["hoy"], d["resto"])
     # la frase se adapta a cada trámite
