@@ -1623,6 +1623,9 @@ def test_cada_tramite_recibe_enlaces_escritos_en_el_html(client):
     pagina = client.get(f"/servicios/{visibles[sid]['slug']}").get_data(as_text=True)
     guias = client.get(f"/api/servicio/{sid}").get_json()["guias"]
     assert "Guías que lo explican" in guias and guias in pagina and "()" not in guias     # sin paréntesis vacíos al quitar precios
+    assert all(_app._portada_guia(g).startswith("/assets/img/guias/mini/") for g in _app.GUIAS)     # todas con la misma miniatura
+    assert guias.count('class="g-foto"') == len(_app._guias_del_servicio(sid))
+    assert "<span>" not in guias                                                        # solo el título de cada guía, sin descripción
     assert pagina.index('id="catGrid"') < pagina.index("Guías que lo explican")          # después de «Otros servicios»
     assert 'id="sGuias" class="mt-6" hidden' not in pagina
     assert all("()" not in _app._descripcion_guia(g) for g in _app.GUIAS)                    # ninguna guía deja paréntesis vacíos
