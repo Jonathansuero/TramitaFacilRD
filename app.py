@@ -793,7 +793,7 @@ def api_servicio(sid: str):
     return jsonify({"ok": True, "id": sid, "titulo": serv["title"], "intro": serv.get("intro", ""),
                     "como": serv.get("como", []), "entrega": serv.get("entrega", ""), "faq": serv.get("faq", []),
                     "resumen": _resumen_servicio(serv, catalogo_publico()),
-                    "relacionados": _bloque_relacionados(sid, serv, catalogo_publico())})
+                    "guias": _bloque_guias(sid, serv)})
 
 
 @app.get("/api/tasas")
@@ -3417,23 +3417,32 @@ def _relacionados_servicio(sid: str, cat_: dict, maximo: int = 6) -> list[tuple[
     return [(k, todos[k]) for k in ids[:maximo]]
 
 
-def _bloque_relacionados(sid: str, serv: dict, cat_: dict) -> str:
-    """«Trámites relacionados»: enlaces reales (con el nombre del trámite y una línea que lo explica) escritos en el HTML."""
+def _bloque_guias(sid: str, serv: dict) -> str:
+    """«Guías que lo explican»: tarjeta al final de la ficha, debajo de «Otros servicios» (más el aviso de abogados si aplica)."""
+    guias = "".join(f'<li><a href="/guias/{g}"><b>{_atr(_titulo_guia(g))}</b>'
+                    f'<span>{_atr(_corto(_descripcion_guia(g), 110))}</span></a></li>' for g in _guias_del_servicio(sid))
+    abogado = ('<p class="serv-rel-ab">¿Buscas un abogado en República Dominicana? '
+               '<a href="/abogados">Mira cómo trabajamos con abogados aliados</a>.</p>') if calculos.con_abogado(serv) else ""
+    if not guias and not abogado:
+        return ""
+    lista = f'<ul class="serv-rel mt-4">{guias}</ul>' if guias else ""
+    titulo = '<h2 class="text-xl font-extrabold text-domBlue">Guías que lo explican</h2>' if guias else ""
+    margen = "p-5 sm:p-8" if guias else "p-4 sm:p-5"   # solo el aviso de abogados: tarjeta más baja
+    return (f'<div class="bg-white rounded-3xl shadow-xl border border-slate-200 {margen}">'
+            f'{titulo}{lista}{abogado.replace("serv-rel-ab", "serv-rel-ab serv-rel-ab-solo") if not guias else abogado}</div>')
+
+
+def _enlaces_otros_servicios(sid: str, cat_: dict) -> str:
+    """Los enlaces a otros trámites, escritos en el HTML dentro de «Otros servicios» (3 elegidos en el catálogo + los siguientes de
+    su categoría). El JavaScript los reemplaza por el catálogo completo al cargar; quien lee el HTML sin JavaScript (Google, Bing) los
+    sigue viendo, y cada trámite recibe así enlaces de otras fichas sin ocupar un bloque aparte en la página."""
     rel = _relacionados_servicio(sid, cat_)
     if not rel:
         return ""
     items = "".join(
         f'<li><a href="{_atr(ruta_servicio(k, x))}"><b>{_atr(_sin_sigla(x["title"]))}</b>'
         f'<span>{_atr(_corto(x.get("desc", ""), 110))}</span></a></li>' for k, x in rel)
-    abogado = ('<p class="serv-rel-ab">¿Buscas un abogado en República Dominicana? '
-               '<a href="/abogados">Mira cómo trabajamos con abogados aliados</a>.</p>') if calculos.con_abogado(serv) else ""
-    guias = "".join(f'<li><a href="/guias/{g}"><b>{_atr(_titulo_guia(g))}</b>'
-                    f'<span>{_atr(_corto(_descripcion_guia(g), 110))}</span></a></li>' for g in _guias_del_servicio(sid))
-    bloque_guias = (f'<h2 class="text-lg font-extrabold text-slate-900 mt-6">Guías que lo explican</h2>'
-                    f'<ul class="serv-rel mt-4">{guias}</ul>') if guias else ""
-    return ('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" id="sRel">'
-            '<h2 class="text-lg font-extrabold text-slate-900">Trámites relacionados</h2>'
-            f'<ul class="serv-rel mt-4">{items}</ul>{bloque_guias}{abogado}</div>')
+    return f'<div class="cat-page"><ul class="serv-rel">{items}</ul></div>'
 
 
 def _sin_sigla(titulo: str) -> str:
@@ -3484,10 +3493,6 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">'
                       f'<h2 class="text-lg font-extrabold text-slate-900">Preguntas frecuentes sobre {_atr(corto)}</h2>'
                       f'<div class="mt-4">{preguntas}</div></div>')
-    if parte == "faq":   # trámites relacionados: enlaces escritos en el HTML (la API los manda también, para el cambio sin recargar)
-        rel = _bloque_relacionados(sid, serv, cat_)
-        if rel:
-            partes.append(rel)
     if parte == "bloques":   # cada caja va suelta: la cuadrícula de pestañas las acomoda
         return "".join(partes)
     return '<div class="space-y-6">' + "".join(partes) + "</div>" if partes else ""
@@ -4684,6 +4689,10 @@ def pagina(nombre: str, sid: str = ""):
             html = _rellenar(html, "sExtra", _bloque_servicio(serv, sid, cat))
             html = _rellenar(html, "sBlqExtra", _bloque_servicio(serv, sid, cat, "bloques"))
             html = _rellenar(html, "sFaq", _bloque_servicio(serv, sid, cat, "faq"))
+            guias = _bloque_guias(sid, serv)
+            if guias:   # la tarjeta sale oculta en la plantilla; solo se muestra si este trámite tiene guías (o el aviso de abogados)
+                html = _rellenar(html, "sGuias", guias).replace('id="sGuias" class="mt-6" hidden>', 'id="sGuias" class="mt-6">', 1)
+            html = _rellenar(html, "catGrid", _enlaces_otros_servicios(sid, cat))
             # El precio y el bloque que corresponde ya vienen en el HTML (el JavaScript hace lo mismo al cargar)
             por_wa = bool(serv.get("por_whatsapp"))
             if not por_wa:
@@ -5061,6 +5070,7 @@ def _descripcion_guia(slug: str) -> str:
     m = re.search(r'<meta name="description" content="([^"]*)"', _leer_html(f"guia-{slug}"))
     desc = html_lib.unescape(m.group(1)).strip() if m else ""
     desc = re.sub(r"\s*(desde\s+)?RD\$\s?[\d.,]+", "", desc, flags=re.I)
+    desc = re.sub(r"\s*\(\s*\)", "", desc)   # «90 euros (RD$ 5,400)» quedaba como «90 euros ()»
     return " ".join(desc.split()).strip(" :;,.")
 
 

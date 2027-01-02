@@ -1645,6 +1645,7 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 .serv-rel b { display: block; font-size: .92rem; font-weight: 800; color: #002D62; }
 .serv-rel span { display: block; margin-top: .2rem; font-size: .8rem; font-weight: 500; line-height: 1.4; color: #64748B; }
 .serv-rel-ab { margin-top: 1rem; font-size: .85rem; color: #475569; }
+.serv-rel-ab-solo { margin-top: 0; }
 .serv-rel-ab a { font-weight: 700; color: #002D62; text-decoration: underline; }
 
 /* Pie provisional con los enlaces principales: está en el HTML y lo reemplaza el pie completo cuando carga el JavaScript */
