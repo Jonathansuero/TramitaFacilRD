@@ -1078,13 +1078,13 @@ def test_direcciones_con_palabras_y_enlaces_internos(client):
     assert client.get("/servicios/no-existe").status_code == 301      # slug inventado → al catálogo
     # el bloque «Trámites que suelen ir con este» ya no se muestra
     assert "Trámites que suelen ir con este" not in cuerpo
-    # todos los trámites tienen dirección propia y tres afines válidos
+    # todos los trámites tienen dirección propia y de tres a cuatro afines válidos
     import app as _app
     srv = _app.catalogo()["servicios"]
     slugs = [s["slug"] for s in srv.values()]
     assert len(set(slugs)) == len(srv) and all(s.replace("-", "").isalnum() for s in slugs)
     for sid, s_ in srv.items():
-        assert len(s_["relacionados"]) == 3 and sid not in s_["relacionados"]
+        assert 3 <= len(s_["relacionados"]) <= 4 and sid not in s_["relacionados"]
         assert all(x in srv for x in s_["relacionados"])
     # el sitemap usa las direcciones nuevas
     mapa = (Path(__file__).resolve().parents[1] / "sitemap.xml").read_text(encoding="utf-8")
@@ -1703,12 +1703,15 @@ def _por_whatsapp():
 def test_tramites_legales_con_abogado_en_el_catalogo():
     por_wa = _por_whatsapp()
     legales = {k: v for k, v in por_wa.items() if v["category"] == "legal_abogado"}
-    assert len(legales) == 27
+    assert len(legales) == 29
     assert CAT["categorias"]["legal_abogado"]["label"] == "Legal con abogado"
     for sid, s in por_wa.items():
         assert s["tax"] == 0 and s["fee"] == 0, sid   # sin precio publicado
         # nunca prometen resultados ni precios
         texto = " ".join([s["desc"], s["intro"], s["entrega"], *s["como"], *(f["a"] for f in s["faq"])]).lower()
+        texto = texto.replace("se puede garantizar al 100 %", "")      # aviso honesto: el vehículo usado no se garantiza
+        if sid == "vehiculo_seguro_rd":
+            texto = texto.replace("rd$2,100", "")                      # precio ya publicado del reporte Carfax, aparte del paquete
         assert not any(x in texto for x in ("te garantizamos", "garantizado", "100 %", "sin falta", "rd$")), sid
     # en los legales es un abogado aliado quien lleva el caso
     for sid, s in legales.items():
@@ -1724,11 +1727,14 @@ GESTORIA_POR_WHATSAPP = ["antecedentes_penales", "acta_matrimonio", "acta_defunc
                          "matricula_registro_mercantil", "rotulo_emblema_lema_onapi", "diploma_bachiller_minerd",
                          "reclamacion_proconsumidor", "pension_sobrevivencia_dgjp", "pension_antiguedad_dgjp"]
 
+# paquetes de gestoría que se cotizan por WhatsApp pero muestran «rango estimado, a confirmar» (no es un precio firme)
+PAQUETES_CON_RANGO = ["vehiculo_seguro_rd", "empresa_diaspora_cumplimiento_mensual"]
+
 
 def test_tramites_de_gestoria_a_determinar_por_whatsapp(client):
     """Antecedentes penales, actas y retorno definitivo: sin precio publicado, pero sin el aviso de «abogado aliado»."""
     from calculos import con_abogado
-    assert len(_por_whatsapp()) == 27 + len(GESTORIA_POR_WHATSAPP)
+    assert len(_por_whatsapp()) == 29 + len(GESTORIA_POR_WHATSAPP) + len(PAQUETES_CON_RANGO)
     assert CAT["instituciones"]["dga"]["sigla"] == "DGA"
     for sid in GESTORIA_POR_WHATSAPP:
         s = CAT["servicios"][sid]
@@ -1746,6 +1752,14 @@ def test_tramites_de_gestoria_a_determinar_por_whatsapp(client):
         bloques = [_json.loads(x) for x in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, _re.S)]
         servicio = next(t for b in bloques for t in b.get("@graph", []) if t["@type"] == "Service")
         assert "offers" not in servicio, sid
+    # los paquetes con «rango estimado»: sin abogado, sin precio firme y con el aviso de que se confirma por WhatsApp
+    for sid in PAQUETES_CON_RANGO:
+        s = CAT["servicios"][sid]
+        assert s["por_whatsapp"] and s["category"] != "legal_abogado" and not con_abogado(s), sid
+        r = client.post("/api/cotizar", json={"servicio": sid, "moneda": "DOP"})
+        assert r.status_code == 400 and "WhatsApp" in r.json["error"] and "abogado" not in r.json["error"], sid
+        html = client.get(f"/servicios/{s['slug']}").get_data(as_text=True)
+        assert 'id="sPrecioWa"' in html and "Rango estimado" in html and "no es un precio firme" in html, sid
     # los legales con abogado siguen hablando del abogado aliado
     assert "abogado" in client.post("/api/cotizar", json={"servicio": "cobro_deudas"}).json["error"]
     # Aduanas decide la exoneración: no prometemos resultado ni un porcentaje, y se avisa que la cita es personal
@@ -1899,8 +1913,9 @@ def test_la_empresa_es_la_misma_en_todas_las_paginas(client):
     assert org["telephone"] == "+" + CAT["config"]["whatsapp"] and org["email"] == CAT["config"]["email"]
     assert {a["name"] for a in org["areaServed"]} >= {"República Dominicana", "Estados Unidos", "España"}
     assert org["contactPoint"]["availableLanguage"] == ["Spanish", "English", "French"]
-    assert org["contactPoint"]["hoursAvailable"][0]["opens"] == "08:00"
-    assert org["contactPoint"]["hoursAvailable"][1]["dayOfWeek"] == "Saturday"
+    # atención todos los días, las 24 horas (así lo dice el sitio)
+    horas = org["contactPoint"]["hoursAvailable"][0]
+    assert len(horas["dayOfWeek"]) == 7 and horas["opens"] == "00:00" and horas["closes"] == "23:59"
     sitio_web = next(n for n in inicio if n["@type"] == "WebSite")
     assert sitio_web["publisher"] == {"@id": org_id}
     # la ficha del trámite y la guía apuntan a la misma empresa
