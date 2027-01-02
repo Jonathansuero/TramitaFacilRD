@@ -759,11 +759,12 @@ ${ES_APP ? renderTabbar() : ''}`;
     const servUrl = k => (SERV[k] && SERV[k].slug) ? `/servicios/${SERV[k].slug}` : (k && SERV[k] ? `/servicio?id=${encodeURIComponent(k)}` : '/servicios');
 
     /** Enlace listo para el cliente: trámite + opciones + país/moneda; al abrirlo solo faltan sus datos. */
-    const enlaceCliente = (k, { express = false, envio = false } = {}) => {
+    const enlaceCliente = (k, { express = false, envio = false, modalidad = 'completo' } = {}) => {
         if (!k || !SERV[k]) return null;   // sin trámite elegido no hay enlace que mandar
         const q = new URLSearchParams();
         if (express) q.set('express', '1');
         if (envio) q.set('envio', '1');
+        if (modalidad === 'asesoria') q.set('modalidad', 'asesoria');
         q.set('moneda', state.moneda); q.set('pais', state.pais);
         if (state.detalle) q.set('det', state.detalle);
         q.set('src', 'cotizacion');
@@ -772,28 +773,31 @@ ${ES_APP ? renderTabbar() : ''}`;
     /** Aplica ?express=&envio=&moneda=&pais= de un enlace; devuelve lo leído (o null si no trae nada). */
     const leerEnlace = () => {
         const q = new URLSearchParams(location.search);
-        if (!q.has('moneda') && !q.has('pais') && !q.has('express') && !q.has('envio')) return null;
+        if (!q.has('moneda') && !q.has('pais') && !q.has('express') && !q.has('envio') && !q.has('modalidad') && !q.has('modalidades')) return null;
         const pais = q.get('pais'), mon = q.get('moneda');
         if (pais && PAISES[pais]) setPais(pais, { keepMoneda: true, animate: false, detalle: q.get('det') || null });
         if (mon && ['DOP', 'USD', 'EUR'].includes(mon)) setMoneda(mon);
-        return { express: q.get('express') === '1', envio: q.get('envio') === '1' };
+        return { express: q.get('express') === '1', envio: q.get('envio') === '1', modalidad: q.get('modalidad') === 'asesoria' ? 'asesoria' : 'completo', modalidades: (q.get('modalidades') || '').split(',').map(x => x === 'asesoria' ? 'asesoria' : 'completo') };
     };
 
     /** Precio de un trámite en DOP (igual que calculos.precio en el servidor):
      *  tasa + honorarios + ITBIS sobre los dos; Express y courier son cargos fijos aparte. */
-    function precio(s, express, envio) {
-        const base = (s.tax || 0) + (s.fee || 0), itbis = Math.round(base * (C.itbis || 0)), final = base + itbis;
-        const ex = express && !s.digital ? (C.express_fee || 0) : 0;
-        const en = envio && !s.digital ? (C.delivery_fee || 0) : 0;
+    const normalizarModalidad = m => m === 'asesoria' ? 'asesoria' : 'completo';
+    function precio(s, express, envio, modalidad = 'completo') {
+        modalidad = normalizarModalidad(modalidad);
+        const tax = modalidad === 'asesoria' ? 0 : (s.tax || 0);
+        const base = tax + (s.fee || 0), itbis = Math.round(base * (C.itbis || 0)), final = base + itbis;
+        const ex = express && modalidad === 'completo' && !s.digital ? (C.express_fee || 0) : 0;
+        const en = envio && modalidad === 'completo' && !s.digital ? (C.delivery_fee || 0) : 0;
         const total = final + ex + en;
         // pago inicial (igual que calculos.anticipo): si la tasa es menor que los honorarios, se paga todo menos los honorarios
         // (tasa + ITBIS + extras) y los honorarios al terminar; si no, la mitad o la tasa, lo que sea más; y nunca menos que tasa + ITBIS
-        const conHon = !s.digital && (s.tax || 0) < (s.fee || 0);   // los servicios digitales (web, CV, Turnitin) quedan fuera
-        let ini = conHon ? total - (s.fee || 0) : Math.max(total / 2, s.tax || 0);
-        ini = Math.min(Math.max(ini, total * 0.4), Math.max(total * 0.6, s.tax || 0));   // entre 40 % y 60 %, salvo una tasa mayor
+        const conHon = !s.digital && tax < (s.fee || 0);   // los servicios digitales (web, CV, Turnitin) quedan fuera
+        let ini = conHon ? total - (s.fee || 0) : Math.max(total / 2, tax);
+        ini = Math.min(Math.max(ini, total * 0.4), Math.max(total * 0.6, tax));   // entre 40 % y 60 %, salvo una tasa mayor
         if (!s.digital) ini = Math.max(ini, total - (s.fee || 0));   // siempre alcanza para la tasa oficial y el ITBIS completos (igual que calculos.anticipo)
         const hoy = Math.round(Math.min(total, ini));
-        return { tax: s.tax || 0, fee: s.fee || 0, itbis, final, express: ex, envio: en, total, hoy, fin: total - hoy };
+        return { tax, fee: s.fee || 0, itbis, final, express: ex, envio: en, total, hoy, fin: total - hoy, modalidad };
     }
     /** Trámite sin precio publicado: el costo se determina por WhatsApp (data/catalogo.json → "por_whatsapp"). */
     const porWa = k => { const s = typeof k === 'string' ? SERV[k] : k; return !!(s && s.por_whatsapp); };
@@ -804,24 +808,26 @@ ${ES_APP ? renderTabbar() : ''}`;
     /** Precio corto para listas: «Desde RD$ …», o «A determinar por WhatsApp». */
     const precioTxt = k => porWa(k) ? t('precio.wa') : `${t('precio.desde')} ${money(precio(SERV[k], false, false).final)}`;
     /** Enlace de WhatsApp para consultar el costo de un trámite que se determina por WhatsApp. */
-    const waConsulta = id => waLink(saludo(t('wa.legal', { s: tc('servicios', id).title })));
+    const waConsulta = (id, modalidad = 'completo') => waLink(saludo(t('wa.legal.modalidad', { s: tc('servicios', id).title, modalidad: t('mod.' + normalizarModalidad(modalidad) + '.t') })));
     /** Varios trámites bajo un solo código. Express y courier se cobran UNA sola vez (en el primer trámite que no sea digital),
      *  igual que en el servidor. Cada pago inicial es el de su trámite; el ITBIS se muestra como un solo total. */
     const MAX_CESTA = 12, MAX_TIPOS = 6, MAX_PERSONAS = 6;   // trámites en total · distintos · personas por trámite (igual que el servidor)
-    function cesta(ids, express, envio) {
+    function cesta(ids, express, envio, modalidades = []) {
         const items = ids.filter(k => SERV[k]);
-        const cargo = Math.max(0, items.findIndex(k => !SERV[k].digital));
-        const filas = items.map((k, i) => ({ k, s: SERV[k], pr: precio(SERV[k], !!express && i === cargo, !!envio && i === cargo) }));
+        const mods = items.map((k, i) => normalizarModalidad(modalidades[i]));
+        const cargo = Math.max(0, items.findIndex((k, i) => !SERV[k].digital && mods[i] === 'completo'));
+        const filas = items.map((k, i) => ({ k, s: SERV[k], modalidad: mods[i], pr: precio(SERV[k], !!express && i === cargo && mods[i] === 'completo', !!envio && i === cargo && mods[i] === 'completo', mods[i]) }));
         const suma = f => filas.reduce((a, x) => a + f(x.pr), 0);
         return { filas, tax: suma(p => p.tax), fee: suma(p => p.fee), itbis: suma(p => p.itbis), extras: suma(p => p.express + p.envio),
             total: suma(p => p.total), hoy: suma(p => p.hoy), fin: suma(p => p.fin) };
     }
     /** Enlace para el cliente con varios trámites: abre la portada con la calculadora cargada y el formulario a la vista. */
-    const enlaceCesta = (ids, { express = false, envio = false } = {}) => {
+    const enlaceCesta = (ids, { express = false, envio = false, modalidades = [] } = {}) => {
         const validos = ids.filter(k => SERV[k]); if (!validos.length) return null;
         const q = new URLSearchParams({ cesta: validos.join(',') });
         if (express) q.set('express', '1');
         if (envio) q.set('envio', '1');
+        if (modalidades.some(m => m === 'asesoria')) q.set('modalidades', modalidades.map(normalizarModalidad).join(','));
         q.set('moneda', state.moneda); q.set('pais', state.pais);
         if (state.detalle) q.set('det', state.detalle);
         q.set('src', 'cotizacion');
@@ -834,7 +840,7 @@ ${ES_APP ? renderTabbar() : ''}`;
         window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     }
     window.TF = {
-        precio, compartirTramite, porWa, conAbogado, cotizables, precioTxt, waConsulta,
+        precio, normalizarModalidad, compartirTramite, porWa, conAbogado, cotizables, precioTxt, waConsulta,
         otrasDivisas, evento, enlaceCliente, enlaceCesta, leerEnlace, cesta, MAX_CESTA, MAX_TIPOS, MAX_PERSONAS,
         D, C, PAISES, SERV, SYM, LANGS, RD_TZ, PAGE, IS_HOME, state, servUrl,
         $, $$, esc, store, restart, normal, goTo, homeLink, flagOf, countryName,

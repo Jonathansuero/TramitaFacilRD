@@ -19,6 +19,11 @@
                         <div id="calcCesta" class="cesta-lista" aria-live="polite"></div>
             <p id="calcAddMsg" class="hidden text-xs font-semibold text-red-600 mt-2" role="alert"></p>
         </div>
+        <div id="calcModalidad"><span class="form-label" data-i18n="mod.t">Elige cómo quieres hacerlo</span>
+            <div class="mod-grid" role="radiogroup" aria-label="Modalidad">
+                <label class="mod-op"><input type="radio" name="calcModalidad" value="completo" checked><span class="mod-op-t" data-i18n="mod.completo.t">Trámite completo</span><span class="mod-op-p" id="calcModCompletoPrecio"></span><span class="mod-op-s" data-i18n="mod.completo.p">todo incluido</span><span class="mod-op-d" data-i18n="mod.completo.d">Nos encargamos de todo el proceso por ti, de principio a fin.</span></label>
+                <label class="mod-op"><input type="radio" name="calcModalidad" value="asesoria"><span class="mod-op-t" data-i18n="mod.asesoria.t">Solo asesoría</span><span class="mod-op-p" id="calcModAsesoriaPrecio"></span><span class="mod-op-s" data-i18n="mod.asesoria.p">honorarios + ITBIS, sin tasa oficial</span><span class="mod-op-d" data-i18n="mod.asesoria.d">Revisamos tu caso y tus documentos y te damos los requisitos y pasos exactos. Tú presentas el trámite; no incluye tasa oficial, depósito ni seguimiento ante la institución.</span></label>
+            </div></div>
         <div><span class="form-label" data-i18n="calc.l2">2. ¿Desde dónde nos escribes?</span><div id="calcPais" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div></div>
         <div id="calcPrioridad">
             <span class="form-label" data-i18n="calc.l3">3. Prioridad de gestión</span>
@@ -71,65 +76,69 @@
     let opts = {};
     const montado = () => !!$('calcServiceSelect');
     // ---- varios trámites bajo un solo código: el selector es un "elegidor"; cada trámite que eliges se agrega a `cart`
-    let cart = [];
+    let cart = [], modalidades = [];
     const esCert = k => /^(certificacion_|cert_)/.test(k);
     const ids = () => cart.filter(k => SERV[k]);
     /** Lista de trámites con la cantidad de personas de cada uno, en el orden en que se eligieron. */
-    const grupos = () => { const m = new Map(); ids().forEach(k => m.set(k, (m.get(k) || 0) + 1)); return [...m]; };
+    const grupos = () => { const m = new Map(); ids().forEach((k, i) => { const clave = k + '|' + modalidades[i]; const g = m.get(clave) || { k, modalidad: modalidades[i], n: 0 }; g.n++; m.set(clave, g); }); return [...m.values()]; };
     /** La apostilla va después de la certificación que se apostilla; cada trámite junta a sus personas. */
     function ordenar() {
         let g = grupos();
-        if (g.some(([k]) => esCert(k))) g = g.filter(([k]) => k !== 'apostilla_documentos').concat(g.filter(([k]) => k === 'apostilla_documentos'));
-        cart = g.flatMap(([k, n]) => Array(n).fill(k));
+        if (g.some(({ k }) => esCert(k))) g = g.filter(({ k }) => k !== 'apostilla_documentos').concat(g.filter(({ k }) => k === 'apostilla_documentos'));
+        const pares = g.flatMap(({ k, modalidad, n }) => Array.from({ length: n }, () => [k, modalidad]));
+        cart = pares.map(x => x[0]); modalidades = pares.map(x => x[1]);
     }
     const aviso = msg => { $('calcAddMsg').textContent = msg || ''; $('calcAddMsg').classList.toggle('hidden', !msg); };
     /** Trámite de la cesta que la próxima elección va a reemplazar (botón «Cambiar»); null = la elección agrega. */
     let cambiando = null;
     function agregar(k) {
         if (!SERV[k] || cart.includes(k)) return;
-        if (cambiando) {   // «Cambiar»: el trámite elegido ocupa el lugar del otro, con sus mismas personas
-            cart = cart.map(x => x === cambiando ? k : x); cambiando = null; aviso(''); ordenar();
+        if (cambiando) { const [viejo, modVieja] = cambiando.split('|'); cart = cart.map((x, i) => x === viejo && modalidades[i] === modVieja ? k : x); cambiando = null; aviso(''); ordenar();
             $('calcServiceSearch').value = ''; buildServiceSelect('');
             restart($('quoteSummary'), 'flash-ring');
             return;
         }
         if (grupos().length >= TF.MAX_TIPOS) { aviso(t('cart.max', { n: TF.MAX_TIPOS })); buildServiceSelect($('calcServiceSearch').value); return; }
         if (cart.length >= TF.MAX_CESTA) { aviso(t('cart.maxtotal', { n: TF.MAX_CESTA })); buildServiceSelect($('calcServiceSearch').value); return; }
-        aviso(''); cart.push(k); ordenar();
+        aviso(''); cart.push(k); modalidades.push(document.querySelector('input[name="calcModalidad"]:checked')?.value || 'completo'); ordenar();
         $('calcServiceSearch').value = ''; buildServiceSelect('');
         restart($('quoteSummary'), 'flash-ring');
     }
     /** Suma o resta una persona en un trámite (cada persona es un trámite aparte bajo el mismo código). */
-    function personas(k, delta) {
-        const n = cart.filter(x => x === k).length;
+    function personas(clave, delta) {
+        const [k, modalidad] = String(clave).split('|');
+        const n = cart.filter((x, i) => x === k && modalidades[i] === modalidad).length;
         if (delta > 0) {
-            if (n >= TF.MAX_PERSONAS) { aviso(t('cart.maxp', { n: TF.MAX_PERSONAS })); return; }
+            if (cart.filter(x => x === k).length >= TF.MAX_PERSONAS) { aviso(t('cart.maxp', { n: TF.MAX_PERSONAS })); return; }
             if (cart.length >= TF.MAX_CESTA) { aviso(t('cart.maxtotal', { n: TF.MAX_CESTA })); return; }
-            cart.push(k);
-        } else if (n > 1) cart.splice(cart.lastIndexOf(k), 1); else return;
+            cart.push(k); modalidades.push(modalidad || 'completo');
+        } else if (n > 1) { const i = cart.map((x, j) => [x, modalidades[j]]).findLastIndex(([x, m]) => x === k && m === modalidad); cart.splice(i, 1); modalidades.splice(i, 1); } else return;
         aviso(''); ordenar(); calcular();
     }
-    function quitar(k) {
-        cart = cart.filter(x => x !== k); aviso(''); if (cambiando === k) cambiando = null;
+    function quitar(clave) {
+        const [k, modalidad] = String(clave).split('|');
+        const pares = cart.map((x, i) => [x, modalidades[i]]).filter(([x, m]) => !(x === k && m === modalidad));
+        cart = pares.map(x => x[0]); modalidades = pares.map(x => x[1]); aviso(''); if (cambiando === clave) cambiando = null;
         buildServiceSelect($('calcServiceSearch').value);
     }
     function renderCesta() {
         const g = grupos(), box = $('calcCesta');
-        if (cambiando && !cart.includes(cambiando)) cambiando = null;
+        if (cambiando && !cart.some((k, i) => k + '|' + modalidades[i] === cambiando)) cambiando = null;
         if (!g.length) { box.innerHTML = `<p class="cesta-vacia">${esc(t('cart.vacio'))}</p>`; return; }
-        const iCert = g.findIndex(([k]) => esCert(k));
-        box.innerHTML = `<span class="form-label">${esc(t('cart.titulo'))}</span>` + g.map(([k, n], i) => {
+        const iCert = g.findIndex(({ k }) => esCert(k));
+        box.innerHTML = `<span class="form-label">${esc(t('cart.titulo'))}</span>` + g.map(({ k, modalidad, n }, i) => {
             const mismoDoc = k === 'apostilla_documentos' && iCert > -1 && iCert < i;
-            return `<div class="cesta-item${k === cambiando ? ' is-cambiando' : ''}"><span class="cesta-n">${i + 1}</span><div class="cesta-t"><b>${esc(tc('servicios', k).title)}</b>
+            const clave = k + '|' + modalidad; return `<div class="cesta-item${clave === cambiando ? ' is-cambiando' : ''}"><span class="cesta-n">${i + 1}</span><div class="cesta-t"><b>${esc(tc('servicios', k).title)}</b>
+                <div class="cot-mod" role="group" aria-label="${esc(t('mod.t'))}"><button type="button" data-mod="${k}|completo" aria-pressed="${modalidad === 'completo'}" style="border-color:#cbd5e1;color:#334155">${esc(t('mod.completo.t'))}</button><button type="button" data-mod="${k}|asesoria" aria-pressed="${modalidad === 'asesoria'}" style="border-color:#cbd5e1;color:#334155">${esc(t('mod.asesoria.t'))}</button></div>
                 ${mismoDoc ? `<span class="cesta-doc"><i class="fa-solid fa-check" aria-hidden="true"></i> ${esc(t('cart.mismoDoc', { n: iCert + 1 }))}</span>` : ''}
                 <div class="cesta-pers"><span>${esc(t('cart.personas'))}</span>
-                    <button type="button" data-menos="${k}" aria-label="${esc(t('cart.menos'))}"${n < 2 ? ' disabled' : ''}>−</button><b>${n}</b>
-                    <button type="button" data-mas="${k}" aria-label="${esc(t('cart.mas'))}">+</button></div>
+                    <button type="button" data-menos="${clave}" aria-label="${esc(t('cart.menos'))}"${n < 2 ? ' disabled' : ''}>−</button><b>${n}</b>
+                    <button type="button" data-mas="${clave}" aria-label="${esc(t('cart.mas'))}">+</button></div>
                 ${n > 1 ? `<span class="cesta-doc"><i class="fa-solid fa-users" aria-hidden="true"></i> ${esc(t('cart.separado'))}</span>` : ''}
-                ${k === cambiando ? `<span class="cesta-doc es-aviso"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> ${esc(t('cart.eligeArriba'))}</span>` : ''}
-                <div class="cesta-acc"><button type="button" class="cesta-cambiar" data-cambiar="${k}" aria-pressed="${k === cambiando}">${esc(t('cart.cambiaritem'))}</button>
-                    <button type="button" class="cesta-quitar" data-quitar="${k}">${esc(t('cart.quitar'))}</button></div></div>
-                <span class="cesta-precio">${money(TF.precio(SERV[k], false, false).total * n)}</span></div>`;
+                ${clave === cambiando ? `<span class="cesta-doc es-aviso"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> ${esc(t('cart.eligeArriba'))}</span>` : ''}
+                <div class="cesta-acc"><button type="button" class="cesta-cambiar" data-cambiar="${clave}" aria-pressed="${clave === cambiando}">${esc(t('cart.cambiaritem'))}</button>
+                    <button type="button" class="cesta-quitar" data-quitar="${clave}">${esc(t('cart.quitar'))}</button></div></div>
+                <span class="cesta-precio">${money(TF.precio(SERV[k], false, false, modalidad).total * n)}</span></div>`;
         }).join('') + `<p class="cesta-ayuda">${esc(t('cart.ayuda'))}</p>`;
     }
 
@@ -147,10 +156,9 @@
     function renderPais() {
         $('calcPais').innerHTML = Object.keys(PAISES).map(k => `<button type="button" class="pais-pill ${k === state.pais ? 'is-active' : ''}" data-pais="${k}" aria-pressed="${k === state.pais}">${PAISES[k].bandera} ${esc(tc('paises', k).corto)}</button>`).join('');
     }
-    const digital = () => { const l = ids(); return !!l.length && l.every(k => SERV[k].digital); };   // si TODOS son digitales no hay Express ni courier
-    const opciones = () => montado() && !digital()
-        ? { express: document.querySelector('input[name="speed"]:checked').value === 'express', envio: $('calcDelivery').checked }
-        : { express: false, envio: false };
+    const digital = () => { const l = ids(); return !!l.length && l.every(k => SERV[k].digital); };
+    const gestionable = () => ids().some((k, i) => modalidades[i] === 'completo' && !SERV[k].digital);
+    const opciones = () => ({ express: montado() && gestionable() && document.querySelector('input[name="speed"]:checked').value === 'express', envio: montado() && gestionable() && $('calcDelivery').checked, modalidad: modalidades[0] || 'completo', modalidades: [...modalidades] });
 
     const cambios = [];
     function calcular() {
@@ -163,7 +171,7 @@
             $('resH3').textContent = t('calc.resumen');
             $('resTitulo').textContent = t('cart.vacio');
             ['resExtrasRow', 'resMulti', 'resIncluye', 'resTiempo', 'quotePageLink', 'calcUnaVez'].forEach(x => $(x).classList.add('hidden'));
-            ['resTotal', 'pagoInicio', 'pagoEntrega'].forEach(x => $(x).textContent = '—');
+            ['resTotal', 'pagoInicio', 'pagoEntrega', 'calcModCompletoPrecio', 'calcModAsesoriaPrecio'].forEach(x => { if ($(x)) $(x).textContent = '—'; });
             $('rateNote').textContent = '';
             ['quoteFormBtn', 'quoteCopyBtn'].forEach(x => { $(x).disabled = true; $(x).classList.add('opacity-50', 'cursor-not-allowed'); });
             $('quoteWaBtn').href = waLink(t('wa.cot.hola') + '\n' + t('wa.cot.desde', { lugar: TF.lugar() }));
@@ -171,9 +179,9 @@
         }
         ['quoteFormBtn', 'quoteCopyBtn'].forEach(x => { $(x).disabled = false; $(x).classList.remove('opacity-50', 'cursor-not-allowed'); });
         const m = lista.length > 1, n = lista.length;
-        const { express, envio } = opciones(), c = TF.cesta(lista, express, envio);
+        const { express, envio } = opciones(), c = TF.cesta(lista, express, envio, modalidades);
         // Trámite 100 % digital: no hay prioridad Express ni entrega física.
-        ['calcPrioridad', 'calcEntrega'].forEach(x => $(x).classList.toggle('hidden', digital()));
+        ['calcPrioridad', 'calcEntrega'].forEach(x => $(x).classList.toggle('hidden', !gestionable()));
         $('calcUnaVez').classList.toggle('hidden', !m);
         $$('#monedaToggle button').forEach(b => b.classList.toggle('is-active', b.dataset.moneda === state.moneda));
         $$('[data-express-fee]').forEach(el => el.textContent = money(TF.precio(s, true, false).express));
@@ -183,10 +191,13 @@
         ['resTiempo', 'quotePageLink'].forEach(x => $(x).classList.toggle('hidden', m));
         $('resIncluye').classList.remove('hidden');
         $('resMulti').classList.toggle('hidden', !m);
-        const gf = [...c.filas.reduce((mp, f) => { const a = mp.get(f.k) || { n: 0, total: 0 }; a.n++; a.total += f.pr.final; return mp.set(f.k, a); }, new Map())];
-        $('resMulti').innerHTML = m ? gf.map(([fk, a], i) => `<div class="res-tr"><div class="l t"><span>${i + 1} · ${esc(tc('servicios', fk).title)}${a.n > 1 ? ` × ${esc(t('cart.xn', { n: a.n }))}` : ''}</span><span>${money(a.total)}</span></div></div>`).join('') : '';
-        $('resIncluye').innerHTML = m ? TF.incluyeVariosHtml(lista) : TF.incluyeHtml(k);
-        if (!m) $('resTiempo').innerHTML = TF.tiempoHtml(k, 'tiempo-oscuro');
+        const gf = [...c.filas.reduce((mp, f) => { const clave = f.k + '|' + f.modalidad; const a = mp.get(clave) || { k: f.k, modalidad: f.modalidad, n: 0, total: 0 }; a.n++; a.total += f.pr.final; return mp.set(clave, a); }, new Map()).values()];
+        $('resMulti').innerHTML = m ? gf.map((a, i) => `<div class="res-tr"><div class="l t"><span>${i + 1} · ${esc(tc('servicios', a.k).title)}${a.modalidad === 'asesoria' ? ` (${esc(t('mod.asesoria.t'))})` : ''}${a.n > 1 ? ` × ${esc(t('cart.xn', { n: a.n }))}` : ''}</span><span>${money(a.total)}</span></div></div>`).join('') : '';
+        const completos = lista.filter((x, i) => modalidades[i] === 'completo');
+        $('resIncluye').innerHTML = !completos.length ? '' : completos.length > 1 ? TF.incluyeVariosHtml(completos) : TF.incluyeHtml(completos[0]);
+        $('calcModCompletoPrecio').textContent = money(TF.cesta(lista, false, false, lista.map(() => 'completo')).total);
+        $('calcModAsesoriaPrecio').textContent = money(TF.cesta(lista, false, false, lista.map(() => 'asesoria')).total);
+        if (!m && modalidades[0] === 'completo') $('resTiempo').innerHTML = TF.tiempoHtml(k, 'tiempo-oscuro'); else $('resTiempo').innerHTML = '';
         $('resExtrasRow').classList.toggle('hidden', c.extras === 0);
         $('resExtras').textContent = money(c.extras);
         $('resTotal').textContent = money(c.total);
@@ -212,7 +223,8 @@
             t('wa.cot.hola'),
             t('wa.cot.desde', { lugar: TF.lugar() }),
             '',
-            lista.length > 1 ? `${t('wa.cot.servicios')}:\n${grupos().map(([x, n], i) => `${i + 1}. *${tc('servicios', x).title}*${n > 1 ? ` × ${t('cart.xn', { n })}` : ''}`).join('\n')}` : `${t('wa.cot.servicio')}: *${tc('servicios', k).title}*`,
+            lista.length > 1 ? `${t('wa.cot.servicios')}:\n${grupos().map(({ k: x, modalidad, n }, i) => `${i + 1}. *${tc('servicios', x).title}*${modalidad === 'asesoria' ? ` (${t('mod.asesoria.t')})` : ''}${n > 1 ? ` × ${t('cart.xn', { n })}` : ''}`).join('\n')}` : `${t('wa.cot.servicio')}: *${tc('servicios', k).title}*`,
+            `${t('wa.cot.modalidad')}: *${[...new Set(modalidades)].map(m => t('mod.' + m + '.t')).join(' + ')}*`,
             express && t('wa.express'),
             envio && t('wa.envio'),
             `${t('wa.cot.total')}: *${$('resTotal').textContent}*`,
@@ -223,9 +235,9 @@
     }
 
     /** Elige un servicio en la calculadora (desde el catálogo, el asistente o un enlace). */
-    function seleccionar(k) {
+    function seleccionar(k, modalidad = 'completo') {
         if (!montado() || !SERV[k] || TF.porWa(k)) return;   // los de «a determinar por WhatsApp» no se calculan
-        cart = [k]; aviso(''); cambiando = null;
+        cart = [k]; modalidades = [TF.normalizarModalidad(modalidad)]; document.querySelectorAll('input[name="calcModalidad"]').forEach(r => { r.checked = r.value === modalidades[0]; }); aviso(''); cambiando = null;
         $('calcServiceSearch').value = '';
         buildServiceSelect('');
         restart($('quoteSummary'), 'flash-ring');
@@ -237,16 +249,18 @@
         host.innerHTML = PLANTILLA;
         TF.applyI18n(host);
         renderPais();
-        cart = [];
+        cart = []; modalidades = [];
         buildServiceSelect('');
         $('calcServiceSearch').addEventListener('input', e => buildServiceSelect(e.target.value));
         $('calcServiceSelect').addEventListener('change', e => { if (e.target.value) agregar(e.target.value); });
         $$('input[name="speed"]').forEach(r => r.addEventListener('change', calcular));
+        $$('input[name="calcModalidad"]').forEach(r => r.addEventListener('change', () => { modalidades = cart.map(() => r.value); calcular(); }));
         $('calcDelivery').addEventListener('change', calcular);
         $('calcPais').addEventListener('click', e => { const b = e.target.closest('[data-pais]'); if (b) TF.setPais(b.dataset.pais, { animate: false }); });
         $('monedaToggle').addEventListener('click', e => { const b = e.target.closest('[data-moneda]'); if (b) TF.setMoneda(b.dataset.moneda); });
         $('calcCesta').addEventListener('click', e => {
-            const q = e.target.closest('[data-quitar]'), mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]'), ch = e.target.closest('[data-cambiar]');
+            const q = e.target.closest('[data-quitar]'), mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]'), ch = e.target.closest('[data-cambiar]'), mod = e.target.closest('[data-mod]');
+            if (mod) { const [k, m] = mod.dataset.mod.split('|'); modalidades = cart.map((x, i) => x === k ? m : modalidades[i]); ordenar(); calcular(); return; }
             if (ch) {
                 cambiando = cambiando === ch.dataset.cambiar ? null : ch.dataset.cambiar; renderCesta();
                 if (cambiando) { $('calcServiceSearch').scrollIntoView({ block: 'center', behavior: 'smooth' }); $('calcServiceSearch').focus({ preventScroll: true }); }
@@ -268,20 +282,23 @@
     }
 
     /** Marca Express / envío (desde un enlace). */
-    function fijar({ express, envio }) {
+    function fijar({ express, envio, modalidad, modalidades: mods }) {
         if (!montado()) return;
         document.querySelector(`input[name="speed"][value="${express ? 'express' : 'standard'}"]`).checked = true;
         $('calcDelivery').checked = !!envio;
+        if (mods && mods.length) modalidades = cart.map((k, i) => mods[i] || modalidades[i]);
+        if (modalidad && cart.length === 1) modalidades = [modalidad];
+        document.querySelectorAll('input[name="calcModalidad"]').forEach(r => { r.checked = r.value === (modalidades[0] || 'completo'); });
         calcular();
     }
 
     /** Carga varios trámites a la vez (desde un enlace compartido o desde la ficha de un trámite). */
-    function cargarCesta(lista) {
+    function cargarCesta(lista, mods = []) {
         if (!montado()) return;
         const v = []; lista.filter(k => SERV[k] && !TF.porWa(k)).forEach(k => { if (v.length < TF.MAX_CESTA && v.filter(x => x === k).length < TF.MAX_PERSONAS && (v.includes(k) || new Set(v).size < TF.MAX_TIPOS)) v.push(k); });
         if (!v.length) return;
-        cart = v; ordenar(); aviso(''); cambiando = null;
+        cart = v; modalidades = v.map((k, i) => TF.normalizarModalidad(mods[i])); ordenar(); aviso(''); cambiando = null;
         $('calcServiceSearch').value = ''; buildServiceSelect('');
     }
-    TF.cotizador = { mount, seleccionar, opciones, fijar, ids, cargarCesta, onCambio: f => cambios.push(f) };
+    TF.cotizador = { mount, seleccionar, opciones, fijar, ids, modalidades: () => [...modalidades], cargarCesta, onCambio: f => cambios.push(f) };
 })();

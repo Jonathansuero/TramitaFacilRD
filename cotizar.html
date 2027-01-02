@@ -27,7 +27,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20218aa9">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=aabb9632">
 </head>
 <body data-page="cotizar" class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 <!-- Google Tag Manager (noscript) -->
@@ -63,13 +63,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div id="sLista" class="cot-lista" aria-live="polite"></div>
                     <p id="sVacio" class="cot-vacio hidden" data-i18n="cart.vacioCot">Aún no hay ningún trámite en tu cotización. Búscalo aquí abajo y elígelo.</p>
                     <div id="sFormas">
-                    <div class="cot-formas" aria-label="Lo que incluye tu trámite">
-                        <div class="cot-op cot-op-con">
-                            <div class="cot-op-et" data-i18n="op.con.t">Hazlo con TramitaFácil RD</div>
-                            <div class="cot-op-precio"><strong id="cmpCon"></strong><small data-i18n="op.con.p">todo incluido</small></div>
-                            <div id="sIncluye" class="serv-incluye" hidden></div>
-                            <p class="cot-op-cierre" data-i18n="op.con.d">Nos encargamos de todo el proceso por ti, de principio a fin, sin que pagues nada adicional. Solo se suma lo que tú elijas aparte, como Express o el envío por courier.</p>
+                    <div class="cot-formas" id="sModalidadBox">
+                        <div class="cot-op-et" data-i18n="mod.t">Elige cómo quieres hacerlo</div>
+                        <div class="mod-grid" role="radiogroup" aria-label="Modalidad">
+                            <label class="mod-op"><input type="radio" name="cModalidad" value="completo" checked>
+                                <span class="mod-op-t" data-i18n="mod.completo.t">Trámite completo</span>
+                                <span class="mod-op-p" id="cmpCon"></span>
+                                <span class="mod-op-s" data-i18n="mod.completo.p">todo incluido</span>
+                                <span class="mod-op-d" data-i18n="mod.completo.d">Nos encargamos de todo el proceso por ti, de principio a fin.</span></label>
+                            <label class="mod-op"><input type="radio" name="cModalidad" value="asesoria">
+                                <span class="mod-op-t" data-i18n="mod.asesoria.t">Solo asesoría</span>
+                                <span class="mod-op-p" id="cmpAsesoria"></span>
+                                <span class="mod-op-s" data-i18n="mod.asesoria.p">honorarios + ITBIS, sin tasa oficial</span>
+                                <span class="mod-op-d" data-i18n="mod.asesoria.d">Revisamos tu caso y tus documentos y te damos los requisitos y pasos exactos. Tú presentas el trámite; no incluye tasa oficial, depósito ni seguimiento ante la institución.</span></label>
                         </div>
+                        <div class="cot-op cot-op-con" id="sIncluyeBox"><div id="sIncluye" class="serv-incluye" hidden></div></div>
                     </div>
                     </div>
                     <div class="cot-agregar">
@@ -158,8 +166,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 </main>
 <div id="tf-footer"></div>
-<script src="/assets/js/data.js?v=bd84944e" defer></script>
-<script src="/assets/js/core.js?v=a501f0ad" defer></script>
-<script src="/assets/js/cotizar.js?v=2c65d09d" defer></script>
+<script src="/assets/js/data.js?v=075bce7d" defer></script>
+<script src="/assets/js/core.js?v=8caa9f8c" defer></script>
+<script src="/assets/js/cotizar.js?v=ef168427" defer></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
     const idDeUrl = () => porSlug(decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || ''))
         || new URLSearchParams(location.search).get('id');
     let id = idDeUrl();
+    let modalidad = new URLSearchParams(location.search).get('modalidad') === 'asesoria' ? 'asesoria' : 'completo';
     if (!SERV[id]) id = PAISES[state.pais].destacados[0];
 
     function render() {
@@ -25,6 +26,10 @@
         ['sPasosBox', 'sPagoBox', 'sCnf'].forEach(x => $(x).classList.toggle('hidden', wa || (x === 'sPasosBox' && dig)));
         $('sInstBox').classList.toggle('hidden', dig || (wa && !s.inst.length));
         $('sAvisoLegal').classList.toggle('hidden', !TF.conAbogado(s));   // el aviso de «abogado aliado» solo va en los trámites legales
+        document.querySelectorAll('input[name="sModalidad"]').forEach(r => { r.checked = r.value === modalidad; });
+        const descAsesoria = TF.conAbogado(s) ? 'mod.asesoria.legal.d' : 'mod.asesoria.d';
+        $('sModAsesoriaDesc').dataset.i18n = descAsesoria; $('sModAsesoriaDesc').textContent = t(descAsesoria);
+        if (modalidad === 'asesoria' && !wa) { $('sPasosBox').classList.add('hidden'); $('sExterior').classList.add('hidden'); $('sCnf').classList.add('hidden'); }
         pintarExtra();
         $('bcCat').textContent = cat.label;
         $('sCat').innerHTML = `<i class="fa-solid ${D.categorias[s.category].icono} mr-1"></i>${esc(cat.label)}`;
@@ -67,20 +72,27 @@
         ['sDesdeHero', 'sCtaNormal', 'sPrecioWa', 'sCtaWa'].forEach(x => $(x).removeAttribute('hidden'));
         ['sDesdeHero', 'sCtaNormal'].forEach(x => $(x).classList.toggle('hidden', wa));
         ['sPrecioWa', 'sCtaWa'].forEach(x => $(x).classList.toggle('hidden', !wa));
-        if (wa) {   // «A determinar por WhatsApp»: no hay precio ni cotización
+        $('sModCompletoPrecio').textContent = wa ? t('precio.wa') : money(TF.precio(SERV[id], false, false, 'completo').total);
+        $('sModAsesoriaPrecio').textContent = wa ? t('precio.wa') : money(TF.precio(SERV[id], false, false, 'asesoria').total);
+        if (wa) {   // «A determinar por WhatsApp»: no hay precio ni cotización, pero sí elección de modalidad
             const ab = TF.conAbogado(id), tx = ab ? [t('serv.cta.wa.t'), t('serv.cta.wa.d')] : [t('serv.cta.wa2.t'), t('serv.cta.wa2.d')];
             [['sCtaWaT', 't'], ['sCtaWaD', 'd']].forEach(([x, suf], n) => { $(x).dataset.i18n = (ab ? 'serv.cta.wa.' : 'serv.cta.wa2.') + suf; $(x).textContent = tx[n]; });
-            $('sWaBtn').href = TF.waConsulta(id); return;
+            $('sWaBtn').href = TF.waConsulta(id, modalidad); return;
         }
-        const total = money(TF.precio(SERV[id], false, false).total);
+        const pr = TF.precio(SERV[id], false, false, modalidad), total = money(pr.total);
         $('sDesde').textContent = $('sDesde2').textContent = total;
-        $('sDesdeOtras').innerHTML = $('sDesdeOtras2').innerHTML = TF.otrasDivisas(TF.precio(SERV[id], false, false).total);
-        const pr = TF.precio(SERV[id], false, false);
+        $('sDesdeOtras').innerHTML = $('sDesdeOtras2').innerHTML = TF.otrasDivisas(pr.total);
         $('sPagoHoy').textContent = `${t('pago.hoy')}: ${money(pr.hoy)}`;
         $('sPagoFin').textContent = `${t('pago.fin')}: ${money(pr.fin)}`;
-        $('sPdf').href = `/cotizacion.pdf?servicios=${encodeURIComponent(id)}&moneda=${state.moneda}`;
-        $('sCotizar').href = '/cotizar/' + SERV[id].slug;
-        $('sWa').href = waLink(saludo(t('wa.servicio', { s: tc('servicios', id).title, total })));
+        const textosPago = modalidad === 'asesoria'
+            ? [['sPago2D', 'pago.asesoria.2.d'], ['sPago3T', 'pago.asesoria.3.t'], ['sPago3D', 'pago.asesoria.3.d'], ['sPago4T', 'pago.asesoria.4.t']]
+            : [['sPago2D', 'pago.2.d'], ['sPago3T', 'pago.3.t'], ['sPago3D', 'pago.3.d'], ['sPago4T', 'pago.4.t']];
+        textosPago.forEach(([x, k]) => { $(x).dataset.i18n = k; $(x).textContent = t(k); });
+        $('sPdf').href = `/cotizacion.pdf?servicios=${encodeURIComponent(id)}&modalidades=${modalidad}&moneda=${state.moneda}`;
+        $('sCotizar').href = '/cotizar/' + SERV[id].slug + (modalidad === 'asesoria' ? '?modalidad=asesoria' : '');
+        $('sCotizar').dataset.i18n = modalidad === 'asesoria' ? 'serv.cotizar.asesoria' : 'serv.cotizar';
+        $('sCotizar').textContent = t($('sCotizar').dataset.i18n);
+        $('sWa').href = waLink(saludo(t('wa.servicio.modalidad', { s: tc('servicios', id).title, modalidad: t('mod.' + modalidad + '.t'), total })));
     }
 
     /** Cambia de servicio sin recargar la página (relacionados, anterior/siguiente y botón atrás). */
@@ -155,6 +167,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         // Enlaces viejos del gestor (con opciones o #confirmar) → directo a la cotización
         if (location.hash === '#confirmar' || TF.leerEnlace()) { location.replace('/cotizar/' + SERV[id].slug + location.search + '#datos'); return; }
+        document.querySelectorAll('input[name="sModalidad"]').forEach(r => r.addEventListener('change', () => { modalidad = r.value; render(); }));
         render();
         history.replaceState({ id }, '', location.href);
         otros = TF.catalogo ? TF.catalogo({ excluir: () => id }) : null;

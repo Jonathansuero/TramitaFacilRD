@@ -45,7 +45,7 @@
         TF.cotizador.mount('cotizadorApp', { onSolicitar: k => window.TF_IR_A_SOLICITUD && window.TF_IR_A_SOLICITUD(k), formSelect: 'fServicio' });
         if (dePedido) TF.cotizador.fijar(dePedido);
         const s = new URLSearchParams(location.search).get('s');
-        if (SERV[s]) TF.cotizador.seleccionar(s);
+        if (SERV[s]) TF.cotizador.seleccionar(s, dePedido ? dePedido.modalidad : 'completo');
 
         $('ipiForm').addEventListener('submit', calculateIPI);
         $('vehForm').addEventListener('submit', calculateVehicleTransfer);

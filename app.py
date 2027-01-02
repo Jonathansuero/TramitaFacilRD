@@ -808,7 +808,7 @@ def api_cotizar():
         tasas = obtener_tasas()
         res = calculos.cotizar(catalogo_publico(), str(d.get("servicio", "")), bool(d.get("express")),
                                bool(d.get("envio")), str(d.get("moneda", "DOP")),
-                               {k: tasas[k] for k in ("USD", "EUR")})
+                               {k: tasas[k] for k in ("USD", "EUR")}, modalidad=str(d.get("modalidad", "completo")))
     except ValueError as exc:
         return error(str(exc))
     for parte in ("tasas_oficiales", "honorarios", "itbis"):
@@ -1147,6 +1147,8 @@ def api_solicitud():
     pedidos_ids = d.get("servicios") if isinstance(d.get("servicios"), list) else [servicio]
     # un mismo trámite repetido = varias personas (familia) con su propio documento, cada una como un trámite aparte
     ids = [str(x).strip() for x in pedidos_ids if str(x).strip()]
+    pedidos_mod = d.get('modalidades') if isinstance(d.get('modalidades'), list) else [d.get('modalidad', 'completo')] * len(ids)
+    modalidades = [calculos.normalizar_modalidad(pedidos_mod[i] if i < len(pedidos_mod) else 'completo') for i in range(len(ids))]
     moneda = str(d.get("moneda", "DOP")).upper()
     idioma = str(d.get("idioma", "es"))[:2] if str(d.get("idioma", "es"))[:2] in ("es", "en", "fr") else "es"
     pais_detalle = "".join(ch for ch in str(d.get("pais_detalle", "")).upper() if ch.isalpha())[:2]
@@ -1184,24 +1186,25 @@ def api_solicitud():
         contacto = contacto.replace(correo_cliente, avisos.correo_provisional(codigo))
     mon = moneda if moneda in calculos.MONEDAS else "DOP"
     # Express y courier se cobran UNA sola vez por solicitud: van en el primer trámite que no sea 100 % digital
-    cargo = next((i for i, x in enumerate(ids) if not cat["servicios"][x].get("digital")), 0)
+    cargo = next((i for i, x in enumerate(ids) if modalidades[i] == 'completo' and not cat["servicios"][x].get("digital")), -1)
     flags = [(bool(d.get("express")) and i == cargo, bool(d.get("envio")) and i == cargo) for i in range(len(ids))]
     try:
-        cots = [calculos.cotizar(cat, x, ex, en, mon) for x, (ex, en) in zip(ids, flags)]
+        cots = [calculos.cotizar(cat, x, ex, en, mon, modalidad=m) for x, (ex, en), m in zip(ids, flags, modalidades)]
         cot = {"total": sum(c["total"] for c in cots), "moneda": cots[0]["moneda"]}
     except ValueError:
         cot = {"total": None, "moneda": "DOP"}
-    base = [cat["servicios"][x]["title"] for x in ids]
-    veces = {x: ids.count(x) for x in distintos}
-    vistos: dict[str, int] = {}
+    pares = list(dict.fromkeys(zip(ids, modalidades)))
+    veces = {par: list(zip(ids, modalidades)).count(par) for par in pares}
+    vistos: dict[tuple, int] = {}
     titulos = []
-    for x, tit in zip(ids, base):   # varias personas: «Certificación … — persona 2 de 3»
-        vistos[x] = vistos.get(x, 0) + 1
-        titulos.append(f"{tit} — persona {vistos[x]} de {veces[x]}" if veces[x] > 1 else tit)
-    rotulo = lambda x: cat["servicios"][x]["title"] + (f" ×{veces[x]}" if veces[x] > 1 else "")
-    titulo = " + ".join(rotulo(x) for x in distintos)
+    for x, m in zip(ids, modalidades):   # varias personas: «Certificación … — persona 2 de 3»; la modalidad queda en el título del expediente
+        par = (x, m); vistos[par] = vistos.get(par, 0) + 1
+        tit = cat["servicios"][x]["title"] + (" — Solo asesoría" if m == "asesoria" else "")
+        titulos.append(f"{tit} — persona {vistos[par]} de {veces[par]}" if veces[par] > 1 else tit)
+    rotulo = lambda par: cat["servicios"][par[0]]["title"] + (" — Solo asesoría" if par[1] == "asesoria" else "") + (f" ×{veces[par]}" if veces[par] > 1 else "")
+    titulo = " + ".join(rotulo(par) for par in pares)
     # la apostilla se hace sobre el documento que sale de la certificación pedida antes: no se le pide dos veces
-    docs = [rotulo(x) for x in distintos if x.startswith(("certificacion_", "cert_"))]
+    docs = [rotulo(par) for par in pares if par[0].startswith(("certificacion_", "cert_"))]
     if "apostilla_documentos" in ids and docs:
         mensaje = (mensaje + "\n" if mensaje else "")[:900] + f"[La apostilla va sobre el documento de: {', '.join(docs)}]"
     ts = ahora()
@@ -1212,8 +1215,8 @@ def api_solicitud():
     db.execute("INSERT INTO seguimiento (codigo, servicio, cliente, paso, estado, detalle, actualizado)"
                " VALUES (?,?,?,?,?,?,?)",
                (codigo, titulos[0], calculos.nombre_publico(nombre), 1, "Solicitud Recibida", DETALLE_INICIAL, ts))
-    for x, tit, (ex, en) in zip(ids, titulos, flags):
-        agregar_tramite(db, codigo, x, tit, calculos.precio(cat["servicios"][x], cat["config"], ex, en)["total"], ts)
+    for x, tit, (ex, en), m in zip(ids, titulos, flags, modalidades):
+        agregar_tramite(db, codigo, x, tit, calculos.precio(cat["servicios"][x], cat["config"], ex, en, m)["total"], ts)
     if len(ids) > 1:
         recalcular(db, codigo)
     db.commit()
@@ -3347,8 +3350,16 @@ def _resumen_servicio(serv: dict, cat_: dict) -> str:
         titulo = (f'Precio:<span class="serv-dt-precio" data-dop="{precio_total:.2f}" data-sel="1">{_dop(precio_total)}</span>'
                   '<span class="serv-dt-todo">Todo incluido</span>')
         filas.append((titulo, _selector_moneda()))
+        asesoria = calculos.precio(serv, cat_["config"], modalidad="asesoria")["final"]
+        filas.append(("Modalidades:", f'<p><strong>Trámite completo:</strong> <span data-dop="{precio_total:.2f}" data-sel="1">{_dop(precio_total)}</span>, todo incluido. '
+                                      f'<strong>Solo asesoría:</strong> <span data-dop="{asesoria:.2f}" data-sel="1">{_dop(asesoria)}</span> '
+                                      '(mismo honorario + ITBIS, sin tasa oficial): revisamos tu caso y documentos y te damos requisitos y pasos; tú presentas el trámite. '
+                                      'No incluye tasa oficial, depósito ni seguimiento ante la institución.</p>'))
     else:                          # «A determinar por WhatsApp»: sin precio inventado
         filas.append(("Precio:", f"<p>{_atr(precio)}</p>"))
+        filas.append(("Modalidades:", "<p><strong>Trámite completo</strong> o <strong>solo asesoría</strong>, a determinar por WhatsApp. "
+                                      "En solo asesoría revisamos tu caso y te orientamos en requisitos y pasos; tú presentas el trámite. "
+                                      "No incluye tasas del Estado, depósito ni seguimiento del expediente.</p>"))
     incluye = [str(x) for x in serv.get("incluye", []) if str(x).strip()]
     if incluye:
         lista = "<ul>" + "".join(f"<li>{_atr(x)}</li>" for x in incluye) + "</ul>"
@@ -3540,8 +3551,14 @@ def _datos_servicio(serv: dict, sid: str, cat_: dict, sitio: str) -> str:
                  {"@type": "ListItem", "position": 2, "name": "Servicios", "item": sitio + "/servicios"},
                  {"@type": "ListItem", "position": 3, "name": serv["title"], "item": url}]}]
     if not serv.get("por_whatsapp"):   # los trámites «a determinar por WhatsApp» no publican un precio
-        grafo[0]["offers"] = {"@type": "Offer", "url": url, "price": str(calculos.precio({"tax": _entero(tax), "fee": _entero(fee)}, cat_["config"])["final"]),
-                              "priceCurrency": "DOP", "availability": "https://schema.org/InStock"}
+        base_precio = {"tax": _entero(tax), "fee": _entero(fee)}
+        grafo[0]["offers"] = [
+            {"@type": "Offer", "name": "Trámite completo", "url": url,
+             "price": str(calculos.precio(base_precio, cat_["config"])["final"]),
+             "priceCurrency": "DOP", "availability": "https://schema.org/InStock"},
+            {"@type": "Offer", "name": "Solo asesoría", "url": url + "?modalidad=asesoria",
+             "price": str(calculos.precio(base_precio, cat_["config"], modalidad="asesoria")["final"]),
+             "priceCurrency": "DOP", "availability": "https://schema.org/InStock"}]
     if serv.get("faq"):
         grafo.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f["q"],
@@ -4977,6 +4994,8 @@ def cotizacion_pdf_ruta():
     cat = catalogo_publico()
     cfg = cat["config"]
     ids = [x.strip() for x in request.args.get("servicios", "").split(",") if x.strip()]
+    mods_q = request.args.get("modalidades", "").split(",")
+    modalidades = [calculos.normalizar_modalidad(mods_q[i] if i < len(mods_q) else request.args.get("modalidad", "completo")) for i in range(len(ids))]
     if not ids or any(x not in cat["servicios"] for x in ids):
         return error("Selecciona un trámite válido.")
     if any(cat["servicios"][x].get("por_whatsapp") for x in ids):
@@ -4999,33 +5018,38 @@ def cotizacion_pdf_ruta():
         return f"{simbolo[m]} {v:,.0f}" if m == "DOP" else f"{simbolo[m]} {v:,.2f}"
 
     # Express y courier se cobran una sola vez: en el primer trámite que no sea 100 % digital (igual que en la solicitud)
-    cargo = next((i for i, x in enumerate(ids) if not cat["servicios"][x].get("digital")), 0)
-    precios = [calculos.precio(cat["servicios"][x], cfg, express and i == cargo, envio and i == cargo) for i, x in enumerate(ids)]
+    cargo = next((i for i, x in enumerate(ids) if modalidades[i] == "completo" and not cat["servicios"][x].get("digital")), -1)
+    precios = [calculos.precio(cat["servicios"][x], cfg, express and i == cargo, envio and i == cargo, modalidades[i]) for i, x in enumerate(ids)]
     total = sum(p["total"] for p in precios)
-    hoy = sum(calculos.anticipo(p["total"], cat["servicios"][x]["tax"], None if cat["servicios"][x].get("digital") else cat["servicios"][x]["fee"])
+    hoy = sum(calculos.anticipo(p["total"], p["tax"], None if cat["servicios"][x].get("digital") else cat["servicios"][x]["fee"])
               for p, x in zip(precios, ids))
     ui = traducciones.cargar()["ui"]
     ahora_ = datetime.now(timezone(timedelta(hours=-4)))   # hora de República Dominicana (UTC-4, sin horario de verano)
     items = []
-    for x in distintos:
+    for x, modalidad in dict.fromkeys(zip(ids, modalidades)):
         s_ = cat["servicios"][x]
-        n = ids.count(x)
-        p1 = calculos.precio(s_, cfg, False, False)
-        unit = p1["final"]   # el total del trámite (tasa + honorarios + ITBIS): el desglose no sale en la cotización, solo en el panel
-        tiempo = (cat.get("tiempos", {}).get(x) or {}).get("es")
-        items.append({"id": x, "titulo": s_["title"], "personas": n, "desc": s_.get("desc", ""), "incluye": s_.get("incluye", []), "destacado": s_.get("destacado", ""),
+        n = list(zip(ids, modalidades)).count((x, modalidad))
+        p1 = calculos.precio(s_, cfg, False, False, modalidad)
+        unit = p1["final"]
+        tiempo = (cat.get("tiempos", {}).get(x) or {}).get("es") if modalidad == "completo" else None
+        incluye_asesoria = ["Revisión de tu caso y tus documentos", "Requisitos y pasos exactos para presentarlo tú",
+                            "Honorarios + ITBIS; no incluye tasa oficial, depósito ni seguimiento ante la institución"]
+        items.append({"id": x, "modalidad": modalidad, "titulo": s_["title"] + (" — Solo asesoría" if modalidad == "asesoria" else ""), "personas": n,
+                      "desc": s_.get("desc", "") if modalidad == "completo" else "Asesoría para que presentes el trámite por tu cuenta, con revisión previa de tu caso y documentos.",
+                      "incluye": s_.get("incluye", []) if modalidad == "completo" else incluye_asesoria,
+                      "destacado": s_.get("destacado", "") if modalidad == "completo" else "",
                       "inst": ", ".join(f'{cat["instituciones"][i]["sigla"]} · {cat["instituciones"][i]["nombre"]}' for i in s_.get("inst", []) if i in cat["instituciones"]),
                       "tiempo": tiempo, "con_tasa": bool(p1["tax"]), "unitario": unit, "importe": unit * n})
     sitio = cfg.get("sitio", "https://tramitafacilrd.com").rstrip("/")
     primero = cat["servicios"][ids[0]]
-    ref = cotizacion_pdf.referencia(ahora_, ",".join(ids) + str(express) + str(envio))
+    ref = cotizacion_pdf.referencia(ahora_, ",".join(ids) + ",".join(modalidades) + str(express) + str(envio))
     datos = {
         "fecha": ahora_, "vence": ahora_ + timedelta(hours=48), "ref": ref, "moneda": moneda, "items": items,
         "fmt": lambda v: en(v, moneda),
         "otras": lambda v: "  ·  ".join(en(v, m) for m in calculos.MONEDAS if m != moneda),
         "express": sum(p["express"] for p in precios), "envio": sum(p["envio"] for p in precios),
         "total": total, "hoy": hoy, "fin": total - hoy,
-        "pasos": [(ui[f"pago.{i}.t"][0], ui[f"pago.{i}.d"][0]) for i in range(1, 5)],
+        "pasos": [(ui["pago.1.t"][0], ui["pago.1.d"][0]), (ui["pago.2.t"][0], ui["pago.asesoria.2.d"][0] if all(m == "asesoria" for m in modalidades) else ui["pago.2.d"][0]), (ui["pago.asesoria.3.t"][0] if all(m == "asesoria" for m in modalidades) else ui["pago.3.t"][0], ui["pago.asesoria.3.d"][0] if all(m == "asesoria" for m in modalidades) else ui["pago.3.d"][0]), (ui["pago.asesoria.4.t"][0] if all(m == "asesoria" for m in modalidades) else ui["pago.4.t"][0], ui["pago.4.d"][0])],
         "contacto": {"whatsapp": "+1 (849) 243-1206", "email": cfg.get("email", ""), "sitio": sitio},
         "url": f"{sitio}/cotizar/{primero['slug']}" if primero.get("slug") else sitio,
     }
@@ -5087,7 +5111,8 @@ def llms_txt():
         "passports, apostilles, powers of attorney, birth certificates and other civil records, residency, driver's "
         "licenses, property tax (IPI), visa support and more. It is a private service, not a government office, and "
         "not a law firm: legal acts are signed by allied lawyers and notaries. Quotes are free, show the official fee "
-        "and the service fee separately, and are given in DOP, USD or EUR. The main contact channel is WhatsApp. "
+        "and the service fee separately, and are given in DOP, USD or EUR. Each procedure can be hired as full service or guidance only "
+        "(same service fee + ITBIS, without the government fee; the client files it). The main contact channel is WhatsApp. "
         "The website interface is available in Spanish, English and French. Key services also have indexable "
         "English pages: /en/dominican-birth-certificate, /en/dominican-documents-apostille-service and "
         "/en/dominican-power-of-attorney. The detailed service pages and guides are written in Spanish.",
