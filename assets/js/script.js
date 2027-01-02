@@ -220,8 +220,8 @@
         $('fServicioBox').classList.toggle('hidden', m);
         $('fCesta').classList.toggle('hidden', !m);
         if (!m) { $('fCesta').innerHTML = ''; return; }
-        const c = TF.cesta(lista, TF.cotizador.opciones().express, TF.cotizador.opciones().envio);
-        $('fCesta').innerHTML = `<span class="form-label">${esc(t('cart.formulario'))}</span><ol>${[...lista.reduce((mp, k) => mp.set(k, (mp.get(k) || 0) + 1), new Map())].map(([k, n]) => `<li>${esc(tc('servicios', k).title)}${n > 1 ? ` × ${esc(t('cart.xn', { n }))}` : ''}</li>`).join('')}</ol>
+        const o = TF.cotizador.opciones(), c = TF.cesta(lista, o.express, o.envio, o.modalidades);
+        $('fCesta').innerHTML = `<span class="form-label">${esc(t('cart.formulario'))}</span><ol>${[...lista.reduce((mp, k, i) => { const clave = k + '|' + o.modalidades[i]; const a = mp.get(clave) || { k, modalidad: o.modalidades[i], n: 0 }; a.n++; return mp.set(clave, a); }, new Map()).values()].map(({ k, modalidad, n }) => `<li>${esc(tc('servicios', k).title)}${modalidad === 'asesoria' ? ` (${esc(t('mod.asesoria.t'))})` : ''}${n > 1 ? ` × ${esc(t('cart.xn', { n }))}` : ''}</li>`).join('')}</ol>
             ${lista.length > new Set(lista).size ? `<p class="cesta-ayuda">${esc(t('cart.familia'))}</p>` : ''}
             <small>${esc(t('calc.total'))}: <b>${esc(money(c.total))}</b> · ${esc(t('pago.inicio'))}: <b>${esc(money(c.hoy))}</b></small>`;
     }
@@ -313,7 +313,8 @@
             t('wa.cot.hola'),
             '',
             codigo ? `${t('wa.sol.codigo')}: *${codigo}*` : null,
-            d.servicios ? `${t('wa.cot.servicios')}:\n${d.servicios.map((x, i) => `${i + 1}. *${tc('servicios', x).title}*`).join('\n')}` : `${t('wa.cot.servicio')}: *${tc('servicios', d.servicio).title}*`,
+            d.servicios ? `${t('wa.cot.servicios')}:\n${d.servicios.map((x, i) => `${i + 1}. *${tc('servicios', x).title}*${d.modalidades && d.modalidades[i] === 'asesoria' ? ` (${t('mod.asesoria.t')})` : ''}`).join('\n')}` : `${t('wa.cot.servicio')}: *${tc('servicios', d.servicio).title}*`,
+            `${t('wa.cot.modalidad')}: *${[...new Set(d.modalidades || [d.modalidad || 'completo'])].map(m => t('mod.' + m + '.t')).join(' + ')}*`,
             `${t('wa.sol.nombre')}: ${d.nombre}`,
             `${t('wa.sol.reside')}: ${TF.lugar()}`,
             d.whatsapp ? `${t('wa.sol.whatsapp')}: ${d.whatsapp}` : null,
@@ -430,7 +431,7 @@
         TF.cotizador.onCambio(renderCestaForm);
         // enlace con varios trámites: /?cesta=a,b&express=1&pais=us#solicitar
         const cesta = new URLSearchParams(location.search).get('cesta');
-        if (cesta) { const o = TF.leerEnlace(); if (o) TF.cotizador.fijar(o); TF.cotizador.cargarCesta(cesta.split(',')); if (location.hash === '#cotizador') setTimeout(() => goTo('cotizador'), 300); }
+        if (cesta) { const o = TF.leerEnlace(); TF.cotizador.cargarCesta(cesta.split(','), o ? o.modalidades : []); if (o) TF.cotizador.fijar(o); if (location.hash === '#cotizador') setTimeout(() => goTo('cotizador'), 300); }
         initConfianza(); initPresencia(); initMapaDiferido(); initMundo(); initQuiz(); initSolicitud(); initDelegacion();
         $('checklistTabs').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) loadChecklist(b.dataset.key); });
         renderTodo(false);

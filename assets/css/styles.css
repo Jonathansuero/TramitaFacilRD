@@ -1365,6 +1365,29 @@ body:has(#tfChat.is-open) .lang-hint { display: none; }
 }
 
 /* dos formas de hacer el trámite: por tu cuenta o con nosotros (lo que incluye va dentro de la segunda) */
+
+/* ---------- Modalidad: trámite completo o solo asesoría ---------- */
+.mod-grid { display: grid; gap: .75rem; margin-top: 1rem; }
+@media (min-width: 640px) { .mod-grid { grid-template-columns: 1fr 1fr; } }
+.mod-op { display: block; cursor: pointer; border: 1.5px solid #cbd5e1; border-radius: 1rem; padding: 1rem; background: #fff; transition: border-color .15s, background .15s, box-shadow .15s; }
+.mod-op:hover { border-color: #002D62; }
+.mod-op input { position: absolute; opacity: 0; pointer-events: none; }
+.mod-op:has(input:checked) { border-color: #CE1126; background: #fff7f7; box-shadow: 0 10px 24px -18px rgba(206,17,38,.7); }
+.mod-op:has(input:focus-visible) { outline: 3px solid rgba(0,45,98,.35); outline-offset: 2px; }
+.mod-op-t { display: block; font-weight: 800; color: #0f172a; }
+.mod-op-p { display: block; margin-top: .25rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 800; color: #002D62; overflow-wrap: anywhere; }
+.mod-op-s { display: block; margin-top: .1rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
+.mod-op-d { display: block; margin-top: .55rem; font-size: .85rem; line-height: 1.45; color: #475569; }
+.cot-formas .mod-op { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.18); }
+.cot-formas .mod-op:has(input:checked) { border-color: #FACC15; background: rgba(250,204,21,.08); box-shadow: none; }
+.cot-formas .mod-op-t { color: #fff; }
+.cot-formas .mod-op-p { color: #FACC15; font-size: 1.25rem; }
+.cot-formas .mod-op-s { color: #94a3b8; }
+.cot-formas .mod-op-d { color: #cbd5e1; font-size: .8rem; }
+.cot-mod { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+.cot-mod button { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: .25rem .55rem; font-size: .68rem; font-weight: 800; color: #cbd5e1; }
+.cot-mod button[aria-pressed="true"] { background: #FACC15; border-color: #FACC15; color: #0f172a; }
+
 .cot-formas { display: grid; gap: .75rem; margin-bottom: 1.25rem; }
 .cot-op { padding: 1rem 1.1rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
 .cot-op-con { border: 2px solid #FACC15; background: rgba(250,204,21,.08); }

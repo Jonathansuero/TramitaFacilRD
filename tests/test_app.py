@@ -1020,7 +1020,7 @@ def test_servicio_trae_su_contenido_escrito_en_el_html(client):
     tipos = {t["@type"] for b in bloques for t in b.get("@graph", [])}
     assert {"Service", "BreadcrumbList", "FAQPage"} <= tipos
     servicio = next(t for b in bloques for t in b.get("@graph", []) if t["@type"] == "Service")
-    assert servicio["offers"]["priceCurrency"] == "DOP" and int(servicio["offers"]["price"]) > 0
+    assert servicio["offers"][0]["priceCurrency"] == "DOP" and int(servicio["offers"][0]["price"]) > 0
     # los requisitos son internos: no se publican en la página del trámite
     poder = client.get("/servicios/poder-notarial-especial").get_data(as_text=True)
     assert "Datos completos del apoderado en RD" not in poder.split("<body", 1)[1]
@@ -1906,7 +1906,7 @@ def test_ficha_con_resumen_escrito_en_el_html(client):
     # lo que cuesta cada parte (tasa, honorarios, ITBIS) no se publica: solo el total
     assert f"RD$ {p['tax']:,.0f}" not in caja and f"RD$ {p['fee']:,.0f}" not in caja and f"RD$ {p['itbis']:,.0f}" not in caja
     servicio = next(n for n in _nodos_ld(client, "/servicios/apostilla-de-documentos") if n["@type"] == "Service")
-    assert servicio["offers"]["price"] == str(p["final"])
+    assert servicio["offers"][0]["price"] == str(p["final"])
     assert "Express" not in caja and "courier" not in caja   # esa nota ya no va en la tarjeta: Express y courier se eligen al cotizar
     assert caja.count('class="serv-pago"') == 2 and "Pagas hoy" in caja and "El restante" in caja
     for x in s["incluye"]:
@@ -1925,7 +1925,7 @@ def test_resumen_de_servicio_digital_y_de_tramite_con_abogado(client):
     digital = caja("/servicios/asesoria-visa-americana")
     assert "RD$ 5,900" in digital and "Todo incluido" in digital and "Express" not in digital
     assert "RD$ 5,000" not in digital and "RD$ 900" not in digital
-    assert "tasa oficial" not in digital   # sin tasa del Estado no se inventa una
+    assert "Pago de la tasa oficial" not in digital   # sin tasa del Estado no se inventa una; la modalidad sí aclara «sin tasa oficial»
     # un trámite con abogado no publica precio: lo dice y explica quién representa
     legal = caja("/servicios/compra-segura-de-inmueble")
     assert "A determinar por WhatsApp" in legal and "RD$" not in legal

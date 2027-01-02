@@ -16,6 +16,7 @@ BASE_DIR = Path(__file__).resolve().parent
 CATALOGO_PATH = BASE_DIR / "data" / "catalogo.json"
 MONEDAS = ("DOP", "USD", "EUR")
 PAISES_VALIDOS = ("rd", "us", "es", "ext", "mundo")
+MODALIDADES = ("completo", "asesoria")
 
 
 def cargar_catalogo(path: Path = CATALOGO_PATH) -> dict:
@@ -31,15 +32,23 @@ def _tasas(catalogo: dict, tasas: dict | None) -> dict:
     return base
 
 
-def precio(s: dict, cfg: dict, express: bool = False, envio: bool = False) -> dict:
-    """Precio de un trámite en DOP: tasa + honorarios + ITBIS (sobre los dos); Express y courier son cargos fijos aparte."""
-    base = s["tax"] + s["fee"]
+def normalizar_modalidad(modalidad: str | None) -> str:
+    """Modalidad de contratación; cualquier valor desconocido cae en el trámite completo (compatibilidad)."""
+    return "asesoria" if str(modalidad or "").strip().lower() in ("asesoria", "asesoría", "solo_asesoria") else "completo"
+
+
+def precio(s: dict, cfg: dict, express: bool = False, envio: bool = False, modalidad: str = "completo") -> dict:
+    """Precio en DOP. Completo: tasa + honorarios + ITBIS sobre los dos. Solo asesoría: el mismo
+    honorario + ITBIS sobre ese honorario, sin tasa oficial, Express ni courier."""
+    modalidad = normalizar_modalidad(modalidad)
+    tax = 0 if modalidad == "asesoria" else s["tax"]
+    base = tax + s["fee"]
     itbis = round(base * cfg.get("itbis", 0))
     final = base + itbis
-    express = cfg.get("express_fee", 0) if express and not s.get("digital") else 0
-    envio = cfg.get("delivery_fee", 0) if envio and not s.get("digital") else 0
-    return {"tax": s["tax"], "fee": s["fee"], "itbis": itbis, "final": final, "express": express, "envio": envio,
-            "total": final + express + envio}
+    express = cfg.get("express_fee", 0) if express and modalidad == "completo" and not s.get("digital") else 0
+    envio = cfg.get("delivery_fee", 0) if envio and modalidad == "completo" and not s.get("digital") else 0
+    return {"tax": tax, "fee": s["fee"], "itbis": itbis, "final": final, "express": express, "envio": envio,
+            "total": final + express + envio, "modalidad": modalidad}
 
 
 def anticipo(total: float, tasas: float, honorarios: float | None = None) -> float:
@@ -65,10 +74,11 @@ def anticipo(total: float, tasas: float, honorarios: float | None = None) -> flo
     return round(min(total, ini), 2)
 
 
-def pago_dividido(s: dict, cfg: dict) -> dict:
-    """Los dos pagos de un trámite (sin Express ni courier), en pesos enteros: lo que se paga hoy y lo que queda al recibir."""
-    final = precio(s, cfg)["final"]
-    hoy = anticipo(final, s["tax"], None if s.get("digital") else s["fee"])
+def pago_dividido(s: dict, cfg: dict, modalidad: str = "completo") -> dict:
+    """Los dos pagos (sin Express ni courier), en pesos enteros: hoy y al recibir. En asesoría no hay tasa oficial."""
+    p = precio(s, cfg, modalidad=modalidad)
+    final = p["final"]
+    hoy = anticipo(final, p["tax"], None if s.get("digital") else s["fee"])
     hoy = int(hoy + 0.5)   # redondeo hacia arriba en .5, igual que el navegador (Math.round)
     return {"total": final, "hoy": hoy, "resto": final - hoy}
 
@@ -87,9 +97,11 @@ def composicion(tramites: list, servicios: dict, cfg: dict) -> dict:
         if s and s.get("por_whatsapp"):   # precio acordado por WhatsApp: se toma como un trámite puesto a mano
             s = None
         if s:
-            base = s["tax"] + s["fee"]
+            modalidad = normalizar_modalidad(t.get("modalidad") or ("asesoria" if "solo asesor" in str(t.get("titulo", "")).lower() else "completo"))
+            tax = 0 if modalidad == "asesoria" else s["tax"]
+            base = tax + s["fee"]
             imp = round(base * tasa_itbis)
-            t_tasa = min(precio, s["tax"])
+            t_tasa = min(precio, tax)
             t_itbis = imp if precio >= base + imp - 1 else 0
             t_hon = min(s["fee"], max(0, precio - t_tasa - t_itbis))
             # pago inicial de este trámite (ver anticipo); los servicios digitales quedan fuera de la regla de honorarios
@@ -119,7 +131,7 @@ def aviso_por_whatsapp(servicios: list[dict]) -> str:
 
 
 def cotizar(catalogo: dict, servicio: str, express: bool = False, envio: bool = False,
-            moneda: str = "DOP", tasas: dict | None = None) -> dict:
+            moneda: str = "DOP", tasas: dict | None = None, modalidad: str = "completo") -> dict:
     """Desglose de una cotización. Los montos base están en DOP."""
     servicios = catalogo["servicios"]
     if servicio not in servicios:
@@ -133,9 +145,10 @@ def cotizar(catalogo: dict, servicio: str, express: bool = False, envio: bool = 
     if s.get("por_whatsapp"):   # sin precio publicado: se cotiza por WhatsApp
         raise ValueError(aviso_por_whatsapp([s]))
     # Un trámite digital (sin institución ni documentos físicos) no tiene Express ni courier.
-    if s.get("digital"):
+    modalidad = normalizar_modalidad(modalidad)
+    if s.get("digital") or modalidad == "asesoria":
         express = envio = False
-    p = precio(s, cfg, express, envio)
+    p = precio(s, cfg, express, envio, modalidad)
     extras = p["express"] + p["envio"]
     total_dop = p["total"]
     tasa = _tasas(catalogo, tasas)[moneda]
@@ -149,7 +162,8 @@ def cotizar(catalogo: dict, servicio: str, express: bool = False, envio: bool = 
         "titulo": s["title"],
         "moneda": moneda,
         "tasa": tasa,
-        "tasas_oficiales": conv(s["tax"]),
+        "modalidad": modalidad,
+        "tasas_oficiales": conv(p["tax"]),
         "honorarios": conv(s["fee"]),
         "itbis": conv(p["itbis"]),
         "express": conv(p["express"]),

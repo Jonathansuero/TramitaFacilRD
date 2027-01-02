@@ -751,6 +751,86 @@
       "We take care of the whole process for you, from start to finish, with nothing extra to pay. Only what you choose separately is added, like Express or courier delivery.",
       "Nous nous occupons de tout le processus pour vous, du début à la fin, sans rien payer de plus. Seul s'ajoute ce que vous choisissez à part, comme l'Express ou l'envoi par coursier."
     ],
+    "mod.t": [
+      "Elige cómo quieres hacerlo",
+      "Choose how you want to do it",
+      "Choisissez comment procéder"
+    ],
+    "mod.completo.t": [
+      "Trámite completo",
+      "Full service",
+      "Démarche complète"
+    ],
+    "mod.completo.p": [
+      "todo incluido",
+      "all included",
+      "tout inclus"
+    ],
+    "mod.completo.d": [
+      "Nos encargamos de todo el proceso por ti, de principio a fin.",
+      "We handle the whole process for you, from start to finish.",
+      "Nous nous occupons de tout le processus pour vous, du début à la fin."
+    ],
+    "mod.asesoria.t": [
+      "Solo asesoría",
+      "Guidance only",
+      "Conseil seulement"
+    ],
+    "mod.asesoria.p": [
+      "honorarios + ITBIS, sin tasa oficial",
+      "service fee + ITBIS, no government fee",
+      "honoraires + ITBIS, sans taxe officielle"
+    ],
+    "mod.asesoria.d": [
+      "Revisamos tu caso y tus documentos y te damos los requisitos y pasos exactos. Tú presentas el trámite; no incluye tasa oficial, depósito ni seguimiento ante la institución.",
+      "We review your case and documents and give you the exact requirements and steps. You file it yourself; government fees, filing and follow-up with the institution are not included.",
+      "Nous examinons votre dossier et vos documents et vous donnons les pièces et étapes exactes. Vous déposez la démarche; taxe officielle, dépôt et suivi auprès de l’institution ne sont pas inclus."
+    ],
+    "mod.asesoria.legal.d": [
+      "Revisamos tu caso y te orientamos en requisitos y pasos. Si hace falta representación legal, la ejerce un abogado aliado; no incluye tasas del Estado, depósito ni seguimiento del expediente.",
+      "We review your case and guide you on requirements and steps. If legal representation is needed, a partner lawyer handles it; government fees, filing and case follow-up are not included.",
+      "Nous examinons votre dossier et vous guidons sur les pièces et les étapes. Si une représentation légale est nécessaire, un avocat partenaire s’en charge; frais de l’État, dépôt et suivi du dossier ne sont pas inclus."
+    ],
+    "wa.servicio.modalidad": [
+      "📄 Me interesa: *{s}*\n🧭 Modalidad: *{modalidad}*\n💰 Total estimado: *{total}*",
+      "📄 I'm interested in: *{s}*\n🧭 Option: *{modalidad}*\n💰 Estimated total: *{total}*",
+      "📄 Ça m'intéresse : *{s}*\n🧭 Formule : *{modalidad}*\n💰 Total estimé : *{total}*"
+    ],
+    "wa.legal.modalidad": [
+      "📄 Me interesa: *{s}*\n🧭 Modalidad: *{modalidad}*\n💬 Quiero saber el costo y cómo empezar",
+      "📄 I'm interested in: *{s}*\n🧭 Option: *{modalidad}*\n💬 I'd like to know the cost and how to start",
+      "📄 Ça m'intéresse : *{s}*\n🧭 Formule : *{modalidad}*\n💬 Je voudrais connaître le coût et comment commencer"
+    ],
+    "wa.cot.modalidad": [
+      "🧭 Modalidad",
+      "🧭 Option",
+      "🧭 Formule"
+    ],
+    "pago.asesoria.2.d": [
+      "Cubre el ITBIS completo de la asesoría, así empezamos sin esperas. Recibes tu código de expediente en ese momento.",
+      "It covers the full ITBIS on the guidance fee, so we can start without delays. You get your file code right then.",
+      "Il couvre l’ITBIS complet du conseil, pour démarrer sans attendre. Vous recevez votre code de dossier à ce moment."
+    ],
+    "pago.asesoria.3.t": [
+      "Revisamos tu caso y te guiamos",
+      "We review your case and guide you",
+      "Nous examinons votre dossier et vous guidons"
+    ],
+    "pago.asesoria.3.d": [
+      "Te decimos requisitos, documentos y pasos exactos. Tú presentas el trámite ante la institución.",
+      "We give you the exact requirements, documents and steps. You file with the institution yourself.",
+      "Nous vous donnons les pièces, documents et étapes exacts. Vous déposez la démarche auprès de l’institution."
+    ],
+    "pago.asesoria.4.t": [
+      "Recibes tu asesoría y pagas el resto",
+      "You receive your guidance and pay the rest",
+      "Vous recevez votre conseil et payez le solde"
+    ],
+    "serv.cotizar.asesoria": [
+      "Cotizar solo asesoría",
+      "Quote guidance only",
+      "Devis conseil seulement"
+    ],
     "cnf.s1": [
       "Marca registrada en ONAPI",
       "Trademark registered with ONAPI",
