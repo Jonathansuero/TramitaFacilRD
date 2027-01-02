@@ -3472,9 +3472,10 @@ def _bloque_servicio(serv: dict, sid: str, cat_: dict, parte: str = "arriba") ->
                       f'<h2 class="text-lg font-extrabold text-slate-900">Cómo lo hacemos, estés donde estés</h2>'
                       f'<ol class="serv-como mt-4">{pasos}</ol></div>')
     if parte == "bloques" and serv.get("entrega"):
+        entrega = re.sub(r"^Recibes\b", '<b class="rb">Recibes</b>', _atr(serv["entrega"]))   # «Recibes» en negrita
         partes.append('<div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8" data-bl="rec">'
                       '<h2 class="text-lg font-extrabold text-slate-900">Qué recibes</h2>'
-                      f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{_atr(serv["entrega"])}</p></div>')
+                      f'<p class="mt-3 text-slate-600 text-sm leading-relaxed">{entrega}</p></div>')
     if parte == "faq" and serv.get("faq"):
         corto = re.sub(r"\s*\([^)]*\)", "", serv["title"]).strip()   # sin la sigla entre paréntesis, para el título
         preguntas = "".join(
