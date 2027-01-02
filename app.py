@@ -3417,15 +3417,36 @@ def _relacionados_servicio(sid: str, cat_: dict, maximo: int = 6) -> list[tuple[
     return [(k, todos[k]) for k in ids[:maximo]]
 
 
+def _portada_guia(slug: str) -> str:
+    """La miniatura de la guía para «Guías que lo explican»: su foto recortada igual que las demás (tools/miniaturas_guias.py).
+    Si una guía nueva aún no la tiene, se usa su imagen para compartir."""
+    mini = BASE_DIR / "assets" / "img" / "guias" / "mini" / f"{slug}.jpg"
+    if mini.exists():
+        return f"/assets/img/guias/mini/{slug}.jpg"
+    if slug in {**OG_GUIAS, **OG_OCEANOS_AZULES}:
+        return f"/og/guia-{slug}.jpg"
+    for ext in ("jpg", "svg"):
+        if (BASE_DIR / "assets" / "img" / "guias" / f"{slug}.{ext}").exists():
+            return f"/assets/img/guias/{slug}.{ext}"
+    return ""
+
+
 def _bloque_guias(sid: str, serv: dict) -> str:
     """«Guías que lo explican»: tarjeta al final de la ficha, debajo de «Otros servicios» (más el aviso de abogados si aplica)."""
-    guias = "".join(f'<li><a href="/guias/{g}"><b>{_atr(_titulo_guia(g))}</b>'
-                    f'<span>{_atr(_corto(_descripcion_guia(g), 110))}</span></a></li>' for g in _guias_del_servicio(sid))
+    temas = _tarjetas_guias()
+
+    def tarjeta(g):   # portada (misma para todas) con la etiqueta del tema, y el título; sin descripción
+        img = _portada_guia(g)
+        tema = _TEMAS_GUIA.get(temas.get(g, {}).get("tema"), _TEMAS_GUIA["documentos"])[0]
+        foto = (f'<span class="g-foto"><img src="{img}" alt="" width="720" height="378" loading="lazy" decoding="async">'
+                f'<span class="g-tag">Guía · {_atr(tema)}</span></span>') if img else ""
+        return f'<li><a href="/guias/{g}">{foto}<b>{_atr(_titulo_guia(g))}</b></a></li>'
+    guias = "".join(tarjeta(g) for g in _guias_del_servicio(sid))
     abogado = ('<p class="serv-rel-ab">¿Buscas un abogado en República Dominicana? '
                '<a href="/abogados">Mira cómo trabajamos con abogados aliados</a>.</p>') if calculos.con_abogado(serv) else ""
     if not guias and not abogado:
         return ""
-    lista = f'<ul class="serv-rel mt-4">{guias}</ul>' if guias else ""
+    lista = f'<ul class="serv-guias mt-4">{guias}</ul>' if guias else ""
     titulo = '<h2 class="text-xl font-extrabold text-domBlue">Guías que lo explican</h2>' if guias else ""
     margen = "p-5 sm:p-8" if guias else "p-4 sm:p-5"   # solo el aviso de abogados: tarjeta más baja
     return (f'<div class="bg-white rounded-3xl shadow-xl border border-slate-200 {margen}">'
