@@ -140,10 +140,11 @@
     function fusionarIncluye(porTramite) {
         const ASESOR = 'Un asesor dedicado a tu caso, de principio a fin';
         const AVISOS = 'Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando';
+        const ACOMPANA = 'Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso';
         const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
         const rePago = /^Pago de las? tasas? (?:oficial(?:es)? )?(de la|del|de) ([A-ZÁÉÍÓÚÑ]{2,})$/;
-        // una línea que junta dos promesas ya existentes se cuenta como esas dos
-        const equivale = { [norm('Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso')]: [ASESOR, AVISOS] };
+        // las dos promesas sueltas (asesor, avisos) y la que las junta son una sola: se muestra la que las junta, una vez
+        const equivale = { [norm(ASESOR)]: [ACOMPANA], [norm(AVISOS)]: [ACOMPANA] };
         const ids = porTramite.map(p => p.id), tasas = [], vistas = new Map(), orden = [];
         porTramite.forEach((p, idx) => {
             const propias = new Set();
@@ -178,6 +179,18 @@
         return `Pago de las tasas ${tasas.slice(0, -1).join(', ')} y ${tasas[tasas.length - 1]}`;
     }
     // </incluye-fusion>
+    /** El extra gratis de cada trámite (campo `destacado`): un regalo que solo recibe quien hace el trámite con nosotros.
+     *  Un solo extra: una etiqueta dorada. Varios distintos: una etiqueta con cada extra y el trámite al que pertenece. */
+    const extrasHtml = ids => {
+        const por = new Map();   // texto del extra -> trámites que lo tienen (los trámites con el mismo extra lo comparten)
+        ids.forEach(k => { const d = SERV[k] && SERV[k].destacado; if (d) por.set(d, [...(por.get(d) || []), k]); });
+        if (!por.size) return '';
+        const caja = (titulo, dentro) => `<div class="regalo"><span class="regalo-i" aria-hidden="true"></span><div class="regalo-c"><span class="regalo-t">${esc(titulo)}</span>${dentro}</div></div>`;
+        if (por.size === 1) return caja(t('inc.extra'), `<b>${esc([...por.keys()][0])}</b>`);
+        const corto = k => tc('servicios', k).title.replace(/\s*\([^)]*\)/g, '').trim();
+        return caja(t('inc.extras'), `<div class="regalo-lista">${[...por].map(([d, ks]) =>
+            `<div><em>${esc(ks.slice(0, 2).map(corto).join(' + '))}:</em> <b>${esc(d)}</b></div>`).join('')}</div>`);
+    };
     /** «Este precio incluye» de varios trámites a la vez, sin repetir lo que se repite entre ellos (tarjetas oscuras). */
     const incluyeVariosHtml = ids => {
         const unicos = [...new Set(ids)].filter(k => SERV[k]);
@@ -188,11 +201,10 @@
             : esc(t(conTasa ? 'inc.tasa_hon' : 'inc.honorarios'));
         const lista = ls => `<ul>${ls.map(x => `<li>${x}</li>`).join('')}</ul>`;
         const grupo = (titulo, ls) => ls.length ? `<div class="serv-incluye-g"><div class="serv-incluye-gt">${esc(titulo)}</div>${lista(ls.map(esc))}</div>` : '';
-        const destacados = [...new Set(unicos.map(k => SERV[k].destacado).filter(Boolean))];
         return `<div class="serv-incluye"><div class="serv-incluye-t">${esc(t('inc.t'))}</div>${lista([primera])}`
             + f.grupos.map(g => grupo(g.ids.map(k => tc('servicios', k).title).join(' + '), g.lineas)).join('')
             + grupo(t('inc.todos'), f.todos)
-            + destacados.map(d => `<div class="serv-destacado"><i class="fa-solid fa-bolt" aria-hidden="true"></i> ${esc(d)}</div>`).join('') + '</div>';
+            + extrasHtml(unicos) + '</div>';
     };
     /** «Este precio incluye» + destacado de un trámite (catálogo o panel), para tarjetas oscuras. */
     const incluyeHtml = id => {
@@ -207,7 +219,7 @@
         const lista = [...(primera ? [primera] : []), ...resto.filter((x, i) => i !== iPago).map(x => esc(x))];
         if (!lista.length && !s.destacado) return '';
         return `<div class="serv-incluye">${lista.length ? `<div class="serv-incluye-t">${esc(t('inc.t'))}</div><ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}`
-            + `${s.destacado ? `<div class="serv-destacado"><i class="fa-solid fa-bolt" aria-hidden="true"></i> ${esc(s.destacado)}</div>` : ''}</div>`;
+            + `${extrasHtml([id])}</div>`;
     };
     const igUrl = () => `https://www.instagram.com/${C.instagram}/`;
     const waLink = text => `https://api.whatsapp.com/send?phone=${C.whatsapp}&text=${encodeURIComponent(String(text).normalize('NFC'))}`;
