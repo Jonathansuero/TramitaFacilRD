@@ -1184,7 +1184,7 @@
                     </form>${incAbierto === s.id ? `<div class="inc-editor" data-inc-sid="${esc(s.id)}">
                         <label><small>Este precio incluye <span>(una cosa por línea)</span></small>
                             <textarea class="input" id="incTxt" rows="${Math.max(4, (s.incluye || []).length + 1)}">${esc((s.incluye || []).join('\n'))}</textarea></label>
-                        <label><small>Destacado <span>(opcional, sale en dorado, ej.: Retira tu pasaporte en 48 horas)</span></small>
+                        <label><small>Extra gratis <span>(sale como boleto de regalo: «Extra gratis con este trámite». Ej.: Asesoría gratuita para tu visa de trabajo o de turismo)</span></small>
                             <input class="input" id="incDest" maxlength="120" value="${esc(s.destacado || '')}"></label>
                         <div class="inc-acc"><button class="btn btn-azul btn-sm" type="button" data-inc-guardar="${esc(s.id)}">Guardar</button>${s.incluye_mod ? `<button class="btn btn-borde btn-sm" type="button" data-inc-restaurar="${esc(s.id)}">↺ Volver al original</button>` : ''}<button class="btn btn-borde btn-sm" type="button" data-inc="${esc(s.id)}">Cerrar</button></div>
                     </div>` : ''}`).join('')).join('') || '<p class="rank-vacio" style="margin-top:12px">Ningún servicio coincide.</p>'}

@@ -1532,14 +1532,19 @@ def test_cotizacion_pdf_con_varios_tramites_une_lo_que_incluyen(client):
     assert "LO QUE INCLUYE TU COTIZACIÓN" in texto and "En todos tus trámites" in texto
     assert "Pago de las tasas de la JCE y del MIREX, más los honorarios de TramitaFácil, el ITBIS y los impuestos externos relacionados con los trámites" in texto
     assert "Pago de la tasa de la JCE" not in texto and "Pago de la tasa del MIREX" not in texto
-    for repetida in ("Un asesor dedicado a tu caso", "Asesoría para tus futuros trámites", "Te avisamos por WhatsApp en cada paso"):
-        assert texto.count(repetida) == 1, repetida
+    # el acompañamiento (asesor + avisos por WhatsApp) es una sola línea y sale una sola vez
+    assert texto.count("Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso") == 1
+    for suelta in ("Un asesor dedicado a tu caso", "Asesoría para tus futuros trámites", "Te avisamos por WhatsApp en cada paso,"):
+        assert suelta not in texto, suelta
     assert "Solicitud y retiro del acta en la oficialía" in texto and "Depósito en Cancillería y retiro de la apostilla" in texto   # lo propio de cada uno sigue ahí
     # el envío del documento y la entrega a un familiar en RD están incluidos, una sola vez; el courier no se promete dentro del precio
-    assert texto.count("Te enviamos el documento en PDF o escaneado") == 1 and texto.count("Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)") == 1
+    assert texto.count("Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)") == 1
     assert "courier" not in texto.lower()
+    # cada trámite regala su extra, y el PDF lo dice con el trámite al que pertenece
+    assert "Extras gratis con estos trámites" in texto and "Trámite 1:" in texto and "Trámite 2:" in texto
     # un solo trámite conserva su detalle de siempre
     uno = _texto_pdf(client.get("/cotizacion.pdf?servicios=apostilla_documentos").data)
+    assert "Extra gratis con este trámite" in uno and "Revisión de que tu documento esté listo para el país donde lo usarás" in uno
     assert "DETALLE DE LO QUE INCLUYE EL TRÁMITE" in uno and "QUÉ INCLUYE" in uno and "Pago de la tasa del MIREX, honorarios de TramitaFácil, ITBIS e impuestos externos relacionados con el trámite" in uno and "ITBIS RD$" not in uno
 
 

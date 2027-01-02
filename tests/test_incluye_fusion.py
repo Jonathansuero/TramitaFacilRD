@@ -65,11 +65,8 @@ def test_fusion_de_apostilla_y_acta_no_repite_nada():
     f = _con_python([{"id": k, "lineas": serv[k]["incluye"]} for k in ("acta_nacimiento", "apostilla_documentos")])
     assert f["tasas"] == ["de la JCE", "del MIREX"] and f["linea"] == "Pago de las tasas de la JCE y del MIREX"
     # lo que comparten, una sola vez y aparte; lo propio de cada uno, en su grupo
-    assert f["todos"] == ["Te enviamos el documento en PDF o escaneado",
-                          "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-                          "Un asesor dedicado a tu caso, de principio a fin",
-                          "Asesoría para tus futuros trámites, como cliente de la casa",
-                          "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"]
+    assert f["todos"] == ["Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+                          "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"]
     assert [g["ids"] for g in f["grupos"]] == [["acta_nacimiento"], ["apostilla_documentos"]]
     todas = [x for g in f["grupos"] for x in g["lineas"]] + f["todos"]
     assert len(todas) == len(set(todas)) and not any(x.startswith("Pago de") for x in todas)
@@ -128,3 +125,39 @@ def test_cada_linea_se_atribuye_solo_a_los_tramites_que_la_tienen():
         for linea in f["todos"]:
             for i in (a, b):
                 assert cotizacion_pdf._norm(linea) in propias[i] or linea.startswith(("Te avisamos", "Un asesor dedicado")), (a, b, linea)
+
+
+def test_las_promesas_de_acompanamiento_se_dicen_una_sola_vez():
+    """El asesor dedicado y los avisos por WhatsApp son una sola línea en cada trámite; si un trámite (o el panel) todavía trae las
+    dos sueltas, al juntar varios trámites se muestran como esa misma línea, una vez."""
+    junta = "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+    f = _con_python([{"id": "a", "lineas": [junta]},
+                     {"id": "b", "lineas": ["Un asesor dedicado a tu caso, de principio a fin",
+                                            "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"]}])
+    assert f["todos"] == [junta] and f["grupos"] == []
+    for sid, s in CAT["servicios"].items():
+        lineas = s["incluye"]
+        assert lineas.count(junta) == 1, sid
+        assert not any(x.startswith(("Un asesor dedicado", "Asesoría para tus futuros", "Te avisamos por WhatsApp en cada paso,")) for x in lineas), sid
+
+
+def test_cada_tramite_tiene_su_extra_gratis_y_no_promete_resultados():
+    """Cada trámite lleva un extra gratis (campo `destacado`) que se recibe solo al hacer el trámite con nosotros: corto, sin promesas de
+    aprobación y sin prometer plazos ni dinero."""
+    import re
+    for sid, s in CAT["servicios"].items():
+        extra = s.get("destacado", "")
+        assert extra.strip(), f"{sid} no tiene extra"
+        assert len(extra) <= 120, (sid, len(extra))   # el panel de administración no admite más
+        assert not re.search(r"garantiz|aseguramos|aprobaci|aprobad|sin falta|100 ?%|descuento|reembols|devolvemos|te prometemos", extra, re.I), (sid, extra)
+        # el extra no puede repetir una línea de «Este precio incluye»
+        assert extra not in s["incluye"], sid
+
+
+def test_los_tres_pasaportes_regalan_la_asesoria_de_visa():
+    """Si haces el pasaporte con nosotros, recibes la asesoría gratuita para tu visa de trabajo o de turismo (y ya no hay otra línea que lo repita)."""
+    import re
+    for sid in ("pasaporte_vip", "pasaporte_normal", "pasaporte_electronico"):
+        s = CAT["servicios"][sid]
+        assert s["destacado"] == "Asesoría gratuita para tu visa de trabajo o de turismo", sid
+        assert not any(re.search(r"\bvisas?\b", x, re.I) for x in s["incluye"]), (sid, s["incluye"])

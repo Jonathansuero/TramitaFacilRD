@@ -217,11 +217,7 @@
         "Expediente completo, con la guía de qué documentos legalizar, apostillar y traducir",
         "Depósito en la DGM",
         "Seguimiento hasta el carné de residencia",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Te recordamos la fecha de vencimiento para que no caigas en multas",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -258,7 +254,8 @@
         "apostilla_documentos",
         "traduccion_documentos",
         "movimientos_migratorios"
-      ]
+      ],
+      "destacado": "Te avisamos con tiempo antes de que venza tu carné, para que renueves sin multas"
     },
     "green_card_usa": {
       "title": "Renovación de Residencia / Green Card EE.UU.",
@@ -278,9 +275,7 @@
         "Instrucciones paso a paso para enviarlo",
         "Guía de lo que viene después: recibo, biométricos y tiempos",
         "Revisamos tu formulario para evitar errores que retrasen tu renovación",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "uscis"
@@ -317,7 +312,8 @@
         "peticiones_familiares",
         "apostilla_documentos",
         "traduccion_documentos"
-      ]
+      ],
+      "destacado": "Te avisamos con tiempo antes de que venza tu nueva tarjeta, para que renueves a tiempo"
     },
     "peticiones_familiares": {
       "title": "Peticiones Familiares EE.UU. / Europa (I-130)",
@@ -339,9 +335,7 @@
         "Formulario I-130 lleno y evidencias subidas al sistema",
         "Seguimiento con tu número de recibo",
         "Revisamos el formulario y las pruebas para evitar solicitudes de evidencia adicional",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "uscis",
@@ -379,7 +373,8 @@
         "green_card_usa",
         "apostilla_documentos",
         "certificacion_solteria"
-      ]
+      ],
+      "destacado": "Guía de lo que sigue cuando aprueban la petición: NVC, documentos y cita en el consulado"
     },
     "movimientos_migratorios": {
       "title": "Certificación de Movimientos Migratorios (DGM)",
@@ -398,12 +393,9 @@
       "incluye": [
         "Pago de la tasa de la DGM",
         "Solicitud en Migración y seguimiento",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -440,7 +432,8 @@
         "residencia_dominicana",
         "visa_ds160",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Te explicamos tu certificación: qué significa cada entrada y salida, y cómo usarla"
     },
     "visa_europea": {
       "title": "Visado Europeo / Schengen (España, Francia, Italia, etc.)",
@@ -460,9 +453,7 @@
         "Seguro de viaje",
         "Revisión de tu expediente completo antes de la cita, con lista de verificación",
         "Te orientamos sobre el consulado y el centro que te corresponden",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "consulados_ext"
@@ -499,7 +490,8 @@
         "visa_ds160",
         "certificacion_no_registro_vehicular",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Guía para tu viaje: qué llevar al aeropuerto y a la frontera para mostrar el motivo de tu viaje"
     },
     "e_ticket": {
       "title": "Llenado Formulario E-Ticket Viaje RD",
@@ -517,11 +509,9 @@
       "desc": "Formulario digital obligatorio de entrada o salida para la Dirección General de Migración.",
       "incluye": [
         "Formulario de entrada o salida lleno por nosotros",
-        "Revisión de que todo coincida con el pasaporte",
         "Código QR listo para el aeropuerto, por correo o WhatsApp",
         "Revisamos tus datos para que no tengas problemas al llegar al aeropuerto",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -558,7 +548,8 @@
         "permiso_menores",
         "visa_ds160",
         "pase_rapido_aeropuerto"
-      ]
+      ],
+      "destacado": "Guía del aeropuerto: qué mostrar al llegar y al salir de RD"
     },
     "compra_vuelos": {
       "title": "Compramos tu vuelo por ti",
@@ -575,16 +566,13 @@
       ],
       "desc": "Te enviamos precios de varias aerolíneas para que elijas y compramos tu vuelo o el de tu familiar.",
       "incluye": [
-        "Envío de precios de varias aerolíneas para tu ruta y tus fechas, para que compares antes de decidir",
-        "Explicación clara de los beneficios entre una aerolínea y otra: equipaje, si permite cambios o cancelación, horarios y condiciones de cada tarifa",
+        "Precios de varias aerolíneas para tu ruta y tus fechas, para que compares antes de decidir",
+        "Explicación de qué cambia entre una aerolínea y otra: equipaje, cambios o cancelación, y horarios",
         "Compra del boleto a nombre del pasajero que nos indiques",
         "Revisión de que el nombre coincida con su pasaporte o documento de viaje",
         "Boleto e itinerario enviados por WhatsApp y correo, listos para presentar",
         "Gestión del paso rápido en el aeropuerto para el pasajero (sujeta a la disponibilidad y aprobación del aeropuerto)",
-        "Orientación sobre equipaje, cambios y condiciones de la tarifa comprada",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -620,7 +608,8 @@
         "e_ticket",
         "pase_rapido_aeropuerto",
         "permiso_menores"
-      ]
+      ],
+      "destacado": "Recordatorio de tu check-in y de la hora ideal para llegar al aeropuerto"
     },
     "reserva_vuelos": {
       "title": "Reserva de vuelos para fines consulares",
@@ -643,8 +632,7 @@
         "Revisión de que tu nombre coincida con el pasaporte",
         "Aclaración por escrito de la vigencia de la reserva y de que no es un boleto pagado",
         "Gestoría: RD$ 990 en total. No incluye el precio del boleto",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -689,7 +677,8 @@
         "compra_vuelos",
         "asesoria_visa_americana",
         "visa_ds160"
-      ]
+      ],
+      "destacado": "Guía para tu cita consular: qué llevar, a qué hora llegar y cómo presentar tu itinerario"
     },
     "reporte_maletas": {
       "title": "Reporte de maletas perdidas",
@@ -712,8 +701,7 @@
         "Orientación sobre qué gastos puedes reclamar y qué recibos guardar",
         "Acompañamiento en la reclamación de compensación si la maleta no aparece",
         "Gestoría: RD$ 1,600 en total",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -758,7 +746,8 @@
         "compra_vuelos",
         "reserva_vuelos",
         "pase_rapido_aeropuerto"
-      ]
+      ],
+      "destacado": "Modelo de carta de reclamación y lista de los recibos que debes guardar"
     },
     "pase_rapido_aeropuerto": {
       "title": "Pase Rápido en Aeropuerto",
@@ -778,9 +767,8 @@
         "El pase rápido es gratis: solo pagas la gestión de TramitaFácil",
         "Solicitud y gestión de tu pase por nosotros",
         "Instrucciones claras de cómo usarlo el día del viaje",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp cuando tu pase esté listo"
+        "Te avisamos por WhatsApp cuando tu pase esté listo",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "seo_titulo": "Pase rápido en aeropuerto: sin filas el día de tu viaje",
@@ -815,7 +803,8 @@
         "pasaporte_electronico",
         "pasaporte_vip",
         "e_ticket"
-      ]
+      ],
+      "destacado": "Guía del aeropuerto: dónde usar tu pase y qué tener listo el día del vuelo"
     },
     "permiso_menores": {
       "title": "Permiso de Salida de Menores (DGM)",
@@ -836,12 +825,8 @@
         "Redacción de la autorización notarial",
         "Depósito en Migración y seguimiento",
         "Permiso entregado antes del viaje",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm",
@@ -879,7 +864,8 @@
         "e_ticket",
         "pasaporte_normal",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista para el día del viaje con el menor: qué mostrar en el aeropuerto y en la aerolínea"
     },
     "residencia_permanente": {
       "title": "Residencia Permanente para Extranjeros (DGM)",
@@ -900,11 +886,7 @@
         "Expediente completo, con la guía de qué documentos legalizar, apostillar y traducir",
         "Depósito en la DGM",
         "Seguimiento hasta el carné de residencia",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Te recordamos la fecha de vencimiento para que no caigas en multas",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -941,7 +923,8 @@
         "residencia_dominicana",
         "apostilla_documentos",
         "traduccion_documentos"
-      ]
+      ],
+      "destacado": "Aviso antes de que venza tu carné, para renovarlo sin olvidos ni multas"
     },
     "renovacion_residencia_temporal": {
       "title": "Renovación de Residencia Temporal (DGM)",
@@ -960,11 +943,7 @@
         "Documentos listos y cargados en la plataforma",
         "Depósito y seguimiento en la DGM",
         "Aviso de cada paso hasta tu nuevo carné",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Te recordamos la fecha de vencimiento para que no caigas en multas",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1001,7 +980,8 @@
         "permiso_reentrada",
         "duplicado_carnet_residencia",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Aviso cuando toque renovar otra vez, con la lista de documentos que tendrás que reunir"
     },
     "renovacion_residencia_permanente": {
       "title": "Renovación de Residencia Permanente (DGM)",
@@ -1020,11 +1000,7 @@
         "Documentos listos y cargados en la plataforma",
         "Depósito y seguimiento en la DGM",
         "Aviso de cada paso hasta tu nuevo carné",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Te recordamos la fecha de vencimiento para que no caigas en multas",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1061,7 +1037,8 @@
         "duplicado_carnet_residencia",
         "permiso_reentrada",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Aviso cuando toque renovar otra vez, con la lista de documentos que tendrás que reunir"
     },
     "residencia_rentista_pensionado": {
       "title": "Residencia para Rentistas, Pensionados o Jubilados (DGM)",
@@ -1082,10 +1059,7 @@
         "Expediente completo, con la guía de qué documentos apostillar y traducir",
         "Depósito en la DGM",
         "Seguimiento hasta el carné de residencia",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1122,7 +1096,8 @@
         "residencia_dominicana",
         "apostilla_documentos",
         "traduccion_documentos"
-      ]
+      ],
+      "destacado": "Orientación para tus primeros trámites como residente: Seguridad Social (NSS) y licencia de conducir"
     },
     "residencia_inversionista": {
       "title": "Residencia para Inversionistas (DGM)",
@@ -1143,10 +1118,7 @@
         "Expediente completo, con la guía de qué documentos apostillar y traducir",
         "Depósito en la DGM",
         "Seguimiento hasta el carné de residencia",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1183,7 +1155,8 @@
         "residencia_dominicana",
         "constitucion_empresas",
         "estado_juridico_inmueble"
-      ]
+      ],
+      "destacado": "Orientación para registrar tu inversión ante ProDominicana, si aún no lo has hecho"
     },
     "duplicado_carnet_residencia": {
       "title": "Duplicado de Carné de Residencia por Pérdida (DGM)",
@@ -1202,10 +1175,7 @@
         "Solicitud y documentos preparados",
         "Depósito y seguimiento en la DGM",
         "Aviso cuando tu duplicado esté listo",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1242,7 +1212,8 @@
         "renovacion_residencia_temporal",
         "renovacion_residencia_permanente",
         "permiso_reentrada"
-      ]
+      ],
+      "destacado": "Guía para no volver a perder tus papeles: qué copias guardar y cómo reportar un extravío"
     },
     "permiso_reentrada": {
       "title": "Permiso de Reentrada para Residentes (DGM)",
@@ -1264,11 +1235,7 @@
         "Solicitud preparada y depositada en la DGM",
         "Seguimiento hasta que esté aprobado",
         "Prórrogas si las necesitas (se cotizan aparte)",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Te recordamos la fecha de vencimiento para que no caigas en multas",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1305,7 +1272,8 @@
         "renovacion_residencia_temporal",
         "duplicado_carnet_residencia",
         "movimientos_migratorios"
-      ]
+      ],
+      "destacado": "Aviso antes de que venza tu permiso, para que planifiques tu viaje con tiempo"
     },
     "levantamiento_impedimento_salida": {
       "title": "Levantamiento de Impedimento de Salida del País (DGM)",
@@ -1327,10 +1295,7 @@
         "Preparación de la solicitud y de los documentos que lo respaldan",
         "Depósito y seguimiento en la DGM",
         "Aviso cuando el impedimento quede levantado",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1367,7 +1332,8 @@
         "movimientos_migratorios",
         "poderes_especiales",
         "permiso_menores"
-      ]
+      ],
+      "destacado": "Revisión de tus papeles migratorios para evitar sorpresas en tu próximo viaje"
     },
     "extension_estadia": {
       "title": "Extensión de Estadía de Turista o Visitante (DGM)",
@@ -1389,10 +1355,7 @@
         "Seguimiento hasta la aprobación",
         "Aviso cuando tu extensión esté lista",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Te recordamos la fecha de vencimiento para que no caigas en multas",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1429,7 +1392,8 @@
         "permiso_reentrada",
         "e_ticket",
         "movimientos_migratorios"
-      ]
+      ],
+      "destacado": "Aviso antes del nuevo vencimiento, para que no caigas en multas por quedarte de más"
     },
     "permanencia_estudiante_extranjero": {
       "title": "Permanencia para Estudiantes Extranjeros (DGM)",
@@ -1450,10 +1414,7 @@
         "Solicitud y documentos preparados",
         "Depósito y seguimiento en la DGM",
         "Aviso de cada paso hasta tu carné",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgm"
@@ -1490,7 +1451,8 @@
         "certificacion_estudios",
         "apostilla_documentos",
         "traduccion_documentos"
-      ]
+      ],
+      "destacado": "Aviso antes de que venza tu permanencia, para renovarla sin apuros"
     },
     "pasaporte_vip": {
       "title": "Pasaporte Dominicano VIP (DGP)",
@@ -1508,16 +1470,12 @@
       "incluye": [
         "Pago de la tasa oficial con urgencia",
         "Te conseguimos la cita más próxima disponible",
-        "Toma de foto",
-        "Toma de huellas",
+        "Toma de foto y de huellas el día de tu cita",
         "Orientación sobre los documentos que debes llevar",
         "Pase rápido en aeropuerto",
         "Revisamos tus documentos antes, para que no pierdas tu cita de urgencia",
-        "Asesoría sobre los países que puedes visitar con tu pasaporte",
-        "Orientación para solicitar la visa americana, canadiense, europea y otras",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Retiro de tu pasaporte el mismo día",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "pasaportes"
@@ -1555,7 +1513,7 @@
         "e_ticket",
         "pase_rapido_aeropuerto"
       ],
-      "destacado": "Retira tu pasaporte el mismo día"
+      "destacado": "Asesoría gratuita para tu visa de trabajo o de turismo"
     },
     "pasaporte_normal": {
       "title": "Pasaporte Dominicano Normal (DGP)",
@@ -1571,17 +1529,13 @@
       ],
       "desc": "Procesamiento estándar para renovación o primera vez.",
       "incluye": [
-        "Pago del impuesto",
+        "Pago de la tasa oficial de Pasaportes",
         "Te conseguimos la cita",
         "Orientación de los documentos a depositar",
         "Acompañamiento hasta la entrega",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Pase rápido en aeropuerto",
-        "Asesoría sobre los países que puedes visitar con tu pasaporte",
-        "Orientación para solicitar la visa americana, canadiense, europea y otras",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "pasaportes"
@@ -1618,7 +1572,8 @@
         "pasaporte_electronico",
         "pasaporte_vip",
         "rectificacion_actas_jce"
-      ]
+      ],
+      "destacado": "Asesoría gratuita para tu visa de trabajo o de turismo"
     },
     "pasaporte_electronico": {
       "title": "Pasaporte Electrónico Dominicano (DGP)",
@@ -1636,17 +1591,13 @@
       "incluye": [
         "Pago de la tasa oficial de Pasaportes",
         "Te conseguimos la cita en la DGP",
-        "Toma de foto",
-        "Toma de huellas",
+        "Toma de foto y de huellas el día de tu cita",
         "Orientación sobre los documentos que debes llevar",
         "Si vives fuera, te decimos qué consulado te corresponde",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Pase rápido en aeropuerto",
-        "Asesoría sobre los países que puedes visitar con tu pasaporte",
-        "Orientación para solicitar la visa americana, canadiense, europea y otras",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp cuando tu pasaporte esté listo para retirar"
+        "Te avisamos por WhatsApp cuando tu pasaporte esté listo para retirar",
+        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "pasaportes"
@@ -1683,7 +1634,8 @@
         "pasaporte_vip",
         "e_ticket",
         "pase_rapido_aeropuerto"
-      ]
+      ],
+      "destacado": "Asesoría gratuita para tu visa de trabajo o de turismo"
     },
     "visa_ds160": {
       "title": "Visa Americana B1/B2 (DS-160)",
@@ -1702,10 +1654,7 @@
         "Cita en el consulado agendada",
         "Preparación para la entrevista: qué llevar y qué te van a preguntar",
         "Revisamos tus respuestas para evitar errores que compliquen tu visa",
-        "Guía de las preguntas más comunes de la entrevista",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te acompañamos por WhatsApp hasta el día de tu cita"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "embajada_eeuu"
@@ -1742,7 +1691,8 @@
         "movimientos_migratorios",
         "certificacion_no_registro_vehicular",
         "visa_europea"
-      ]
+      ],
+      "destacado": "Orientación después de tu entrevista: cómo recibir tu pasaporte y qué hacer si piden más documentos"
     },
     "asesoria_visa_americana": {
       "title": "Asesoría para Visa Americana (B1/B2)",
@@ -1766,8 +1716,7 @@
         "Cómo explicar tu viaje con claridad y con la verdad, y los errores más comunes en la entrevista",
         "Orientación si ya te negaron la visa antes",
         "Lista final de pendientes antes de tu cita",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -1803,7 +1752,8 @@
         "visa_ds160",
         "pasaporte_vip",
         "asesoria_visa_europea"
-      ]
+      ],
+      "destacado": "Segunda revisión de tus documentos por WhatsApp, un día antes de tu cita"
     },
     "asesoria_visa_europea": {
       "title": "Asesoría para Visa Europea (Schengen)",
@@ -1826,8 +1776,7 @@
         "Revisión de tu expediente (reservas, seguro de viaje, carta de trabajo o estudios y sustento de fondos), con lista de verificación",
         "Orientación si te la negaron antes o si te piden una entrevista",
         "Preparación para el día de la entrega de tus documentos en el centro de visado",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -1863,7 +1812,8 @@
         "visa_europea",
         "pasaporte_vip",
         "asesoria_visa_americana"
-      ]
+      ],
+      "destacado": "Revisión final de tu expediente por WhatsApp antes de ir al centro de visado"
     },
     "asesoria_visa_canadiense": {
       "title": "Asesoría para Visa Canadiense",
@@ -1887,8 +1837,7 @@
         "Orientación para la toma de huellas y foto en el centro de visas de Santo Domingo",
         "Orientación si ya te negaron la visa antes",
         "Lista final de pendientes antes de enviar tu solicitud",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -1924,7 +1873,8 @@
         "pasaporte_vip",
         "asesoria_visa_americana",
         "asesoria_visa_europea"
-      ]
+      ],
+      "destacado": "Revisión final de tu solicitud por WhatsApp antes de enviarla"
     },
     "certificacion_solteria": {
       "title": "Certificación de Soltería (JCE)",
@@ -1942,13 +1892,10 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro en la JCE (el mismo día si se pide temprano)",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -1985,7 +1932,8 @@
         "apostilla_documentos",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Lista de los demás documentos que te pedirán para casarte o para tu trámite en el exterior"
     },
     "acta_nacimiento": {
       "title": "Acta de Nacimiento Dominicana (JCE)",
@@ -2003,14 +1951,10 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
         "Revisamos que tus datos estén correctos antes de solicitarla",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -2047,7 +1991,8 @@
         "apostilla_documentos",
         "rectificacion_actas_jce",
         "certificacion_solteria"
-      ]
+      ],
+      "destacado": "Te decimos qué otros documentos vas a necesitar para el trámite donde usarás tu acta"
     },
     "poderes_especiales": {
       "title": "Poderes Notariales Especiales",
@@ -2069,9 +2014,7 @@
         "Instrucciones para firmarlo en el consulado o ante notario de tu país",
         "Seguimiento de la gestión para la que se usa el poder",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "notarios",
@@ -2109,7 +2052,8 @@
         "apostilla_documentos",
         "traspaso_vehicular",
         "hipotecas_cargas"
-      ]
+      ],
+      "destacado": "Revisión del poder ya firmado antes de enviarlo a RD, para evitar devoluciones"
     },
     "rectificacion_actas_jce": {
       "title": "Rectificación de Actas de la JCE",
@@ -2128,12 +2072,8 @@
         "Pago de la tasa de la JCE",
         "Revisión de qué tipo de corrección aplica",
         "Depósito y seguimiento en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -2170,7 +2110,8 @@
         "certificacion_solteria",
         "apostilla_documentos",
         "pasaporte_normal"
-      ]
+      ],
+      "destacado": "Revisión de tus otros documentos para que el error no se repita en tu pasaporte o cédula"
     },
     "contratos_alquiler": {
       "title": "Contrato de Alquiler Notarizado",
@@ -2193,9 +2134,7 @@
         "Firma ante notario coordinada",
         "Copia legalizada para cada parte",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "notarios"
@@ -2232,7 +2171,8 @@
         "deposito_banco_agricola",
         "contrato_notarial",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Modelo de recibo de pago de alquiler para cada mes"
     },
     "declaracion_union_libre": {
       "title": "Declaración Jurada de Unión Libre",
@@ -2250,12 +2190,9 @@
         "Pago de los gastos notariales",
         "Redacción del acto con los datos de la pareja y los testigos",
         "Firma ante notario coordinada",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "notarios"
@@ -2292,7 +2229,8 @@
         "declaracion_jurada",
         "certificacion_solteria",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Guía de dónde sirve tu declaración y qué otros papeles suelen pedir con ella"
     },
     "declaracion_jurada": {
       "title": "Declaración Jurada General (Ingresos, Soltería, etc.)",
@@ -2311,12 +2249,9 @@
         "Pago de los gastos notariales",
         "Redacción con el texto que espera la institución que te la pide",
         "Firma ante notario coordinada",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "notarios"
@@ -2353,7 +2288,8 @@
         "declaracion_union_libre",
         "contrato_notarial",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Revisión de que el texto cumpla lo que pide la institución, antes de firmar"
     },
     "contrato_notarial": {
       "title": "Contrato Notarial o Legalizado General",
@@ -2373,9 +2309,7 @@
         "Firma ante notario coordinada",
         "Copia legalizada para cada parte",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "notarios"
@@ -2412,7 +2346,8 @@
         "contratos_alquiler",
         "poderes_especiales",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Lista de puntos que conviene aclarar antes de firmar tu contrato"
     },
     "divorcio_mutuo_acuerdo": {
       "title": "Divorcio por Mutuo Consentimiento",
@@ -2433,12 +2368,9 @@
         "Firma ante notario de ambas partes",
         "Depósito en el tribunal y seguimiento",
         "Sentencia e inscripción en el acta",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "poder_judicial",
@@ -2476,7 +2408,8 @@
         "rectificacion_actas_jce",
         "certificacion_solteria",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Orientación para actualizar tu estado civil en tu cédula y en tus documentos al terminar"
     },
     "hipotecas_cargas": {
       "title": "Inscripción / Cancelación de Hipotecas y Cargas",
@@ -2497,12 +2430,8 @@
         "Documentos que exige el Registro (incluida la carta de saldo del banco)",
         "Depósito y seguimiento",
         "Certificado de título actualizado",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "ji",
@@ -2540,7 +2469,8 @@
         "estado_juridico_inmueble",
         "poderes_especiales",
         "ipi_impuesto"
-      ]
+      ],
+      "destacado": "Explicación en palabras sencillas de tu certificado de título actualizado"
     },
     "estado_juridico_inmueble": {
       "title": "Certificación de Estado Jurídico del Inmueble (Libre de Cargas)",
@@ -2558,13 +2488,10 @@
       "incluye": [
         "Pago de la tasa de Jurisdicción Inmobiliaria",
         "Solicitud en el Registro Inmobiliario",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Explicación clara de cada carga que aparezca",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "ji"
@@ -2601,7 +2528,8 @@
         "hipotecas_cargas",
         "ipi_impuesto",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista de preguntas para el vendedor, según lo que aparezca en el estado jurídico"
     },
     "ipi_impuesto": {
       "title": "IPI (Impuesto a la Propiedad Inmobiliaria - DGII)",
@@ -2622,9 +2550,7 @@
         "Cálculo del impuesto o solicitud de exención",
         "Pago y comprobante",
         "Certificación de estar al día con la DGII",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgii"
@@ -2661,7 +2587,8 @@
         "estado_juridico_inmueble",
         "pagos_impuestos",
         "hipotecas_cargas"
-      ]
+      ],
+      "destacado": "Aviso antes del próximo vencimiento del IPI, para que no pagues recargos"
     },
     "deposito_banco_agricola": {
       "title": "Depósito de Alquileres en el Banco Agrícola",
@@ -2681,9 +2608,7 @@
         "Depósito a nombre de quien corresponde",
         "Comprobante que sirve como prueba de pago",
         "Depósito mensual al día si lo necesitas",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "bagricola"
@@ -2720,7 +2645,8 @@
         "contratos_alquiler",
         "contrato_notarial",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Recordatorio cada mes para que el depósito nunca se atrase"
     },
     "renovacion_licencia": {
       "title": "Renovación y Duplicado de Licencia de Conducir (INTRANT)",
@@ -2740,9 +2666,7 @@
         "Te conseguimos la cita en INTRANT",
         "Lista exacta de lo que debes llevar el día de la cita",
         "Comprobante de pago",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "intrant"
@@ -2779,7 +2703,8 @@
         "multas_transito",
         "pagos_impuestos",
         "duplicado_matricula"
-      ]
+      ],
+      "destacado": "Aviso antes de que venza tu licencia, para que no te multen por llevarla vencida"
     },
     "levantamiento_oposicion": {
       "title": "Levantamiento de Oposición de Vehículos (DGII)",
@@ -2797,9 +2722,7 @@
         "Carta de saldo o liberación gestionada",
         "Depósito y seguimiento hasta que el vehículo quede libre",
         "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgii",
@@ -2837,7 +2760,8 @@
         "traspaso_vehicular",
         "certificacion_no_registro_vehicular",
         "pagos_impuestos"
-      ]
+      ],
+      "destacado": "Consulta de multas pendientes del vehículo antes de venderlo o traspasarlo"
     },
     "certificacion_no_registro_vehicular": {
       "title": "Certificación de Propiedad / No Registro de Vehículos",
@@ -2853,13 +2777,10 @@
       "incluye": [
         "Pago de la tasa de la DGII",
         "Solicitud en la DGII",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás",
         "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgii"
@@ -2896,7 +2817,8 @@
         "traspaso_vehicular",
         "levantamiento_oposicion",
         "visa_ds160"
-      ]
+      ],
+      "destacado": "Te decimos qué más te van a pedir donde presentarás esta certificación"
     },
     "duplicado_matricula": {
       "title": "Duplicado de Matrícula por Pérdida (DGII)",
@@ -2914,9 +2836,7 @@
         "Publicación del aviso en el periódico",
         "Depósito en la DGII y retiro de la matrícula nueva",
         "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgii"
@@ -2953,7 +2873,8 @@
         "traspaso_vehicular",
         "pagos_impuestos",
         "renovacion_licencia"
-      ]
+      ],
+      "destacado": "Guía para no volver a perder tus papeles: qué copias digitales guardar y dónde"
     },
     "traspaso_vehicular": {
       "title": "Traspaso Vehicular (DGII + Acto Venta)",
@@ -2973,12 +2894,9 @@
         "Verificación en la DGII de que el vehículo está al día y sin oposición",
         "Redacción y legalización del acto de venta",
         "Matrícula nueva a nombre del comprador",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Verificamos que no haya deudas ni oposiciones que frenen tu trámite",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgii",
@@ -3016,7 +2934,8 @@
         "levantamiento_oposicion",
         "pagos_impuestos",
         "duplicado_matricula"
-      ]
+      ],
+      "destacado": "Aviso del vencimiento del marbete del vehículo ya a tu nombre"
     },
     "pagos_impuestos": {
       "title": "Gestión y Pago de Impuestos (DGII / Marbete)",
@@ -3036,9 +2955,7 @@
         "Liquidación y pago",
         "Comprobantes de pago",
         "Certificación de estar al día con la DGII",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "dgii"
@@ -3075,7 +2992,8 @@
         "multas_transito",
         "traspaso_vehicular",
         "renovacion_licencia"
-      ]
+      ],
+      "destacado": "Calendario de tus próximas fechas de pago (marbete, IPI y otros), con avisos"
     },
     "carfax_vehicular": {
       "title": "Reporte Carfax de Vehículo Importado",
@@ -3091,9 +3009,7 @@
         "Reporte oficial con historial de accidentes, millaje y robos",
         "Entrega en PDF por correo",
         "Puntos de alerta señalados antes de comprar",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "carfax"
@@ -3130,7 +3046,8 @@
         "traspaso_vehicular",
         "certificacion_no_registro_vehicular",
         "pagos_impuestos"
-      ]
+      ],
+      "destacado": "Guía para leer tu reporte: qué significa cada alerta y qué preguntar al vendedor"
     },
     "multas_transito": {
       "title": "Consulta y Pago de Multas de Tránsito (DIGESETT/PGR)",
@@ -3148,9 +3065,7 @@
         "Consulta de tus multas con tu cédula o tu placa",
         "Detalle de cada multa: fecha y monto",
         "Pago y comprobante de cada una",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "digesett",
@@ -3188,7 +3103,8 @@
         "renovacion_licencia",
         "pagos_impuestos",
         "traspaso_vehicular"
-      ]
+      ],
+      "destacado": "Revisión de que tu matrícula y tu marbete estén al día, junto con tus multas"
     },
     "legalizacion_mescyt": {
       "title": "Legalización de Títulos Universitarios (MESCYT)",
@@ -3207,13 +3123,9 @@
         "Pago de la tasa del MESCYT",
         "Depósito para firma y legalización",
         "Título legalizado",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "mescyt"
@@ -3250,7 +3162,8 @@
         "record_notas_minerd_mescyt",
         "apostilla_documentos",
         "traduccion_documentos"
-      ]
+      ],
+      "destacado": "Orientación para apostillar y traducir tu título si lo vas a usar en el exterior"
     },
     "record_notas_minerd_mescyt": {
       "title": "Certificación de Récord de Notas (MINERD / MESCYT)",
@@ -3269,13 +3182,9 @@
         "Pago de la tasa de la institución",
         "Depósito en el MINERD o el MESCYT para legalizar",
         "Récord de notas",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "minerd",
@@ -3313,7 +3222,8 @@
         "legalizacion_mescyt",
         "certificacion_estudios",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Te decimos cómo presentar tu récord de notas en la universidad o el país donde lo usarás"
     },
     "certificacion_estudios": {
       "title": "Certificación de Estudios (Bachillerato / Universidad)",
@@ -3331,13 +3241,10 @@
       "incluye": [
         "Pago de la tasa de la institución",
         "Solicitud y retiro en el MINERD o en tu universidad",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Lista para legalizar o apostillar",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "minerd",
@@ -3375,7 +3282,8 @@
         "record_notas_minerd_mescyt",
         "legalizacion_mescyt",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Guía de cómo legalizar y apostillar tus estudios para usarlos en el exterior"
     },
     "creacion_cv": {
       "title": "Creación de Currículum (CV) Profesional",
@@ -3396,9 +3304,7 @@
         "En español o en inglés",
         "Entrega en PDF listo para enviar",
         "Archivo en Word para que lo actualices tú",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -3434,7 +3340,8 @@
         "certificacion_estudios",
         "legalizacion_mescyt",
         "traduccion_documentos"
-      ]
+      ],
+      "destacado": "Una actualización de tu CV dentro de los 30 días siguientes"
     },
     "exequatur_ley": {
       "title": "Exequátur de Ley para Ejercicio Profesional",
@@ -3452,10 +3359,7 @@
         "Revisión de lo que exige tu profesión",
         "Expediente completo, con la guía de qué documentos legalizar (se cotiza aparte)",
         "Depósito y seguimiento hasta el decreto o la resolución",
-        "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "mescyt",
@@ -3493,7 +3397,8 @@
         "legalizacion_mescyt",
         "record_notas_minerd_mescyt",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Orientación sobre los siguientes pasos para ejercer tu profesión una vez tengas el decreto"
     },
     "apostilla_documentos": {
       "title": "Apostilla de Documentos (MIREX Cancillería)",
@@ -3512,12 +3417,9 @@
         "Pago de la tasa del MIREX",
         "Retiro del documento, o lo sacamos primero si hace falta",
         "Depósito en Cancillería y retiro de la apostilla",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te decimos si el país donde lo usarás exige otros pasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "mirex"
@@ -3554,7 +3456,8 @@
         "legalizacion_documentos",
         "traduccion_documentos",
         "certificacion_solteria"
-      ]
+      ],
+      "destacado": "Revisión de que tu documento esté listo para el país donde lo usarás: traducción y otros pasos"
     },
     "legalizacion_documentos": {
       "title": "Legalización de Documentos Oficiales",
@@ -3572,13 +3475,9 @@
       "incluye": [
         "Pago de la tasa de la institución (JCE, MESCYT, MINERD o PGR)",
         "Depósito en la institución que corresponde",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-        "Te orientamos sobre si tu documento necesita apostilla según el país donde lo usarás",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce",
@@ -3618,7 +3517,8 @@
         "apostilla_documentos",
         "traduccion_documentos",
         "record_notas_minerd_mescyt"
-      ]
+      ],
+      "destacado": "Te decimos si tu documento legalizado necesita también apostilla o traducción"
     },
     "traduccion_documentos": {
       "title": "Traducción Judicial Oficial (Por página)",
@@ -3637,12 +3537,9 @@
       "incluye": [
         "Traducción por intérprete judicial autorizado",
         "Firma del intérprete",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Idiomas: inglés, francés, italiano y alemán",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "interpretes"
@@ -3679,7 +3576,8 @@
         "apostilla_documentos",
         "legalizacion_documentos",
         "legalizacion_mescyt"
-      ]
+      ],
+      "destacado": "Revisión de nombres y fechas antes de traducir, para que coincidan con tu pasaporte"
     },
     "turnitin_check": {
       "title": "Verificación Antiplagio Turnitin (Informe Tesis)",
@@ -3695,9 +3593,7 @@
         "Revisión de tu tesis en Turnitin",
         "Sin guardarla en el repositorio",
         "Informe en PDF con el porcentaje y las fuentes que coinciden",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -3733,7 +3629,8 @@
         "creacion_cv",
         "certificacion_estudios",
         "record_notas_minerd_mescyt"
-      ]
+      ],
+      "destacado": "Guía para citar y parafrasear bien y reducir coincidencias en tu tesis"
     },
     "constitucion_empresas": {
       "title": "Constitución Completa de Empresa / SRL",
@@ -3756,9 +3653,7 @@
         "Registro Mercantil",
         "RNC en la DGII",
         "Te orientamos sobre RNC y obligaciones fiscales para empezar en regla",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "onapi",
@@ -3797,7 +3692,8 @@
         "registro_empresa_onapi",
         "contrato_notarial",
         "pagos_impuestos"
-      ]
+      ],
+      "destacado": "Calendario de obligaciones del primer año: DGII, Cámara de Comercio y ONAPI"
     },
     "registro_empresa_onapi": {
       "title": "Registro de Nombre Comercial (ONAPI)",
@@ -3815,12 +3711,9 @@
         "Verificación de que el nombre está disponible antes de pagar",
         "Solicitud preparada y depositada",
         "Certificado de registro",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre qué hacer después para proteger tu marca",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "onapi"
@@ -3857,7 +3750,8 @@
         "constitucion_empresas",
         "contrato_notarial",
         "nombre_comercial_persona_fisica_onapi"
-      ]
+      ],
+      "destacado": "Aviso antes de que venza el registro, para renovarlo a tiempo"
     },
     "nombre_comercial_persona_fisica_onapi": {
       "title": "Nombre Comercial para Persona Física (ONAPI)",
@@ -3876,12 +3770,8 @@
         "Solicitud preparada y depositada a tu nombre, como persona física",
         "Lista de actividades que el nombre va a proteger, redactada contigo",
         "Certificado de registro",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
-        "Te avisamos antes de que venza el registro, para que lo renueves a tiempo",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "onapi"
@@ -3918,7 +3808,8 @@
         "registro_empresa_onapi",
         "constitucion_empresas",
         "pagina_web_basico"
-      ]
+      ],
+      "destacado": "Aviso antes de que venza el registro, para renovarlo a tiempo"
     },
     "pagina_web_basico": {
       "title": "Página Web Profesional – Plan Básico",
@@ -3944,8 +3835,7 @@
         "1 revisión de diseño al mes",
         "Mantenimiento durante un año",
         "Entrega en 5 a 7 días",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -3981,7 +3871,8 @@
         "pagina_web_premium",
         "registro_empresa_onapi",
         "constitucion_empresas"
-      ]
+      ],
+      "destacado": "Sesión de capacitación por videollamada para que aprendas a usar tu página"
     },
     "pagina_web_premium": {
       "title": "Página Web Profesional – Plan Premium",
@@ -4005,14 +3896,12 @@
         "Hosting por 1 año, con más capacidad",
         "SEO optimizado por secciones",
         "Formulario avanzado: cotizaciones, citas o reservas",
-        "Estadísticas de visitas con Google Analytics y píxel de Meta",
-        "Seguimiento en tiempo real de cuántas personas visitan tu página web",
+        "Estadísticas de visitas con Google Analytics y píxel de Meta, y seguimiento en tiempo real de quién entra",
         "3 revisiones de diseño al mes",
         "Mensajes personalizados a WhatsApp",
         "Portal para darle seguimiento a tus clientes",
         "Entrega en 15 a 20 días",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [],
       "digital": true,
@@ -4048,7 +3937,8 @@
         "pagina_web_basico",
         "constitucion_empresas",
         "registro_empresa_onapi"
-      ]
+      ],
+      "destacado": "Revisión de tus estadísticas a los 30 días de publicar, con recomendaciones"
     },
     "cert_cedula_legales": {
       "title": "Certificación de Cédula para Fines Legales (JCE)",
@@ -4066,13 +3956,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4109,7 +3996,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_judiciales": {
       "title": "Certificación de Cédula para Fines Judiciales (JCE)",
@@ -4127,13 +4015,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4170,7 +4055,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_fiscalias": {
       "title": "Certificación de Cédula para Fiscalías (JCE)",
@@ -4188,13 +4074,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4231,7 +4114,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_dgii": {
       "title": "Certificación de Cédula para Dirección General de Impuestos Internos (JCE)",
@@ -4249,13 +4133,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4292,7 +4173,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_registro_titulos": {
       "title": "Certificación de Cédula para Registro de Títulos, Jurisdicción Inmobiliaria e Instituciones Afines (JCE)",
@@ -4310,13 +4192,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4353,7 +4232,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_bancos": {
       "title": "Certificación de Cédula para Bancos (JCE)",
@@ -4371,13 +4251,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4414,7 +4291,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_pasaportes": {
       "title": "Certificación de Cédula para Dirección General de Pasaportes y/o Consulares (JCE)",
@@ -4432,13 +4310,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4475,7 +4350,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_otras": {
       "title": "Certificación de Cédula para Fines Correspondientes y Otras Instituciones (JCE)",
@@ -4493,13 +4369,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud de la certificación en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4536,7 +4409,8 @@
         "certificacion_solteria",
         "rectificacion_actas_jce",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "cert_cedula_vip": {
       "title": "Certificación de Cédula VIP (Registro Electoral)",
@@ -4554,13 +4428,10 @@
       "incluye": [
         "Pago de la tasa oficial de la JCE",
         "Solicitud del servicio VIP en la JCE",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Seguimiento con tu código de expediente",
         "Revisamos tus documentos antes de presentarlos para evitar rechazos y atrasos",
-        "Un asesor dedicado a tu caso, de principio a fin",
-        "Asesoría para tus futuros trámites, como cliente de la casa",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
       ],
       "inst": [
         "jce"
@@ -4597,7 +4468,8 @@
         "cert_cedula_legales",
         "cert_cedula_bancos",
         "certificacion_solteria"
-      ]
+      ],
+      "destacado": "Te decimos qué más suele pedir la institución donde vas a presentarla"
     },
     "divorcio_incompatibilidad": {
       "title": "Divorcio por Incompatibilidad de Caracteres",
@@ -4617,8 +4489,8 @@
         "Presentación del caso ante el tribunal por el abogado aliado",
         "Seguimiento de las audiencias y de la sentencia",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial",
@@ -4655,7 +4527,8 @@
         "divorcio_mutuo_acuerdo",
         "pension_alimentaria",
         "guarda_visitas"
-      ]
+      ],
+      "destacado": "Orientación para actualizar tu estado civil en tu cédula cuando salga la sentencia"
     },
     "exequatur_sentencia_extranjera": {
       "title": "Reconocer en RD una Sentencia Extranjera (Exequátur)",
@@ -4674,8 +4547,8 @@
         "Revisión de que la sentencia y sus traducciones estén completas",
         "Solicitud del exequátur ante el tribunal por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial",
@@ -4712,7 +4585,8 @@
         "divorcio_mutuo_acuerdo",
         "apostilla_documentos",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista de documentos traducidos y apostillados que suelen pedir, para ir adelantando"
     },
     "pension_alimentaria": {
       "title": "Pensión Alimentaria para Hijos Menores",
@@ -4732,8 +4606,8 @@
         "Orientación sobre los documentos que suelen pedirse, como el acta de nacimiento del menor",
         "Presentación de la solicitud ante el tribunal por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial",
@@ -4770,7 +4644,8 @@
         "guarda_visitas",
         "divorcio_incompatibilidad",
         "acta_nacimiento"
-      ]
+      ],
+      "destacado": "Lista de gastos del menor (escuela, salud) que conviene reunir para la solicitud"
     },
     "guarda_visitas": {
       "title": "Guarda y Régimen de Visitas",
@@ -4790,8 +4665,8 @@
         "Orientación sobre qué se puede pedir según tu situación",
         "Presentación del caso ante el tribunal por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial"
@@ -4827,7 +4702,8 @@
         "pension_alimentaria",
         "divorcio_incompatibilidad",
         "consulta_legal_abogado"
-      ]
+      ],
+      "destacado": "Modelo de calendario de visitas para proponer un acuerdo antes de ir al tribunal"
     },
     "adopcion": {
       "title": "Adopción: Acompañamiento Legal",
@@ -4847,8 +4723,8 @@
         "Explicación de las etapas y de los requisitos del proceso",
         "Acompañamiento legal durante el procedimiento",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial"
@@ -4884,7 +4760,8 @@
         "guarda_visitas",
         "consulta_legal_abogado",
         "acta_nacimiento"
-      ]
+      ],
+      "destacado": "Lista de documentos personales que conviene ir reuniendo desde ya"
     },
     "determinacion_herederos": {
       "title": "Determinación de Herederos",
@@ -4904,8 +4781,8 @@
         "Revisión de los documentos del fallecido y de los herederos",
         "Solicitud de la determinación de herederos por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "ji"
@@ -4941,7 +4818,8 @@
         "sucesion_impuesto",
         "particion_bienes_herencia",
         "estado_juridico_inmueble"
-      ]
+      ],
+      "destacado": "Lista de documentos de la familia que conviene reunir antes de empezar"
     },
     "sucesion_impuesto": {
       "title": "Declaración de Sucesión e Impuesto Sucesoral (DGII)",
@@ -4961,8 +4839,8 @@
         "Revisión de los bienes y documentos de la herencia",
         "Declaración jurada de sucesión ante la DGII por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "dgii"
@@ -4998,7 +4876,8 @@
         "determinacion_herederos",
         "particion_bienes_herencia",
         "estado_juridico_inmueble"
-      ]
+      ],
+      "destacado": "Calendario de plazos de la sucesión y del impuesto, para evitar recargos"
     },
     "particion_bienes_herencia": {
       "title": "Partición de Bienes y Transferencia del Inmueble Heredado",
@@ -5018,8 +4897,8 @@
         "Revisión del estado del inmueble y de los documentos de la sucesión",
         "Gestión de la partición y de la transferencia por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "ji"
@@ -5055,7 +4934,8 @@
         "determinacion_herederos",
         "sucesion_impuesto",
         "estado_juridico_inmueble"
-      ]
+      ],
+      "destacado": "Hoja para listar los bienes y a quién corresponden, que facilita la partición"
     },
     "testamento": {
       "title": "Testamento",
@@ -5075,8 +4955,8 @@
         "Orientación sobre qué se puede incluir y cómo",
         "Redacción y formalización por el abogado aliado y el notario",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "notarios"
@@ -5112,7 +4992,8 @@
         "testamento_extranjero_rd",
         "determinacion_herederos",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Preguntas para pensar tu testamento con calma: bienes, herederos y deseos"
     },
     "testamento_extranjero_rd": {
       "title": "Ejecutar en RD un Testamento Hecho en el Extranjero",
@@ -5131,8 +5012,8 @@
         "Revisión del testamento y de las traducciones necesarias",
         "Solicitud de su ejecución en RD por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial",
@@ -5169,7 +5050,8 @@
         "testamento",
         "determinacion_herederos",
         "exequatur_sentencia_extranjera"
-      ]
+      ],
+      "destacado": "Revisión de si tu testamento del exterior necesita traducción o apostilla"
     },
     "deslinde_saneamiento": {
       "title": "Deslinde, Saneamiento y Subdivisión de Terrenos",
@@ -5189,8 +5071,8 @@
         "Revisión de los documentos y del estado del terreno",
         "Coordinación con el agrimensor y con la Jurisdicción Inmobiliaria",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "ji"
@@ -5226,7 +5108,8 @@
         "estado_juridico_inmueble",
         "particion_bienes_herencia",
         "hipotecas_cargas"
-      ]
+      ],
+      "destacado": "Lista de documentos del terreno y preguntas para el agrimensor"
     },
     "desalojo_alquileres": {
       "title": "Desalojo y Cobro de Alquileres",
@@ -5246,8 +5129,8 @@
         "Revisión del contrato de alquiler y de los pagos pendientes",
         "Seguimiento del caso por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial"
@@ -5283,7 +5166,8 @@
         "cobro_deudas",
         "estado_juridico_inmueble",
         "consulta_legal_abogado"
-      ]
+      ],
+      "destacado": "Lista de pruebas que conviene guardar: contrato, recibos y mensajes"
     },
     "cobro_deudas": {
       "title": "Cobro de Deudas",
@@ -5303,8 +5187,8 @@
         "Revisión de las pruebas de la deuda: pagarés, contratos, mensajes o recibos",
         "Gestión de la reclamación por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial"
@@ -5340,7 +5224,8 @@
         "desalojo_alquileres",
         "consulta_legal_abogado",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Modelo de carta de cobro amigable para intentar un arreglo antes de ir a tribunales"
     },
     "prestaciones_laborales": {
       "title": "Reclamación de Prestaciones Laborales",
@@ -5360,8 +5245,8 @@
         "Revisión de tu situación laboral y de los documentos que tengas",
         "Gestión de la reclamación por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial"
@@ -5397,7 +5282,8 @@
         "cobro_deudas",
         "consulta_legal_abogado",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista de documentos de tu trabajo que conviene reunir: contrato, recibos y cartas"
     },
     "accidente_transito_seguro": {
       "title": "Accidente de Tránsito y Reclamo de Seguro",
@@ -5417,8 +5303,8 @@
         "Revisión de los documentos del accidente y de la póliza",
         "Gestión del reclamo por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "digesett",
@@ -5455,7 +5341,8 @@
         "consulta_legal_abogado",
         "cobro_deudas",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista de qué hacer y qué guardar después de un accidente: fotos, informe y recibos"
     },
     "naturalizacion_dominicana": {
       "title": "Naturalización Dominicana",
@@ -5473,8 +5360,8 @@
         "Revisión de si cumples los requisitos de la ley",
         "Preparación y seguimiento del expediente por el abogado aliado",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "mip"
@@ -5510,7 +5397,8 @@
         "consulta_legal_abogado",
         "apostilla_documentos",
         "acta_nacimiento"
-      ]
+      ],
+      "destacado": "Lista de documentos y del tiempo de residencia que suelen comprobarse"
     },
     "reconocimiento_hijo_paternidad": {
       "title": "Reconocimiento de Hijo y Demanda de Paternidad",
@@ -5530,8 +5418,8 @@
         "Orientación sobre el reconocimiento voluntario y sobre la demanda cuando el padre no reconoce",
         "Acompañamiento en la prueba de ADN que ordene el tribunal",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial",
@@ -5568,7 +5456,8 @@
         "pension_alimentaria",
         "guarda_visitas",
         "acta_nacimiento"
-      ]
+      ],
+      "destacado": "Lista de documentos y pruebas que conviene reunir desde el inicio"
     },
     "particion_bienes_divorcio": {
       "title": "Partición de Bienes Tras el Divorcio",
@@ -5588,8 +5477,8 @@
         "Revisión de los bienes y las deudas que formaron parte del matrimonio",
         "Orientación sobre el plazo de dos años desde que se publica el divorcio",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial",
@@ -5626,7 +5515,8 @@
         "divorcio_incompatibilidad",
         "divorcio_mutuo_acuerdo",
         "exequatur_sentencia_extranjera"
-      ]
+      ],
+      "destacado": "Hoja para listar bienes y deudas del matrimonio antes de la primera reunión"
     },
     "union_hecho_reconocimiento": {
       "title": "Reconocimiento de Unión de Hecho (Concubinato)",
@@ -5646,8 +5536,8 @@
         "Revisión de las pruebas que tienes de la convivencia: documentos, fotos, hijos en común y testigos",
         "Explicación de los derechos que se pueden reclamar y de cómo se prueban",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial"
@@ -5683,7 +5573,8 @@
         "declaracion_union_libre",
         "particion_bienes_divorcio",
         "determinacion_herederos"
-      ]
+      ],
+      "destacado": "Lista de pruebas de convivencia que puedes ir reuniendo: fotos, facturas y testigos"
     },
     "rectificacion_judicial_cambio_nombre": {
       "title": "Rectificación Judicial de Acta y Cambio de Nombre",
@@ -5703,8 +5594,8 @@
         "Revisión del acta y del error o cambio que necesitas, para saber qué vía te corresponde",
         "Orientación para reunir los documentos que respaldan el cambio",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "jce",
@@ -5741,7 +5632,8 @@
         "rectificacion_actas_jce",
         "acta_nacimiento",
         "reconocimiento_hijo_paternidad"
-      ]
+      ],
+      "destacado": "Revisión de tus otros documentos para que el nombre quede igual en todos"
     },
     "capitulaciones_matrimoniales": {
       "title": "Capitulaciones Matrimoniales (Separación de Bienes)",
@@ -5761,8 +5653,8 @@
         "Explicación de los regímenes de bienes y de cuál te conviene",
         "Redacción de las capitulaciones y su firma ante notario, antes de la boda",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "notarios"
@@ -5798,7 +5690,8 @@
         "certificacion_solteria",
         "poderes_especiales",
         "particion_bienes_divorcio"
-      ]
+      ],
+      "destacado": "Preguntas para conversar con tu pareja antes de firmar"
     },
     "compra_segura_inmueble": {
       "title": "Compra Segura de Inmueble: Revisión Legal Antes de Pagar",
@@ -5819,8 +5712,8 @@
         "Revisión del contrato o la promesa de venta antes de que firmes o pagues",
         "Si es un proyecto en construcción, revisión de la desarrolladora y de sus permisos",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "ji"
@@ -5856,7 +5749,8 @@
         "estado_juridico_inmueble",
         "reclamo_constructora_vendedor",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista de preguntas para el vendedor o la desarrolladora antes de pagar"
     },
     "reclamo_constructora_vendedor": {
       "title": "Reclamo a Constructora o Vendedor que Incumplió",
@@ -5876,8 +5770,8 @@
         "Revisión de tu contrato, tus recibos y tus comunicaciones con la constructora o el vendedor",
         "Explicación de las vías para reclamar y de los riesgos de cada una",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "poder_judicial"
@@ -5913,7 +5807,8 @@
         "compra_segura_inmueble",
         "estado_juridico_inmueble",
         "consulta_legal_abogado"
-      ]
+      ],
+      "destacado": "Lista para ordenar tus pruebas: contrato, recibos, mensajes y fotos"
     },
     "revision_contratos_abogado": {
       "title": "Revisión de Contratos Antes de Firmar",
@@ -5933,8 +5828,8 @@
         "Lectura del contrato completo por un abogado aliado",
         "Explicación en lenguaje simple de los riesgos y de las cláusulas que conviene cambiar",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "notarios"
@@ -5970,7 +5865,8 @@
         "contrato_notarial",
         "contratos_alquiler",
         "compra_segura_inmueble"
-      ]
+      ],
+      "destacado": "Lista de cláusulas que conviene mirar en cualquier contrato"
     },
     "consulta_legal_abogado": {
       "title": "Consulta Legal con Abogado",
@@ -5990,8 +5886,8 @@
         "Revisión de tu situación por un abogado aliado",
         "Explicación de las opciones y de los pasos siguientes",
         "Revisión de tu caso por un abogado aliado",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [],
       "seo_titulo": "Consulta legal con abogado en RD, por WhatsApp",
@@ -6025,7 +5921,8 @@
         "divorcio_incompatibilidad",
         "determinacion_herederos",
         "cobro_deudas"
-      ]
+      ],
+      "destacado": "Resumen escrito de la consulta con los pasos que te recomendaron"
     },
     "antecedentes_penales": {
       "title": "Certificado de No Antecedentes Penales (PGR)",
@@ -6047,8 +5944,8 @@
         "Certificado escaneado en PDF",
         "Te orientamos sobre si el país donde lo usarás exige apostilla",
         "Revisamos tus datos antes de solicitarlo para evitar rechazos",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "pgr"
@@ -6084,7 +5981,8 @@
         "apostilla_documentos",
         "naturalizacion_dominicana",
         "residencia_dominicana"
-      ]
+      ],
+      "destacado": "Te decimos qué vigencia suelen pedir y cómo pedir otro certificado a tiempo"
     },
     "acta_matrimonio": {
       "title": "Acta de Matrimonio Dominicana (JCE)",
@@ -6103,12 +6001,11 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si el país donde lo usarás exige apostilla",
         "Revisamos que los datos de los dos cónyuges estén correctos antes de solicitarla",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "jce"
@@ -6144,7 +6041,8 @@
         "acta_nacimiento",
         "apostilla_documentos",
         "peticiones_familiares"
-      ]
+      ],
+      "destacado": "Te decimos qué más te van a pedir en el trámite donde usarás tu acta de matrimonio"
     },
     "acta_defuncion": {
       "title": "Acta de Defunción Dominicana (JCE)",
@@ -6163,12 +6061,11 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si el país donde lo usarás exige apostilla",
         "Revisamos los datos de la persona fallecida antes de solicitarla",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "jce"
@@ -6204,7 +6101,8 @@
         "determinacion_herederos",
         "sucesion_impuesto",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Lista de trámites que suelen seguir (pensiones, cuentas, herencia) y los documentos de cada uno"
     },
     "acta_divorcio": {
       "title": "Acta de Divorcio Dominicana (JCE)",
@@ -6223,12 +6121,11 @@
       "incluye": [
         "Pago de la tasa de la JCE",
         "Solicitud y retiro del acta en la oficialía",
-        "Te enviamos el documento en PDF o escaneado",
-        "Gestionamos la entrega de tus documentos a un familiar que esté en RD (incluido en el precio)",
         "Te orientamos sobre si el país donde lo usarás exige apostilla",
         "Revisamos que los datos de los dos excónyuges estén correctos antes de solicitarla",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Te enviamos el documento en PDF o escaneado y, si lo pides, lo entregamos a un familiar en RD (incluido en el precio)",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "jce"
@@ -6264,7 +6161,8 @@
         "acta_matrimonio",
         "apostilla_documentos",
         "exequatur_sentencia_extranjera"
-      ]
+      ],
+      "destacado": "Orientación para actualizar tu estado civil y tus documentos"
     },
     "declaracion_tardia_nacimiento": {
       "title": "Declaración de Nacimiento Fuera de Plazo (JCE)",
@@ -6285,8 +6183,8 @@
         "Preparación del expediente",
         "Seguimiento del trámite ante la JCE",
         "Si tu caso necesita un abogado aliado, te lo decimos desde el principio",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "jce"
@@ -6322,7 +6220,8 @@
         "acta_nacimiento",
         "rectificacion_actas_jce",
         "pasaporte_normal"
-      ]
+      ],
+      "destacado": "Orientación para sacar después tu cédula y tu pasaporte con el acta ya declarada"
     },
     "menaje_casa_retorno": {
       "title": "Exoneración de Menaje de Casa (Retorno Definitivo)",
@@ -6343,8 +6242,8 @@
         "Orientación para llenar el formulario de declaración de ajuares",
         "Te decimos qué hacer antes de embarcar la mudanza",
         "Te orientamos para la cita en Aduanas, que es personal",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "dga"
@@ -6380,7 +6279,8 @@
         "vehiculo_retorno",
         "acta_matrimonio",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Modelo de inventario para empacar y documentar tu mudanza ante Aduanas"
     },
     "vehiculo_retorno": {
       "title": "Exoneración de Vehículo (Retorno Definitivo)",
@@ -6401,8 +6301,8 @@
         "Orientación para llenar los formularios de Aduanas",
         "Te decimos qué hacer antes de embarcar el vehículo",
         "Te orientamos para la cita en Aduanas, que es personal",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "dga"
@@ -6438,7 +6338,8 @@
         "menaje_casa_retorno",
         "traspaso_vehicular",
         "duplicado_matricula"
-      ]
+      ],
+      "destacado": "Lista de los pasos cuando llegue el vehículo: puerto, placa y marbete"
     },
     "nss_seguridad_social": {
       "title": "Número de Seguridad Social (NSS)",
@@ -6496,7 +6397,8 @@
         "poderes_especiales",
         "acta_nacimiento",
         "declaracion_jurada"
-      ]
+      ],
+      "destacado": "Guía para entender tu NSS: AFP, ARS y cómo verificar tus aportes"
     },
     "revalida_titulo_exterior": {
       "title": "Reválida y Homologación de Título del Exterior (UASD)",
@@ -6518,8 +6420,8 @@
         "Armado del expediente completo antes de presentarlo",
         "Presentación de la solicitud y seguimiento ante la UASD",
         "Si algún documento no está en español, te orientamos con la traducción oficial (se cotiza aparte)",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "uasd",
@@ -6558,7 +6460,8 @@
         "legalizacion_mescyt",
         "apostilla_documentos",
         "traduccion_documentos"
-      ]
+      ],
+      "destacado": "Lista de documentos por país para que empieces a reunirlos desde ya"
     },
     "licencia_construccion_mived": {
       "title": "Licencia de Construcción para Obra Nueva (MIVED)",
@@ -6579,8 +6482,8 @@
         "Orientación sobre los permisos adicionales que pueden aplicar (Turismo y Medio Ambiente)",
         "Presentación de la solicitud y seguimiento ante el MIVED",
         "Coordinación con tu arquitecto o ingeniero (los planos y estudios los prepara el profesional, no TramitaFácil RD)",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "mived"
@@ -6616,7 +6519,8 @@
         "estado_juridico_inmueble",
         "compra_segura_inmueble",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista de permisos y etapas de la obra para que organices tu calendario"
     },
     "compraventa_inmueble_abogado": {
       "title": "Compraventa de Inmueble: Contrato y Transferencia",
@@ -6637,8 +6541,8 @@
         "Redacción o revisión del contrato de compraventa por un abogado aliado",
         "Firma del contrato ante notario",
         "Pago de los impuestos de la transferencia y depósito del expediente en el Registro de Títulos",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "notarios",
@@ -6676,7 +6580,8 @@
         "compra_segura_inmueble",
         "estado_juridico_inmueble",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Hoja con los gastos de cierre típicos de una compra, para que no te sorprendan"
     },
     "cuentas_seguros_fallecido_abogado": {
       "title": "Cuentas Bancarias y Seguros de una Persona Fallecida",
@@ -6697,8 +6602,8 @@
         "Preparación y presentación de la reclamación",
         "Si hace falta determinar herederos, te lo explicamos y se cotiza aparte",
         "El acta de defunción y otros documentos que se necesiten se cotizan aparte",
-        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con los honorarios del abogado y las tasas del Estado por separado"
       ],
       "inst": [
         "bancos",
@@ -6735,7 +6640,8 @@
         "acta_defuncion",
         "determinacion_herederos",
         "sucesion_impuesto"
-      ]
+      ],
+      "destacado": "Lista de documentos que suelen pedir bancos y aseguradoras, para ir reuniéndolos"
     },
     "correccion_datos_seguridad_social": {
       "title": "Corrección de Datos en la Seguridad Social (DIDA)",
@@ -6756,8 +6662,8 @@
         "Preparación de la solicitud de corrección ante la DIDA",
         "Si no puedes ir a RD, te orientamos con el poder de representación que pide la DIDA (el poder se cotiza aparte)",
         "Seguimiento hasta que la DIDA responda",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "dida"
@@ -6793,7 +6699,8 @@
         "nss_seguridad_social",
         "rectificacion_actas_jce",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Revisión de que tu nombre y fecha de nacimiento coincidan en cédula, acta y pasaporte"
     },
     "traslado_restos_mirex": {
       "title": "Traslado de Restos de un Dominicano Fallecido en el Exterior (MIREX)",
@@ -6814,8 +6721,8 @@
         "Revisión de los documentos que pide el MIREX: cédula, acta de nacimiento y pasaporte u otro documento que sustente la petición",
         "Presentación de la solicitud y seguimiento ante el MIREX",
         "Coordinación con los familiares en RD y en el exterior para que nadie repita pasos",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "mirex",
@@ -6852,7 +6759,8 @@
         "acta_defuncion",
         "apostilla_documentos",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Guía con los pasos y los documentos, para que la familia tenga todo en un solo lugar"
     },
     "inversion_extranjera_prodominicana": {
       "title": "Registro de Inversión Extranjera (ProDominicana)",
@@ -6873,8 +6781,8 @@
         "Lista de los documentos que pide ProDominicana según tu caso",
         "Preparación y presentación de la solicitud de registro",
         "Seguimiento hasta que ProDominicana responda",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "prodominicana"
@@ -6910,7 +6818,8 @@
         "constitucion_empresas",
         "registro_empresa_onapi",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Lista de los siguientes pasos del negocio tras el registro: RNC, Registro Mercantil y cuenta"
     },
     "matricula_registro_mercantil": {
       "title": "Matrícula en el Registro Mercantil (Cámara de Comercio)",
@@ -6931,8 +6840,8 @@
         "Preparación del acto y de los documentos que se depositan",
         "Presentación del expediente y seguimiento ante la Cámara",
         "Entrega de tu certificado del Registro Mercantil",
-        "La cotización te llega por WhatsApp antes de empezar: la tarifa de la Cámara (que depende del capital), los certificados y nuestro honorario, por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar: la tarifa de la Cámara (que depende del capital), los certificados y nuestro honorario, por separado"
       ],
       "inst": [
         "camara",
@@ -6970,7 +6879,8 @@
         "constitucion_empresas",
         "registro_empresa_onapi",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Aviso para renovar la matrícula mercantil a tiempo cada año"
     },
     "rotulo_emblema_lema_onapi": {
       "title": "Registro de Rótulo, Emblema y Lema Comercial (ONAPI)",
@@ -6990,8 +6900,8 @@
         "Revisión de lo que necesitas registrar: rótulo, emblema o lema comercial",
         "Preparación del formulario y de los anexos que pide ONAPI: cédula o pasaporte, RNC si aplica y reproducciones a color si reivindicas colores",
         "Presentación de la solicitud y seguimiento ante ONAPI",
-        "La cotización te llega por WhatsApp antes de empezar: la tasa de ONAPI (que depende del tipo de signo) y nuestro honorario, por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar: la tasa de ONAPI (que depende del tipo de signo) y nuestro honorario, por separado"
       ],
       "inst": [
         "onapi"
@@ -7027,7 +6937,8 @@
         "registro_empresa_onapi",
         "nombre_comercial_persona_fisica_onapi",
         "constitucion_empresas"
-      ]
+      ],
+      "destacado": "Aviso antes de que venza el registro, para renovarlo a tiempo"
     },
     "diploma_bachiller_minerd": {
       "title": "Diploma de Bachiller y Certificados Escolares (MINERD)",
@@ -7047,8 +6958,8 @@
         "Revisión de qué documento necesitas según el año en que estudiaste, antes o después de las Pruebas Nacionales",
         "Lista de los documentos que pide el MINERD en tu caso y cómo conseguir los de tu antiguo centro y del distrito educativo",
         "Presentación de la solicitud y seguimiento ante el MINERD",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "minerd"
@@ -7084,7 +6995,8 @@
         "record_notas_minerd_mescyt",
         "certificacion_estudios",
         "apostilla_documentos"
-      ]
+      ],
+      "destacado": "Orientación para legalizar y apostillar tu diploma si lo vas a usar en el exterior"
     },
     "reclamacion_proconsumidor": {
       "title": "Reclamación ante Pro Consumidor",
@@ -7105,8 +7017,8 @@
         "Redacción de la descripción de los hechos y de lo que pides",
         "Reunión de los soportes: identificación, facturas, contratos y mensajes",
         "Presentación de la reclamación como tu representante autorizado y seguimiento",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "proconsumidor"
@@ -7142,7 +7054,8 @@
         "reclamo_constructora_vendedor",
         "revision_contratos_abogado",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Hoja para ordenar tu caso: fechas, facturas y mensajes"
     },
     "pension_sobrevivencia_dgjp": {
       "title": "Pensión de Sobrevivencia de un Pensionado del Estado (DGJP)",
@@ -7163,8 +7076,8 @@
         "Aviso de fallecimiento a la DGJP y solicitud de la constancia que se usa para liberar los fondos depositados en la cuenta del pensionado",
         "Preparación y presentación de la solicitud de pensión de sobrevivencia",
         "Seguimiento ante la DGJP",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "dgjp"
@@ -7200,7 +7113,8 @@
         "acta_defuncion",
         "determinacion_herederos",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Lista de documentos de la familia que conviene reunir para la pensión"
     },
     "pension_antiguedad_dgjp": {
       "title": "Pensión por Antigüedad en el Servicio (DGJP)",
@@ -7221,8 +7135,8 @@
         "Lista de los documentos que pide la DGJP y cómo conseguirlos desde el exterior",
         "Preparación y presentación de la solicitud",
         "Seguimiento ante la DGJP",
-        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado",
-        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con las tasas del Estado y nuestro honorario por separado"
       ],
       "inst": [
         "dgjp"
@@ -7258,7 +7172,8 @@
         "poderes_especiales",
         "declaracion_jurada",
         "legalizacion_documentos"
-      ]
+      ],
+      "destacado": "Hoja para reunir tu historial laboral en el Estado: años, instituciones y cargos"
     },
     "auditoria_inmobiliaria_antes_de_enviar_dinero": {
       "title": "Auditoría Inmobiliaria Antes de Enviar Dinero",
@@ -7281,8 +7196,8 @@
         "Auditoría básica: rango estimado en propuesta de US$149–299, a confirmar por WhatsApp",
         "Con acompañamiento hasta registro: rango estimado en propuesta de US$499–899, a confirmar por WhatsApp",
         "Abogado aliado cuando el caso requiere opinión legal, contrato o acto de venta; su costo se informa antes",
-        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas oficiales y terceros por separado",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas oficiales y terceros por separado"
       ],
       "inst": [
         "ji"
@@ -7329,7 +7244,8 @@
         "estado_juridico_inmueble",
         "ipi_impuesto",
         "poderes_especiales"
-      ]
+      ],
+      "destacado": "Guía de señales de alerta en ventas de inmuebles a distancia"
     },
     "vehiculo_seguro_rd": {
       "title": "Vehículo Seguro RD: Carfax + DGII + Inspección",
@@ -7352,8 +7268,8 @@
         "Verificación documental: rango estimado en propuesta de US$79–129, a confirmar por WhatsApp",
         "Con inspección presencial: rango estimado en propuesta de US$199–299, a confirmar por WhatsApp según zona",
         "El reporte Carfax solo, como servicio aparte, está publicado hoy en RD$2,100; al cotizar te confirmamos si va incluido o aparte",
-        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas de la DGII y terceros por separado",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas de la DGII y terceros por separado"
       ],
       "inst": [
         "carfax",
@@ -7401,7 +7317,8 @@
         "traspaso_vehicular",
         "certificacion_no_registro_vehicular",
         "multas_transito"
-      ]
+      ],
+      "destacado": "Guía de señales de alerta al comprar un vehículo desde el exterior"
     },
     "sucesiones_transfronterizas_diagnostico": {
       "title": "Sucesiones Transfronterizas: Diagnóstico y Ruta de 90 Días",
@@ -7423,8 +7340,8 @@
         "Coordinación con abogado o notario aliado para los actos que legalmente lo requieran",
         "Diagnóstico: rango estimado en propuesta de US$249 acreditables a la gestión si continúas en el plazo acordado por escrito, a confirmar por WhatsApp",
         "Gestión de sucesión sencilla: rango estimado en propuesta de US$1,200–2,500 más tasas, a confirmar por WhatsApp",
-        "La cotización te llega por WhatsApp antes de empezar, con honorarios, impuestos, tasas y terceros por separado",
-        "Te avisamos por WhatsApp en cada paso, sin que tengas que estar preguntando"
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, impuestos, tasas y terceros por separado"
       ],
       "inst": [
         "dgii",
@@ -7473,7 +7390,8 @@
         "sucesion_impuesto",
         "particion_bienes_herencia",
         "acta_defuncion"
-      ]
+      ],
+      "destacado": "Lista de documentos por país que conviene empezar a reunir"
     },
     "empresa_diaspora_cumplimiento_mensual": {
       "title": "Empresa para la Diáspora + Cumplimiento Mensual",
@@ -7496,8 +7414,9 @@
         "Constitución: rango estimado en propuesta de US$499–899 más tasas, a confirmar por WhatsApp",
         "Cumplimiento mensual: rango estimado en propuesta de US$79–149 al mes, a confirmar por WhatsApp según actividad",
         "Contador aliado para el criterio tributario y las declaraciones que lo requieran; abogado aliado para estatutos",
-        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas oficiales y terceros por separado",
-        "Resumen mensual breve: qué se presentó, qué quedó pendiente y qué viene el próximo mes"
+        "Resumen mensual breve: qué se presentó, qué quedó pendiente y qué viene el próximo mes",
+        "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso",
+        "La cotización te llega por WhatsApp antes de empezar, con honorarios, tasas oficiales y terceros por separado"
       ],
       "inst": [
         "onapi",
@@ -7550,7 +7469,8 @@
         "registro_empresa_onapi",
         "pagos_impuestos",
         "contrato_notarial"
-      ]
+      ],
+      "destacado": "Calendario de obligaciones del primer año, con recordatorios"
     }
   },
   "checklists": {

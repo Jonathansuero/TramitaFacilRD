@@ -3352,6 +3352,10 @@ def _resumen_servicio(serv: dict, cat_: dict) -> str:
     incluye = [str(x) for x in serv.get("incluye", []) if str(x).strip()]
     if incluye:
         lista = "<ul>" + "".join(f"<li>{_atr(x)}</li>" for x in incluye) + "</ul>"
+        extra = str(serv.get("destacado") or "").strip()
+        if extra:   # el regalo por hacer el trámite con nosotros (solo lo reciben quienes lo hacen con TramitaFácil RD)
+            lista += ('<div class="regalo"><span class="regalo-i" aria-hidden="true"></span><div class="regalo-c">'
+                      f'<span class="regalo-t">Extra gratis con este trámite</span><b>{_atr(extra)}</b></div></div>')
         if precio_total is not None:   # franja de cierre: el proceso completo está dentro del precio
             lista += '<div class="serv-franja"><strong>Todo incluido:</strong> el proceso completo, de principio a fin.</div>'
             lista += _pagos_del_servicio(serv, cat_["config"])
@@ -5005,7 +5009,7 @@ def cotizacion_pdf_ruta():
         p1 = calculos.precio(s_, cfg, False, False)
         unit = p1["final"]   # el total del trámite (tasa + honorarios + ITBIS): el desglose no sale en la cotización, solo en el panel
         tiempo = (cat.get("tiempos", {}).get(x) or {}).get("es")
-        items.append({"id": x, "titulo": s_["title"], "personas": n, "desc": s_.get("desc", ""), "incluye": s_.get("incluye", []),
+        items.append({"id": x, "titulo": s_["title"], "personas": n, "desc": s_.get("desc", ""), "incluye": s_.get("incluye", []), "destacado": s_.get("destacado", ""),
                       "inst": ", ".join(f'{cat["instituciones"][i]["sigla"]} · {cat["instituciones"][i]["nombre"]}' for i in s_.get("inst", []) if i in cat["instituciones"]),
                       "tiempo": tiempo, "con_tasa": bool(p1["tax"]), "unitario": unit, "importe": unit * n})
     sitio = cfg.get("sitio", "https://tramitafacilrd.com").rstrip("/")

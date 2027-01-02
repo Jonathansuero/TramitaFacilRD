@@ -162,7 +162,8 @@ def _norm(x: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", sin).strip()
 
 
-_EQUIVALE = {_norm("Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"): [_ASESOR, _AVISOS]}
+_ACOMPANA = "Un asesor de TramitaFácil RD te acompaña y te avisa por WhatsApp en cada paso"
+_EQUIVALE = {_norm(_ASESOR): [_ACOMPANA], _norm(_AVISOS): [_ACOMPANA]}
 
 
 def fusionar_incluye(por_tramite: list[dict]) -> dict:
@@ -375,9 +376,9 @@ def generar(datos: dict) -> bytes:
     sangria = 16.0
     interior = ancho_util - 2 * sangria
 
-    def seccion(numero, titulo, inst="", desc="", incluye=None, tiempo=None, rotulo="") -> dict:
+    def seccion(numero, titulo, inst="", desc="", incluye=None, tiempo=None, rotulo="", regalo=False) -> dict:
         """Una parte de la tarjeta: encabezado (con número o sin él) y sus líneas ya partidas al ancho."""
-        desplazo = 30 if numero else 0
+        desplazo = 30 if numero else (12 if regalo else 0)   # el regalo lleva una barra dorada a la izquierda
         lineas_t = ajustar(titulo, "F2", 11, interior - desplazo - 6)
         bloques: list[tuple] = []   # (texto, fuente, tam, color, espacio antes, punto, sangría)
         if inst:
@@ -393,7 +394,7 @@ def generar(datos: dict) -> bytes:
         if tiempo:
             bloques += [(l, "F1", 9, GRIS, 9 if i == 0 else 1.5, False, 0) for i, l in enumerate(ajustar("Tiempo estimado: " + tiempo, "F1", 9, interior - 24))]
         alto = 12 + len(lineas_t) * 14 + sum(b[4] + b[2] * 1.2 for b in bloques) + 12
-        return {"numero": numero, "titulo": lineas_t, "desplazo": desplazo, "bloques": bloques, "alto": alto}
+        return {"numero": numero, "titulo": lineas_t, "desplazo": desplazo, "bloques": bloques, "alto": alto, "regalo": regalo}
 
     def pintar_seccion(sec: dict, y0: float, primera: bool) -> None:
         if not primera:
@@ -402,8 +403,10 @@ def generar(datos: dict) -> bytes:
         if sec["numero"]:
             pg.rect(MARGEN + sangria, y0 + 8, 20, 20, relleno=AZUL, radio=5)
             pg.texto(MARGEN + sangria + 10, y0 + 22, str(sec["numero"]), "F2", 10.5, BLANCO, "c")
+        if sec.get("regalo"):   # extra gratis: barra dorada y título en rojo (colores de la marca)
+            pg.rect(MARGEN + sangria, y0 + 9, 4, sec["alto"] - 18, relleno=DORADO, radio=2)
         for i, l in enumerate(sec["titulo"]):
-            pg.texto(MARGEN + sangria + sec["desplazo"], yy + i * 14, l, "F2", 11, AZUL)
+            pg.texto(MARGEN + sangria + sec["desplazo"], yy + i * 14, l, "F2", 11, ROJO if sec.get("regalo") else AZUL)
         yy += (len(sec["titulo"]) - 1) * 14 + 4
         for (txt, f, tam, col, antes, punto, extra) in sec["bloques"]:
             yy += antes + tam * 0.95
@@ -439,7 +442,10 @@ def generar(datos: dict) -> bytes:
     if len(items) == 1:
         it = items[0]
         pg.texto(MARGEN, y, "DETALLE DE LO QUE INCLUYE EL TRÁMITE", "F2", 9, AZUL)
-        y = tarjeta(y + 12, [seccion(1, it["titulo"], it.get("inst"), it.get("desc"), incluye_con_pago(it.get("incluye"), bool(it.get("con_tasa"))), it.get("tiempo"), rotulo="QUÉ INCLUYE")])
+        secs = [seccion(1, it["titulo"], it.get("inst"), it.get("desc"), incluye_con_pago(it.get("incluye"), bool(it.get("con_tasa"))), it.get("tiempo"), rotulo="QUÉ INCLUYE")]
+        if it.get("destacado"):
+            secs.append(seccion(None, "Extra gratis con este trámite", incluye=[it["destacado"]], regalo=True))
+        y = tarjeta(y + 12, secs)
     else:
         f = fusionar_incluye([{"id": i, "lineas": it.get("incluye")} for i, it in enumerate(items)])
         if f["tasas"]:
@@ -457,6 +463,15 @@ def generar(datos: dict) -> bytes:
                 secs.append(seccion(None, "En los trámites " + ", ".join(nums[:-1]) + " y " + nums[-1], incluye=g["lineas"]))
         if f["todos"]:
             secs.append(seccion(None, "En todos tus trámites", incluye=f["todos"]))
+        extras: dict[str, list[str]] = {}   # cada extra una sola vez, con el trámite al que pertenece
+        for n, it in enumerate(items, 1):
+            if it.get("destacado"):
+                extras.setdefault(it["destacado"], []).append(str(n))
+        if len(extras) == 1:
+            secs.append(seccion(None, "Extra gratis con estos trámites", incluye=list(extras), regalo=True))
+        elif extras:
+            secs.append(seccion(None, "Extras gratis con estos trámites",
+                                incluye=[f"Trámite {' y '.join(ns)}: {d}" for d, ns in extras.items()], regalo=True))
         y = tarjeta(y + 12, secs)
 
     # nota breve bajo el último bloque
