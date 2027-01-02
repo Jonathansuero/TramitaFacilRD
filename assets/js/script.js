@@ -235,12 +235,22 @@
     // REQUISITOS
     // ============================================================
     const CK_STORE = 'tf_checklist_v2';
+    /** Varias variantes pueden compartir etiqueta y requisitos (p. ej. las 9 de «Cedula JCE»):
+        en las pestanas sale una sola; las demas claves apuntan a esa. */
+    function checklistCanonico(k) {
+        const c = tc('checklists', k), firma = c.label + '|' + c.items.join('|');
+        return Object.keys(D.checklists).find(x => { const o = tc('checklists', x); return o.label + '|' + o.items.join('|') === firma; }) || k;
+    }
     function renderChecklistTabs() {
-        $('checklistTabs').innerHTML = Object.keys(D.checklists).map(k => `<button role="tab" class="req-tab ${k === ui.checklistKey ? 'req-tab-active' : ''}" data-key="${k}">${esc(tc('checklists', k).label)}</button>`).join('');
+        const vistas = new Set(), claves = Object.keys(D.checklists).filter(k => {
+            const c = checklistCanonico(k); if (vistas.has(c)) return false; vistas.add(c); return true;
+        });
+        $('checklistTabs').innerHTML = claves.map(k => `<button role="tab" class="req-tab ${k === ui.checklistKey ? 'req-tab-active' : ''}" data-key="${k}">${esc(tc('checklists', k).label)}</button>`).join('');
     }
     function openChecklist(k) { loadChecklist(k); goTo('requisitos'); }
     function loadChecklist(k) {
         if (!D.checklists[k]) return;
+        k = checklistCanonico(k);
         ui.checklistKey = k;
         $$('#checklistTabs .req-tab').forEach(tab => {
             const on = tab.dataset.key === k; tab.classList.toggle('req-tab-active', on); tab.setAttribute('aria-selected', on);

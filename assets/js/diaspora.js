@@ -49,17 +49,15 @@
         $('dOtro').href = waLink(t('wa.otro'));
     }
 
-    /** Barra de 24 h en la hora local del visitante con el horario de oficina de RD marcado. */
+    /** Barra de 24 h en la hora local del visitante: atencion por WhatsApp a toda hora. */
     function renderHorario(tz) {
-        const off = TF.offsetMin(tz) / 60, [a, b] = C.horario.lun_vie, [sa, sb] = C.horario.sabado;
         const nowLocal = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false }).format(new Date()), 10) % 24;
         const cells = [];
         for (let h = 0; h < 24; h++) {
-            const rd = ((h - off) % 24 + 24) % 24, open = rd >= a && rd < b;
-            cells.push(`<div class="h-cell ${open ? 'is-open' : ''} ${h === nowLocal ? 'is-now' : ''}" title="${horaTxt(h)}"><span>${h % 3 === 0 ? horaTxt(h).replace(/:00/, '') : ''}</span></div>`);
+            cells.push(`<div class="h-cell is-open ${h === nowLocal ? 'is-now' : ''}" title="${horaTxt(h)}"><span>${h % 3 === 0 ? horaTxt(h).replace(/:00/, '') : ''}</span></div>`);
         }
         $('dHorario').innerHTML = cells.join('');
-        $('dHorarioTxt').textContent = t('dia.horario.txt', { lugar: countryName(code), a: horaTxt(a + off), b: horaTxt(b + off), sa: horaTxt(sa + off), sb: horaTxt(sb + off) });
+        $('dHorarioTxt').textContent = t('dia.horario.txt', { lugar: countryName(code) });
     }
 
     function buscar(e) {

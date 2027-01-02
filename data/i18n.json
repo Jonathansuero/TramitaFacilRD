@@ -87,14 +87,14 @@
       "Langue"
     ],
     "top.abierto": [
-      "Oficina abierta",
-      "Office open",
-      "Bureau ouvert"
+      "WhatsApp 24 horas",
+      "WhatsApp 24 hours",
+      "WhatsApp 24 h sur 24"
     ],
     "top.cerrado": [
-      "Fuera de horario — escríbenos igual",
-      "After hours — message us anyway",
-      "Hors horaires — écrivez-nous quand même"
+      "WhatsApp 24 horas",
+      "WhatsApp 24 hours",
+      "WhatsApp 24 h sur 24"
     ],
     "brand.sub": [
       "Gestoría digital dominicana",
@@ -1912,14 +1912,14 @@
       "Quand pouvons-nous vous répondre ?"
     ],
     "dia.horario.txt": [
-      "Desde {lugar} te atendemos de {a} a {b} (tu hora), de lunes a viernes, y los sábados de {sa} a {sb}; fuera de ese horario, escríbenos y te respondemos al abrir.",
-      "From {lugar} we're available {a}–{b} your time, Monday to Friday, and Saturdays {sa}–{sb}. Outside those hours, message us and we'll reply when we open.",
-      "Depuis {lugar}, nous vous répondons de {a} à {b} (votre heure), du lundi au vendredi, et le samedi de {sa} à {sb}. En dehors de ces horaires, écrivez-nous : nous répondrons à l'ouverture."
+      "Desde {lugar} te atendemos por WhatsApp las 24 horas, todos los días. Escríbenos a la hora que te convenga.",
+      "From {lugar} we reply on WhatsApp 24 hours a day, every day. Message us whenever suits you.",
+      "Depuis {lugar}, nous répondons sur WhatsApp 24 h sur 24, tous les jours. Écrivez-nous quand cela vous convient."
     ],
     "dia.leg.abierto": [
-      "Oficina abierta (tu hora)",
-      "Office open (your time)",
-      "Bureau ouvert (votre heure)"
+      "Atención 24 horas (tu hora)",
+      "24-hour service (your time)",
+      "Service 24 h sur 24 (votre heure)"
     ],
     "dia.leg.ahora": [
       "Ahora",

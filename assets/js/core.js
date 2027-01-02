@@ -334,7 +334,7 @@
         const r = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...opts });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { const e = new Error(j.error || 'Error'); e.status = r.status; throw e; }
-        if (path === '/solicitud') evento('solicitud_enviada', { servicio: servicioDe(opts.body) });
+        if (path === '/solicitud') { const sv = servicioDe(opts.body); evento('solicitud_enviada', { servicio: sv }); evento('generate_lead', { servicio: sv, metodo: 'formulario' }); }
         return j;
     }
     // ---------------- medición: eventos para Google Tag Manager (nunca llevan nombre, teléfono ni correo)
@@ -347,7 +347,13 @@
         const h = a.getAttribute('href') || '';
         if (a.dataset && a.dataset.plan) evento('clic_plan', { plan: a.dataset.plan.slice(0, 60), destino: (a.dataset.destino || '').slice(0, 20) });   // /planes y /para-tu-familia
         if (a.dataset && a.dataset.ofertaGuia) evento('clic_oferta_guia', { guia: a.dataset.ofertaGuia.slice(0, 80), servicio: (a.dataset.servicio || '').slice(0, 60) });   // la oferta del 10 % al final de cada guía
-        if (/api\.whatsapp\.com|wa\.me/.test(h)) evento('clic_whatsapp', { destino: a.id || (a.closest('[id]') || {}).id || 'enlace' });
+        if (/api\.whatsapp\.com|wa\.me/.test(h)) {
+            const serv = (a.dataset && a.dataset.servicio) || ((location.pathname.match(/^\/servicios\/([^/]+)/) || [])[1] || '');
+            const datos = { destino: a.id || (a.closest('[id]') || {}).id || 'enlace', servicio: String(serv).slice(0, 80) };
+            evento('clic_whatsapp', datos);
+            evento('whatsapp_click', datos);          // nombre que GA4 marca como evento clave
+            evento('generate_lead', { ...datos, metodo: 'whatsapp' });
+        }
         else if (/#cotizar=|#datos$/.test(h)) { const m = h.match(/#cotizar=([^&]+)/); evento('clic_cotizar', { servicio: m ? decodeURIComponent(m[1]).slice(0, 60) : (new URLSearchParams(location.search).get('id') || '') }); }
     });
     // Promesa que se cumple cuando ya se sabe si hay servidor (las páginas que consultan al cargar la esperan)
@@ -397,6 +403,7 @@
         return Math.round((at(tz) - at(RD_TZ)) / 60000);
     }
     function abierto() {
+        if (!C.horario || C.horario.siempre) return true;   // atencion por WhatsApp las 24 horas, todos los dias
         const parts = new Intl.DateTimeFormat('en-US', { timeZone: RD_TZ, weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
         const dia = parts.find(x => x.type === 'weekday').value, hora = parseInt(parts.find(x => x.type === 'hour').value, 10) % 24;
         if (dia === 'Sun') return false;
@@ -487,7 +494,7 @@
     ${mobileLink(ABOGADOS_URL, 'fa-scale-balanced', 'nav.abogados', ` ml-page${PAGE === 'abogados' ? ' nav-active' : ''}`)}
     ${mobileLink('/nosotros', 'fa-handshake', 'nav.nosotros', ` ml-page${PAGE === 'nosotros' ? ' nav-active' : ''}`)}
     <div class="ml-sep" role="presentation"></div>
-    ${MOBILE.map(([id, ico, key]) => mobileLink(id === 'asistente' ? '/nosotros#asistente' : homeLink(id), ico, key)).join('')}
+    ${MOBILE.map(([id, ico, key]) => mobileLink(id === 'asistente' ? '#chat' : homeLink(id), ico, key)).join('')}
   </div>
 </nav>`;
     }
@@ -836,12 +843,36 @@ ${ES_APP ? renderTabbar() : ''}`;
         fmtHora, offsetMin, abierto, observe, reveal, instBadge, ES_APP, instalar
     };
 
-    /** Asistente de chat (Tramy): se descarga cuando el navegador está libre, para no frenar la carga de la página. */
-    if (!/^\/(admin|promo)/.test(location.pathname) && !matchMedia('(max-width: 767px)').matches) {   // en celulares no se carga: menos ruido visual
-        const cargarChat = () => { const s = document.createElement('script'); s.src = '/assets/js/chat.js?v=be9b77c8'; s.defer = true; document.head.appendChild(s); };
-        let hayChat = false; try { hayChat = !!sessionStorage.getItem('tf_chat_v1'); } catch (e) { /* sin almacenamiento */ }
-        if (hayChat) cargarChat();   // conversación en curso: vuelve enseguida al cambiar de página
-        else window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(cargarChat, { timeout: 2500 }) : setTimeout(cargarChat, 1200)));
+    /** Asistente de chat (Tramy): en escritorio se descarga cuando el navegador está libre; en el celular
+        solo cuando el cliente lo pide (menu «Asistente virtual» o enlace #chat), para no frenar la carga. */
+    if (!/^\/(admin|promo)/.test(location.pathname)) {
+        let chatPedido = false;
+        const cargarChat = () => {
+            if (chatPedido) return; chatPedido = true;
+            const s = document.createElement('script'); s.src = '/assets/js/chat.js?v=30650a65'; s.defer = true; document.head.appendChild(s);
+        };
+        const abrirAsistente = () => {
+            cargarChat();
+            let intentos = 0;
+            const esperar = () => {
+                if (window.TF_CHAT) window.TF_CHAT.abrir();
+                else if (++intentos < 50) setTimeout(esperar, 100);
+            };
+            esperar();
+        };
+        document.addEventListener('click', e => {
+            const a = e.target.closest && e.target.closest('a[href$="#chat"], a[href$="#asistente"]');
+            if (!a) return;
+            e.preventDefault();
+            const menu = $('mobileMenu'); if (menu) menu.classList.add('hidden');
+            abrirAsistente();
+        });
+        if (location.hash === '#chat' || location.hash === '#asistente') abrirAsistente();
+        else if (!matchMedia('(max-width: 767px)').matches) {
+            let hayChat = false; try { hayChat = !!sessionStorage.getItem('tf_chat_v1'); } catch (e) { /* sin almacenamiento */ }
+            if (hayChat) cargarChat();
+            else window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(cargarChat, { timeout: 2500 }) : setTimeout(cargarChat, 1200)));
+        }
     }
 
     /** Cambio de página rápido: al pasar el dedo o el mouse sobre un enlace, la página siguiente se prepara antes del clic
